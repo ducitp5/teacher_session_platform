@@ -3,6 +3,7 @@ Root folders:
 
 /backend
 /frontend
+/config
 /document
 
 - **Backend Directory (`/backend`)**: Always create a `backend` folder at the workspace root. Inside this folder, create separated projects as microservices using backend frameworks (e.g., Laravel, Spring Boot using full Thymeleaf, Django, etc.).
@@ -21,9 +22,16 @@ service-name/
 
 - **Frontend Directory (`/frontend`)**: Always create a `frontend` folder at the workspace root. Inside this folder, create separated projects as microservices using frontend frameworks (e.g., Vue.js, React.js, etc.).
 
+- **Config Directory (`/config`)**: Always create a `config` folder at the workspace root to store configuration files, Dockerfiles, and server settings (e.g., Nginx configurations) structured by microservice (`/config/backend/<service-name>/` and `/config/frontend/<service-name>/`).
+
 - **Root Configuration**: Always include `.env` and `.gitignore` files at the workspace root.
 
-- **Dockerization**: Set up Docker for all microservices inside both the `backend` and `frontend` folders. Orchestrate these services using a `docker-compose.yml` file at the root.
+- **Dockerization**: Set up Docker for all microservices inside both the `backend` and `frontend` folders. Orchestrate these services using a `docker-compose.yml` file at the root. Store Dockerfiles and service configurations inside the `/config` directory (e.g., `/config/backend/<service-name>/Dockerfile` and `/config/frontend/<service-name>/Dockerfile`). In `docker-compose.yml`, set the service directory as `context` and point `dockerfile` to the relative path within `/config`:
+  ```yaml
+  build:
+    context: ./backend/<service-name>
+    dockerfile: ../../config/backend/<service-name>/Dockerfile
+  ```
 
 - **Database Servers**: Use localhost database servers (e.g., MySQL, MongoDB, etc.) rather than containerized databases unless specified.
 
