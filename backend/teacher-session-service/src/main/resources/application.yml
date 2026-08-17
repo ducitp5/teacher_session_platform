@@ -33,6 +33,15 @@ spring:
     suffix: .html
     enabled: true
 
+  ai:
+    openai:
+      base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta/openai/}
+      api-key: ${GEMINI_API_KEY:demo-key}
+      chat:
+        options:
+          model: ${GEMINI_MODEL:gemini-3.6-flash}
+          temperature: 0.7
+
 logging:
   level:
     org.springframework.web: INFO

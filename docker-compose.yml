@@ -25,6 +25,9 @@ services:
       - DB_NAME=${DB_NAME}
       - DB_USER=${DB_USER}
       - DB_PASSWORD=${DB_PASSWORD}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GEMINI_BASE_URL=${GEMINI_BASE_URL}
+      - GEMINI_MODEL=${GEMINI_MODEL}
     volumes:
       - ./backend/teacher-session-service:/app_src
     depends_on:
@@ -35,7 +38,8 @@ services:
     image: mysql:8.0
     container_name: tsp_mysql
     ports:
-      - "${DB_PORT:-3306}:3306"
+#      - "${DB_PORT:-3306}:3306"
+      - "3307:3306"
     environment:
       MYSQL_DATABASE: "${DB_NAME:-teacher_session_platform}"
       MYSQL_ROOT_PASSWORD: "${DB_PASSWORD:-}"
