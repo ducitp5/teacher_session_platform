@@ -69,11 +69,11 @@
       <artifactId>spring-ai-openai-spring-boot-starter</artifactId>
     </dependency>
 
-    <!-- Dotenv Java library for programmatically loading .env -->
+    <!-- Automatic .env file support for Spring Boot -->
     <dependency>
-      <groupId>io.github.cdimascio</groupId>
-      <artifactId>dotenv-java</artifactId>
-      <version>3.0.0</version>
+      <groupId>me.paulschwarz</groupId>
+      <artifactId>spring-dotenv</artifactId>
+      <version>4.0.0</version>
     </dependency>
   </dependencies>
 
