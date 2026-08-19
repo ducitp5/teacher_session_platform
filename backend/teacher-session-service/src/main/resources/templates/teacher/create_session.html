@@ -105,11 +105,12 @@
 
                                 closeModal();
                             } else {
-                                alert('AI generation failed. Please try again.');
+                                console.error('AI generation failed with HTTP status:', res.status);
+                                alert('AI generation failed. Server returned status: ' + res.status);
                             }
                         } catch (err) {
-                            console.error(err);
-                            alert('Network error while connecting to AI service.');
+                            console.error('Error during AI generation request:', err);
+                            alert('Network error while connecting to AI service: ' + (err.message || err));
                         } finally {
                             aiBtnText.textContent = 'Generate & Apply';
                             aiBtnSpinner.classList.add('hidden');

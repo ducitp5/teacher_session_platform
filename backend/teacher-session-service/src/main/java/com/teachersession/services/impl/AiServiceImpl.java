@@ -30,37 +30,44 @@ public class AiServiceImpl implements AiService {
     }
 
     @Override
-    public AiSessionGenerateResponseDto generateSessionDetails(AiSessionGenerateRequestDto request) {
+    public AiSessionGenerateResponseDto generateSessionDetails(AiSessionGenerateRequestDto aiSessionGenerateRequestDto) {
+
         if (chatClient == null) {
             log.warn("Spring AI ChatClient is not initialized. Using fallback generator.");
-            return buildFallbackSessionDetails(request);
+            return buildFallbackSessionDetails(aiSessionGenerateRequestDto);
         }
 
         try {
             String promptText = String.format(
                     "You are an expert curriculum designer for a teaching platform. Generate a comprehensive teaching session draft.\n" +
-                    "Topic: %s\nTarget Audience: %s\nLevel: %s\nSession Type: %s\nAdditional Notes: %s\n\n" +
-                    "Return a JSON object containing: title, description, subject, suggestedPrice (number), suggestedMaxStudents (number), suggestedDurationMinutes (number), and sessionOutline (array of strings).",
-                    request.getTopic(),
-                    request.getTargetAudience() != null ? request.getTargetAudience() : "General Students",
-                    request.getLevel() != null ? request.getLevel() : "All Levels",
-                    request.getSessionType() != null ? request.getSessionType() : "ONLINE",
-                    request.getAdditionalNotes() != null ? request.getAdditionalNotes() : "None"
+                    "Topic: %s" +
+                    "\nTarget Audience: %s" +
+                    "\nLevel: %s" +
+                    "\nSession Type: %s" +
+                    "\nAdditional Notes: %s" +
+                    "\n\n" +
+                    "Return a JSON object containing: title, description, subject, suggestedPrice (number), suggestedMaxStudents (number), suggestedDurationMinutes (number), and sessionOutline (array of strings)."
+                    ,
+                    aiSessionGenerateRequestDto.getTopic(),
+                    aiSessionGenerateRequestDto.getTargetAudience() != null ? aiSessionGenerateRequestDto.getTargetAudience() : "General Students",
+                    aiSessionGenerateRequestDto.getLevel() != null ? aiSessionGenerateRequestDto.getLevel() : "All Levels",
+                    aiSessionGenerateRequestDto.getSessionType() != null ? aiSessionGenerateRequestDto.getSessionType() : "ONLINE",
+                    aiSessionGenerateRequestDto.getAdditionalNotes() != null ? aiSessionGenerateRequestDto.getAdditionalNotes() : "None"
             );
 
-            AiSessionGenerateResponseDto result = chatClient.prompt()
+            AiSessionGenerateResponseDto aiSessionGenerateResponseDto = chatClient.prompt()
                     .user(promptText)
                     .call()
                     .entity(AiSessionGenerateResponseDto.class);
 
-            if (result != null) {
-                return result;
+            if (aiSessionGenerateResponseDto != null) {
+                return aiSessionGenerateResponseDto;
             }
         } catch (Exception e) {
             log.error("Failed to generate session details via Spring AI Gemini API: {}", e.getMessage(), e);
         }
 
-        return buildFallbackSessionDetails(request);
+        return buildFallbackSessionDetails(aiSessionGenerateRequestDto);
     }
 
     @Override

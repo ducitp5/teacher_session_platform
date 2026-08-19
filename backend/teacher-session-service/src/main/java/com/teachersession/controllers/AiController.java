@@ -23,14 +23,14 @@ public class AiController {
     private final AiService aiService;
 
     @PostMapping("/generate-session")
-    public ResponseEntity<AiSessionGenerateResponseDto> generateSession(@Valid @RequestBody AiSessionGenerateRequestDto request) {
-        AiSessionGenerateResponseDto response = aiService.generateSessionDetails(request);
+    public ResponseEntity<AiSessionGenerateResponseDto> generateSession(@Valid @RequestBody AiSessionGenerateRequestDto aiSessionGenerateRequestDto) {
+        AiSessionGenerateResponseDto response = aiService.generateSessionDetails(aiSessionGenerateRequestDto);
         return ResponseEntity.ok(response);
     }
 
     @PostMapping("/chat")
-    public ResponseEntity<AiChatResponseDto> chat(@Valid @RequestBody AiChatRequestDto request) {
-        AiChatResponseDto response = aiService.chatWithAi(request);
+    public ResponseEntity<AiChatResponseDto> chat(@Valid @RequestBody AiChatRequestDto aiChatRequestDto) {
+        AiChatResponseDto response = aiService.chatWithAi(aiChatRequestDto);
         return ResponseEntity.ok(response);
     }
 }

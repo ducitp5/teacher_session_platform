@@ -135,7 +135,7 @@
 
         fetch('/sessions/search?' + queryParams.toString())
             .then(response => {
-                if(!response.ok) throw new Error('Network error');
+                if(!response.ok) throw new Error('Failed to fetch search results from server (Status: ' + response.status + ')');
                 return response.text();
             })
             .then(html => {
@@ -146,7 +146,8 @@
                 }
             })
             .catch(err => {
-                console.error('Search failed:', err);
+                console.error('Search request failed:', err);
+                alert('Search failed: ' + (err.message || err));
                 if(container) {
                     container.style.opacity = '1';
                     container.style.pointerEvents = 'auto';
