@@ -1,0 +1,234 @@
+<!-- AI Chat Widget Component -->
+<div id="ai-chat-widget" class="relative z-50">
+    <!-- Floating Trigger Button -->
+    <button id="ai-chat-toggle-btn"
+            type="button"
+            onclick="toggleAiChatWidget()"
+            class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 bg-gradient-to-r from-indigo-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white rounded-full shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:scale-105 active:scale-95 transition-all duration-200 group focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+        <div class="relative">
+            <svg class="w-6 h-6 text-white group-hover:rotate-12 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+            <span class="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-pink-300"></span>
+            </span>
+        </div>
+        <span class="font-bold text-sm tracking-wide">AI Assistant</span>
+    </button>
+
+    <!-- Chat Window Container -->
+    <div id="ai-chat-panel"
+         class="hidden fixed bottom-24 right-6 w-96 max-w-[calc(100vw-3rem)] h-[520px] max-h-[80vh] bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800 shadow-2xl rounded-3xl z-50 flex-col overflow-hidden transition-all duration-300 transform scale-95 opacity-0">
+        
+        <!-- Header -->
+        <div class="px-5 py-4 bg-gradient-to-r from-indigo-600 to-slate-900 text-white flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-2xl bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20">
+                    <svg class="w-5 h-5 text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm leading-tight text-white">LearnHub AI Assistant</h3>
+                    <div class="flex items-center gap-1.5 mt-0.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span class="text-[11px] text-indigo-200 font-medium">Online & Ready</span>
+                    </div>
+                </div>
+            </div>
+            <button type="button"
+                    onclick="toggleAiChatWidget()"
+                    class="text-indigo-200 hover:text-white hover:bg-white/10 p-1.5 rounded-xl transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Chat History Box -->
+        <div id="ai-chat-messages" class="flex-1 p-4 overflow-y-auto space-y-3 bg-slate-50/50 dark:bg-slate-900/50 text-xs sm:text-sm">
+            <!-- Default Welcome Message -->
+            <div class="flex items-start gap-2.5">
+                <div class="w-7 h-7 rounded-xl bg-indigo-600 text-white flex items-center justify-center flex-shrink-0 text-xs font-bold shadow-sm">
+                    AI
+                </div>
+                <div class="bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 p-3 rounded-2xl rounded-tl-xs shadow-sm border border-slate-100 dark:border-slate-700/60 max-w-[85%] leading-relaxed">
+                    Hello! I'm your AI Assistant. Ask me anything about course topics, prerequisites, or session guidance!
+                    <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-700/50 flex flex-wrap gap-1.5">
+                        <button type="button" onclick="sendQuickAiPrompt('What courses are available?')" class="text-[11px] bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 px-2.5 py-1 rounded-full border border-indigo-200/50 dark:border-indigo-800/50 transition-colors">
+                            What courses are available?
+                        </button>
+                        <button type="button" onclick="sendQuickAiPrompt('How do I join a session?')" class="text-[11px] bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 px-2.5 py-1 rounded-full border border-indigo-200/50 dark:border-indigo-800/50 transition-colors">
+                            How do I join a session?
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div id="ai-typing-indicator" class="hidden px-4 py-2 text-xs text-slate-400 flex items-center gap-2 bg-slate-50/50 dark:bg-slate-900/50">
+            <span class="w-5 h-5 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-[10px] font-bold">AI</span>
+            <div class="flex items-center gap-1 bg-white dark:bg-slate-800 px-3 py-1.5 rounded-full border border-slate-100 dark:border-slate-700">
+                <span class="w-1.5 h-1.5 bg-indigo-500 rounded-full animate-bounce"></span>
+                <span class="w-1.5 h-1.5 bg-indigo-500 rounded-full animate-bounce [animation-delay:0.2s]"></span>
+                <span class="w-1.5 h-1.5 bg-indigo-500 rounded-full animate-bounce [animation-delay:0.4s]"></span>
+            </div>
+        </div>
+
+        <!-- Input Box -->
+        <form id="ai-chat-form" onsubmit="handleAiChatSubmit(event)" class="p-3 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
+            <input type="text"
+                   id="ai-chat-input"
+                   placeholder="Ask AI Assistant..."
+                   autocomplete="off"
+                   class="flex-1 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-400 text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-800 focus:outline-none transition-all" />
+            <button type="submit"
+                    id="ai-chat-send-btn"
+                    class="p-2.5 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white rounded-xl shadow-md shadow-indigo-500/20 transition-all flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- AI Chat Script -->
+<script>
+    function toggleAiChatWidget() {
+        const panel = document.getElementById('ai-chat-panel');
+        if (!panel) return;
+        
+        if (panel.classList.contains('hidden')) {
+            panel.classList.remove('hidden');
+            setTimeout(() => {
+                panel.classList.remove('scale-95', 'opacity-0');
+                panel.classList.add('scale-100', 'opacity-100');
+                document.getElementById('ai-chat-input')?.focus();
+            }, 10);
+        } else {
+            panel.classList.remove('scale-100', 'opacity-100');
+            panel.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                panel.classList.add('hidden');
+            }, 200);
+        }
+    }
+
+    function sendQuickAiPrompt(userChatQuestion) {
+        const input = document.getElementById('ai-chat-input');
+        if (input) {
+            input.value = userChatQuestion;
+            handleAiChatSubmit(new Event('submit'));
+        }
+    }
+
+    async function handleAiChatSubmit(event) {
+        if (event) event.preventDefault();
+        const aiChatInput = document.getElementById('ai-chat-input');
+        const promptChatInput = aiChatInput.value.trim();
+        if (!promptChatInput) return;
+
+        // Render User Message
+        appendUserMessage(promptChatInput);
+        aiChatInput.value = '';
+
+        // Show Typing Indicator
+        showAiTyping(true);
+
+        try {
+            // Front-End Call to Back-End REST API /api/ai/chat
+            const response = await fetch('/api/ai/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ prompt: promptChatInput })
+            });
+
+            showAiTyping(false);
+
+            if (response.ok) {
+                const data = await response.json();
+                appendAiMessage(data.reply, data.suggestedFollowUps);
+            } else {
+                appendAiMessage("Sorry, I encountered an issue processing your request. (Status: " + response.status + ")");
+            }
+        } catch (error) {
+            showAiTyping(false);
+            console.error('AI Chat Error:', error);
+            appendAiMessage("Network error while connecting to AI assistant.");
+        }
+    }
+
+    function appendUserMessage(text) {
+        const container = document.getElementById('ai-chat-messages');
+        if (!container) return;
+
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'flex items-start justify-end gap-2.5';
+        msgDiv.innerHTML = `
+            <div class="bg-indigo-600 text-white p-3 rounded-2xl rounded-tr-xs shadow-sm max-w-[85%] leading-relaxed break-words">
+                ${escapeHtml(text)}
+            </div>
+        `;
+        container.appendChild(msgDiv);
+        container.scrollTop = container.scrollHeight;
+    }
+
+    function appendAiMessage(text, followUps) {
+        const container = document.getElementById('ai-chat-messages');
+        if (!container) return;
+
+        let followUpsHtml = '';
+        if (followUps && followUps.length > 0) {
+            followUpsHtml = '<div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-700/50 flex flex-wrap gap-1.5">';
+            followUps.forEach(fText => {
+                followUpsHtml += `
+                    <button type="button" onclick="sendQuickAiPrompt('${escapeHtml(fText)}')" class="text-[11px] bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 px-2.5 py-1 rounded-full border border-indigo-200/50 dark:border-indigo-800/50 transition-colors">
+                        ${escapeHtml(fText)}
+                    </button>
+                `;
+            });
+            followUpsHtml += '</div>';
+        }
+
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'flex items-start gap-2.5';
+        msgDiv.innerHTML = `
+            <div class="w-7 h-7 rounded-xl bg-indigo-600 text-white flex items-center justify-center flex-shrink-0 text-xs font-bold shadow-sm">
+                AI
+            </div>
+            <div class="bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 p-3 rounded-2xl rounded-tl-xs shadow-sm border border-slate-100 dark:border-slate-700/60 max-w-[85%] leading-relaxed whitespace-pre-line break-words">
+                ${escapeHtml(text)}
+                ${followUpsHtml}
+            </div>
+        `;
+        container.appendChild(msgDiv);
+        container.scrollTop = container.scrollHeight;
+    }
+
+    function showAiTyping(isTyping) {
+        const indicator = document.getElementById('ai-typing-indicator');
+        const container = document.getElementById('ai-chat-messages');
+        if (indicator) {
+            if (isTyping) {
+                indicator.classList.remove('hidden');
+            } else {
+                indicator.classList.add('hidden');
+            }
+        }
+        if (container) {
+            container.scrollTop = container.scrollHeight;
+        }
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/&/g, "&amp;")
+                  .replace(/</g, "&lt;")
+                  .replace(/>/g, "&gt;")
+                  .replace(/"/g, "&quot;")
+                  .replace(/'/g, "&#039;");
+    }
+</script>
