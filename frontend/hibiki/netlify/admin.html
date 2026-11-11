@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin — The Amber Room</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Instrument+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div class="admin">
+      <!-- Sidebar -->
+      <aside class="admin-side">
+        <div class="admin-brand">
+          <span class="admin-logo"></span>
+          <div>
+            <strong id="sidebar-bar-name">The Amber Room</strong>
+            <small>Website admin</small>
+          </div>
+        </div>
+
+        <nav id="admin-nav">
+          <button class="active" data-tab="cover">
+            <span>Cover &amp; basics</span>
+            <small>Name, tagline, cover photo</small>
+          </button>
+          <button data-tab="about">
+            <span>About</span>
+            <small>Your story</small>
+          </button>
+          <button data-tab="visit">
+            <span>Hours &amp; contact</span>
+            <small>Opening times, address</small>
+          </button>
+          <button data-tab="menu">
+            <span>Menu</span>
+            <small>Drinks &amp; bites</small>
+          </button>
+          <button data-tab="events">
+            <span>Events</span>
+            <small>What's on</small>
+          </button>
+          <button data-tab="gallery">
+            <span>Gallery</span>
+            <small>Photos of the bar</small>
+          </button>
+        </nav>
+
+        <div class="admin-side-foot">
+          <a href="./index.html" class="btn btn-ghost wide">View website &#8599;</a>
+          <div class="admin-user">
+            <span>Local Admin</span>
+            <button id="btn-reset-defaults" class="link danger" type="button">Reset defaults</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Panel Container -->
+      <main id="admin-main" class="admin-main"></main>
+
+      <!-- Toast Notification -->
+      <div id="admin-toast" class="toast ok hidden"></div>
+    </div>
+
+    <script src="./js/data.js"></script>
+    <script src="./js/admin.js"></script>
+  </body>
+</html>
+

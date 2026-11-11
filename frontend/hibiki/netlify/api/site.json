@@ -1,1 +1,86 @@
-{"info":{"name":"The Amber Room","tagline":"Cocktails, vinyl & late nights","intro":"A candlelit neighbourhood bar pouring classic cocktails, local beers and natural wines until the small hours.","announcement":"","aboutTitle":"A room made for lingering","about":"Low lights, a long walnut bar and a crate of records behind the counter. We mix the classics with care, keep a short list of seasonal signatures, and pour beer from small breweries down the road.\n\nPull up a stool, bring a friend, stay for one more.","coverImage":"/img/cover.png","aboutImage":"/img/cocktail.png","address":"12 Lantern Street","city":"Old Town","phone":"+1 555 0142","email":"hello@example.com","mapUrl":"","instagram":"","facebook":"","reservationNote":"Walk-ins always welcome. For groups of 6 or more, give us a call.","hours":[{"day":"Monday","open":"","close":"","closed":true},{"day":"Tuesday","open":"17:00","close":"00:00","closed":false},{"day":"Wednesday","open":"17:00","close":"00:00","closed":false},{"day":"Thursday","open":"17:00","close":"01:00","closed":false},{"day":"Friday","open":"16:00","close":"02:00","closed":false},{"day":"Saturday","open":"16:00","close":"02:00","closed":false},{"day":"Sunday","open":"15:00","close":"23:00","closed":false}]},"menu":[],"events":[],"photos":[{"id":-1,"imageKey":"/img/crowd.png","caption":"Friday nights","sortOrder":0},{"id":-2,"imageKey":"/img/detail.png","caption":"The house negroni","sortOrder":1},{"id":-3,"imageKey":"/img/cocktail.png","caption":"Stirred, never rushed","sortOrder":2}]}
+{
+  "info": {
+    "name": "The Amber Room",
+    "tagline": "Cocktails, vinyl & late nights",
+    "intro": "A candlelit neighbourhood bar pouring classic cocktails, local beers and natural wines until the small hours.",
+    "announcement": "",
+    "aboutTitle": "A room made for lingering",
+    "about": "Low lights, a long walnut bar and a crate of records behind the counter. We mix the classics with care, keep a short list of seasonal signatures, and pour beer from small breweries down the road.\n\nPull up a stool, bring a friend, stay for one more.",
+    "coverImage": "/img/cover.png",
+    "aboutImage": "/img/cocktail.png",
+    "address": "12 Lantern Street",
+    "city": "Old Town",
+    "phone": "+1 555 0142",
+    "email": "hello@example.com",
+    "mapUrl": "",
+    "instagram": "",
+    "facebook": "",
+    "reservationNote": "Walk-ins always welcome. For groups of 6 or more, give us a call.",
+    "hours": [
+      {
+        "day": "Monday",
+        "open": "",
+        "close": "",
+        "closed": true
+      },
+      {
+        "day": "Tuesday",
+        "open": "17:00",
+        "close": "00:00",
+        "closed": false
+      },
+      {
+        "day": "Wednesday",
+        "open": "17:00",
+        "close": "00:00",
+        "closed": false
+      },
+      {
+        "day": "Thursday",
+        "open": "17:00",
+        "close": "01:00",
+        "closed": false
+      },
+      {
+        "day": "Friday",
+        "open": "16:00",
+        "close": "02:00",
+        "closed": false
+      },
+      {
+        "day": "Saturday",
+        "open": "16:00",
+        "close": "02:00",
+        "closed": false
+      },
+      {
+        "day": "Sunday",
+        "open": "15:00",
+        "close": "23:00",
+        "closed": false
+      }
+    ]
+  },
+  "menu": [],
+  "events": [],
+  "photos": [
+    {
+      "id": -1,
+      "imageKey": "/img/crowd.png",
+      "caption": "Friday nights",
+      "sortOrder": 0
+    },
+    {
+      "id": -2,
+      "imageKey": "/img/detail.png",
+      "caption": "The house negroni",
+      "sortOrder": 1
+    },
+    {
+      "id": -3,
+      "imageKey": "/img/cocktail.png",
+      "caption": "Stirred, never rushed",
+      "sortOrder": 2
+    }
+  ]
+}
