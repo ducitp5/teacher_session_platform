@@ -316,10 +316,12 @@
     if (footerBrand) footerBrand.textContent = info.name;
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    if (typeof loadSiteData === 'function') {
-      const siteData = loadSiteData();
+  document.addEventListener('DOMContentLoaded', async () => {
+    if (window.SiteStorage) {
+      const siteData = await window.SiteStorage.loadSiteData();
       renderSite(siteData);
+    } else if (window.SITE_DATA) {
+      renderSite(window.SITE_DATA);
     }
   });
 })();
