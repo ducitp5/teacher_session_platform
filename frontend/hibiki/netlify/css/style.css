@@ -845,7 +845,7 @@ input[type="date"] {
 }
 
 .admin-logo {
-  background: url(../favicon.svg) 50% / cover;
+  background: url(../img/favicon.svg) 50% / cover;
   border-radius: 10px;
   flex: none;
   width: 38px;

@@ -10,29 +10,38 @@
   const CONFIG_OVERRIDE_KEY = 'hibiki_cloud_config_override';
 
   function getCloudConfig() {
+
+    let cloudConfig;
+
     const base = window.CLOUD_CONFIG || {
       firebaseDatabaseUrl: '',
       cloudflareWorkerApiUrl: '',
       apiSecret: ''
     };
+
     try {
       const saved = localStorage.getItem(CONFIG_OVERRIDE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        return {
+
+        cloudConfig = {
           firebaseDatabaseUrl: (parsed.firebaseDatabaseUrl ?? base.firebaseDatabaseUrl ?? '').trim(),
           cloudflareWorkerApiUrl: (parsed.cloudflareWorkerApiUrl ?? base.cloudflareWorkerApiUrl ?? '').trim(),
           apiSecret: (parsed.apiSecret ?? base.apiSecret ?? '').trim()
         };
+
+        return cloudConfig
       }
     } catch {
       // Ignore
     }
-    return {
+
+    cloudConfig =  {
       firebaseDatabaseUrl: (base.firebaseDatabaseUrl || '').trim(),
       cloudflareWorkerApiUrl: (base.cloudflareWorkerApiUrl || '').trim(),
       apiSecret: (base.apiSecret || '').trim()
     };
+    return cloudConfig
   }
 
   function saveCloudConfigOverride(cfg) {
@@ -62,6 +71,7 @@
   async function loadSiteData() {
     const cfg = getCloudConfig();
 
+    console.log("cloud config", cfg)
     // 1. Firebase Realtime Database
     if (cfg.firebaseDatabaseUrl) {
       try {

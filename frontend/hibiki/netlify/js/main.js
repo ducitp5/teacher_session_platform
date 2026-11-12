@@ -317,11 +317,12 @@
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
+    if (window.ComponentLoader) {
+      await window.ComponentLoader.loadAllComponents();
+    }
     if (window.SiteStorage) {
       const siteData = await window.SiteStorage.loadSiteData();
       renderSite(siteData);
-    } else if (window.SITE_DATA) {
-      renderSite(window.SITE_DATA);
     }
   });
 })();

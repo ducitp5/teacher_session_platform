@@ -8,7 +8,7 @@
       name="description"
       content="Candlelit neighbourhood cocktail bar. Menu, events, opening hours and directions."
     />
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./img/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -19,239 +19,21 @@
   </head>
   <body>
     <div class="site">
-      <!-- Optional Announcement Banner -->
-      <div id="announcement-banner" class="announcement hidden"></div>
-
-      <!-- Sticky Top Navigation -->
-      <header class="nav">
-        <a id="nav-brand" href="#top" class="nav-brand">The Amber Room</a>
-        <nav>
-          <a id="nav-menu-link" href="#menu">Menu</a>
-          <a id="nav-events-link" href="#events">Events</a>
-          <a href="#gallery">Gallery</a>
-          <a href="#visit">Visit</a>
-        </nav>
-      </header>
-
-      <!-- Hero Section -->
-      <section class="hero" id="top">
-        <img
-          id="hero-img"
-          class="hero-img"
-          src="./img/cover.png"
-          alt="The Amber Room interior"
-          fetchpriority="high"
-        />
-        <div class="hero-shade"></div>
-        <div class="hero-content">
-          <span id="status-badge" class="status is-open">
-            <i></i>
-            <span id="status-text">Open until 01:00</span>
-          </span>
-          <h1 id="hero-title">The Amber Room</h1>
-          <p id="hero-tagline" class="hero-tagline">Cocktails, vinyl &amp; late nights</p>
-          <p id="hero-intro" class="hero-intro">
-            A candlelit neighbourhood bar pouring classic cocktails, local beers and natural wines until the small hours.
-          </p>
-          <div class="hero-actions">
-            <a id="hero-menu-btn" class="btn btn-brass" href="#menu">See the menu</a>
-            <a class="btn btn-ghost" href="#visit">Find us</a>
-          </div>
-        </div>
-        <a href="#about" class="hero-scroll" aria-label="Scroll down"></a>
-      </section>
-
-      <!-- About Section -->
-      <section class="about" id="about">
-        <div class="about-media">
-          <img id="about-img" src="./img/cocktail.png" alt="Craft cocktail" loading="lazy" />
-        </div>
-        <div class="about-copy">
-          <span class="eyebrow">Our bar</span>
-          <h2 id="about-title">A room made for lingering</h2>
-          <div id="about-story">
-            <p>
-              Low lights, a long walnut bar and a crate of records behind the counter. We mix the classics with care,
-              keep a short list of seasonal signatures, and pour beer from small breweries down the road.
-            </p>
-            <p>Pull up a stool, bring a friend, stay for one more.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Menu Section -->
-      <section class="menu" id="menu">
-        <div class="section-head">
-          <span class="eyebrow">The menu</span>
-          <h2>What we're pouring</h2>
-        </div>
-        <div id="menu-tabs" class="menu-tabs" role="tablist">
-          <button role="tab" aria-selected="true" class="active" data-category="Cocktails">Cocktails</button>
-          <button role="tab" aria-selected="false" data-category="Wine">Wine</button>
-          <button role="tab" aria-selected="false" data-category="Beer">Beer</button>
-          <button role="tab" aria-selected="false" data-category="Bites">Bites</button>
-        </div>
-        <ul id="menu-list" class="menu-list">
-          <li class="featured">
-            <div class="menu-line">
-              <span class="menu-name">Smoked Old Fashioned <em>House favourite</em></span>
-              <span class="menu-dots"></span>
-              <span class="menu-price">$14</span>
-            </div>
-            <p>Bourbon, demerara, angostura &amp; orange bitters, cherrywood smoke</p>
-          </li>
-          <li class="featured">
-            <div class="menu-line">
-              <span class="menu-name">Amber Room Negroni <em>House favourite</em></span>
-              <span class="menu-dots"></span>
-              <span class="menu-price">$13</span>
-            </div>
-            <p>London dry gin, sweet vermouth, Campari, house orange twist</p>
-          </li>
-          <li>
-            <div class="menu-line">
-              <span class="menu-name">Yuzu Whiskey Highball</span>
-              <span class="menu-dots"></span>
-              <span class="menu-price">$15</span>
-            </div>
-            <p>Japanese blended whisky, fresh yuzu, chilled soda</p>
-          </li>
-        </ul>
-      </section>
-
-      <!-- Events Section -->
-      <section class="events" id="events">
-        <div class="section-head">
-          <span class="eyebrow">What's on</span>
-          <h2>Upcoming nights</h2>
-        </div>
-        <div id="event-list" class="event-list">
-          <article class="event">
-            <img src="./img/crowd.png" alt="Late Night Vinyl Sessions" loading="lazy" />
-            <div class="event-date">
-              <strong>20</strong>
-              <span>Nov</span>
-            </div>
-            <div class="event-body">
-              <span class="event-when">Friday · From 21:00</span>
-              <h3>Late Night Vinyl Sessions</h3>
-              <p>Deep soul, jazz-funk and rare grooves spun strictly on 45s all night long.</p>
-            </div>
-          </article>
-          <article class="event">
-            <img src="./img/detail.png" alt="Japanese Whisky Tasting" loading="lazy" />
-            <div class="event-date">
-              <strong>27</strong>
-              <span>Nov</span>
-            </div>
-            <div class="event-body">
-              <span class="event-when">Friday · 19:30 – 21:30</span>
-              <h3>Japanese Whisky Tasting</h3>
-              <p>A guided flight of four rare single malts and blends paired with small bites.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Gallery Section -->
-      <section class="gallery" id="gallery">
-        <div class="section-head">
-          <span class="eyebrow">Gallery</span>
-          <h2>Inside <span id="gallery-bar-name">The Amber Room</span></h2>
-        </div>
-        <div id="gallery-grid" class="gallery-grid">
-          <figure class="wide">
-            <img src="./img/crowd.png" alt="Friday nights" loading="lazy" />
-            <figcaption>Friday nights</figcaption>
-          </figure>
-          <figure>
-            <img src="./img/detail.png" alt="The house negroni" loading="lazy" />
-            <figcaption>The house negroni</figcaption>
-          </figure>
-          <figure>
-            <img src="./img/cocktail.png" alt="Stirred, never rushed" loading="lazy" />
-            <figcaption>Stirred, never rushed</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <!-- Visit & Hours Section -->
-      <section class="visit" id="visit">
-        <div class="visit-col">
-          <span class="eyebrow">Visit us</span>
-          <h2>Come by tonight</h2>
-          <address id="visit-address">
-            12 Lantern Street<br />
-            Old Town
-          </address>
-          <div class="visit-links">
-            <a
-              id="visit-map-link"
-              class="btn btn-brass"
-              target="_blank"
-              rel="noreferrer"
-              href="https://www.google.com/maps/search/?api=1&query=The%20Amber%20Room%2012%20Lantern%20Street%20Old%20Town"
-            >
-              Get directions
-            </a>
-            <a id="visit-phone-link" class="btn btn-ghost" href="tel:+15550142">+1 555 0142</a>
-          </div>
-          <p id="visit-reservation-note" class="visit-note">
-            Walk-ins always welcome. For groups of 6 or more, give us a call.
-          </p>
-          <div id="visit-socials" class="socials">
-            <a href="mailto:hello@example.com">hello@example.com</a>
-          </div>
-        </div>
-
-        <div class="visit-col hours">
-          <h3>Opening hours</h3>
-          <table class="hours-table">
-            <tbody id="hours-tbody">
-              <tr>
-                <th>Monday</th>
-                <td>Closed</td>
-              </tr>
-              <tr>
-                <th>Tuesday</th>
-                <td>17:00 – 00:00</td>
-              </tr>
-              <tr>
-                <th>Wednesday</th>
-                <td>17:00 – 00:00</td>
-              </tr>
-              <tr class="today">
-                <th>Thursday</th>
-                <td>17:00 – 01:00</td>
-              </tr>
-              <tr>
-                <th>Friday</th>
-                <td>16:00 – 02:00</td>
-              </tr>
-              <tr>
-                <th>Saturday</th>
-                <td>16:00 – 02:00</td>
-              </tr>
-              <tr>
-                <th>Sunday</th>
-                <td>15:00 – 23:00</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- Footer -->
-      <footer class="footer">
-        <span>&copy; <span id="footer-year">2026</span> <span id="footer-brand">The Amber Room</span></span>
-        <span class="footer-note">Please drink responsibly.</span>
-        <a href="./admin.html">Staff sign in</a>
-      </footer>
+      <!-- Modular HTML Section Components (Ctrl+Click href in IntelliJ to jump directly to the file) -->
+      <a data-component href="./components/header.html" hidden></a>
+      <a data-component href="./components/hero.html" hidden></a>
+      <a data-component href="./components/about.html" hidden></a>
+      <a data-component href="./components/menu.html" hidden></a>
+      <a data-component href="./components/events.html" hidden></a>
+      <a data-component href="./components/gallery.html" hidden></a>
+      <a data-component href="./components/visit.html" hidden></a>
+      <a data-component href="./components/footer.html" hidden></a>
     </div>
 
     <!-- Clean, unminified developer scripts -->
     <script src="./js/config.js"></script>
     <script src="./js/storage.js"></script>
+    <script src="./js/components.js"></script>
     <script src="./js/main.js"></script>
   </body>
 </html>
