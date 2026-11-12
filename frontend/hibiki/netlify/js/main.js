@@ -168,6 +168,7 @@
 
           // Render items
           const items = sortedMenu.filter((item) => item.category === activeCategory);
+
           menuListEl.innerHTML = items
             .map(
               (item) => `

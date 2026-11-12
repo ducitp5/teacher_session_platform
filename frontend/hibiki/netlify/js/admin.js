@@ -834,6 +834,23 @@
     render();
   };
 
+  const selectSourceEl = document.getElementById('select-data-source');
+  if (selectSourceEl) {
+    selectSourceEl.value = window.SiteStorage.getDataSource();
+    selectSourceEl.onchange = async (e) => {
+      const next = e.target.value;
+      window.SiteStorage.setDataSource(next);
+      siteData = await window.SiteStorage.loadSiteData(next);
+      render();
+      showToast(
+        next === 'local'
+          ? 'Loaded data from local api/site.json'
+          : 'Loaded data from Firebase Realtime Database',
+        'ok'
+      );
+    };
+  }
+
   document.getElementById('btn-download-json').onclick = () => {
     window.SiteStorage.downloadFile(siteData, 'site.json');
     showToast('Downloaded site.json', 'ok');

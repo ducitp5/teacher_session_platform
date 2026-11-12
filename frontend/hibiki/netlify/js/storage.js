@@ -8,6 +8,27 @@
   'use strict';
 
   const CONFIG_OVERRIDE_KEY = 'hibiki_cloud_config_override';
+  const DATA_SOURCE_KEY = 'hibiki_data_source'; // 'firebase' | 'local'
+
+  function getDataSource() {
+    try {
+      const saved = localStorage.getItem(DATA_SOURCE_KEY);
+      if (saved === 'local' || saved === 'firebase') return saved;
+    } catch {
+      // Ignore
+    }
+    return 'firebase';
+  }
+
+  function setDataSource(source) {
+    const next = source === 'local' ? 'local' : 'firebase';
+    try {
+      localStorage.setItem(DATA_SOURCE_KEY, next);
+    } catch {
+      // Ignore
+    }
+    return next;
+  }
 
   function getCloudConfig() {
 
@@ -64,15 +85,23 @@
 
   /**
    * Load site data from:
-   *  1. Firebase Realtime Database (`https://hibiki-firebase-default-rtdb.firebaseio.com/site.json`)
-   *  2. Cloudflare Workers KV API (if configured)
-   *  3. Editable JSON file `./api/site.json`
+   *  - If source === 'local': directly from `./api/site.json`
+   *  - If source === 'firebase': Firebase Realtime Database (or Cloudflare KV), falling back to `./api/site.json`
    */
-  async function loadSiteData() {
+  async function loadSiteData(forceSource) {
+    const source = forceSource || getDataSource();
+    const isHttp = window.location.protocol.startsWith('http');
+
+    // Note: on file:// protocol, Chrome blocks fetch('./api/site.json'), so only fetch local JSON over HTTP/HTTPS
+    if (source === 'local' && isHttp) {
+      const res = await fetch(`./api/site.json?t=${Date.now()}`, { cache: 'no-store' });
+      return await res.json();
+    }
+
     const cfg = getCloudConfig();
 
     console.log("cloud config", cfg)
-    // 1. Firebase Realtime Database
+    // 1. Firebase Realtime Database (works on BOTH http:// and file://!)
     if (cfg.firebaseDatabaseUrl) {
       try {
         const endpoint = buildFirebaseEndpoint(cfg.firebaseDatabaseUrl);
@@ -104,43 +133,9 @@
       }
     }
 
-    // 3. Editable JSON file ./api/site.json
-    try {
-      const res = await fetch(`./api/site.json?t=${Date.now()}`, { cache: 'no-store' });
-      if (res.ok) {
-        const data = await res.json();
-        if (data && data.info) {
-          return data;
-        }
-      }
-    } catch (err) {
-      console.warn('Could not fetch ./api/site.json:', err);
-    }
-
-    return {
-      info: {
-        name: 'The Amber Room',
-        tagline: 'Cocktails, vinyl & late nights',
-        intro: '',
-        announcement: '',
-        aboutTitle: '',
-        about: '',
-        coverImage: './img/cover.png',
-        aboutImage: './img/cocktail.png',
-        address: '',
-        city: '',
-        phone: '',
-        email: '',
-        mapUrl: '',
-        instagram: '',
-        facebook: '',
-        reservationNote: '',
-        hours: []
-      },
-      menu: [],
-      events: [],
-      photos: []
-    };
+    // 3. Default editable JSON file ./api/site.json (over HTTP/HTTPS)
+    const res = await fetch(`./api/site.json?t=${Date.now()}`, { cache: 'no-store' });
+    return await res.json();
   }
 
   /**
@@ -244,6 +239,8 @@
   }
 
   window.SiteStorage = {
+    getDataSource,
+    setDataSource,
     getCloudConfig,
     saveCloudConfigOverride,
     loadSiteData,
