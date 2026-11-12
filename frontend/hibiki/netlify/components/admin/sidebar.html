@@ -1,0 +1,64 @@
+<!-- Admin Sidebar Component (components/admin/sidebar.html) -->
+<aside class="admin-side">
+  <div class="admin-brand">
+    <span class="admin-logo"></span>
+    <div>
+      <strong id="sidebar-bar-name">The Amber Room</strong>
+      <small>Website admin</small>
+    </div>
+  </div>
+
+  <nav id="admin-nav">
+    <button class="active" data-tab="cover">
+      <span>Cover &amp; basics</span>
+      <small>Name, tagline, cover photo</small>
+    </button>
+    <button data-tab="about">
+      <span>About</span>
+      <small>Your story</small>
+    </button>
+    <button data-tab="visit">
+      <span>Hours &amp; contact</span>
+      <small>Opening times, address</small>
+    </button>
+    <button data-tab="menu">
+      <span>Menu</span>
+      <small>Drinks &amp; bites</small>
+    </button>
+    <button data-tab="events">
+      <span>Events</span>
+      <small>What's on</small>
+    </button>
+    <button data-tab="gallery">
+      <span>Gallery</span>
+      <small>Photos of the bar</small>
+    </button>
+    <button data-tab="database">
+      <span>Database (KV / Firebase)</span>
+      <small>Cloud storage connection</small>
+    </button>
+    <button data-tab="guide">
+      <span>Owner Guide</span>
+      <small>How to use this dashboard</small>
+    </button>
+  </nav>
+
+  <div class="admin-side-foot">
+    <label class="field" style="gap: 0.25rem;">
+      <span class="field-label" style="font-size: 0.76rem; color: var(--cream-dim);">Data source</span>
+      <select id="select-data-source" aria-label="Select data source">
+        <option value="firebase">Firebase Database</option>
+        <option value="local">Local (api/site.json)</option>
+      </select>
+    </label>
+    <button id="btn-download-json" type="button" class="btn btn-brass wide">
+      Download site.json
+    </button>
+    <a href="./index.html" class="btn btn-ghost wide">View website &#8599;</a>
+    <div class="admin-user">
+      <button id="btn-import-file" class="link" type="button">Load site.json...</button>
+      <input id="input-import-file" type="file" accept=".json" hidden />
+      <button id="btn-save-disk" class="link" type="button">Publish to DB</button>
+    </div>
+  </div>
+</aside>

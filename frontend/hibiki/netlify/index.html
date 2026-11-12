@@ -19,21 +19,32 @@
   </head>
   <body>
     <div class="site">
-      <!-- Modular HTML Section Components (Ctrl+Click href in IntelliJ to jump directly to the file) -->
-      <a data-component href="./components/header.html" hidden></a>
-      <a data-component href="./components/hero.html" hidden></a>
-      <a data-component href="./components/about.html" hidden></a>
-      <a data-component href="./components/menu.html" hidden></a>
-      <a data-component href="./components/events.html" hidden></a>
-      <a data-component href="./components/gallery.html" hidden></a>
-      <a data-component href="./components/visit.html" hidden></a>
-      <a data-component href="./components/footer.html" hidden></a>
+      <!-- Reusable Web Section Components (./components/web/) -->
+      <a data-component href="./components/web/header.html" hidden></a>
+      <a data-component href="./components/web/hero.html" hidden></a>
+      <a data-component href="./components/web/about.html" hidden></a>
+      <a data-component href="./components/web/menu.html" hidden></a>
+      <a data-component href="./components/web/events.html" hidden></a>
+      <a data-component href="./components/web/gallery.html" hidden></a>
+      <a data-component href="./components/web/visit.html" hidden></a>
+      <a data-component href="./components/web/footer.html" hidden></a>
     </div>
 
-    <!-- Clean, unminified developer scripts -->
-    <script src="./js/config.js"></script>
-    <script src="./js/storage.js"></script>
-    <script src="./js/components.js"></script>
+    <!-- Core Configuration & Loaders (loads config.js, storage.js, components.js) -->
+    <script src="./js/config/core.js"></script>
+
+    <!-- Reusable Web Section JS Controllers (./js/web/) -->
+    <script src="./js/web/utils.js"></script>
+    <script src="./js/web/header.js"></script>
+    <script src="./js/web/hero.js"></script>
+    <script src="./js/web/about.js"></script>
+    <script src="./js/web/menu.js"></script>
+    <script src="./js/web/events.js"></script>
+    <script src="./js/web/gallery.js"></script>
+    <script src="./js/web/visit.js"></script>
+    <script src="./js/web/footer.js"></script>
+
+    <!-- Main Entry Orchestrator -->
     <script src="./js/main.js"></script>
   </body>
 </html>

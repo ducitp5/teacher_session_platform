@@ -22,19 +22,30 @@ frontend/hibiki/
 └── netlify/                    <-- MAIN PRODUCTION WEBSITE ROOT (deploy this folder)
     ├── index.html              <-- Main entry shell that composes section components via data-component attributes
     ├── admin.html              <-- Visual CMS Admin Dashboard (manages all content & database settings)
-    ├── components/             <-- Modular HTML Section Components loaded into index.html
-    │   ├── header.html         <-- Announcement banner + sticky top navigation
-    │   ├── hero.html           <-- Hero cover banner, live Open/Closed badge, CTA buttons
-    │   ├── about.html          <-- Bar story & cocktail image section
-    │   ├── menu.html           <-- Menu category tabs & drink/food list
-    │   ├── events.html         <-- Upcoming nights / events cards
-    │   ├── gallery.html        <-- Photo gallery grid
-    │   ├── visit.html          <-- Address, directions, socials & 7-day opening hours table
-    │   └── footer.html         <-- Copyright footer & Staff sign-in link
+    ├── guide.html              <-- Standalone Owner & Client User Guide page (/guide.html)
+    ├── components/             <-- Modular HTML Section Components loaded into index.html, guide.html & admin.html
+    │   ├── web/                <-- Reusable Public Web Components (can be composed on index.html or any future page)
+    │   │   ├── header.html     <-- Announcement banner + sticky top navigation
+    │   │   ├── hero.html       <-- Hero cover banner, live Open/Closed badge, CTA buttons
+    │   │   ├── about.html      <-- Bar story & cocktail image section
+    │   │   ├── menu.html       <-- Menu category tabs & drink/food list
+    │   │   ├── events.html     <-- Upcoming nights / events cards
+    │   │   ├── gallery.html    <-- Photo gallery grid
+    │   │   ├── visit.html      <-- Address, directions, socials & 7-day opening hours table
+    │   │   ├── footer.html     <-- Copyright footer, Owner guide & Staff sign-in link
+    │   │   └── guide/          <-- [Guide-Specific] Components used exclusively on guide.html
+    │   │       ├── intro.html              <-- Guide hero title & clickable Table of Contents
+    │   │       ├── quick-start.html        <-- Section 1: Accessing Admin Dashboard
+    │   │       ├── cover-about.html        <-- Sections 2 & 3: Cover, Banner & About Story
+    │   │       ├── hours-contact.html      <-- Section 4: Opening Hours & Contact
+    │   │       ├── menu-events-gallery.html<-- Sections 5, 6 & 7: Menu, Events & Gallery
+    │   │       └── backup.html             <-- Section 8: Backup & Data Source
+    │   └── admin/              <-- Admin Layout Components
+    │       └── sidebar.html    <-- [Common] Admin sidebar navigation, data source selector & JSON backup buttons
     ├── api/
     │   └── site.json           <-- Editable JSON content file (fallback & initial seed data)
     ├── css/
-    │   └── style.css           <-- Complete human-readable stylesheet (Public site + Admin CMS + Responsive layout)
+    │   └── style.css           <-- Complete human-readable stylesheet (Public site + Admin CMS + Guide + Responsive layout)
     ├── img/
     │   ├── favicon.svg         <-- Brand icon (cocktail glass SVG used for browser tab & admin sidebar logo)
     │   ├── cover.png           <-- Default hero cover image
@@ -42,11 +53,36 @@ frontend/hibiki/
     │   ├── crowd.png           <-- Default event/gallery crowd image
     │   └── detail.png          <-- Default negroni detail image
     └── js/
-        ├── config.js           <-- Cloud Database credentials & endpoints (Firebase config + Cloudflare KV URL)
-        ├── storage.js          <-- Data persistence layer (Firebase REST API, Cloudflare KV, local api/site.json, JSON import/export)
-        ├── components.js       <-- Component loader that injects ./components/*.html into [data-component] placeholders
-        ├── main.js             <-- Public website controller (loads components, fetches site.json data, renders live UI)
-        └── admin.js            <-- Admin CMS controller (full CRUD for Cover, About, Hours, Menu, Events, Gallery, DB Config)
+        ├── main.js             <-- Main orchestrator for index.html
+        ├── guide.js            <-- Main orchestrator for guide.html (loads guide components & binds common header/footer)
+        ├── admin.js            <-- Admin CMS orchestrator for admin.html
+        ├── config/             <-- Core Configuration, Storage & Component Loader
+        │   ├── core.js         <-- Single shared bootstrap script included in index.html, admin.html & guide.html
+        │   ├── config.js       <-- Cloud Database credentials & endpoints (Firebase config + Cloudflare KV URL)
+        │   ├── storage.js      <-- Data persistence layer (Firebase REST API, Cloudflare KV, local api/site.json, JSON import/export)
+        │   └── components.js   <-- Component loader that injects ./components/**.html into [data-component] placeholders
+        ├── web/                <-- Reusable Public Web JS Controllers (1-to-1 with ./components/web/*.html)
+        │   ├── utils.js        <-- Shared helpers (escapeHtml, getOpenStatus, formatEventDate, DAYS)
+        │   ├── header.js       <-- Renders announcement banner & nav brand (components/web/header.html)
+        │   ├── hero.js         <-- Renders hero cover, title, tagline & live Open/Closed status (components/web/hero.html)
+        │   ├── about.js        <-- Renders about image, heading & story paragraphs (components/web/about.html)
+        │   ├── menu.js         <-- Renders category tabs & filtered menu items (components/web/menu.html)
+        │   ├── events.js       <-- Renders upcoming events cards (components/web/events.html)
+        │   ├── gallery.js      <-- Renders photo gallery grid (components/web/gallery.html)
+        │   ├── visit.js        <-- Renders address, map/phone/social links & 7-day opening hours (components/web/visit.html)
+        │   └── footer.js       <-- Renders copyright year & brand name (components/web/footer.html)
+        └── admin/              <-- Modular Admin JS Controllers
+            ├── utils.js        <-- [Common] Shared Admin helpers (escapeHtml, showToast, readFileAsDataUrl, persist)
+            ├── sidebar.js      <-- [Common] Sidebar navigation, data source selector & JSON import/export (components/admin/sidebar.html)
+            └── panels/         <-- [Particular] Individual Admin tab panel controllers
+                ├── cover.js        <-- "Cover & basics" panel (cover photo, name, tagline, intro, announcement)
+                ├── about.js        <-- "About" panel (about photo, heading, story)
+                ├── visit.js        <-- "Hours & contact" panel (7-day hours editor, address, phone, email, socials)
+                ├── menu.js         <-- "Menu" panel (CRUD for drinks & food items, categories, featured toggle)
+                ├── events.js       <-- "Events" panel (CRUD for upcoming events)
+                ├── gallery.js      <-- "Gallery" panel (photo upload, caption editing, deletion)
+                ├── database.js     <-- "Database (KV / Firebase)" panel (cloud DB connection URLs & setup guide)
+                └── guide.js        <-- "Owner Guide" panel inside Admin with link to standalone guide.html
 ```
 
 ---
