@@ -1,48 +1,38 @@
 /**
- * Admin Panel: Gallery Photos (js/admin/gallery.js)
+ * Admin Panel Controller: Gallery Photos (js/admin/panels/gallery.js)
+ * Template: components/admin/panels/gallery.html
  */
 (function () {
   'use strict';
 
-  function renderGalleryPanel(mainEl, siteData) {
-    const { escapeHtml, readFileAsDataUrl, persist } = window.HibikiAdminUtils;
-    const photos = siteData.photos;
+  async function panelRenderer(mainEl, siteData) {
+    const { escapeHtml, readFileAsDataUrl, persist, loadPanelTemplate } = window.HibikiAdminUtils;
+    await loadPanelTemplate(mainEl, './components/admin/panels/gallery.html');
 
-    mainEl.innerHTML = `
-      <section class="panel">
-        <header class="panel-head">
-          <h1>Gallery</h1>
-          <p>Show off the room, the drinks and the crowd.</p>
-        </header>
+    const photos = siteData.photos || [];
+    const emptyEl = document.getElementById('gallery-empty-state');
+    const gridEl = document.getElementById('gallery-photo-grid');
 
-        <div class="panel-actions">
-          <button type="button" class="btn btn-brass" id="btn-upload-photo">+ Upload photo</button>
-          <input type="file" id="input-upload-photo" accept="image/*" hidden />
-        </div>
-
-        ${
-          photos.length === 0
-            ? `<div class="empty">No photos uploaded yet.</div>`
-            : `
-          <div class="photo-grid">
-            ${photos
-              .map(
-                (p) => `
-              <div class="photo-tile">
-                <img src="${escapeHtml(p.imageKey)}" alt="${escapeHtml(p.caption)}" />
-                <input
-                  value="${escapeHtml(p.caption)}"
-                  placeholder="Add a caption..."
-                  data-photo-caption="${p.id}"
-                />
-                <button type="button" class="photo-del" data-del-photo="${p.id}" aria-label="Delete photo">&times;</button>
-              </div>`
-              )
-              .join('')}
-          </div>`
-        }
-      </section>
-    `;
+    if (photos.length === 0) {
+      emptyEl.classList.remove('hidden');
+      gridEl.innerHTML = '';
+    } else {
+      emptyEl.classList.add('hidden');
+      gridEl.innerHTML = photos
+        .map(
+          (p) => `
+        <div class="photo-tile">
+          <img src="${escapeHtml(p.imageKey)}" alt="${escapeHtml(p.caption)}" />
+          <input
+            value="${escapeHtml(p.caption)}"
+            placeholder="Add a caption..."
+            data-photo-caption="${p.id}"
+          />
+          <button type="button" class="photo-del" data-del-photo="${p.id}" aria-label="Delete photo">&times;</button>
+        </div>`
+        )
+        .join('');
+    }
 
     const fileInput = document.getElementById('input-upload-photo');
     document.getElementById('btn-upload-photo').onclick = () => fileInput.click();
@@ -57,7 +47,7 @@
         sortOrder: siteData.photos.length
       });
       await persist(siteData, 'Photo added to gallery.');
-      renderGalleryPanel(mainEl, siteData);
+      await panelRenderer(mainEl, siteData);
     };
 
     mainEl.querySelectorAll('[data-photo-caption]').forEach((inp) => {
@@ -76,12 +66,11 @@
         const id = Number(btn.getAttribute('data-del-photo'));
         siteData.photos = siteData.photos.filter((p) => p.id !== id);
         await persist(siteData, 'Photo deleted.');
-        renderGalleryPanel(mainEl, siteData);
+        await panelRenderer(mainEl, siteData);
       };
     });
   }
 
   window.HibikiAdminPanels = window.HibikiAdminPanels || {};
-  window.HibikiAdminPanels.gallery = renderGalleryPanel;
+  window.HibikiAdminPanels.gallery = panelRenderer;
 })();
-

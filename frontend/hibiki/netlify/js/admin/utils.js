@@ -5,6 +5,7 @@
   'use strict';
 
   let toastTimer = null;
+  const templateCache = {};
 
   function escapeHtml(str) {
     const div = document.createElement('div');
@@ -43,12 +44,25 @@
     }
   }
 
+  /**
+   * Loads an HTML component file from `./components/admin/panels/<name>.html` into `targetEl`
+   */
+  async function loadPanelTemplate(targetEl, path) {
+    if (!templateCache[path]) {
+      const res = await fetch(path);
+      if (res.ok) {
+        templateCache[path] = await res.text();
+      }
+    }
+    targetEl.innerHTML = templateCache[path] || '';
+  }
+
   window.HibikiAdminUtils = {
     escapeHtml,
     showToast,
     readFileAsDataUrl,
-    persist
+    persist,
+    loadPanelTemplate
   };
-  window.HibikiAdminPanels = window.HibikiAdminPanels || {};
+  
 })();
-

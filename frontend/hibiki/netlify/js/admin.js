@@ -10,7 +10,7 @@
   let siteData = null;
   let activeTab = 'cover';
 
-  function render() {
+  async function render() {
     if (!siteData) return;
     const mainEl = document.getElementById('admin-main');
     if (!mainEl) return;
@@ -21,7 +21,7 @@
 
     const panelRenderer = window.HibikiAdminPanels?.[activeTab];
     if (typeof panelRenderer === 'function') {
-      panelRenderer(mainEl, siteData);
+      await panelRenderer(mainEl, siteData);
     }
   }
 
@@ -45,6 +45,6 @@
     }
 
     siteData = await window.SiteStorage.loadSiteData();
-    render();
+    await render();
   });
 })();

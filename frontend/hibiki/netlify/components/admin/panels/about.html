@@ -1,0 +1,33 @@
+<!-- Admin Panel Component: About Section (components/admin/panels/about.html) -->
+<section class="panel">
+  <header class="panel-head">
+    <h1>About</h1>
+    <p>Tell visitors what makes your bar special.</p>
+  </header>
+
+  <form id="form-about" class="card about-edit">
+    <div class="picker picker-tall">
+      <img id="about-preview-img" src="./img/cocktail.png" alt="About" class="hidden" />
+      <div id="about-picker-empty" class="picker-empty">No image yet</div>
+      <div class="picker-actions">
+        <button type="button" class="btn btn-brass" id="btn-upload-about">Replace image</button>
+      </div>
+      <input type="file" id="input-upload-about" accept="image/*" hidden />
+    </div>
+
+    <div class="stack">
+      <label class="field">
+        <span class="field-label">Heading</span>
+        <input id="about-heading" name="aboutTitle" />
+      </label>
+      <label class="field">
+        <span class="field-label">Story</span>
+        <textarea id="about-story-input" name="about" rows="10"></textarea>
+        <span class="field-hint">Leave an empty line between paragraphs</span>
+      </label>
+      <div class="editor-actions">
+        <button type="submit" class="btn btn-brass">Publish changes</button>
+      </div>
+    </div>
+  </form>
+</section>

@@ -1,83 +1,41 @@
 /**
- * Admin Panel: Hours & Contact (js/admin/visit.js)
+ * Admin Panel Controller: Hours & Contact (js/admin/panels/visit.js)
+ * Template: components/admin/panels/visit.html
  */
 (function () {
   'use strict';
 
-  function renderVisitPanel(mainEl, siteData) {
-    const { escapeHtml, persist } = window.HibikiAdminUtils;
+  async function panelRenderer(mainEl, siteData) {
+    const { escapeHtml, persist, loadPanelTemplate } = window.HibikiAdminUtils;
+    await loadPanelTemplate(mainEl, './components/admin/panels/visit.html');
+
     const info = siteData.info;
+    const hoursContainer = document.getElementById('visit-hours-rows');
 
-    mainEl.innerHTML = `
-      <section class="panel">
-        <header class="panel-head">
-          <h1>Hours &amp; contact</h1>
-          <p>Keep these up to date — the site shows "Open now" automatically.</p>
-        </header>
+    hoursContainer.innerHTML = (info.hours || [])
+      .map(
+        (h, i) => `
+      <div class="hours-row ${h.closed ? 'is-closed' : ''}" data-index="${i}">
+        <strong>${escapeHtml(h.day)}</strong>
+        <input type="time" name="open_${i}" value="${escapeHtml(h.open)}" ${h.closed ? 'disabled' : ''} />
+        <span>to</span>
+        <input type="time" name="close_${i}" value="${escapeHtml(h.close)}" ${h.closed ? 'disabled' : ''} />
+        <label class="check">
+          <input type="checkbox" data-closed-toggle="${i}" name="closed_${i}" ${h.closed ? 'checked' : ''} />
+          Closed
+        </label>
+      </div>`
+      )
+      .join('');
 
-        <form id="form-visit" class="stack">
-          <div class="card">
-            <h2>Opening hours</h2>
-            <div class="hours-edit">
-              ${info.hours
-                .map(
-                  (h, i) => `
-                <div class="hours-row ${h.closed ? 'is-closed' : ''}" data-index="${i}">
-                  <strong>${escapeHtml(h.day)}</strong>
-                  <input type="time" name="open_${i}" value="${escapeHtml(h.open)}" ${h.closed ? 'disabled' : ''} />
-                  <span>to</span>
-                  <input type="time" name="close_${i}" value="${escapeHtml(h.close)}" ${h.closed ? 'disabled' : ''} />
-                  <label class="check">
-                    <input type="checkbox" data-closed-toggle="${i}" name="closed_${i}" ${h.closed ? 'checked' : ''} />
-                    Closed
-                  </label>
-                </div>`
-                )
-                .join('')}
-            </div>
-          </div>
-
-          <div class="card grid-2">
-            <label class="field">
-              <span class="field-label">Street address</span>
-              <input name="address" value="${escapeHtml(info.address)}" />
-            </label>
-            <label class="field">
-              <span class="field-label">City / area</span>
-              <input name="city" value="${escapeHtml(info.city)}" />
-            </label>
-            <label class="field">
-              <span class="field-label">Phone</span>
-              <input name="phone" value="${escapeHtml(info.phone)}" />
-            </label>
-            <label class="field">
-              <span class="field-label">Email</span>
-              <input type="email" name="email" value="${escapeHtml(info.email)}" />
-            </label>
-            <label class="field">
-              <span class="field-label">Map link</span>
-              <input name="mapUrl" value="${escapeHtml(info.mapUrl)}" placeholder="https://maps.app.goo.gl/..." />
-              <span class="field-hint">Optional — paste a Google Maps share link.</span>
-            </label>
-            <label class="field">
-              <span class="field-label">Reservations note</span>
-              <input name="reservationNote" value="${escapeHtml(info.reservationNote)}" />
-            </label>
-            <label class="field">
-              <span class="field-label">Instagram URL</span>
-              <input name="instagram" value="${escapeHtml(info.instagram)}" placeholder="https://instagram.com/..." />
-            </label>
-            <label class="field">
-              <span class="field-label">Facebook URL</span>
-              <input name="facebook" value="${escapeHtml(info.facebook)}" placeholder="https://facebook.com/..." />
-            </label>
-            <div class="editor-actions" style="grid-column: 1 / -1;">
-              <button type="submit" class="btn btn-brass">Publish changes</button>
-            </div>
-          </div>
-        </form>
-      </section>
-    `;
+    document.getElementById('visit-address-input').value = info.address || '';
+    document.getElementById('visit-city-input').value = info.city || '';
+    document.getElementById('visit-phone-input').value = info.phone || '';
+    document.getElementById('visit-email-input').value = info.email || '';
+    document.getElementById('visit-map-input').value = info.mapUrl || '';
+    document.getElementById('visit-note-input').value = info.reservationNote || '';
+    document.getElementById('visit-instagram-input').value = info.instagram || '';
+    document.getElementById('visit-facebook-input').value = info.facebook || '';
 
     mainEl.querySelectorAll('input[data-closed-toggle]').forEach((checkbox) => {
       checkbox.onchange = (e) => {
@@ -114,6 +72,5 @@
   }
 
   window.HibikiAdminPanels = window.HibikiAdminPanels || {};
-  window.HibikiAdminPanels.visit = renderVisitPanel;
+  window.HibikiAdminPanels.visit = panelRenderer;
 })();
-

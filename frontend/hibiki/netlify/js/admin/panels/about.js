@@ -1,61 +1,41 @@
 /**
- * Admin Panel: About Section (js/admin/about.js)
+ * Admin Panel Controller: About Section (js/admin/panels/about.js)
+ * Template: components/admin/panels/about.html
  */
 (function () {
   'use strict';
 
-  function renderAboutPanel(mainEl, siteData) {
-    const { escapeHtml, readFileAsDataUrl, persist } = window.HibikiAdminUtils;
+  async function panelRenderer(mainEl, siteData) {
+    const { readFileAsDataUrl, persist, loadPanelTemplate } = window.HibikiAdminUtils;
+    await loadPanelTemplate(mainEl, './components/admin/panels/about.html');
+
     const info = siteData.info;
-
-    mainEl.innerHTML = `
-      <section class="panel">
-        <header class="panel-head">
-          <h1>About</h1>
-          <p>Tell visitors what makes your bar special.</p>
-        </header>
-
-        <form id="form-about" class="card about-edit">
-          <div class="picker picker-tall">
-            ${
-              info.aboutImage
-                ? `<img src="${escapeHtml(info.aboutImage)}" alt="About" />`
-                : `<div class="picker-empty">No image yet</div>`
-            }
-            <div class="picker-actions">
-              <button type="button" class="btn btn-brass" id="btn-upload-about">
-                ${info.aboutImage ? 'Replace image' : 'Upload image'}
-              </button>
-            </div>
-            <input type="file" id="input-upload-about" accept="image/*" hidden />
-          </div>
-
-          <div class="stack">
-            <label class="field">
-              <span class="field-label">Heading</span>
-              <input name="aboutTitle" value="${escapeHtml(info.aboutTitle)}" />
-            </label>
-            <label class="field">
-              <span class="field-label">Story</span>
-              <textarea name="about" rows="10">${escapeHtml(info.about)}</textarea>
-              <span class="field-hint">Leave an empty line between paragraphs</span>
-            </label>
-            <div class="editor-actions">
-              <button type="submit" class="btn btn-brass">Publish changes</button>
-            </div>
-          </div>
-        </form>
-      </section>
-    `;
-
+    const previewImg = document.getElementById('about-preview-img');
+    const emptyEl = document.getElementById('about-picker-empty');
+    const uploadBtn = document.getElementById('btn-upload-about');
     const fileInput = document.getElementById('input-upload-about');
-    document.getElementById('btn-upload-about').onclick = () => fileInput.click();
+
+    if (info.aboutImage) {
+      previewImg.src = info.aboutImage;
+      previewImg.classList.remove('hidden');
+      emptyEl.classList.add('hidden');
+      uploadBtn.textContent = 'Replace image';
+    } else {
+      previewImg.classList.add('hidden');
+      emptyEl.classList.remove('hidden');
+      uploadBtn.textContent = 'Upload image';
+    }
+
+    document.getElementById('about-heading').value = info.aboutTitle || '';
+    document.getElementById('about-story-input').value = info.about || '';
+
+    uploadBtn.onclick = () => fileInput.click();
     fileInput.onchange = async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       siteData.info.aboutImage = await readFileAsDataUrl(file);
       await persist(siteData, 'About image updated.');
-      renderAboutPanel(mainEl, siteData);
+      await panelRenderer(mainEl, siteData);
     };
 
     document.getElementById('form-about').onsubmit = async (e) => {
@@ -68,6 +48,5 @@
   }
 
   window.HibikiAdminPanels = window.HibikiAdminPanels || {};
-  window.HibikiAdminPanels.about = renderAboutPanel;
+  window.HibikiAdminPanels.about = panelRenderer;
 })();
-

@@ -40,8 +40,17 @@ frontend/hibiki/
     │   │       ├── hours-contact.html      <-- Section 4: Opening Hours & Contact
     │   │       ├── menu-events-gallery.html<-- Sections 5, 6 & 7: Menu, Events & Gallery
     │   │       └── backup.html             <-- Section 8: Backup & Data Source
-    │   └── admin/              <-- Admin Layout Components
-    │       └── sidebar.html    <-- [Common] Admin sidebar navigation, data source selector & JSON backup buttons
+    │   └── admin/              <-- Admin Layout & Panel HTML Components
+    │       ├── sidebar.html    <-- [Common] Admin sidebar navigation, data source selector & JSON backup buttons
+    │       └── panels/         <-- [Particular] Individual Admin tab panel HTML templates (1-to-1 with js/admin/panels/*.js)
+    │           ├── cover.html      <-- "Cover & basics" HTML template
+    │           ├── about.html      <-- "About" HTML template
+    │           ├── visit.html      <-- "Hours & contact" HTML template
+    │           ├── menu.html       <-- "Menu" HTML template
+    │           ├── events.html     <-- "Events" HTML template
+    │           ├── gallery.html    <-- "Gallery" HTML template
+    │           ├── database.html   <-- "Database (KV / Firebase)" HTML template
+    │           └── guide.html      <-- "Owner Guide" HTML template
     ├── api/
     │   └── site.json           <-- Editable JSON content file (fallback & initial seed data)
     ├── css/

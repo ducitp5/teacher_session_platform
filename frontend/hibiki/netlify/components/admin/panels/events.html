@@ -1,0 +1,55 @@
+<!-- Admin Panel Component: Events Management (components/admin/panels/events.html) -->
+<section class="panel">
+  <header class="panel-head">
+    <h1>Events</h1>
+    <p>Live music, quiz nights, tastings.</p>
+  </header>
+
+  <div class="panel-actions">
+    <button type="button" class="btn btn-brass" id="btn-add-event">+ Add event</button>
+  </div>
+
+  <!-- Add / Edit Event Form -->
+  <form id="form-event-item" class="card editor hidden">
+    <h2 id="event-editor-title">New event</h2>
+    <div class="stack">
+      <label class="field">
+        <span class="field-label">Title</span>
+        <input id="event-item-title" name="title" placeholder="Jazz on the terrace" required />
+      </label>
+      <div class="grid-2">
+        <label class="field">
+          <span class="field-label">Date</span>
+          <input id="event-item-date" type="date" name="date" required />
+        </label>
+        <label class="field">
+          <span class="field-label">Time</span>
+          <input id="event-item-time" name="time" placeholder="From 21:00" />
+        </label>
+      </div>
+      <label class="field">
+        <span class="field-label">Image path / URL</span>
+        <input id="event-item-image" name="imageKey" placeholder="./img/crowd.png" />
+      </label>
+      <label class="field">
+        <span class="field-label">Description</span>
+        <textarea id="event-item-desc" name="description" rows="3"></textarea>
+      </label>
+    </div>
+    <div class="editor-actions">
+      <button type="button" class="btn btn-ghost" id="btn-cancel-event">Cancel</button>
+      <button type="submit" class="btn btn-brass">Save event</button>
+    </div>
+  </form>
+
+  <!-- Empty State -->
+  <div id="events-empty-state" class="empty hidden">
+    No events yet. Add one and it shows up in the "What's on" section of your site.
+  </div>
+
+  <!-- Events List Card -->
+  <div id="events-list-card" class="card list-card hidden">
+    <h2>All Events</h2>
+    <ul id="events-rows" class="rows"></ul>
+  </div>
+</section>

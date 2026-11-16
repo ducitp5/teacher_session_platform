@@ -1,0 +1,63 @@
+<!-- Admin Panel Component: Database Connection (components/admin/panels/database.html) -->
+<section class="panel">
+  <header class="panel-head">
+    <h1>Database (Workers KV / Firebase)</h1>
+    <p>Connect either Firebase Realtime Database or Cloudflare Workers KV so "Publish changes" saves live in the cloud.</p>
+  </header>
+
+  <form id="form-db-config" class="card stack">
+    <h2>Connection URLs</h2>
+    <p style="color: var(--cream-dim); margin: 0; font-size: 0.9rem;">
+      You can also hardcode these permanently in <code>js/config/config.js</code> so visitors on <code>index.html</code> load from the same database automatically.
+    </p>
+
+    <label class="field">
+      <span class="field-label">Option 1: Firebase Realtime Database URL</span>
+      <input
+        id="db-firebase-url"
+        name="firebaseDatabaseUrl"
+        placeholder="https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app"
+      />
+      <span class="field-hint">
+        Create a Realtime Database at console.firebase.google.com (in Test mode or public read/write rules) and paste its URL here.
+      </span>
+    </label>
+
+    <label class="field">
+      <span class="field-label">Option 2: Cloudflare Workers KV API URL</span>
+      <input
+        id="db-cloudflare-url"
+        name="cloudflareWorkerApiUrl"
+        placeholder="https://hibiki-kv-api.vn-jp.workers.dev"
+      />
+      <span class="field-hint">
+        URL of your Cloudflare API Worker bound to your Workers KV namespace (<code>HIBIKI_KV</code>).
+      </span>
+    </label>
+
+    <label class="field">
+      <span class="field-label">Optional API Secret / Firebase Auth Token</span>
+      <input
+        id="db-api-secret"
+        type="password"
+        name="apiSecret"
+        placeholder="Optional secret token"
+      />
+    </label>
+
+    <div class="editor-actions">
+      <button type="submit" class="btn btn-brass">Save &amp; Push Current Data to DB</button>
+    </div>
+  </form>
+
+  <div class="card stack">
+    <h2>How to set up Cloudflare Workers KV (2 minutes in Dashboard)</h2>
+    <ol style="color: var(--cream-dim); margin: 0; padding-left: 1.25rem; display: grid; gap: 0.5rem;">
+      <li>In Cloudflare Dashboard, go to <strong>Storage &amp; databases &rarr; Workers KV</strong> and click <strong>Create a namespace</strong> (e.g. <code>hibiki-kv</code>).</li>
+      <li>Go to <strong>Compute &amp; Workers &amp; Pages &rarr; Create application &rarr; Start with Hello World!</strong> (name it e.g. <code>hibiki-api</code>).</li>
+      <li>In <code>hibiki-api</code>, go to <strong>Settings &rarr; Bindings &rarr; Add &rarr; KV namespace</strong>: set Variable name to <code>HIBIKI_KV</code> and select your namespace.</li>
+      <li>Click <strong>Edit code</strong> on <code>hibiki-api</code>, paste the 20-line Worker code below, click <strong>Deploy</strong>, and put its URL (e.g. <code>https://hibiki-api.vn-jp.workers.dev</code>) in <code>js/config/config.js</code> (or in the box above).</li>
+    </ol>
+    <textarea id="db-kv-snippet" rows="12" readonly style="font-family: monospace; font-size: 0.82rem;"></textarea>
+  </div>
+</section>

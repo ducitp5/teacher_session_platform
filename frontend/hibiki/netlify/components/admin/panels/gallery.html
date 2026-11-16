@@ -1,0 +1,15 @@
+<!-- Admin Panel Component: Photo Gallery (components/admin/panels/gallery.html) -->
+<section class="panel">
+  <header class="panel-head">
+    <h1>Gallery</h1>
+    <p>Show off the room, the drinks and the crowd.</p>
+  </header>
+
+  <div class="panel-actions">
+    <button type="button" class="btn btn-brass" id="btn-upload-photo">+ Upload photo</button>
+    <input type="file" id="input-upload-photo" accept="image/*" hidden />
+  </div>
+
+  <div id="gallery-empty-state" class="empty hidden">No photos uploaded yet.</div>
+  <div id="gallery-photo-grid" class="photo-grid"></div>
+</section>
