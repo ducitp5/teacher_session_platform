@@ -12,11 +12,13 @@
   <!-- Add / Edit Event Form -->
   <form id="form-event-item" class="card editor hidden">
     <h2 id="event-editor-title">New event</h2>
+
     <div class="stack">
       <label class="field">
         <span class="field-label">Title</span>
         <input id="event-item-title" name="title" placeholder="Jazz on the terrace" required />
       </label>
+
       <div class="grid-2">
         <label class="field">
           <span class="field-label">Date</span>
@@ -27,15 +29,39 @@
           <input id="event-item-time" name="time" placeholder="From 21:00" />
         </label>
       </div>
-      <label class="field">
-        <span class="field-label">Image path / URL</span>
-        <input id="event-item-image" name="imageKey" placeholder="./img/crowd.png" />
-      </label>
+
       <label class="field">
         <span class="field-label">Description</span>
-        <textarea id="event-item-desc" name="description" rows="3"></textarea>
+        <textarea id="event-item-desc" name="description" rows="4"></textarea>
       </label>
+
+      <!-- Multiple Event Photos Manager -->
+      <div class="field">
+        <span class="field-label">Event Photos (First photo is the main card cover)</span>
+
+        <div class="event-photo-toolbar">
+          <button type="button" class="btn btn-brass" id="btn-upload-event-img">
+            + Upload photos from computer
+          </button>
+          <input type="file" id="input-upload-event-img" accept="image/*" multiple hidden />
+
+          <select id="event-server-image-select" aria-label="Add existing image from site.json or Firebase">
+            <option value="">+ Add existing image from site.json / Firebase...</option>
+          </select>
+
+          <div class="event-url-add">
+            <input id="event-item-image" placeholder="Or paste image path / URL..." />
+            <button type="button" class="btn btn-ghost" id="btn-add-event-url">Add URL</button>
+          </div>
+        </div>
+
+        <div id="event-photos-empty" class="empty" style="padding: 1.25rem; margin-top: 0.5rem;">
+          No photos added for this event yet.
+        </div>
+        <div id="event-photos-grid" class="event-admin-photos-grid"></div>
+      </div>
     </div>
+
     <div class="editor-actions">
       <button type="button" class="btn btn-ghost" id="btn-cancel-event">Cancel</button>
       <button type="submit" class="btn btn-brass">Save event</button>
