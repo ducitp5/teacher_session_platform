@@ -1467,6 +1467,7 @@ input[type="date"] {
   padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 2.5rem) 6rem;
   display: grid;
   gap: 2rem;
+  counter-reset: guide-section-counter;
 }
 
 .guide-hero {
@@ -1490,6 +1491,7 @@ input[type="date"] {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+  counter-reset: guide-toc-counter;
 }
 
 .guide-toc a {
@@ -1501,6 +1503,13 @@ input[type="date"] {
   font-size: 0.85rem;
   text-decoration: none;
   transition: border-color 0.2s, color 0.2s;
+  counter-increment: guide-toc-counter;
+}
+
+.guide-toc a::before {
+  content: counter(guide-toc-counter) ". ";
+  color: var(--brass);
+  font-weight: 600;
 }
 
 .guide-toc a:hover {
@@ -1508,10 +1517,18 @@ input[type="date"] {
   color: var(--brass);
 }
 
+.guide-section {
+  counter-increment: guide-section-counter;
+}
+
 .guide-section h2 {
   color: var(--brass);
   font-size: 1.6rem;
   margin-bottom: 0.75rem;
+}
+
+.guide-section h2::before {
+  content: counter(guide-section-counter) ". ";
 }
 
 .guide-section p {
