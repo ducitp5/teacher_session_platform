@@ -1,14 +1,14 @@
 /**
  * Main Public Website Orchestrator (js/main.js)
  *
- * Coordinates loading the HTML components (`components/*.html`),
- * fetching site data (`Firebase` or `api/site.json`),
- * and invoking each section's controller in `js/sections/*.js`.
+ * Uses the shared `window.SiteStorage.bindCachedData(renderSite)` so the page renders
+ * instantaneously from IndexedDB cache and smoothly updates when Firebase responds.
  */
 (function () {
   'use strict';
 
   function renderSite(data) {
+    if (!data || !data.info) return;
     const s = window.HibikiSections || {};
     if (s.renderHeader) s.renderHeader(data);
     if (s.renderHero) s.renderHero(data);
@@ -21,12 +21,8 @@
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
-    if (window.ComponentLoader) {
-      await window.ComponentLoader.loadAllComponents();
-    }
-    if (window.SiteStorage) {
-      const siteData = await window.SiteStorage.loadSiteData();
-      renderSite(siteData);
-    }
+    await window.SiteStorage.bindCachedData((data) => {
+      renderSite(data);
+    });
   });
 })();

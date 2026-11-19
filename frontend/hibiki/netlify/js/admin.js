@@ -1,14 +1,16 @@
 /**
  * Admin Dashboard Orchestrator (js/admin.js)
  *
- * Coordinates loading `components/admin/sidebar.html`, fetching site data,
- * and delegating panel rendering to `js/admin/panels/*.js`.
+ * Uses the shared `window.SiteStorage.bindCachedData()` so Admin loads
+ * `components/admin/sidebar.html`, renders immediately from IndexedDB cache,
+ * and updates when fresh data arrives from Firebase.
  */
 (function () {
   'use strict';
 
   let siteData = null;
   let activeTab = 'cover';
+  let sidebarInitialized = false;
 
   async function render() {
     if (!siteData) return;
@@ -26,25 +28,24 @@
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
-    if (window.ComponentLoader) {
-      await window.ComponentLoader.loadAllComponents();
-    }
+    await window.SiteStorage.bindCachedData(async (data) => {
+      if (!sidebarInitialized && window.HibikiAdminSidebar) {
+        window.HibikiAdminSidebar.initSidebar({
+          getSiteData: () => siteData,
+          setSiteData: (next) => {
+            siteData = next;
+          },
+          getActiveTab: () => activeTab,
+          setActiveTab: (tab) => {
+            activeTab = tab;
+          },
+          onRender: render
+        });
+        sidebarInitialized = true;
+      }
 
-    if (window.HibikiAdminSidebar) {
-      window.HibikiAdminSidebar.initSidebar({
-        getSiteData: () => siteData,
-        setSiteData: (next) => {
-          siteData = next;
-        },
-        getActiveTab: () => activeTab,
-        setActiveTab: (tab) => {
-          activeTab = tab;
-        },
-        onRender: render
-      });
-    }
-
-    siteData = await window.SiteStorage.loadSiteData();
-    await render();
+      siteData = data;
+      await render();
+    });
   });
 })();

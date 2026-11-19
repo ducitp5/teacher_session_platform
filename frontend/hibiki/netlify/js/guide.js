@@ -1,11 +1,7 @@
 /**
  * Owner Guide Page Orchestrator (js/guide.js)
  *
- * 1. Loads modular guide HTML components (`components/web/guide/*.html`)
- * 2. Automatically builds the Table of Contents (`#guide-toc`) based on the exact order
- *    of `<section class="guide-section">` inside `<main class="guide-wrap">`
- *    (CSS counters automatically number both the TOC links and `<h2>` headings!)
- * 3. Binds the bar name & copyright year in the common header/footer.
+ * Uses the shared `window.SiteStorage.bindCachedData()` for instant header/footer binding.
  */
 (function () {
   'use strict';
@@ -24,18 +20,21 @@
       .join('');
   }
 
+  function renderCachedData(cachedData) {
+    if (!cachedData || !cachedData.info) return;
+    const s = window.HibikiSections || {};
+    if (s.renderHeader) s.renderHeader(cachedData);
+    if (s.renderFooter) s.renderFooter(cachedData);
+  }
+
   document.addEventListener('DOMContentLoaded', async () => {
-    if (window.ComponentLoader) {
-      await window.ComponentLoader.loadAllComponents();
-    }
-
-    buildGuideTableOfContents();
-
-    if (window.SiteStorage) {
-      const siteData = await window.SiteStorage.loadSiteData();
-      const s = window.HibikiSections || {};
-      if (s.renderHeader) s.renderHeader(siteData);
-      if (s.renderFooter) s.renderFooter(siteData);
-    }
+    let tocBuilt = false;
+    await window.SiteStorage.bindCachedData((cachedData) => {
+      if (!tocBuilt) {
+        buildGuideTableOfContents();
+        tocBuilt = true;
+      }
+      renderCachedData(cachedData);
+    });
   });
 })();
