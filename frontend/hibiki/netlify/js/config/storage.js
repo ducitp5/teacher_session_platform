@@ -8,11 +8,11 @@
 (function () {
   'use strict';
 
-  const CONFIG_OVERRIDE_KEY = 'hibiki_cloud_config_override';
+  const CONFIG_OVERRIDE_KEY = 'hibiki_cloud_config_override';   // cloudflare
   const DATA_SOURCE_KEY = 'hibiki_data_source'; // 'firebase' | 'local'
   const INDEXED_DB_NAME = 'hibiki_cache_idb';           // IndexedDB Name
-  const INDEXED_DB_TABLE = 'site_cache';                // IndexedDB Key
-  const INDEXED_DB_TABLE_KEY = 'hibiki_site_cache_v1';  // localStorage
+  const INDEXED_DB_TABLE = 'site_cache';                // IndexedDB Object Store
+  const INDEXED_DB_TABLE_KEY = 'hibiki_site_cache_v1';  // IndexedDB Record Key
 
   function openIndexedDB() {
     return new Promise((resolve, reject) => {
@@ -75,29 +75,38 @@
 
   /**
    * Shared common function for both Client (`index.html`, `guide.html`) and Admin (`admin.html`):
-   *  1. Loads HTML components (`[data-component]`) and starts fetching fresh data in parallel
-   *  2. Immediately invokes `onBind(cachedData, { isCached: true })` from IndexedDB cache (0ms lag)
-   *  3. When fresh data arrives from Firebase / `api/site.json`, invokes `onBind(freshData, { isCached: false })`
+   *  1. Loads HTML components (`[data-component]`) and IndexedDB cache in parallel.
+   *  2. Immediately invokes `onBind(cachedData, { isCached: true })` from IndexedDB cache (0ms lag).
+   *  3. Checks Firebase's lightweight `updatedAt` timestamp (~15 bytes) against `cachedData.updatedAt`:
+   *     - If timestamps match -> skips downloading the full `site.json`, skips writing IndexedDB, skips re-rendering!
+   *     - If timestamps differ -> downloads full `site.json`, updates IndexedDB, and calls `onBind(freshData)`.
    */
   async function bindCachedData(onBind) {
     try {
       const componentsPromise = window.ComponentLoader
-        ? await window.ComponentLoader.loadAllComponents()
-        : await Promise.resolve();
+          ? window.ComponentLoader.loadAllComponents()
+          : Promise.resolve();
 
-      const cachedSiteData = getCachedSiteData();
-      const freshDataPromise = loadSiteData();
+      const cachedDataPromise = getCachedSiteData();
 
       await componentsPromise;
 
-      const cachedData = await cachedSiteData;
+      const cachedData = await cachedDataPromise;
       if (cachedData && typeof onBind === 'function') {
         await onBind(cachedData, { isCached: true });
       }
 
-      const freshData = await freshDataPromise;
+      // Pass `cachedData` so `loadSiteData` can compare `updatedAt` before downloading the full JSON!
+      const freshData = await loadSiteData(null, cachedData);
+
       if (freshData && typeof onBind === 'function') {
-        if (!cachedData || JSON.stringify(freshData) !== JSON.stringify(cachedData)) {
+        const isSameVersion =
+            cachedData &&
+            freshData.updatedAt &&
+            cachedData.updatedAt &&
+            freshData.updatedAt === cachedData.updatedAt;
+
+        if (!isSameVersion && (!cachedData || JSON.stringify(freshData) !== JSON.stringify(cachedData))) {
           await onBind(freshData, { isCached: false });
         }
       }
@@ -176,6 +185,11 @@
     return `${clean}/site.json`;
   }
 
+  function buildFirebaseUpdatedAtEndpoint(dbUrl) {
+    const clean = dbUrl.replace(/\/+$/, '').replace(/\/site\.json$/i, '');
+    return `${clean}/site/updatedAt.json`;
+  }
+
   function buildCloudflareEndpoint(workerUrl) {
     const clean = workerUrl.replace(/\/+$/, '');
     return clean.endsWith('/api/site') ? clean : `${clean}/api/site`;
@@ -184,9 +198,11 @@
   /**
    * Load site data from:
    *  - If source === 'local': directly from `./api/site.json`
-   *  - If source === 'firebase': Firebase Realtime Database (or Cloudflare KV), falling back to `./api/site.json`
+   *  - If source === 'firebase': checks lightweight `/site/updatedAt.json` first!
+   *    If Firebase `updatedAt` matches `cachedData.updatedAt`, returns `cachedData` immediately
+   *    without downloading the full JSON or rewriting IndexedDB.
    */
-  async function loadSiteData(forceSource) {
+  async function loadSiteData(forceSource, existingCachedData) {
     const source = forceSource || getDataSource();
     const isHttp = window.location.protocol.startsWith('http');
 
@@ -210,11 +226,28 @@
     // 1. Firebase Realtime Database (works on BOTH http:// and file://!)
     if (cfg.firebaseDatabaseUrl) {
       try {
+        const cached = existingCachedData || (await getCachedSiteData());
+
+        // Step 1a: Check only the ~15-byte `updatedAt` timestamp in Firebase first
+        if (cached && cached.updatedAt) {
+          const tsRes = await fetch(`${buildFirebaseUpdatedAtEndpoint(cfg.firebaseDatabaseUrl)}?t=${Date.now()}`, {
+            cache: 'no-store'
+          });
+          if (tsRes.ok) {
+            const remoteUpdatedAt = await tsRes.json();
+            if (remoteUpdatedAt && remoteUpdatedAt === cached.updatedAt) {
+              console.log('Firebase data unchanged (updatedAt match) -> using IndexedDB cache:', remoteUpdatedAt);
+              return cached;
+            }
+          }
+        }
+
+        // Step 1b: Timestamp changed (or no cache yet) -> download full site.json and update IndexedDB
         const endpoint = buildFirebaseEndpoint(cfg.firebaseDatabaseUrl);
-        const res = await fetch(endpoint);
+        const res = await fetch(`${endpoint}?t=${Date.now()}`, { cache: 'no-store' });
         if (res.ok) {
           const data = await res.json();
-          console.log('data storage', data);
+          console.log('Firebase fresh data downloaded:', data);
           if (data && data.info) {
             await setCachedSiteData(data);
             return data;
@@ -264,6 +297,8 @@
    *  3. Local `/api/site` (if running local server)
    */
   async function saveSiteDataToHost(data) {
+    // Stamp new `updatedAt` ISO datetime string (e.g. "2026-11-20T00:36:28.123+07:00") so it is human-readable in Firebase
+    data.updatedAt = new Date().toISOString();
     await setCachedSiteData(data);
     const body = JSON.stringify(data, null, 2);
     const cfg = getCloudConfig();
