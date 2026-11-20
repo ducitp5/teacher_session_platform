@@ -68,7 +68,12 @@ frontend/hibiki/
         ├── config/             <-- Core Configuration, Storage & Component Loader
         │   ├── core.js         <-- Single shared bootstrap script included in index.html, admin.html & guide.html
         │   ├── config.js       <-- Cloud Database credentials & endpoints (Firebase config + Cloudflare KV URL)
-        │   ├── storage.js      <-- Data persistence layer (Firebase REST API, Cloudflare KV, local api/site.json, JSON import/export)
+        │   ├── storage.js      <-- Storage facade (`window.SiteStorage`: `bindCachedData`, `loadSiteData`, `saveSiteDataToHost`)
+        │   ├── storage/        <-- Modular Storage Sub-Services
+        │   │   ├── cache.js        <-- IndexedDB cache (`hibiki_cache_idb`) for instant 0ms rendering
+        │   │   ├── settings.js     <-- Active data source (`firebase` vs `local`) & cloud config overrides
+        │   │   ├── providers.js    <-- Firebase (with `updatedAt` check), Cloudflare KV & local `api/site.json` I/O
+        │   │   └── file-io.js      <-- JSON download (`site.json`) & file import utilities
         │   └── components.js   <-- Component loader that injects ./components/**.html into [data-component] placeholders
         ├── web/                <-- Reusable Public Web JS Controllers (1-to-1 with ./components/web/*.html)
         │   ├── utils.js        <-- Shared helpers (escapeHtml, getOpenStatus, formatEventDate, DAYS)
