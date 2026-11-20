@@ -1,0 +1,19 @@
+<!-- Admin Sidebar Footer Component (components/admin/sidebar-foot.html) -->
+<div class="admin-side-foot">
+  <label class="field" style="gap: 0.25rem;">
+    <span class="field-label" style="font-size: 0.76rem; color: var(--cream-dim);">Data source</span>
+    <select id="select-data-source" aria-label="Select data source">
+      <option value="firebase">Firebase Database</option>
+      <option value="local">Local (api/site.json)</option>
+    </select>
+  </label>
+  <button id="btn-download-json" type="button" class="btn btn-brass wide">
+    Download site.json
+  </button>
+
+  <div class="admin-user">
+    <button id="btn-import-file" class="link" type="button">Load site.json...</button>
+    <input id="input-import-file" type="file" accept=".json" hidden />
+    <button id="btn-save-disk" class="link" type="button">Publish to DB</button>
+  </div>
+</div>
