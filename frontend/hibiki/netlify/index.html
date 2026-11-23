@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Amber Room — Cocktails, vinyl &amp; late nights</title>
+    <meta
+      name="description"
+      content="Candlelit neighbourhood cocktail bar. Menu, events, opening hours and directions."
+    />
+    <link rel="icon" href="./img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://hibiki-firebase-default-rtdb.firebaseio.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Instrument+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div class="site">
+      <!-- Reusable Web Section Components (./components/web/) -->
+      <a data-component href="./components/web/header.html" hidden></a>
+      <a data-component href="./components/web/hero.html" hidden></a>
+      <a data-component href="./components/web/about.html" hidden></a>
+      <a data-component href="./components/web/menu.html" hidden></a>
+      <a data-component href="./components/web/events.html" hidden></a>
+      <a data-component href="./components/web/gallery.html" hidden></a>
+      <a data-component href="./components/web/visit.html" hidden></a>
+      <a data-component href="./components/web/footer.html" hidden></a>
+    </div>
+
+    <!-- Core Configuration & Loaders (loads config.js, storage.js, components.js) -->
+    <script src="./js/config/core.js"></script>
+
+    <!-- Reusable Web Section JS Controllers (./js/web/) -->
+    <script src="./js/web/utils.js"></script>
+    <script src="./js/web/header.js"></script>
+    <script src="./js/web/hero.js"></script>
+    <script src="./js/web/about.js"></script>
+    <script src="./js/web/menu.js"></script>
+    <script src="./js/web/events.js"></script>
+    <script src="./js/web/gallery.js"></script>
+    <script src="./js/web/visit.js"></script>
+    <script src="./js/web/footer.js"></script>
+
+    <!-- Main Entry Orchestrator -->
+    <script src="./js/main.js"></script>
+  </body>
+</html>

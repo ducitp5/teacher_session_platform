@@ -1,0 +1,44 @@
+<!-- Admin Panel Component: Cover & Basics (components/admin/panels/cover.html) -->
+<section class="panel">
+  <header class="panel-head">
+    <h1>Cover &amp; basics</h1>
+    <p>The first thing visitors see. Use a wide, atmospheric photo of your bar.</p>
+  </header>
+
+  <div class="card">
+    <h2>Cover photo</h2>
+    <div class="picker picker-wide">
+      <img id="cover-preview-img" src="./img/cover.png" alt="Cover" class="hidden" />
+      <div id="cover-picker-empty" class="picker-empty">No image yet</div>
+      <div class="picker-actions">
+        <button type="button" class="btn btn-brass" id="btn-upload-cover">Replace image</button>
+      </div>
+      <input type="file" id="input-upload-cover" accept="image/*" hidden />
+    </div>
+  </div>
+
+  <form id="form-cover" class="card grid-2">
+    <label class="field">
+      <span class="field-label">Bar name</span>
+      <input id="cover-name" name="name" required />
+    </label>
+    <label class="field">
+      <span class="field-label">Tagline</span>
+      <input id="cover-tagline" name="tagline" />
+      <span class="field-hint">A short line under the name</span>
+    </label>
+    <label class="field">
+      <span class="field-label">Intro</span>
+      <textarea id="cover-intro" name="intro" rows="3"></textarea>
+      <span class="field-hint">One or two sentences on the cover</span>
+    </label>
+    <label class="field">
+      <span class="field-label">Announcement banner</span>
+      <textarea id="cover-announcement" name="announcement" rows="3"></textarea>
+      <span class="field-hint">Optional — e.g. "Closed for a private party on Friday". Leave empty to hide.</span>
+    </label>
+    <div class="editor-actions" style="grid-column: 1 / -1;">
+      <button type="submit" class="btn btn-brass">Publish changes</button>
+    </div>
+  </form>
+</section>

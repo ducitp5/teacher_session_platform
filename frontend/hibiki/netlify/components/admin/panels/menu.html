@@ -1,0 +1,57 @@
+<!-- Admin Panel Component: Menu Management (components/admin/panels/menu.html) -->
+<section class="panel">
+  <header class="panel-head">
+    <h1>Menu</h1>
+    <p>Group drinks and food into categories — each becomes a tab on your site.</p>
+  </header>
+
+  <div class="panel-actions">
+    <button type="button" class="btn btn-brass" id="btn-add-menu">+ Add item</button>
+  </div>
+
+  <!-- Add / Edit Item Form -->
+  <form id="form-menu-item" class="card editor hidden">
+    <h2 id="menu-editor-title">New menu item</h2>
+    <div class="grid-2">
+      <label class="field">
+        <span class="field-label">Name</span>
+        <input id="menu-item-name" name="name" placeholder="Smoked Old Fashioned" required />
+      </label>
+      <label class="field">
+        <span class="field-label">Category</span>
+        <input id="menu-item-category" name="category" list="menu-categories" required />
+        <datalist id="menu-categories"></datalist>
+        <span class="field-hint">Type a new one or reuse an existing one</span>
+      </label>
+      <label class="field">
+        <span class="field-label">Price</span>
+        <input id="menu-item-price" name="price" placeholder="$14" required />
+      </label>
+      <label class="field">
+        <span class="field-label">Position</span>
+        <input id="menu-item-sort" type="number" name="sortOrder" value="0" />
+        <span class="field-hint">Lower numbers appear first</span>
+      </label>
+    </div>
+    <label class="field">
+      <span class="field-label">Description</span>
+      <textarea id="menu-item-desc" name="description" rows="2" placeholder="Bourbon, demerara, orange bitters"></textarea>
+    </label>
+    <label class="check">
+      <input id="menu-item-featured" type="checkbox" name="featured" />
+      Mark as house favourite
+    </label>
+    <div class="editor-actions">
+      <button type="button" class="btn btn-ghost" id="btn-cancel-menu">Cancel</button>
+      <button type="submit" class="btn btn-brass">Save item</button>
+    </div>
+  </form>
+
+  <!-- Empty State -->
+  <div id="menu-empty-state" class="empty hidden">
+    Your menu is empty. Add your first drink — the menu section appears on the website as soon as it has items.
+  </div>
+
+  <!-- Category Cards Container -->
+  <div id="menu-categories-list" class="stack"></div>
+</section>

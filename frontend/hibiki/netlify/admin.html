@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin — The Amber Room</title>
+    <link rel="icon" href="./img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Instrument+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div class="admin">
+      <!-- Common Admin Sidebar Component (/components/admin/) -->
+      <a data-component href="./components/admin/sidebar.html" hidden></a>
+
+      <!-- Main Panel Container -->
+      <main id="admin-main" class="admin-main"></main>
+
+      <!-- Toast Notification -->
+      <div id="admin-toast" class="toast ok hidden"></div>
+    </div>
+
+    <!-- Core Configuration, Storage & Component Loader (loads config.js, storage.js, components.js) -->
+    <script src="./js/config/core.js"></script>
+
+    <!-- Common Admin JS (/js/admin/) -->
+    <script src="./js/admin/utils.js"></script>
+    <script src="./js/admin/sidebar.js"></script>
+
+    <!-- Particular Admin Panel Controllers (/js/admin/panels/) -->
+    <script src="./js/admin/panels/cover.js"></script>
+    <script src="./js/admin/panels/about.js"></script>
+    <script src="./js/admin/panels/visit.js"></script>
+    <script src="./js/admin/panels/menu.js"></script>
+    <script src="./js/admin/panels/events.js"></script>
+    <script src="./js/admin/panels/gallery.js"></script>
+    <script src="./js/admin/panels/database.js"></script>
+    <script src="./js/admin/panels/guide.js"></script>
+
+    <!-- Admin Orchestrator -->
+    <script src="./js/admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+<!-- Admin Panel Component: Hours & Contact (components/admin/panels/visit.html) -->
+<section class="panel">
+  <header class="panel-head">
+    <h1>Hours &amp; contact</h1>
+    <p>Keep these up to date — the site shows "Open now" automatically.</p>
+  </header>
+
+  <form id="form-visit" class="stack">
+    <div class="card">
+      <h2>Opening hours</h2>
+      <div id="visit-hours-rows" class="hours-edit"></div>
+    </div>
+
+    <div class="card grid-2">
+      <label class="field">
+        <span class="field-label">Street address</span>
+        <input id="visit-address-input" name="address" />
+      </label>
+      <label class="field">
+        <span class="field-label">City / area</span>
+        <input id="visit-city-input" name="city" />
+      </label>
+      <label class="field">
+        <span class="field-label">Phone</span>
+        <input id="visit-phone-input" name="phone" />
+      </label>
+      <label class="field">
+        <span class="field-label">Email</span>
+        <input id="visit-email-input" type="email" name="email" />
+      </label>
+      <label class="field">
+        <span class="field-label">Map link</span>
+        <input id="visit-map-input" name="mapUrl" placeholder="https://maps.app.goo.gl/..." />
+        <span class="field-hint">Optional — paste a Google Maps share link.</span>
+      </label>
+      <label class="field">
+        <span class="field-label">Reservations note</span>
+        <input id="visit-note-input" name="reservationNote" />
+      </label>
+      <label class="field">
+        <span class="field-label">Instagram URL</span>
+        <input id="visit-instagram-input" name="instagram" placeholder="https://instagram.com/..." />
+      </label>
+      <label class="field">
+        <span class="field-label">Facebook URL</span>
+        <input id="visit-facebook-input" name="facebook" placeholder="https://facebook.com/..." />
+      </label>
+      <div class="editor-actions" style="grid-column: 1 / -1;">
+        <button type="submit" class="btn btn-brass">Publish changes</button>
+      </div>
+    </div>
+  </form>
+</section>

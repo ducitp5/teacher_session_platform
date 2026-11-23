@@ -1,0 +1,31 @@
+<!-- Events Section -->
+<section class="events" id="events">
+  <div class="section-head">
+    <span class="eyebrow">What's on</span>
+    <h2>Upcoming nights</h2>
+  </div>
+  <div id="event-list" class="event-list"></div>
+
+  <!-- Event Detail Modal (Opens when visitor clicks an event card) -->
+  <div id="event-detail-modal" class="event-modal hidden" role="dialog" aria-modal="true" aria-labelledby="event-modal-title">
+    <div id="event-modal-backdrop" class="event-modal-backdrop"></div>
+    <div class="event-modal-dialog">
+      <button type="button" id="event-modal-close" class="event-modal-close" aria-label="Close">&times;</button>
+
+      <div id="event-modal-gallery" class="event-modal-gallery hidden">
+        <div class="event-modal-main-img-wrap">
+          <button type="button" id="event-modal-prev" class="event-modal-nav prev" aria-label="Previous photo">&lsaquo;</button>
+          <img id="event-modal-main-img" src="" alt="" />
+          <button type="button" id="event-modal-next" class="event-modal-nav next" aria-label="Next photo">&rsaquo;</button>
+        </div>
+        <div id="event-modal-thumbs" class="event-modal-thumbs"></div>
+      </div>
+
+      <div class="event-modal-body">
+        <span id="event-modal-when" class="event-when"></span>
+        <h3 id="event-modal-title"></h3>
+        <div id="event-modal-desc" class="event-modal-desc"></div>
+      </div>
+    </div>
+  </div>
+</section>
