@@ -1,0 +1,230 @@
+import { NatifState } from '../types/natif';
+
+export const STITCH_IMAGES = {
+  logo: 'https://lh3.googleusercontent.com/aida/ALJJyrALQJPXYmS_EFyAb8ameCYKql7JWPBawipA3IXh0lbBBsh5k8-AGslH_B2I4w_iarvSLKJAX-GwtWxKJLh9-TxBd2SljwgPdvI4_Tr5-583DQfXqljYEzXt5VppWPEwnYyklO7uF_Ch4OmDrmNsBeEcirN_7kpqdCpGZtHcKPnZ-BDUxZmfX-_7AHuSGPQkfyQddpGfjZFXJV150wpkbkCzWYqSoLBFOxCVkKiB6IvTsWk',
+  heroFacade:
+    'https://lh3.googleusercontent.com/aida/ALJJyrAR3mp7K-3K6RbUkBAqMms6pgSgRF4-QIhD97g3A9X41zxMM5DcKX95oaPDESvLPoqoer9JaS9T-aIFVU2Rv0ot7fAuoTag8YT-WCDrHQ_2euIlmL7-Ve07YgbVUP5VmDJnleI37O600EszENyv7N3MlOLQZIgIo8v_VOVLZLDpqxqxEDOFlJXeOT_AvcEQpvHy0y-9g2vDc6o5sfKJccgGaJ-PmtVRlndb1r9bZZCs2tiTVhECAQ',
+  unit1br:
+    'https://lh3.googleusercontent.com/aida/ALJJyrD2Q0dKZ4__f4D0tcbXoEkc7oAxzY0bDKaj_bTcx34XJW59RiyMaPI1goy-AfkmKCqizEU6T3-Lkc9H_4OVKehUHvqZ3HzI8FHh_qRLOnZDm2h-O61hHu2IDLpIqqi_2vuBwtf0ywx1Tn2Y_BAe92DnsStzXpefK8FqQBlBIsHwQVBHPTzWmtub1m-wxZnW9k3LxOxMureFdOaexZgmakfHAF3M-RyzpsCBFRpqGm4jwt0SgzP8',
+  unit2br:
+    'https://lh3.googleusercontent.com/aida/ALJJyrCTCuvtzqiwycVeC6BPzU3kyTQgFFL38DBLAk7s3L7MbyhzRCY7GT0De2uVg41DgJr4i2iicIMZWRMkRpBukoW1b2HBOS1BdBfaNtxAeJv7WoLaHnM-yUGw8XAf2WEmtknoGsNjrBiKXBmnYGJqAXLz5A3pIgQJvV-i69UnLISwGxsoFQ_X-_MryzBFhMod7cjHHqLq50iAaemiNXNMewuZyslHK1VZ_NoNXmBuMClg7f-tk_fZ',
+  cafeMezzanine:
+    'https://lh3.googleusercontent.com/aida/ALJJyrAzCLls442EGsvBZh717A24DFRN9q1xqoYWAw5c2flV_TYCFpYAnFQnqNRyZ9axxe2qidQOxhh_8Fa2XdCMqPU7rQKazYc-JXPmwLY0xPyAS38Kqd2TTlE7xeIGOLc6YHy-Cf6eqq-nZGstEk4Aczi4cKMar2yCfeuQe-uRMaH-k1GhwYnqZHhyf3egiChREcHSerXs5cTZVkoQZInXEf7jxTjeTIHVkraBmkvvJRv20M3Rgs4oTIB2JC5-L1UO',
+};
+
+export const INITIAL_NATIF_STATE: NatifState = {
+  rates: {
+    '1br': {
+      nightly: '1.450.000',
+      monthly: '12.500.000',
+    },
+    '2br': {
+      nightly: '2.250.000',
+      monthly: '19.800.000',
+    },
+  },
+  units: [
+    // Floor 3 (2 x 1BR, 1 x 2BR)
+    {
+      id: 'u-301',
+      code: 'P.301',
+      floor: 3,
+      type: '1br',
+      noteVi: 'Sẵn sàng nhận khách',
+      noteEn: 'Ready for check-in',
+      status: 'avail',
+    },
+    {
+      id: 'u-302',
+      code: 'P.302',
+      floor: 3,
+      type: '1br',
+      noteVi: 'Hợp đồng tháng (Kenji T.)',
+      noteEn: 'Monthly lease (Kenji T.)',
+      status: 'occupied',
+    },
+    {
+      id: 'u-303',
+      code: 'P.303',
+      floor: 3,
+      type: '2br',
+      noteVi: 'Gia đình anh Minh (đến 18/12)',
+      noteEn: 'Minh family (until Dec 18)',
+      status: 'occupied',
+    },
+    // Floor 4 (2 x 1BR, 1 x 2BR)
+    {
+      id: 'u-401',
+      code: 'P.401',
+      floor: 4,
+      type: '1br',
+      noteVi: 'Sẵn sàng nhận khách',
+      noteEn: 'Ready for check-in',
+      status: 'avail',
+    },
+    {
+      id: 'u-402',
+      code: 'P.402',
+      floor: 4,
+      type: '1br',
+      noteVi: 'Khách công tác (Claire B.)',
+      noteEn: 'Business stay (Claire B.)',
+      status: 'occupied',
+    },
+    {
+      id: 'u-403',
+      code: 'P.403',
+      floor: 4,
+      type: '2br',
+      noteVi: 'Hợp đồng dài hạn (Linh & Alex)',
+      noteEn: 'Long-term lease (Linh & Alex)',
+      status: 'occupied',
+    },
+    // Floor 5 (2 x 1BR, 1 x 2BR)
+    {
+      id: 'u-501',
+      code: 'P.501',
+      floor: 5,
+      type: '1br',
+      noteVi: 'Khách Nhật lưu trú đến 24/12',
+      noteEn: 'Guest stay until Dec 24',
+      status: 'occupied',
+    },
+    {
+      id: 'u-502',
+      code: 'P.502',
+      floor: 5,
+      type: '1br',
+      noteVi: 'Hợp đồng tháng (Hoàng Nam)',
+      noteEn: 'Monthly lease (Hoang Nam)',
+      status: 'occupied',
+    },
+    {
+      id: 'u-503',
+      code: 'P.503',
+      floor: 5,
+      type: '2br',
+      noteVi: 'Ban công Hàng Bún • Trống',
+      noteEn: 'Hang Bun balcony • Available',
+      status: 'avail',
+    },
+    // Floor 6 (2 x 1BR, 1 x 2BR)
+    {
+      id: 'u-601',
+      code: 'P.601',
+      floor: 6,
+      type: '1br',
+      noteVi: 'Sẵn sàng nhận khách',
+      noteEn: 'Ready for check-in',
+      status: 'avail',
+    },
+    {
+      id: 'u-602',
+      code: 'P.602',
+      floor: 6,
+      type: '1br',
+      noteVi: 'Chuyên gia lưu trú 3 tháng',
+      noteEn: 'Expat 3-month lease',
+      status: 'occupied',
+    },
+    {
+      id: 'u-603',
+      code: 'P.603',
+      floor: 6,
+      type: '2br',
+      noteVi: 'Gia đình chị Lan (đến 28/12)',
+      noteEn: 'Lan family (until Dec 28)',
+      status: 'occupied',
+    },
+  ],
+  cafe: {
+    hours: '07:00 – 22:30',
+    residentOfferVi: 'Giảm 15% toàn bộ thực đơn',
+    residentOfferEn: '15% off the entire menu',
+    descriptionVi:
+      'Ngay dưới chân tòa căn hộ là không gian NATIF Café với tầng trệt mở thoáng và tầng lửng yên tĩnh cho đọc sách, gặp gỡ hoặc làm việc từ xa. Cư dân lưu trú được giảm 15% toàn bộ thực đơn.',
+    descriptionEn:
+      'Right downstairs, NATIF Café offers an airy ground-floor espresso bar and a quiet wooden mezzanine for reading or remote work. Residents enjoy 15% off the entire menu.',
+  },
+  menu: [
+    {
+      id: 'm-1',
+      name: 'Cà phê Sữa Đá NATIF',
+      category: 'coffee',
+      price: '48.000',
+      status: 'available',
+    },
+    {
+      id: 'm-2',
+      name: 'Cold Brew Cam Sả',
+      category: 'coffee',
+      price: '58.000',
+      status: 'available',
+    },
+    {
+      id: 'm-3',
+      name: 'Trà Sen Tây Hồ',
+      category: 'tea',
+      price: '52.000',
+      status: 'available',
+    },
+    {
+      id: 'm-4',
+      name: 'Croissant Bơ Pháp',
+      category: 'pastry',
+      price: '45.000',
+      status: 'available',
+    },
+  ],
+  images: {
+    logo: STITCH_IMAGES.logo,
+    heroFacade: STITCH_IMAGES.heroFacade,
+    unit1br: STITCH_IMAGES.unit1br,
+    unit2br: STITCH_IMAGES.unit2br,
+    cafeMezzanine: STITCH_IMAGES.cafeMezzanine,
+  },
+  background: {
+    mode: 'color',
+    colorHex: '#F8FAF8',
+    colorLabelVi: 'Giấy dó (Mặc định)',
+    colorLabelEn: 'Do Paper (Default)',
+    imageUrl: STITCH_IMAGES.heroFacade,
+    imageLabelVi: 'Mặt tiền Hàng Bún',
+    imageLabelEn: 'Hang Bun Facade',
+  },
+  inquiries: [
+    {
+      id: 'inq-1',
+      customerName: 'Nguyễn Thảo Vy',
+      phone: '0984 211 905',
+      unitType: '1br',
+      checkInDate: '2026-12-10',
+      duration: 'night',
+      note: 'Ưu tiên tầng 4 hoặc tầng 5 yên tĩnh',
+      status: 'new',
+      createdAt: '2026-12-04T09:15:00Z',
+    },
+    {
+      id: 'inq-2',
+      customerName: 'David Miller',
+      phone: '+84 912 883 410',
+      unitType: '2br',
+      checkInDate: '2026-12-15',
+      duration: 'month',
+      note: 'Interested in 2-month stay starting Dec 15',
+      status: 'new',
+      createdAt: '2026-12-04T10:02:00Z',
+    },
+    {
+      id: 'inq-3',
+      customerName: 'Trần Quốc Bảo',
+      phone: '0903 774 128',
+      unitType: '1br',
+      checkInDate: '2026-12-12',
+      duration: 'night',
+      note: 'Hẹn xem phòng lúc 16:00 chiều nay',
+      status: 'new',
+      createdAt: '2026-12-04T10:40:00Z',
+    },
+  ],
+};
