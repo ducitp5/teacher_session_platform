@@ -1,0 +1,143 @@
+{
+  "updatedAt": "2026-12-05T03:35:00.000Z",
+  "info": {
+    "brandName": "NATIF",
+    "fullName": "NATIF Café & Residences",
+    "addressVi": "Số 3 Hàng Bún, Phố Cổ, Hà Nội",
+    "addressEn": "No. 3 Hang Bun, Old Quarter, Hanoi",
+    "shortAddressVi": "Số 3 Hàng Bún • Hà Nội",
+    "shortAddressEn": "3 Hang Bun • Hanoi Old Quarter",
+    "buildingArea": "145m²",
+    "phone": "+84 912 345 678",
+    "zaloUrl": "https://zalo.me",
+    "whatsappUrl": "https://wa.me/84912345678",
+    "logo": "./img/logo.png",
+    "heroPhoto": "./img/hero_hang_bun.jpg"
+  },
+  "theme": {
+    "bgMode": "color",
+    "bgColor": "#F8FAF8",
+    "bgLabel": "Giấy dó (Mặc định)",
+    "bgImage": ""
+  },
+  "apartments": {
+    "1br": {
+      "id": "1br",
+      "area": "30m²",
+      "totalUnits": 8,
+      "floors": "Tầng 3–6",
+      "floorsEn": "Floors 3–6",
+      "priceNight": "1.450.000",
+      "priceMonth": "12.500.000",
+      "photo": "./img/apt_1br_30m2.jpg",
+      "vi": {
+        "title": "Căn hộ 1 Phòng ngủ — 30m²",
+        "shortTitle": "Căn hộ 1 Phòng ngủ",
+        "meta": "Phù hợp 1–2 khách • Chuyên gia & khách công tác",
+        "guests": "1–2 khách",
+        "count": "8 căn",
+        "desc": "Thiết kế tinh gọn, giường Queen nệm cao cấp, khu bếp từ đầy đủ dụng cụ, bàn làm việc cạnh cửa sổ và phòng tắm kính hiện đại.",
+        "detailDesc": "Căn hộ 30m² được thiết kế tối ưu cho sự yên tĩnh giữa lòng Phố Cổ Hà Nội. Trang bị giường Queen nệm cao cấp, khu bếp từ tách biệt, máy giặt sấy riêng, bàn làm việc cạnh cửa sổ lớn đón sáng tự nhiên và phòng tắm vách kính hiện đại."
+      },
+      "en": {
+        "title": "1-Bedroom Residence — 30m²",
+        "shortTitle": "1-Bedroom Apartment",
+        "meta": "Ideal for 1–2 guests • Solo travelers & expats",
+        "guests": "1–2 guests",
+        "count": "8 units",
+        "desc": "Streamlined layout with a Queen bed, fully equipped induction kitchen, sunlit work desk, and modern walk-in glass shower.",
+        "detailDesc": "Our 30m² 1-bedroom residence is thoughtfully designed for quiet comfort in Hanoi’s Old Quarter. Features a Queen bed, private induction kitchen, in-unit washer, sunlit work desk, and modern walk-in glass shower."
+      }
+    },
+    "2br": {
+      "id": "2br",
+      "area": "50m²",
+      "totalUnits": 4,
+      "floors": "Tầng 3–6",
+      "floorsEn": "Floors 3–6",
+      "priceNight": "2.250.000",
+      "priceMonth": "19.800.000",
+      "photo": "./img/apt_2br_50m2.jpg",
+      "vi": {
+        "title": "Căn hộ 2 Phòng ngủ — 50m²",
+        "shortTitle": "Căn hộ 2 Phòng ngủ",
+        "meta": "Phù hợp 3–4 khách • Gia đình & nhóm bạn",
+        "guests": "3–4 khách",
+        "count": "4 căn",
+        "desc": "Phòng khách rộng rãi liên thông bàn ăn 4 người, 2 phòng ngủ riêng biệt, ban công thoáng nhìn xuống phố Hàng Bún và nội thất gỗ tự nhiên.",
+        "detailDesc": "Căn hộ 50m² rộng rãi với phòng khách liên thông bàn ăn 4 người, 2 phòng ngủ riêng biệt nội thất gỗ tự nhiên và ban công thoáng nhìn xuống phố Hàng Bún. Lý tưởng cho gia đình hoặc nhóm bạn lưu trú dài ngày."
+      },
+      "en": {
+        "title": "2-Bedroom Residence — 50m²",
+        "shortTitle": "2-Bedroom Apartment",
+        "meta": "Ideal for 3–4 guests • Families & small groups",
+        "guests": "3–4 guests",
+        "count": "4 units",
+        "desc": "Generous living room with 4-seat dining area, two private bedrooms, street-facing balcony over Hang Bun, and warm timber furnishings.",
+        "detailDesc": "A spacious 50m² 2-bedroom suite with a sunlit living and 4-seat dining area, two private bedrooms in warm natural wood, and a balcony overlooking Hang Bun Street. Ideal for families or longer stays."
+      }
+    }
+  },
+  "units": [
+    { "code": "P.301", "floor": 3, "type": "1br", "area": "30m²", "note": "Sẵn sàng nhận khách", "status": "avail" },
+    { "code": "P.302", "floor": 3, "type": "1br", "area": "30m²", "note": "Hợp đồng tháng (Kenji T.)", "status": "occupied" },
+    { "code": "P.303", "floor": 3, "type": "2br", "area": "50m²", "note": "Gia đình anh Minh (đến 18/12)", "status": "occupied" },
+    { "code": "P.401", "floor": 4, "type": "1br", "area": "30m²", "note": "Sẵn sàng nhận khách", "status": "avail" },
+    { "code": "P.402", "floor": 4, "type": "1br", "area": "30m²", "note": "Hợp đồng 6 tháng (Claire L.)", "status": "occupied" },
+    { "code": "P.403", "floor": 4, "type": "2br", "area": "50m²", "note": "Khách công tác (đến 25/12)", "status": "occupied" },
+    { "code": "P.501", "floor": 5, "type": "1br", "area": "30m²", "note": "Hợp đồng tháng (Minh Quân)", "status": "occupied" },
+    { "code": "P.502", "floor": 5, "type": "1br", "area": "30m²", "note": "Hợp đồng tháng (Sora K.)", "status": "occupied" },
+    { "code": "P.503", "floor": 5, "type": "2br", "area": "50m²", "note": "Ban công Hàng Bún • Trống", "status": "avail" },
+    { "code": "P.601", "floor": 6, "type": "1br", "area": "30m²", "note": "Sẵn sàng nhận khách", "status": "avail" },
+    { "code": "P.602", "floor": 6, "type": "1br", "area": "30m²", "note": "Khách dài hạn (Thomas B.)", "status": "occupied" },
+    { "code": "P.603", "floor": 6, "type": "2br", "area": "50m²", "note": "Hợp đồng năm (Gia đình chị Lan)", "status": "occupied" }
+  ],
+  "cafe": {
+    "hours": "07:00 – 22:30",
+    "hoursTextVi": "07:00 – 22:30 hàng ngày",
+    "hoursTextEn": "07:00 – 22:30 daily",
+    "discountVi": "Giảm 15% toàn bộ thực đơn",
+    "discountEn": "15% off the entire menu",
+    "descVi": "Ngay dưới chân tòa căn hộ là không gian NATIF Café với tầng trệt mở thoáng và tầng lửng yên tĩnh cho đọc sách, gặp gỡ hoặc làm việc từ xa. Cư dân lưu trú được giảm 15% toàn bộ thực đơn.",
+    "descEn": "Right downstairs, NATIF Café offers an airy ground-floor espresso bar and a quiet wooden mezzanine for reading or remote work. Residents enjoy 15% off the entire menu.",
+    "photo": "./img/natif_cafe_mezzanine.jpg",
+    "menu": [
+      { "id": "m1", "name": "Cà phê Sữa Đá NATIF", "category": "Cà phê", "price": "48.000", "status": "available" },
+      { "id": "m2", "name": "Cold Brew Cam Sả", "category": "Cà phê", "price": "58.000", "status": "available" },
+      { "id": "m3", "name": "Trà Sen Tây Hồ", "category": "Trà & Thảo mộc", "price": "52.000", "status": "available" },
+      { "id": "m4", "name": "Croissant Bơ Pháp", "category": "Bánh ngọt", "price": "45.000", "status": "available" }
+    ]
+  },
+  "inquiries": [
+    {
+      "id": "inq-1",
+      "name": "Nguyễn Thảo Vy",
+      "phone": "0984 211 905",
+      "roomType": "1br",
+      "checkin": "2026-12-10",
+      "note": "Muốn xem phòng tầng cao, thuê theo tháng",
+      "status": "new",
+      "channel": "Web"
+    },
+    {
+      "id": "inq-2",
+      "name": "David Miller",
+      "phone": "+84 912 883 410",
+      "roomType": "2br",
+      "checkin": "2026-12-15",
+      "note": "Family of 3, staying 10 nights",
+      "status": "new",
+      "channel": "WhatsApp"
+    },
+    {
+      "id": "inq-3",
+      "name": "Trần Quang Huy",
+      "phone": "0903 551 209",
+      "roomType": "1br",
+      "checkin": "2026-12-20",
+      "note": "Hẹn xem căn 30m² chiều thứ Sáu",
+      "status": "new",
+      "channel": "Zalo"
+    }
+  ]
+}

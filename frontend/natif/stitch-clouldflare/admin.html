@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NATIF Admin — Quản trị Tòa nhà Số 3 Hàng Bún</title>
+    <link rel="icon" href="./img/logo.png" type="image/png" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="./js/config/tailwind-config.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+    <div class="min-h-screen flex flex-col bg-light-surface-container-low text-light-on-surface">
+      <!-- Common Admin Header Component (./components/admin/header.html) -->
+      <a data-component href="./components/admin/header.html" hidden></a>
+
+      <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-8 flex flex-col gap-6">
+        <!-- KPI Summary & Tab Navigation (./components/admin/kpis.html) -->
+        <a data-component href="./components/admin/kpis.html" hidden></a>
+
+        <!-- Active Tab Panel Container -->
+        <div id="admin-panel-root"></div>
+      </main>
+
+      <!-- Floating Toast Notification -->
+      <div id="admin-toast" class="natif-toast ok hidden"></div>
+    </div>
+
+    <!-- Core Configuration, i18n, Storage & Component Loader -->
+    <script src="./js/config/core.js"></script>
+
+    <!-- Common Admin JS (./js/admin/) -->
+    <script src="./js/admin/utils.js"></script>
+    <script src="./js/admin/header.js"></script>
+
+    <!-- Particular Admin Panel Controllers (./js/admin/panels/) -->
+    <script src="./js/admin/panels/rooms.js"></script>
+    <script src="./js/admin/panels/cafe.js"></script>
+    <script src="./js/admin/panels/gallery.js"></script>
+    <script src="./js/admin/panels/inquiries.js"></script>
+    <script src="./js/admin/panels/database.js"></script>
+
+    <!-- Admin Orchestrator -->
+    <script src="./js/admin.js"></script>
+  </body>
+</html>

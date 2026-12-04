@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chi tiết căn hộ — NATIF Số 3 Hàng Bún, Hà Nội</title>
+    <link rel="icon" href="./img/logo.png" type="image/png" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="./js/config/tailwind-config.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div id="page-shell" class="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
+      <a data-component href="./components/web/detail/header.html" hidden></a>
+      <a data-component href="./components/web/detail/content.html" hidden></a>
+      <a data-component href="./components/web/footer.html" hidden></a>
+    </div>
+
+    <!-- Core Configuration, i18n, Storage & Component Loader -->
+    <script src="./js/config/core.js"></script>
+
+    <!-- Web JS Controllers -->
+    <script src="./js/web/utils.js"></script>
+    <script src="./js/web/header.js"></script>
+    <script src="./js/web/detail.js"></script>
+    <script src="./js/web/footer.js"></script>
+
+    <!-- Detail Page Orchestrator -->
+    <script src="./js/detail.js"></script>
+  </body>
+</html>

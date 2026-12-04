@@ -1,0 +1,79 @@
+<!-- Direct Booking & Quick Contact (components/web/contact.html) -->
+<section id="lien-he" class="max-w-7xl mx-auto px-page-margin py-16">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+    <!-- Booking Form -->
+    <div class="lg:col-span-7 bg-light-surface-container-lowest rounded-lg p-8 shadow-sm flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 data-i18n="formHeading" class="font-headline text-headline-md text-light-on-surface">Đặt phòng hoặc hẹn lịch xem căn hộ</h2>
+        <p data-i18n="formSub" class="font-body text-body-md text-light-on-surface-variant">Để lại thông tin, quản lý tòa nhà tại Số 3 Hàng Bún sẽ phản hồi trực tiếp trong 15 phút.</p>
+      </div>
+
+      <form id="booking-form" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <label class="flex flex-col gap-1.5">
+          <span data-i18n="lblName" class="font-label text-label-lg text-light-on-surface">Họ và tên</span>
+          <input id="booking-name" required type="text" placeholder="Nguyễn Minh Anh" class="w-full px-4 py-3 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span data-i18n="lblPhone" class="font-label text-label-lg text-light-on-surface">Số điện thoại / Zalo</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-light-on-surface-variant text-title-lg">call</span>
+            <input id="booking-phone" required type="tel" placeholder="0912 345 678" inputmode="numeric" class="w-full pl-11 pr-4 py-3 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </div>
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span data-i18n="lblRoomType" class="font-label text-label-lg text-light-on-surface">Loại căn hộ quan tâm</span>
+          <select id="booking-room-select" class="w-full px-4 py-3 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <option value="1br" data-i18n="opt1br">1 Phòng ngủ — 30m² (8 căn)</option>
+            <option value="2br" data-i18n="opt2br">2 Phòng ngủ — 50m² (4 căn)</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span data-i18n="lblDate" class="font-label text-label-lg text-light-on-surface">Ngày dự kiến nhận phòng</span>
+          <input id="booking-date-input" type="date" value="2026-12-10" class="w-full px-4 py-3 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+        </label>
+
+        <label class="sm:col-span-2 flex flex-col gap-1.5">
+          <span data-i18n="lblNote" class="font-label text-label-lg text-light-on-surface">Ghi chú thêm (tùy chọn)</span>
+          <textarea id="booking-note" rows="3" placeholder="Thời gian lưu trú dự kiến hoặc yêu cầu tầng cao..." class="w-full px-4 py-3 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"></textarea>
+        </label>
+
+        <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-4 pt-2">
+          <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-i18n="btnSubmit">Gửi yêu cầu đặt phòng</span>
+          </button>
+          <span id="booking-feedback" class="hidden font-label text-label-sm text-success">Đã ghi nhận yêu cầu! Chúng tôi sẽ liên hệ bạn ngay.</span>
+        </div>
+      </form>
+    </div>
+
+    <!-- Direct Contact Channels -->
+    <div class="lg:col-span-5 flex flex-col gap-4">
+      <a id="contact-zalo-link" href="https://zalo.me" target="_blank" rel="noopener noreferrer" class="bg-light-surface-container-low rounded-lg p-6 flex items-center justify-between gap-4 transition-colors duration-state-change hover:bg-light-surface-variant">
+        <div class="flex flex-col gap-1">
+          <span data-i18n="chZaloTitle" class="font-title text-title-lg text-light-on-surface">Nhắn tin qua Zalo</span>
+          <span data-i18n="chZaloSub" class="font-body text-body-md text-light-on-surface-variant">Xem video phòng thực tế &amp; giữ căn nhanh</span>
+        </div>
+        <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">arrow_forward</span>
+      </a>
+
+      <a id="contact-wa-link" href="https://wa.me/84912345678" target="_blank" rel="noopener noreferrer" class="bg-light-surface-container-low rounded-lg p-6 flex items-center justify-between gap-4 transition-colors duration-state-change hover:bg-light-surface-variant">
+        <div class="flex flex-col gap-1">
+          <span data-i18n="chWaTitle" class="font-title text-title-lg text-light-on-surface">Chat via WhatsApp</span>
+          <span class="font-body text-body-md text-light-on-surface-variant"><span data-i18n="chWaSub">Hỗ trợ song ngữ Việt - Anh</span> • <span id="contact-phone">+84 912 345 678</span></span>
+        </div>
+        <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">arrow_forward</span>
+      </a>
+
+      <div class="bg-light-surface-container-lowest rounded-lg p-6 shadow-sm flex flex-col gap-3">
+        <div class="flex items-center gap-2 text-light-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">pin_drop</span>
+          <span data-i18n="addrTitle" class="font-title text-title-md">Địa chỉ tòa nhà</span>
+        </div>
+        <p data-i18n="addrText" class="font-body text-body-md text-light-on-surface-variant">Số 3 Hàng Bún, Phố Cổ, Hà Nội. Cách hồ Trúc Bạch 3 phút đi bộ, thuận tiện di chuyển ra phố cổ và khu vực trung tâm.</p>
+      </div>
+    </div>
+  </div>
+</section>

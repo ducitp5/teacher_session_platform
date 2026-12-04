@@ -1,0 +1,39 @@
+<!-- Top Admin Header (components/admin/header.html) -->
+<header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant/60">
+  <div class="max-w-7xl mx-auto px-page-margin py-4 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <img src="./img/logo.png" alt="NATIF Logo" class="w-10 h-10 rounded-md object-cover">
+      <div class="flex flex-col">
+        <div class="flex items-center gap-2">
+          <span class="font-title text-title-md text-light-primary">NATIF Admin</span>
+          <span role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">
+            <span>Số 3 Hàng Bún</span>
+          </span>
+        </div>
+        <span data-i18n="adminSub" class="font-label text-label-sm text-light-on-surface-variant">Cập nhật thông tin căn hộ, giá thuê &amp; NATIF Café</span>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2.5">
+      <!-- Bilingual Toggle -->
+      <div class="inline-flex items-center rounded-full bg-light-surface-container-low p-1" role="group" aria-label="Language switcher">
+        <button id="lang-vi" type="button" onclick="setLanguage('vi')" class="px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+          <span>VN</span>
+        </button>
+        <button id="lang-en" type="button" onclick="setLanguage('en')" class="px-3 py-1 rounded-full text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface transition-colors duration-state-change">
+          <span>EN</span>
+        </button>
+      </div>
+
+      <a href="./index.html" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-light-surface-variant text-light-primary font-label text-label-lg hover:bg-light-surface-container-high transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+        <span data-i18n="viewSite">Xem trang chủ</span>
+      </a>
+
+      <button id="btn-admin-publish" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">cloud_upload</span>
+        <span data-i18n="btnPublish">Lưu &amp; Cập nhật web</span>
+      </button>
+    </div>
+  </div>
+</header>

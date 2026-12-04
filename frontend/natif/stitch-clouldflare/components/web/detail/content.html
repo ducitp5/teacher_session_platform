@@ -1,0 +1,152 @@
+<!-- Detail Page Main Content (components/web/detail/content.html) -->
+<main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-10 flex flex-col gap-10">
+
+  <!-- Unit Type Switcher -->
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="flex flex-col gap-1">
+      <span data-i18n="detailEyebrow" class="font-label text-label-lg text-light-primary">Tầng 3, 4, 5, 6 • Số 3 Hàng Bún</span>
+      <h1 id="apt-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Căn hộ 1 Phòng ngủ — 30m²</h1>
+    </div>
+
+    <div class="inline-flex items-center gap-2 bg-light-surface-container-low p-1.5 rounded-lg self-start" role="tablist">
+      <button id="unit-tab-1br" type="button" role="tab" aria-selected="true" class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+        <span data-i18n="tab1br">1 Phòng ngủ • 30m² (8 căn)</span>
+      </button>
+      <button id="unit-tab-2br" type="button" role="tab" aria-selected="false" class="px-4 py-2 rounded-md text-light-on-surface-variant font-label text-label-lg hover:text-light-on-surface transition-colors duration-state-change">
+        <span data-i18n="tab2br">2 Phòng ngủ • 50m² (4 căn)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Photo Gallery Grid -->
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+    <div class="lg:col-span-8 rounded-xl overflow-hidden bg-light-surface-container-low shadow-sm">
+      <img id="main-photo" src="./img/apt_1br_30m2.jpg" alt="Không gian căn hộ cao cấp NATIF" class="w-full h-[420px] object-cover">
+    </div>
+    <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-5">
+      <div class="rounded-xl overflow-hidden bg-light-surface-container-low shadow-sm">
+        <img id="sub-photo-facade" src="./img/hero_hang_bun.jpg" alt="Mặt tiền tòa nhà số 3 Hàng Bún" class="w-full h-[200px] object-cover">
+      </div>
+      <div class="rounded-xl overflow-hidden bg-light-surface-container-low shadow-sm">
+        <img id="sub-photo-cafe" src="./img/natif_cafe_mezzanine.jpg" alt="NATIF Café tầng 1 và tầng lửng" class="w-full h-[200px] object-cover">
+      </div>
+    </div>
+  </section>
+
+  <!-- Details + Sticky Reservation Card -->
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+    <!-- Left: Specs, Description & Amenities -->
+    <div class="lg:col-span-7 flex flex-col gap-8">
+      <!-- Key Spec Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="p-4 rounded-lg bg-light-surface-container-low flex flex-col gap-1">
+          <span data-i18n="specAreaLbl" class="font-label text-label-sm text-light-on-surface-variant">Diện tích</span>
+          <span id="spec-area" class="font-mono text-mono-md text-light-primary tabular-nums">30m²</span>
+        </div>
+        <div class="p-4 rounded-lg bg-light-surface-container-low flex flex-col gap-1">
+          <span data-i18n="specCountLbl" class="font-label text-label-sm text-light-on-surface-variant">Số lượng</span>
+          <span id="spec-count" class="font-mono text-mono-md text-light-primary tabular-nums">8 căn</span>
+        </div>
+        <div class="p-4 rounded-lg bg-light-surface-container-low flex flex-col gap-1">
+          <span data-i18n="specFloorLbl" class="font-label text-label-sm text-light-on-surface-variant">Vị trí</span>
+          <span id="spec-floors" class="font-mono text-mono-md text-light-primary tabular-nums">Tầng 3–6</span>
+        </div>
+        <div class="p-4 rounded-lg bg-light-surface-container-low flex flex-col gap-1">
+          <span data-i18n="specGuestLbl" class="font-label text-label-sm text-light-on-surface-variant">Sức chứa</span>
+          <span id="spec-guests" class="font-mono text-mono-md text-light-primary tabular-nums">1–2 khách</span>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 data-i18n="aboutTitle" class="font-title text-title-lg text-light-on-surface">Tổng quan căn hộ</h2>
+          <span id="detail-avail-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Còn 3 căn trống</span>
+        </div>
+        <p id="apt-desc" class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">Căn hộ 30m² được thiết kế tối ưu cho sự yên tĩnh giữa lòng Phố Cổ Hà Nội.</p>
+      </div>
+
+      <!-- Amenities Grid -->
+      <div class="flex flex-col gap-4">
+        <h2 data-i18n="amenitiesTitle" class="font-title text-title-lg text-light-on-surface">Tiện nghi cao cấp đi kèm</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="flex items-center gap-3 p-3.5 rounded-lg bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">king_bed</span>
+            <span data-i18n="am1" class="font-body text-body-md text-light-on-surface">Nội thất gỗ tự nhiên &amp; nệm cao cấp</span>
+          </div>
+          <div class="flex items-center gap-3 p-3.5 rounded-lg bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">kitchen</span>
+            <span data-i18n="am2" class="font-body text-body-md text-light-on-surface">Bếp từ, tủ lạnh &amp; đầy đủ dụng cụ</span>
+          </div>
+          <div class="flex items-center gap-3 p-3.5 rounded-lg bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">local_laundry_service</span>
+            <span data-i18n="am3" class="font-body text-body-md text-light-on-surface">Máy giặt riêng trong từng căn hộ</span>
+          </div>
+          <div class="flex items-center gap-3 p-3.5 rounded-lg bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">wifi</span>
+            <span data-i18n="am4" class="font-body text-body-md text-light-on-surface">Wi-Fi tốc độ cao &amp; Smart TV 4K</span>
+          </div>
+          <div class="flex items-center gap-3 p-3.5 rounded-lg bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">elevator</span>
+            <span data-i18n="am5" class="font-body text-body-md text-light-on-surface">Thang máy thẻ từ &amp; an ninh 24/7</span>
+          </div>
+          <div class="flex items-center gap-3 p-3.5 rounded-lg bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-light-secondary text-title-lg" aria-hidden="true">local_cafe</span>
+            <span data-i18n="am6" class="font-body text-body-md text-light-on-surface">Giảm 15% tại NATIF Café tầng 1</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Reservation Card -->
+    <aside id="reserve-card" class="lg:col-span-5 bg-light-surface-container-lowest rounded-lg p-7 shadow-md flex flex-col gap-5">
+      <div class="flex items-baseline justify-between gap-4 pb-4 border-b border-light-outline-variant/50">
+        <div class="flex flex-col">
+          <span id="price-night" class="font-headline text-headline-md text-light-primary tabular-nums">1.450.000đ</span>
+          <span data-i18n="detailPerNight" class="font-label text-label-sm text-light-on-surface-variant">mỗi đêm (đã gồm dọn phòng)</span>
+        </div>
+        <div class="flex flex-col items-end">
+          <span id="price-month" class="font-mono text-mono-md text-light-on-surface tabular-nums">12.500.000đ</span>
+          <span data-i18n="detailPerMonth" class="font-label text-label-sm text-light-on-surface-variant">thuê theo tháng</span>
+        </div>
+      </div>
+
+      <form id="detail-reserve-form" class="flex flex-col gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span data-i18n="lblDate" class="font-label text-label-lg text-light-on-surface">Ngày nhận phòng</span>
+          <input id="reserve-date" type="date" value="2026-12-10" class="w-full px-4 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span data-i18n="lblName" class="font-label text-label-lg text-light-on-surface">Họ và tên</span>
+          <input id="reserve-name" required type="text" placeholder="Nguyễn Minh Anh" class="w-full px-4 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        </label>
+
+        <label class="flex flex-col gap-1.5">
+          <span data-i18n="lblPhone" class="font-label text-label-lg text-light-on-surface">Số điện thoại / Zalo</span>
+          <input id="reserve-phone" required type="tel" placeholder="0912 345 678" inputmode="numeric" class="w-full px-4 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        </label>
+
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+          <span data-i18n="btnReserve">Đặt căn hộ này ngay</span>
+        </button>
+
+        <div id="reserve-feedback" class="hidden rounded-md bg-light-surface-variant px-4 py-3 text-light-primary font-label text-label-sm">
+          Đã ghi nhận yêu cầu giữ căn! Quản lý tại Số 3 Hàng Bún sẽ liên hệ bạn trong 15 phút.
+        </div>
+      </form>
+
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <a id="detail-zalo-link" href="https://zalo.me" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-light-surface-container-low text-light-on-surface font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">chat</span>
+          <span>Zalo</span>
+        </a>
+        <a id="detail-wa-link" href="https://wa.me/84912345678" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-light-surface-container-low text-light-on-surface font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">call</span>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </aside>
+  </section>
+
+</main>

@@ -1,0 +1,68 @@
+/* NATIF Café & Residences — Hanoi Jade Design System (css/style.css) */
+:root {
+  --natif-primary: #003633;
+  --natif-primary-container: #164e4a;
+  --natif-secondary: #8c4f00;
+  --natif-accent: #c67d30;
+  --natif-success: #1b6b46;
+  --natif-surface: #f8faf8;
+  --natif-surface-low: #f3f4f2;
+  --natif-on-surface: #191c1c;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Live theme background support (configured via Admin -> Photos & Background) */
+body.natif-has-bg-image {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Floating Toast Notification (used in Admin CMS) */
+.natif-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0, 54, 51, 0.18);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.natif-toast.ok {
+  background-color: #003633;
+  color: #ffffff;
+}
+
+.natif-toast.err {
+  background-color: #ba1a1a;
+  color: #ffffff;
+}
+
+.natif-toast.hidden {
+  display: none;
+}

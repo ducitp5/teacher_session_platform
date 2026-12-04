@@ -1,0 +1,83 @@
+<!-- Admin KPIs & Tab Navigation (components/admin/kpis.html) -->
+<div class="flex flex-col gap-6">
+  <!-- KPI Summary Row -->
+  <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+    <article class="h-full bg-light-surface-container-lowest rounded-lg p-5 shadow-sm flex flex-col justify-between gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <span data-i18n="kpiTotal" class="font-label text-label-sm text-light-on-surface-variant">Tổng số căn hộ</span>
+        <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">apartment</span>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <span id="kpi-total-count" class="font-headline text-headline-md text-light-on-surface tabular-nums">12</span>
+        <span data-i18n="kpiTotalSub" class="font-label text-label-sm text-light-on-surface-variant">8×30m² • 4×50m²</span>
+      </div>
+    </article>
+
+    <article class="h-full bg-light-surface-container-lowest rounded-lg p-5 shadow-sm flex flex-col justify-between gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <span data-i18n="kpiAvail" class="font-label text-label-sm text-light-on-surface-variant">Đang còn trống</span>
+        <span class="material-symbols-outlined text-success text-title-lg" aria-hidden="true">door_open</span>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <span id="avail-count" class="font-headline text-headline-md text-light-primary tabular-nums">4</span>
+        <span id="avail-breakdown" class="font-label text-label-sm text-light-on-surface-variant">3 căn 1PN • 1 căn 2PN</span>
+      </div>
+    </article>
+
+    <article class="h-full bg-light-surface-container-lowest rounded-lg p-5 shadow-sm flex flex-col justify-between gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <span data-i18n="kpiInq" class="font-label text-label-sm text-light-on-surface-variant">Yêu cầu đặt mới</span>
+        <span class="material-symbols-outlined text-light-secondary text-title-lg" aria-hidden="true">mark_chat_unread</span>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <span id="kpi-inq-count" class="font-headline text-headline-md text-light-secondary tabular-nums">3</span>
+        <span data-i18n="kpiInqSub" class="font-label text-label-sm text-light-on-surface-variant">Từ Web, Zalo &amp; WhatsApp</span>
+      </div>
+    </article>
+
+    <article class="h-full bg-light-surface-container-lowest rounded-lg p-5 shadow-sm flex flex-col justify-between gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <span data-i18n="kpiCafe" class="font-label text-label-sm text-light-on-surface-variant">NATIF Café (T1 + Lửng)</span>
+        <span class="material-symbols-outlined text-light-secondary text-title-lg" aria-hidden="true">local_cafe</span>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <span data-i18n="kpiCafeOpen" class="font-title text-title-lg text-light-primary">Đang mở</span>
+        <span id="kpi-cafe-hours" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">07:00–22:30</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- Tab Navigation -->
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant/60 pb-3">
+    <div id="admin-tabs" class="flex flex-wrap items-center gap-2" role="tablist">
+      <button data-tab="rooms" type="button" role="tab" aria-selected="true" class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+        <span data-i18n="tabRooms">Căn hộ &amp; Bảng giá (12 phòng)</span>
+      </button>
+      <button data-tab="cafe" type="button" role="tab" aria-selected="false" class="px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
+        <span data-i18n="tabCafe">Thực đơn &amp; NATIF Café</span>
+      </button>
+      <button data-tab="gallery" type="button" role="tab" aria-selected="false" class="px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
+        <span data-i18n="tabGallery">Ảnh &amp; Giao diện nền</span>
+      </button>
+      <button data-tab="inquiries" type="button" role="tab" aria-selected="false" class="px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
+        <span data-i18n="tabInquiries">Yêu cầu đặt phòng</span> (<span id="tab-inq-badge">3</span>)
+      </button>
+      <button data-tab="database" type="button" role="tab" aria-selected="false" class="px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
+        <span data-i18n="tabDatabase">Cơ sở dữ liệu (Cloud)</span>
+      </button>
+    </div>
+
+    <!-- JSON Backup Quick Actions (matching Hibiki sidebar backup controls) -->
+    <div class="flex items-center gap-2">
+      <button id="btn-download-json" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+        <span>site.json</span>
+      </button>
+      <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-light-primary cursor-pointer">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+        <span>Import</span>
+        <input id="input-import-json" type="file" accept="application/json,.json" class="hidden">
+      </label>
+    </div>
+  </div>
+</div>

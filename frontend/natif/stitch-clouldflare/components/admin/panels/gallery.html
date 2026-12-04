@@ -1,0 +1,136 @@
+<!-- Admin Panel: Photo Gallery & Background Customizer (components/admin/panels/gallery.html) -->
+<section class="flex flex-col gap-6">
+  <!-- Background Color / Image Customizer -->
+  <div class="bg-light-surface-container-lowest rounded-lg p-6 shadow-sm flex flex-col gap-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex flex-col gap-1">
+        <h2 data-i18n="bgTitle" class="font-title text-title-lg text-light-on-surface">Tùy chỉnh Màu nền &amp; Ảnh nền Website</h2>
+        <p data-i18n="bgSub" class="font-body text-body-md text-light-on-surface-variant">Chọn màu nền đơn sắc hoặc ảnh nền toàn trang cho trang chủ giới thiệu NATIF.</p>
+      </div>
+      <div class="inline-flex items-center gap-2 bg-light-surface-container-low p-1 rounded-lg self-start" role="group" aria-label="Background mode">
+        <button id="bg-mode-color" type="button" class="px-3.5 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">Màu nền</button>
+        <button id="bg-mode-image" type="button" class="px-3.5 py-1.5 rounded-md text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface transition-colors duration-state-change">Ảnh nền</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-7 flex flex-col gap-5">
+        <!-- Color Picker Controls -->
+        <div id="bg-color-controls" class="flex flex-col gap-3">
+          <span class="font-label text-label-lg text-light-on-surface">Chọn màu nền nhanh hoặc tự chọn</span>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" data-bg-preset="#F8FAF8" data-bg-label="Giấy dó (Mặc định)" class="px-3.5 py-2 rounded-md bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:border-light-primary">Giấy dó</button>
+            <button type="button" data-bg-preset="#F3F4F2" data-bg-label="Xám ấm nhẹ" class="px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:border-light-primary">Xám ấm</button>
+            <button type="button" data-bg-preset="#DBE4E2" data-bg-label="Ngọc bích nhạt" class="px-3.5 py-2 rounded-md bg-light-surface-variant border border-light-outline-variant font-label text-label-sm text-light-primary hover:border-light-primary">Ngọc bích nhạt</button>
+            <button type="button" data-bg-preset="#111413" data-bg-label="Tối sang trọng" class="px-3.5 py-2 rounded-md bg-dark-surface border border-light-outline-variant font-label text-label-sm text-dark-on-surface hover:border-light-primary">Nền tối</button>
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant cursor-pointer">
+              <input id="custom-bg-color" type="color" value="#F8FAF8" class="w-6 h-6 rounded-sm border-0 bg-transparent cursor-pointer">
+              <span id="custom-bg-hex" class="font-mono text-mono-md text-light-on-surface tabular-nums">#F8FAF8</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Image Picker Controls -->
+        <div id="bg-image-controls" class="hidden flex flex-col gap-3">
+          <span class="font-label text-label-lg text-light-on-surface">Chọn ảnh nền có sẵn hoặc tải ảnh từ máy</span>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" data-bg-img="./img/hero_hang_bun.jpg" class="px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:border-light-primary">Mặt tiền Hàng Bún</button>
+            <button type="button" data-bg-img="./img/natif_cafe_mezzanine.jpg" class="px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:border-light-primary">Không gian NATIF Café</button>
+            <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm cursor-pointer hover:bg-light-primary-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload</span>
+              <span>Tải ảnh nền</span>
+              <input id="input-bg-upload" type="file" accept="image/*" class="hidden">
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Preview Box -->
+      <div class="lg:col-span-5">
+        <div id="bg-preview-box" class="rounded-lg border border-light-outline-variant bg-light-surface p-5 h-36 flex flex-col justify-between bg-cover bg-center">
+          <span class="inline-flex self-start px-2.5 py-1 rounded-full bg-light-surface-container-lowest/90 text-light-primary font-label text-label-sm">Xem trước nền trang</span>
+          <span id="bg-preview-label" class="inline-flex self-start px-3 py-1 rounded-md bg-light-surface-container-lowest/90 text-light-on-surface font-title text-title-md">Màu nền: Giấy dó (#F8FAF8)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Library Header -->
+  <div class="bg-light-surface-container-lowest rounded-lg p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="flex flex-col gap-1">
+      <h2 data-i18n="galTitle" class="font-title text-title-lg text-light-on-surface">Thư viện ảnh thực tế căn hộ &amp; NATIF Café</h2>
+      <p data-i18n="galSub" class="font-body text-body-md text-light-on-surface-variant">Tải lên hoặc thay thế ảnh chụp thực tế cho từng hạng phòng và không gian quán cà phê.</p>
+    </div>
+  </div>
+
+  <!-- 4 Photo Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+    <article class="h-full bg-light-surface-container-lowest rounded-lg overflow-hidden shadow-sm flex flex-col justify-between">
+      <div>
+        <img id="img-1br" src="./img/apt_1br_30m2.jpg" alt="Ảnh căn hộ 1 phòng ngủ 30m2" class="w-full h-56 object-cover">
+        <div class="p-5 flex flex-col gap-1">
+          <span class="font-title text-title-md text-light-on-surface">Căn hộ 1 Phòng ngủ — 30m²</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Áp dụng cho 8 căn (Tầng 3–6)</span>
+        </div>
+      </div>
+      <footer class="px-5 py-4 bg-light-surface-container-low/60 border-t border-light-outline-variant/40 flex items-center justify-between gap-3">
+        <span class="font-label text-label-sm text-light-primary">Ảnh đại diện chính</span>
+        <label class="px-3.5 py-1.5 rounded-md bg-light-surface-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-high cursor-pointer">
+          <span>Thay ảnh</span>
+          <input type="file" accept="image/*" class="hidden" data-photo-target="1br">
+        </label>
+      </footer>
+    </article>
+
+    <article class="h-full bg-light-surface-container-lowest rounded-lg overflow-hidden shadow-sm flex flex-col justify-between">
+      <div>
+        <img id="img-2br" src="./img/apt_2br_50m2.jpg" alt="Ảnh căn hộ 2 phòng ngủ 50m2" class="w-full h-56 object-cover">
+        <div class="p-5 flex flex-col gap-1">
+          <span class="font-title text-title-md text-light-on-surface">Căn hộ 2 Phòng ngủ — 50m²</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Áp dụng cho 4 căn (Tầng 3–6)</span>
+        </div>
+      </div>
+      <footer class="px-5 py-4 bg-light-surface-container-low/60 border-t border-light-outline-variant/40 flex items-center justify-between gap-3">
+        <span class="font-label text-label-sm text-light-primary">Ảnh đại diện chính</span>
+        <label class="px-3.5 py-1.5 rounded-md bg-light-surface-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-high cursor-pointer">
+          <span>Thay ảnh</span>
+          <input type="file" accept="image/*" class="hidden" data-photo-target="2br">
+        </label>
+      </footer>
+    </article>
+
+    <article class="h-full bg-light-surface-container-lowest rounded-lg overflow-hidden shadow-sm flex flex-col justify-between">
+      <div>
+        <img id="img-cafe" src="./img/natif_cafe_mezzanine.jpg" alt="Ảnh NATIF Café tầng 1 và tầng lửng" class="w-full h-56 object-cover">
+        <div class="p-5 flex flex-col gap-1">
+          <span class="font-title text-title-md text-light-on-surface">NATIF Café — Tầng 1 &amp; Lửng</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Khu vực quầy pha chế &amp; tầng lửng</span>
+        </div>
+      </div>
+      <footer class="px-5 py-4 bg-light-surface-container-low/60 border-t border-light-outline-variant/40 flex items-center justify-between gap-3">
+        <span class="font-label text-label-sm text-light-primary">Ảnh mục Café</span>
+        <label class="px-3.5 py-1.5 rounded-md bg-light-surface-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-high cursor-pointer">
+          <span>Thay ảnh</span>
+          <input type="file" accept="image/*" class="hidden" data-photo-target="cafe">
+        </label>
+      </footer>
+    </article>
+
+    <article class="h-full bg-light-surface-container-lowest rounded-lg overflow-hidden shadow-sm flex flex-col justify-between">
+      <div>
+        <img id="img-facade" src="./img/hero_hang_bun.jpg" alt="Ảnh mặt tiền tòa nhà số 3 Hàng Bún" class="w-full h-56 object-cover">
+        <div class="p-5 flex flex-col gap-1">
+          <span class="font-title text-title-md text-light-on-surface">Mặt tiền Số 3 Hàng Bún</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Ảnh bìa trang chủ (Hero)</span>
+        </div>
+      </div>
+      <footer class="px-5 py-4 bg-light-surface-container-low/60 border-t border-light-outline-variant/40 flex items-center justify-between gap-3">
+        <span class="font-label text-label-sm text-light-primary">Ảnh bìa đầu trang</span>
+        <label class="px-3.5 py-1.5 rounded-md bg-light-surface-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-high cursor-pointer">
+          <span>Thay ảnh</span>
+          <input type="file" accept="image/*" class="hidden" data-photo-target="facade">
+        </label>
+      </footer>
+    </article>
+  </div>
+</section>
