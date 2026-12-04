@@ -20,7 +20,7 @@ print(f"=> (0, 0, 0) thuộc Ker(f): {f_zero == sp.Matrix([0, 0])}")
 
 print("\n--- 2. Kiểm tra Im(f) = f(V) ---")
 # Hạt nhân Ker(f)
-nullspace = A.nullspace()
+nullspace = A.nullspace()       ## [v1, v2....] A * vi = 0
 print("nullspace:")
 sp.pprint(nullspace)
 print("Cơ sở của Ker(f):", [list(v) for v in nullspace])
