@@ -1,12 +1,32 @@
 <!-- NATIF Café Spotlight: Tầng 1 + Tầng lửng (components/web/cafe.html) -->
 <section id="cafe" class="max-w-7xl mx-auto px-page-margin py-16">
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-    <div class="lg:col-span-6">
-      <div class="rounded-xl overflow-hidden shadow-md bg-light-surface-container-low">
-        <img id="cafe-photo" src="./img/natif_cafe_mezzanine.jpg" alt="Không gian cà phê NATIF tại tầng 1 và tầng lửng" class="w-full h-[420px] object-cover">
+    <!-- Left: Interactive Café Photo Slider -->
+    <div class="lg:col-span-6 flex flex-col gap-3">
+      <div class="relative rounded-xl overflow-hidden shadow-md bg-light-surface-container-low group">
+        <img id="cafe-photo" src="./img/natif_cafe_mezzanine.jpg" alt="Không gian cà phê NATIF tại tầng 1 và tầng lửng" class="w-full h-[400px] object-cover cursor-zoom-in">
+
+        <button id="cafe-slide-prev" type="button" aria-label="Previous café photo" class="absolute left-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 rounded-full bg-black/50 hover:bg-light-primary text-white backdrop-blur-sm transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+        </button>
+        <button id="cafe-slide-next" type="button" aria-label="Next café photo" class="absolute right-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 rounded-full bg-black/50 hover:bg-light-primary text-white backdrop-blur-sm transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+        </button>
+
+        <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+          <span id="cafe-slide-counter" class="px-3 py-1 rounded-full bg-black/60 text-white font-mono text-label-sm tabular-nums backdrop-blur-sm">1 / 20</span>
+          <button id="btn-cafe-lightbox" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 hover:bg-light-primary text-white font-label text-label-sm backdrop-blur-sm transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">fullscreen</span>
+            <span data-i18n="btnZoomGallery">Phóng to</span>
+          </button>
+        </div>
       </div>
+
+      <!-- Café Thumbnail Strip -->
+      <div id="cafe-thumbs" class="flex items-center gap-2 overflow-x-auto natif-scrollbar pb-1"></div>
     </div>
 
+    <!-- Right: Café Info & Live Menu -->
     <div class="lg:col-span-6 flex flex-col gap-6">
       <span id="cafe-eyebrow" class="font-label text-label-lg text-light-secondary">Tầng 1 &amp; Tầng lửng • Mở cửa 07:00 – 22:30</span>
       <h2 data-i18n="cafeHeading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">NATIF Café — Hương vị cà phê giữa lòng Hàng Bún</h2>
@@ -29,11 +49,17 @@
         </div>
       </div>
 
-      <!-- Live Café Menu Preview (synced from Admin) -->
+      <!-- Live Café Menu Preview (synced from Admin) + Visual Menu Modal Button -->
       <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/50 p-5 flex flex-col gap-3">
-        <div class="flex items-center justify-between gap-2">
-          <span data-i18n="cafeMenuTitle" class="font-title text-title-md text-light-on-surface">Thực đơn nổi bật hôm nay</span>
-          <span id="cafe-discount-pill" class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">Giảm 15% toàn bộ thực đơn</span>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span data-i18n="cafeMenuTitle" class="font-title text-title-md text-light-on-surface">Thực đơn nổi bật hôm nay</span>
+            <span id="cafe-discount-pill" class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">Giảm 15% toàn bộ thực đơn</span>
+          </div>
+          <button id="btn-open-menu-photos" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-secondary text-light-on-secondary font-label text-label-sm hover:opacity-90 transition-opacity">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant_menu</span>
+            <span id="btn-open-menu-photos-label">Xem ảnh Menu (5)</span>
+          </button>
         </div>
         <ul id="cafe-menu-list" class="divide-y divide-light-outline-variant/40"></ul>
       </div>

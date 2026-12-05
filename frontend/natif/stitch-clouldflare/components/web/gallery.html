@@ -1,0 +1,42 @@
+<!-- Real Photo Gallery Section (components/web/gallery.html) -->
+<section id="thu-vien" class="max-w-7xl mx-auto px-page-margin py-16">
+  <div class="flex flex-col gap-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <div class="flex flex-col gap-2 max-w-2xl">
+        <span data-i18n="galleryEyebrow" class="font-label text-label-lg text-light-primary">Hình ảnh thực tế tại Số 3 Hàng Bún</span>
+        <h2 data-i18n="galleryHeading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">Khám phá không gian Căn hộ &amp; NATIF Café</h2>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="gallery-filter-tabs" class="flex flex-wrap items-center gap-2 bg-light-surface-container-low p-1.5 rounded-lg self-start" role="tablist">
+        <button type="button" data-gallery-tab="all" role="tab" aria-selected="true" class="px-3.5 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+          <span data-i18n="galTabAll">Tất cả</span> (<span id="gal-count-all">43</span>)
+        </button>
+        <button type="button" data-gallery-tab="apartment" role="tab" aria-selected="false" class="px-3.5 py-2 rounded-md text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface transition-colors duration-state-change">
+          <span data-i18n="galTabApt">Căn hộ</span> (<span id="gal-count-apt">18</span>)
+        </button>
+        <button type="button" data-gallery-tab="coffeeSpace" role="tab" aria-selected="false" class="px-3.5 py-2 rounded-md text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface transition-colors duration-state-change">
+          <span data-i18n="galTabCafe">Không gian Café</span> (<span id="gal-count-cafe">20</span>)
+        </button>
+        <button type="button" data-gallery-tab="coffeeMenu" role="tab" aria-selected="false" class="px-3.5 py-2 rounded-md text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface transition-colors duration-state-change">
+          <span data-i18n="galTabMenu">Thực đơn</span> (<span id="gal-count-menu">5</span>)
+        </button>
+      </div>
+    </div>
+
+    <!-- Photo Grid -->
+    <div id="natif-gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+
+    <!-- Show More / Collapse Button -->
+    <div id="gallery-more-wrap" class="flex justify-center pt-2 hidden">
+      <button
+        id="btn-gallery-toggle"
+        type="button"
+        class="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-light-surface-variant text-light-primary font-label text-label-lg hover:bg-light-surface-container-high transition-colors duration-state-change"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_library</span>
+        <span id="btn-gallery-toggle-text">Xem thêm ảnh</span>
+      </button>
+    </div>
+  </div>
+</section>

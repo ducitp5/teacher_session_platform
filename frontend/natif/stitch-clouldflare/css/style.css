@@ -66,3 +66,18 @@ body.natif-has-bg-image {
 .natif-toast.hidden {
   display: none;
 }
+
+/* Subtle horizontal scrollbar for slider & lightbox thumbnail strips */
+.natif-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 54, 51, 0.35) transparent;
+}
+
+.natif-scrollbar::-webkit-scrollbar {
+  height: 6px;
+}
+
+.natif-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 54, 51, 0.35);
+  border-radius: 9999px;
+}

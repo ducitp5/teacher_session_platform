@@ -20,6 +20,7 @@
     if (s.renderHero) s.renderHero(data);
     if (s.renderApartments) s.renderApartments(data);
     if (s.renderCafe) s.renderCafe(data);
+    if (s.renderGallery) s.renderGallery(data);
     if (s.renderPricing) s.renderPricing(data);
     if (s.renderContact) s.renderContact(data);
     if (s.renderFooter) s.renderFooter(data);

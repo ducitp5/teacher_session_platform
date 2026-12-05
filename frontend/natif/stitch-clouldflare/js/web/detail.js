@@ -1,5 +1,5 @@
 /**
- * Web Section Controller: Apartment Detail (js/web/detail.js)
+ * Web Section Controller: Apartment Detail + Photo Slider (js/web/detail.js)
  * Component: components/web/detail/content.html
  */
 (function () {
@@ -7,6 +7,8 @@
 
   let currentUnit = '1br';
   let latestData = null;
+  let slidePhotos = [];
+  let slideIdx = 0;
   let bound = false;
 
   function updateTabStyles() {
@@ -25,6 +27,57 @@
     t2.setAttribute('aria-selected', String(currentUnit === '2br'));
   }
 
+  function updateDetailSlide() {
+    const mainPhoto = document.getElementById('main-photo');
+    const counterEl = document.getElementById('detail-slide-counter');
+    const thumbsEl = document.getElementById('detail-thumbs');
+    if (!mainPhoto || slidePhotos.length === 0) return;
+
+    mainPhoto.src = slidePhotos[slideIdx];
+    if (counterEl) counterEl.textContent = `${slideIdx + 1} / ${slidePhotos.length}`;
+
+    if (thumbsEl) {
+      thumbsEl.querySelectorAll('[data-detail-thumb]').forEach((btn) => {
+        const idx = Number(btn.getAttribute('data-detail-thumb'));
+        if (idx === slideIdx) {
+          btn.classList.add('ring-2', 'ring-light-primary', 'opacity-100');
+          btn.classList.remove('opacity-65');
+        } else {
+          btn.classList.remove('ring-2', 'ring-light-primary', 'opacity-100');
+          btn.classList.add('opacity-65');
+        }
+      });
+    }
+  }
+
+  function renderDetailThumbs() {
+    const thumbsEl = document.getElementById('detail-thumbs');
+    if (!thumbsEl) return;
+    thumbsEl.innerHTML = slidePhotos
+      .map(
+        (src, idx) => `
+      <button type="button" data-detail-thumb="${idx}" class="shrink-0 w-20 h-14 rounded-md overflow-hidden bg-light-surface-container-low opacity-65 hover:opacity-100 transition-opacity focus:outline-none">
+        <img src="${src}" alt="NATIF Apartment #${idx + 1}" loading="lazy" class="w-full h-full object-cover">
+      </button>`
+      )
+      .join('');
+
+    thumbsEl.querySelectorAll('[data-detail-thumb]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        slideIdx = Number(btn.getAttribute('data-detail-thumb'));
+        updateDetailSlide();
+      });
+    });
+  }
+
+  function openMainLightbox() {
+    if (slidePhotos.length === 0) return;
+    const lang = window.NatifI18n.getLang();
+    const apt = latestData?.apartments?.[currentUnit];
+    const title = apt?.[lang]?.title || 'NATIF Residence';
+    window.NatifLightbox?.open({ images: slidePhotos, index: slideIdx, title });
+  }
+
   function renderDetail(data) {
     if (!data) return;
     latestData = data;
@@ -37,19 +90,36 @@
     const counts = countAvailableUnits(data);
     const avail = currentUnit === '1br' ? counts.avail1br : counts.avail2br;
 
-    const mainPhoto = document.getElementById('main-photo');
-    if (mainPhoto && apt.photo) mainPhoto.src = apt.photo;
+    const aptRealPhotos = Array.isArray(data?.galleries?.apartment) ? data.galleries.apartment : [];
+    const cafeSpacePhotos = Array.isArray(data?.galleries?.coffeeSpace) ? data.galleries.coffeeSpace : [];
+    const cafeMenuPhotos = Array.isArray(data?.galleries?.coffeeMenu) ? data.galleries.coffeeMenu : [];
 
-    const facadePhoto = document.getElementById('sub-photo-facade');
-    if (facadePhoto && data.info?.heroPhoto) facadePhoto.src = data.info.heroPhoto;
+    // Lead with the selected unit's cover photo followed by all 18 real apartment photos
+    slidePhotos = apt.photo ? [apt.photo, ...aptRealPhotos] : [...aptRealPhotos];
+    if (slideIdx >= slidePhotos.length) slideIdx = 0;
+
+    renderDetailThumbs();
+    updateDetailSlide();
 
     const cafePhoto = document.getElementById('sub-photo-cafe');
-    if (cafePhoto && data.cafe?.photo) cafePhoto.src = data.cafe.photo;
+    if (cafePhoto) cafePhoto.src = cafeSpacePhotos[0] || data.cafe?.photo || './img/natif_cafe_mezzanine.jpg';
+
+    const facadePhoto = document.getElementById('sub-photo-facade');
+    if (facadePhoto) facadePhoto.src = cafeMenuPhotos[0] || data.info?.heroPhoto || './img/hero_hang_bun.jpg';
 
     const setText = (id, val) => {
       const el = document.getElementById(id);
       if (el) el.textContent = val;
     };
+
+    setText(
+      'detail-cafe-pill',
+      lang === 'en' ? `NATIF Café (${cafeSpacePhotos.length} photos)` : `NATIF Café (${cafeSpacePhotos.length} ảnh)`
+    );
+    setText(
+      'detail-menu-pill',
+      lang === 'en' ? `Café Menu (${cafeMenuPhotos.length} photos)` : `Thực đơn Café (${cafeMenuPhotos.length} ảnh)`
+    );
 
     setText('apt-title', copy.title);
     setText('spec-area', apt.area);
@@ -80,11 +150,48 @@
     if (!bound) {
       document.getElementById('unit-tab-1br')?.addEventListener('click', () => {
         currentUnit = '1br';
+        slideIdx = 0;
         renderDetail(latestData);
       });
       document.getElementById('unit-tab-2br')?.addEventListener('click', () => {
         currentUnit = '2br';
+        slideIdx = 0;
         renderDetail(latestData);
+      });
+
+      document.getElementById('detail-slide-prev')?.addEventListener('click', () => {
+        if (slidePhotos.length === 0) return;
+        slideIdx = (slideIdx - 1 + slidePhotos.length) % slidePhotos.length;
+        updateDetailSlide();
+      });
+      document.getElementById('detail-slide-next')?.addEventListener('click', () => {
+        if (slidePhotos.length === 0) return;
+        slideIdx = (slideIdx + 1) % slidePhotos.length;
+        updateDetailSlide();
+      });
+      document.getElementById('main-photo')?.addEventListener('click', openMainLightbox);
+      document.getElementById('btn-detail-lightbox')?.addEventListener('click', openMainLightbox);
+
+      document.getElementById('btn-detail-cafe-photos')?.addEventListener('click', () => {
+        const list = Array.isArray(latestData?.galleries?.coffeeSpace) ? latestData.galleries.coffeeSpace : [];
+        if (list.length === 0) return;
+        const curLang = window.NatifI18n.getLang();
+        window.NatifLightbox?.open({
+          images: list,
+          index: 0,
+          title: curLang === 'en' ? 'NATIF Café Space (Ground & Mezzanine)' : 'Không gian NATIF Café (Tầng 1 & Tầng lửng)'
+        });
+      });
+
+      document.getElementById('btn-detail-menu-photos')?.addEventListener('click', () => {
+        const list = Array.isArray(latestData?.galleries?.coffeeMenu) ? latestData.galleries.coffeeMenu : [];
+        if (list.length === 0) return;
+        const curLang = window.NatifI18n.getLang();
+        window.NatifLightbox?.open({
+          images: list,
+          index: 0,
+          title: curLang === 'en' ? 'NATIF Café — Menu & Drinks' : 'Thực đơn & Đồ uống NATIF Café'
+        });
       });
 
       const form = document.getElementById('detail-reserve-form');
