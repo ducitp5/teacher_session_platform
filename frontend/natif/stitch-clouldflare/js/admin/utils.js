@@ -33,6 +33,49 @@
     });
   }
 
+  /**
+   * Resizes & compresses an uploaded image File via <canvas> so Firebase RTDB stays fast & lightweight.
+   */
+  function compressImageFile(file, maxDim = 1200, quality = 0.78) {
+    return new Promise((resolve, reject) => {
+      readFileAsDataUrl(file)
+        .then((rawUrl) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const isPngLogo = file.type === 'image/png' && w <= 320 && h <= 320;
+            const mime = isPngLogo ? 'image/png' : 'image/jpeg';
+            resolve(canvas.toDataURL(mime, quality));
+          };
+          img.onerror = () => resolve(rawUrl);
+          img.src = rawUrl;
+        })
+        .catch(reject);
+    });
+  }
+
+  function ensureMediaStore(siteData) {
+    if (!Array.isArray(siteData.mediaStore)) {
+      siteData.mediaStore = [];
+    }
+    return siteData.mediaStore;
+  }
+
   async function persist(siteData, message = 'Đã lưu thay đổi & đồng bộ lên web!') {
     try {
       const result = await window.SiteStorage.saveSiteDataToHost(siteData);
@@ -57,6 +100,8 @@
     escapeHtml,
     showToast,
     readFileAsDataUrl,
+    compressImageFile,
+    ensureMediaStore,
     persist,
     loadPanelTemplate
   };

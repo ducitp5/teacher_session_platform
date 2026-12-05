@@ -64,11 +64,11 @@
   }
 
   function renderCafe(data) {
-    const { escapeHtml, formatVnd } = window.NatifWebUtils;
+    const { escapeHtml, formatVnd, getGalleryPhotos } = window.NatifWebUtils;
     const lang = window.NatifI18n.getLang();
     const cafe = data?.cafe || {};
-    const spaceList = Array.isArray(data?.galleries?.coffeeSpace) ? data.galleries.coffeeSpace : [];
-    menuPhotos = Array.isArray(data?.galleries?.coffeeMenu) ? data.galleries.coffeeMenu : [];
+    const spaceList = getGalleryPhotos(data, 'coffeeSpace');
+    menuPhotos = getGalleryPhotos(data, 'coffeeMenu');
 
     cafePhotos = spaceList.length > 0 ? spaceList : cafe.photo ? [cafe.photo] : [];
     if (slideIdx >= cafePhotos.length) slideIdx = 0;

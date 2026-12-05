@@ -10,10 +10,10 @@
 
   function renderApartments(data) {
     latestData = data;
-    const { formatVnd, countAvailableUnits } = window.NatifWebUtils;
+    const { formatVnd, countAvailableUnits, getGalleryPhotos } = window.NatifWebUtils;
     const lang = window.NatifI18n.getLang();
     const counts = countAvailableUnits(data);
-    const aptPhotos = Array.isArray(data?.galleries?.apartment) ? data.galleries.apartment : [];
+    const aptPhotos = getGalleryPhotos(data, 'apartment');
 
     document.querySelectorAll('.apt-gallery-btn-label').forEach((el) => {
       el.textContent =
@@ -70,7 +70,7 @@
       document.querySelectorAll('[data-open-apt-gallery]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.preventDefault();
-          const list = Array.isArray(latestData?.galleries?.apartment) ? latestData.galleries.apartment : [];
+          const list = window.NatifWebUtils.getGalleryPhotos(latestData, 'apartment');
           if (list.length === 0) return;
           const startIdx = Number(btn.getAttribute('data-open-apt-gallery')) || 0;
           const curLang = window.NatifI18n.getLang();

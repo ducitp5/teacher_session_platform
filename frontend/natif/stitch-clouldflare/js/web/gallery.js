@@ -15,15 +15,7 @@
   let bound = false;
 
   function getCategoryPhotos(data, cat) {
-    const g = data?.galleries || {};
-    const apt = Array.isArray(g.apartment) ? g.apartment : [];
-    const space = Array.isArray(g.coffeeSpace) ? g.coffeeSpace : [];
-    const menu = Array.isArray(g.coffeeMenu) ? g.coffeeMenu : [];
-
-    if (cat === 'apartment') return apt;
-    if (cat === 'coffeeSpace') return space;
-    if (cat === 'coffeeMenu') return menu;
-    return [...apt, ...space, ...menu];
+    return window.NatifWebUtils.getGalleryPhotos(data, cat);
   }
 
   function getCategoryTitle(cat, lang) {
@@ -111,10 +103,9 @@
 
   function renderGallery(data) {
     latestData = data;
-    const g = data?.galleries || {};
-    const aptCount = Array.isArray(g.apartment) ? g.apartment.length : 0;
-    const cafeCount = Array.isArray(g.coffeeSpace) ? g.coffeeSpace.length : 0;
-    const menuCount = Array.isArray(g.coffeeMenu) ? g.coffeeMenu.length : 0;
+    const aptCount = getCategoryPhotos(data, 'apartment').length;
+    const cafeCount = getCategoryPhotos(data, 'coffeeSpace').length;
+    const menuCount = getCategoryPhotos(data, 'coffeeMenu').length;
 
     const setTxt = (id, val) => {
       const el = document.getElementById(id);

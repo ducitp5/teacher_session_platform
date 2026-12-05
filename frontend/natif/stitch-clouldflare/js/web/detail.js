@@ -81,7 +81,7 @@
   function renderDetail(data) {
     if (!data) return;
     latestData = data;
-    const { formatVnd, countAvailableUnits } = window.NatifWebUtils;
+    const { formatVnd, countAvailableUnits, getGalleryPhotos } = window.NatifWebUtils;
     const lang = window.NatifI18n.getLang();
     const apt = data?.apartments?.[currentUnit] || data?.apartments?.['1br'];
     if (!apt) return;
@@ -90,9 +90,9 @@
     const counts = countAvailableUnits(data);
     const avail = currentUnit === '1br' ? counts.avail1br : counts.avail2br;
 
-    const aptRealPhotos = Array.isArray(data?.galleries?.apartment) ? data.galleries.apartment : [];
-    const cafeSpacePhotos = Array.isArray(data?.galleries?.coffeeSpace) ? data.galleries.coffeeSpace : [];
-    const cafeMenuPhotos = Array.isArray(data?.galleries?.coffeeMenu) ? data.galleries.coffeeMenu : [];
+    const aptRealPhotos = getGalleryPhotos(data, 'apartment');
+    const cafeSpacePhotos = getGalleryPhotos(data, 'coffeeSpace');
+    const cafeMenuPhotos = getGalleryPhotos(data, 'coffeeMenu');
 
     // Lead with the selected unit's cover photo followed by all 18 real apartment photos
     slidePhotos = apt.photo ? [apt.photo, ...aptRealPhotos] : [...aptRealPhotos];
@@ -173,7 +173,7 @@
       document.getElementById('btn-detail-lightbox')?.addEventListener('click', openMainLightbox);
 
       document.getElementById('btn-detail-cafe-photos')?.addEventListener('click', () => {
-        const list = Array.isArray(latestData?.galleries?.coffeeSpace) ? latestData.galleries.coffeeSpace : [];
+        const list = window.NatifWebUtils.getGalleryPhotos(latestData, 'coffeeSpace');
         if (list.length === 0) return;
         const curLang = window.NatifI18n.getLang();
         window.NatifLightbox?.open({
@@ -184,7 +184,7 @@
       });
 
       document.getElementById('btn-detail-menu-photos')?.addEventListener('click', () => {
-        const list = Array.isArray(latestData?.galleries?.coffeeMenu) ? latestData.galleries.coffeeMenu : [];
+        const list = window.NatifWebUtils.getGalleryPhotos(latestData, 'coffeeMenu');
         if (list.length === 0) return;
         const curLang = window.NatifI18n.getLang();
         window.NatifLightbox?.open({
