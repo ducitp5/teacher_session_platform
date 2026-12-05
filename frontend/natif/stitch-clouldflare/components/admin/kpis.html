@@ -1,8 +1,8 @@
 <!-- Admin KPIs & Tab Navigation (components/admin/kpis.html) -->
 <div class="flex flex-col gap-6">
-  <!-- KPI Summary Row -->
-  <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
-    <article class="h-full bg-light-surface-container-lowest rounded-lg p-5 shadow-sm flex flex-col justify-between gap-3">
+  <!-- KPI Summary Row (2x2 on mobile, 4-col on desktop) -->
+  <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 items-stretch">
+    <article class="h-full bg-light-surface-container-lowest rounded-lg p-3.5 sm:p-5 shadow-sm flex flex-col justify-between gap-2 sm:gap-3">
       <div class="flex items-center justify-between gap-2">
         <span data-i18n="kpiTotal" class="font-label text-label-sm text-light-on-surface-variant">Tổng số căn hộ</span>
         <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">apartment</span>
@@ -13,43 +13,43 @@
       </div>
     </article>
 
-    <article class="h-full bg-light-surface-container-lowest rounded-lg p-5 shadow-sm flex flex-col justify-between gap-3">
+    <article class="h-full bg-light-surface-container-lowest rounded-lg p-3.5 sm:p-5 shadow-sm flex flex-col justify-between gap-2 sm:gap-3">
       <div class="flex items-center justify-between gap-2">
         <span data-i18n="kpiAvail" class="font-label text-label-sm text-light-on-surface-variant">Đang còn trống</span>
         <span class="material-symbols-outlined text-success text-title-lg" aria-hidden="true">door_open</span>
       </div>
-      <div class="flex items-center justify-between gap-2">
+      <div class="flex flex-wrap items-baseline justify-between gap-1 sm:gap-2">
         <span id="avail-count" class="font-headline text-headline-md text-light-primary tabular-nums">4</span>
-        <span id="avail-breakdown" class="font-label text-label-sm text-light-on-surface-variant">3 căn 1PN • 1 căn 2PN</span>
+        <span id="avail-breakdown" class="font-label text-[11px] sm:text-label-sm text-light-on-surface-variant">3 căn 1PN • 1 căn 2PN</span>
       </div>
     </article>
 
-    <article class="h-full bg-light-surface-container-lowest rounded-lg p-5 shadow-sm flex flex-col justify-between gap-3">
+    <article class="h-full bg-light-surface-container-lowest rounded-lg p-3.5 sm:p-5 shadow-sm flex flex-col justify-between gap-2 sm:gap-3">
       <div class="flex items-center justify-between gap-2">
         <span data-i18n="kpiInq" class="font-label text-label-sm text-light-on-surface-variant">Yêu cầu đặt mới</span>
         <span class="material-symbols-outlined text-light-secondary text-title-lg" aria-hidden="true">mark_chat_unread</span>
       </div>
-      <div class="flex items-center justify-between gap-2">
+      <div class="flex flex-wrap items-baseline justify-between gap-1 sm:gap-2">
         <span id="kpi-inq-count" class="font-headline text-headline-md text-light-secondary tabular-nums">3</span>
-        <span data-i18n="kpiInqSub" class="font-label text-label-sm text-light-on-surface-variant">Từ Web, Zalo &amp; WhatsApp</span>
+        <span data-i18n="kpiInqSub" class="font-label text-[11px] sm:text-label-sm text-light-on-surface-variant">Từ Web, Zalo &amp; WhatsApp</span>
       </div>
     </article>
 
-    <article class="h-full bg-light-surface-container-lowest rounded-lg p-5 shadow-sm flex flex-col justify-between gap-3">
+    <article class="h-full bg-light-surface-container-lowest rounded-lg p-3.5 sm:p-5 shadow-sm flex flex-col justify-between gap-2 sm:gap-3">
       <div class="flex items-center justify-between gap-2">
-        <span data-i18n="kpiCafe" class="font-label text-label-sm text-light-on-surface-variant">NATIF Café (T1 + Lửng)</span>
+        <span data-i18n="kpiCafe" class="font-label text-label-sm text-light-on-surface-variant">NATIF Café</span>
         <span class="material-symbols-outlined text-light-secondary text-title-lg" aria-hidden="true">local_cafe</span>
       </div>
-      <div class="flex items-center justify-between gap-2">
-        <span data-i18n="kpiCafeOpen" class="font-title text-title-lg text-light-primary">Đang mở</span>
-        <span id="kpi-cafe-hours" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">07:00–22:30</span>
+      <div class="flex flex-wrap items-baseline justify-between gap-1 sm:gap-2">
+        <span data-i18n="kpiCafeOpen" class="font-title text-title-md sm:text-title-lg text-light-primary">Đang mở</span>
+        <span id="kpi-cafe-hours" class="font-mono text-label-sm sm:text-mono-md text-light-on-surface-variant tabular-nums">07:00–22:30</span>
       </div>
     </article>
   </section>
 
-  <!-- Tab Navigation -->
-  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant/60 pb-3">
-    <div id="admin-tabs" class="flex flex-wrap items-center gap-2" role="tablist">
+  <!-- Tab Navigation (horizontally scrollable 1-row bar on mobile) -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-light-outline-variant/60 pb-3">
+    <div id="admin-tabs" class="flex items-center gap-2 overflow-x-auto natif-scrollbar whitespace-nowrap pb-1 sm:pb-0" role="tablist">
       <button data-tab="rooms" type="button" role="tab" aria-selected="true" class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
         <span data-i18n="tabRooms">Căn hộ &amp; Bảng giá (12 phòng)</span>
       </button>

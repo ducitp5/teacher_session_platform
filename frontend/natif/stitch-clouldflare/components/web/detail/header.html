@@ -1,13 +1,18 @@
 <!-- Detail Page Top Navigation (components/web/detail/header.html) -->
 <header class="sticky top-0 z-30 bg-light-surface/95 backdrop-blur border-b border-light-outline-variant/50">
-  <div class="max-w-7xl mx-auto px-page-margin py-4 flex items-center justify-between gap-6">
-    <a href="./index.html" class="flex items-center gap-3 shrink-0">
-      <img id="nav-logo" src="./img/logo.png" alt="NATIF Logo" class="w-10 h-10 rounded-md object-cover">
-      <div class="flex flex-col">
-        <span class="font-title text-title-md text-light-primary tracking-tight">NATIF</span>
-        <span data-i18n="brandSub" class="font-label text-label-sm text-light-on-surface-variant">Số 3 Hàng Bún • Hà Nội</span>
-      </div>
-    </a>
+  <div class="max-w-7xl mx-auto px-4 sm:px-page-margin py-3 sm:py-4 flex items-center justify-between gap-3 sm:gap-6">
+    <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+      <a href="./index.html" aria-label="Quay lại Trang chủ" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-surface-container-low text-light-primary hover:bg-light-surface-variant shrink-0">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <a href="./index.html" class="flex items-center gap-2.5 sm:gap-3 shrink-0 min-w-0">
+        <img id="nav-logo" src="./img/logo.png" alt="NATIF Logo" class="w-9 h-9 sm:w-10 sm:h-10 rounded-md object-cover shrink-0">
+        <div class="flex flex-col min-w-0">
+          <span class="font-title text-title-md text-light-primary tracking-tight leading-tight">NATIF</span>
+          <span data-i18n="brandSub" class="font-label text-label-sm text-light-on-surface-variant truncate">Số 3 Hàng Bún • Hà Nội</span>
+        </div>
+      </a>
+    </div>
 
     <nav aria-label="Breadcrumb" class="hidden md:flex items-center gap-6">
       <a href="./index.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:underline">
@@ -16,17 +21,17 @@
       </a>
     </nav>
 
-    <div class="flex items-center gap-3 shrink-0">
+    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
       <div class="inline-flex items-center rounded-full bg-light-surface-container-low p-1" role="group" aria-label="Language switcher">
-        <button id="lang-vi" type="button" onclick="setLanguage('vi')" class="px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+        <button id="lang-vi" type="button" onclick="setLanguage('vi')" class="px-2.5 sm:px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
           <span>VN</span>
         </button>
-        <button id="lang-en" type="button" onclick="setLanguage('en')" class="px-3 py-1 rounded-full text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface transition-colors duration-state-change">
+        <button id="lang-en" type="button" onclick="setLanguage('en')" class="px-2.5 sm:px-3 py-1 rounded-full text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface transition-colors duration-state-change">
           <span>EN</span>
         </button>
       </div>
 
-      <a href="#reserve-card" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+      <a href="#reserve-card" class="inline-flex items-center justify-center gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm sm:text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
         <span data-i18n="navBook">Đặt phòng</span>
       </a>
     </div>
