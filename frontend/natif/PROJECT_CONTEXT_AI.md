@@ -13,7 +13,7 @@
 - **Project Folder**: `/frontend/natif/`
 - **Production Website Root**: `/frontend/natif/stitch-clouldflare/`
   - This folder (`stitch-clouldflare/`) is the self-contained static web root deployed directly to **Cloudflare Workers Static Assets** (`Workers & Pages -> Upload static files`) and runnable locally via any static HTTP server or IDE preview.
-- **Cloud Database (Live CMS Persistence)**: Supports **Firebase Realtime Database** (`/site.json` with lightweight `/site/updatedAt.json` check) and **Cloudflare Workers KV**, with **IndexedDB** (`natif_cache_idb`) for instant 0ms rendering and `./api/site.json` as initial seed/fallback.
+- **Cloud Database (Live CMS Persistence)**: **Firebase Realtime Database** (`natif-firebase` project, URL: `https://natif-firebase-default-rtdb.asia-southeast1.firebasedatabase.app/site.json`), with optional **Cloudflare Workers KV**, **IndexedDB** (`natif_cache_idb`) for instant 0ms rendering, and `./api/site.json` as initial seed/fallback.
 - **Tech Stack**: Pure, unminified **Vanilla HTML5, CSS3, Tailwind CDN (Hanoi Jade tokens), and ES6+ JavaScript** (zero build step, no bundler/Webpack/Vite required).
 - **Bilingual Support**: Full **Vietnamese (`vi`) & English (`en`)** toggle synchronized across `index.html`, `detail.html`, and `admin.html` via `js/config/i18n.js`.
 
