@@ -80,14 +80,10 @@
   function renderDetail(data) {
     if (!data) return;
     latestData = data;
-    const { getGalleryPhotos } = window.NatifWebUtils;
     const { ApartmentFactory } = window.NatifModels;
     const lang = window.NatifI18n.getLang();
     const apt = ApartmentFactory.create(currentUnit, data?.apartments?.[currentUnit] || data?.apartments?.['1br']);
     const copy = apt.getCopy(lang);
-
-    const cafeSpacePhotos = getGalleryPhotos(data, 'coffeeSpace');
-    const cafeMenuPhotos = getGalleryPhotos(data, 'coffeeMenu');
 
     slidePhotos = apt.getSlidePhotos(data);
     if (slideIdx >= slidePhotos.length) slideIdx = 0;
@@ -95,25 +91,10 @@
     renderDetailThumbs();
     updateDetailSlide();
 
-    const cafePhoto = document.getElementById('sub-photo-cafe');
-    if (cafePhoto) cafePhoto.src = cafeSpacePhotos[0] || data.cafe?.photo || './img/natif_cafe_mezzanine.jpg';
-
-    const facadePhoto = document.getElementById('sub-photo-facade');
-    if (facadePhoto) facadePhoto.src = cafeMenuPhotos[0] || data.info?.heroPhoto || './img/hero_hang_bun.jpg';
-
     const setText = (id, val) => {
       const el = document.getElementById(id);
       if (el) el.textContent = val;
     };
-
-    setText(
-      'detail-cafe-pill',
-      lang === 'en' ? `NATIF Café (${cafeSpacePhotos.length} photos)` : `NATIF Café (${cafeSpacePhotos.length} ảnh)`
-    );
-    setText(
-      'detail-menu-pill',
-      lang === 'en' ? `Café Menu (${cafeMenuPhotos.length} photos)` : `Thực đơn Café (${cafeMenuPhotos.length} ảnh)`
-    );
 
     setText('apt-title', copy.title);
     setText('spec-area', apt.area);
@@ -163,28 +144,6 @@
       });
       document.getElementById('main-photo')?.addEventListener('click', openMainLightbox);
       document.getElementById('btn-detail-lightbox')?.addEventListener('click', openMainLightbox);
-
-      document.getElementById('btn-detail-cafe-photos')?.addEventListener('click', () => {
-        const list = window.NatifWebUtils.getGalleryPhotos(latestData, 'coffeeSpace');
-        if (list.length === 0) return;
-        const curLang = window.NatifI18n.getLang();
-        window.NatifLightbox?.open({
-          images: list,
-          index: 0,
-          title: curLang === 'en' ? 'NATIF Café Space (Ground & Mezzanine)' : 'Không gian NATIF Café (Tầng 1 & Tầng lửng)'
-        });
-      });
-
-      document.getElementById('btn-detail-menu-photos')?.addEventListener('click', () => {
-        const list = window.NatifWebUtils.getGalleryPhotos(latestData, 'coffeeMenu');
-        if (list.length === 0) return;
-        const curLang = window.NatifI18n.getLang();
-        window.NatifLightbox?.open({
-          images: list,
-          index: 0,
-          title: curLang === 'en' ? 'NATIF Café — Menu & Drinks' : 'Thực đơn & Đồ uống NATIF Café'
-        });
-      });
 
       const form = document.getElementById('detail-reserve-form');
       if (form) {

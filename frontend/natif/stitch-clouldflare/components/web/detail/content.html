@@ -18,42 +18,23 @@
     </div>
   </div>
 
-  <!-- Interactive Photo Gallery Slider + Side Highlights -->
+  <!-- Interactive Apartment Photo Slider -->
   <section class="flex flex-col gap-3 sm:gap-4">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-5 items-stretch">
-      <div class="lg:col-span-8 relative rounded-xl overflow-hidden bg-light-surface-container-low shadow-sm group">
-        <img id="main-photo" src="./img/apt_1br_30m2.jpg" alt="Không gian căn hộ cao cấp NATIF" class="w-full h-[250px] sm:h-[360px] lg:h-[420px] object-cover cursor-zoom-in">
+    <div class="relative rounded-xl overflow-hidden bg-light-surface-container shadow-sm group flex items-center justify-center">
+      <img id="main-photo" src="./img/apt_1br_30m2.jpg" alt="Không gian căn hộ cao cấp NATIF" class="w-full h-[340px] sm:h-[520px] lg:h-[680px] xl:h-[76vh] object-contain cursor-zoom-in">
 
-        <button id="detail-slide-prev" type="button" aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 rounded-full bg-black/50 hover:bg-light-primary text-white backdrop-blur-sm transition-colors">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
-        </button>
-        <button id="detail-slide-next" type="button" aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 rounded-full bg-black/50 hover:bg-light-primary text-white backdrop-blur-sm transition-colors">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
-        </button>
+      <button id="detail-slide-prev" type="button" aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 rounded-full bg-black/50 hover:bg-light-primary text-white backdrop-blur-sm transition-colors">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+      </button>
+      <button id="detail-slide-next" type="button" aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 rounded-full bg-black/50 hover:bg-light-primary text-white backdrop-blur-sm transition-colors">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+      </button>
 
-        <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
-          <span id="detail-slide-counter" class="px-3 py-1 rounded-full bg-black/60 text-white font-mono text-label-sm tabular-nums backdrop-blur-sm">1 / 18</span>
-          <button id="btn-detail-lightbox" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 hover:bg-light-primary text-white font-label text-label-sm backdrop-blur-sm transition-colors">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">fullscreen</span>
-            <span data-i18n="btnZoomGallery">Phóng to</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-3 sm:gap-5">
-        <button id="btn-detail-cafe-photos" type="button" class="relative rounded-xl overflow-hidden bg-light-surface-container-low shadow-sm group text-left focus:outline-none">
-          <img id="sub-photo-cafe" src="./img/natif_cafe_mezzanine.jpg" alt="NATIF Café tầng 1 và tầng lửng" class="w-full h-[135px] sm:h-[180px] lg:h-[200px] object-cover transition-transform duration-300 group-hover:scale-105">
-          <span class="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/65 text-white font-label text-[11px] sm:text-label-sm backdrop-blur-sm">
-            <span class="material-symbols-outlined text-[15px] sm:text-title-md" aria-hidden="true">local_cafe</span>
-            <span id="detail-cafe-pill">NATIF Café (20 ảnh)</span>
-          </span>
-        </button>
-        <button id="btn-detail-menu-photos" type="button" class="relative rounded-xl overflow-hidden bg-light-surface-container-low shadow-sm group text-left focus:outline-none">
-          <img id="sub-photo-facade" src="./img/hero_hang_bun.jpg" alt="Thực đơn NATIF Café &amp; mặt tiền" class="w-full h-[135px] sm:h-[180px] lg:h-[200px] object-cover transition-transform duration-300 group-hover:scale-105">
-          <span class="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/65 text-white font-label text-[11px] sm:text-label-sm backdrop-blur-sm">
-            <span class="material-symbols-outlined text-[15px] sm:text-title-md" aria-hidden="true">restaurant_menu</span>
-            <span id="detail-menu-pill">Thực đơn Café (5 ảnh)</span>
-          </span>
+      <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+        <span id="detail-slide-counter" class="px-3 py-1 rounded-full bg-black/60 text-white font-mono text-label-sm tabular-nums backdrop-blur-sm">1 / 10</span>
+        <button id="btn-detail-lightbox" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 hover:bg-light-primary text-white font-label text-label-sm backdrop-blur-sm transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">fullscreen</span>
+          <span data-i18n="btnZoomGallery">Phóng to</span>
         </button>
       </div>
     </div>

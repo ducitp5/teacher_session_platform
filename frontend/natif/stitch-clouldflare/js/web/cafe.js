@@ -1,5 +1,6 @@
 /**
- * Web Section Controller: NATIF Café Spotlight, Slider & Menu (js/web/cafe.js)
+ * Web Section Controller: NATIF Café Spotlight, Slider & Split-Pane Menu
+ * (js/web/cafe.js)
  * Component: components/web/cafe.html
  */
 (function () {
@@ -7,6 +8,10 @@
 
   let cafePhotos = [];
   let menuPhotos = [];
+  let allMenuItems = [];
+  let filteredMenuItems = [];
+  let activeMenuCat = 'all';
+  let selectedIdx = 0;
   let slideIdx = 0;
   let bound = false;
 
@@ -63,8 +68,175 @@
     });
   }
 
+  function calcResidentPrice(rawPrice, lang) {
+    const digits = Number(String(rawPrice || '').replace(/\D+/g, ''));
+    if (!digits) return '';
+    const discounted = Math.round((digits * 0.85) / 1000) * 1000;
+    const formatted = discounted.toLocaleString('vi-VN');
+    return window.NatifWebUtils.formatVnd(formatted, lang);
+  }
+
+  function getDrinkPhoto(item, idx) {
+    if (item?.photo) return item.photo;
+    if (menuPhotos.length > 0) return menuPhotos[idx % menuPhotos.length];
+    if (cafePhotos.length > 0) return cafePhotos[0];
+    return './img/natif_cafe_mezzanine.jpg';
+  }
+
+  function renderSelectedDrinkPreview() {
+    const item = filteredMenuItems[selectedIdx];
+    if (!item) return;
+
+    const { formatVnd } = window.NatifWebUtils;
+    const lang = window.NatifI18n.getLang();
+
+    const imgEl = document.getElementById('drink-preview-img');
+    if (imgEl) {
+      imgEl.src = getDrinkPhoto(item, selectedIdx);
+      imgEl.alt = item.name || 'NATIF Drink';
+    }
+
+    const setTxt = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+
+    setTxt('drink-preview-cat', item.category || 'NATIF Café');
+    setTxt('drink-preview-name', item.name || '');
+    setTxt('drink-preview-sub', item.nameEn || '');
+    setTxt('drink-preview-price', formatVnd(item.price, lang));
+
+    const discStr = calcResidentPrice(item.price, lang);
+    setTxt(
+      'drink-preview-resident',
+      discStr ? (lang === 'en' ? `Resident -15%: ${discStr}` : `Cư dân -15%: ${discStr}`) : ''
+    );
+
+    const desc =
+      lang === 'en'
+        ? item.descEn || item.descVi || 'Handcrafted daily at NATIF Café, No. 3 Hang Bun.'
+        : item.descVi || 'Pha chế tươi mỗi ngày tại NATIF Café, Số 3 Hàng Bún.';
+    setTxt('drink-preview-desc', desc);
+    setTxt('drink-preview-counter', `${selectedIdx + 1} / ${filteredMenuItems.length}`);
+
+    // Highlight active row in list
+    document.querySelectorAll('#cafe-menu-list [data-select-drink]').forEach((btn) => {
+      const idx = Number(btn.getAttribute('data-select-drink'));
+      if (idx === selectedIdx) {
+        btn.classList.add('bg-light-surface-variant/75', 'border-light-primary', 'ring-1', 'ring-light-primary/20');
+        btn.classList.remove('bg-light-surface-container-low/55', 'border-light-outline-variant/40');
+      } else {
+        btn.classList.remove('bg-light-surface-variant/75', 'border-light-primary', 'ring-1', 'ring-light-primary/20');
+        btn.classList.add('bg-light-surface-container-low/55', 'border-light-outline-variant/40');
+      }
+    });
+  }
+
+  function openSelectedDrinkZoom() {
+    const item = filteredMenuItems[selectedIdx];
+    if (!item) return;
+    window.NatifLightbox?.open({
+      images: [getDrinkPhoto(item, selectedIdx)],
+      index: 0,
+      title: `${item.name}${item.nameEn ? ' — ' + item.nameEn : ''}`
+    });
+  }
+
+  function renderMenuTabsAndList() {
+    const { escapeHtml, formatVnd } = window.NatifWebUtils;
+    const lang = window.NatifI18n.getLang();
+    const tabsEl = document.getElementById('cafe-menu-tabs');
+    const listEl = document.getElementById('cafe-menu-list');
+    if (!listEl) return;
+
+    const categories = [];
+    allMenuItems.forEach((item) => {
+      if (item.category && !categories.includes(item.category)) {
+        categories.push(item.category);
+      }
+    });
+
+    if (activeMenuCat !== 'all' && !categories.includes(activeMenuCat)) {
+      activeMenuCat = 'all';
+    }
+
+    if (tabsEl) {
+      const activeCls =
+        'px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors';
+      const inactiveCls =
+        'px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-variant transition-colors';
+
+      const allLabel = lang === 'en' ? `All (${allMenuItems.length})` : `Tất cả (${allMenuItems.length})`;
+      const pills = [
+        `<button type="button" data-menu-cat="all" class="${activeMenuCat === 'all' ? activeCls : inactiveCls}">${allLabel}</button>`
+      ];
+
+      categories.forEach((cat) => {
+        const cnt = allMenuItems.filter((i) => i.category === cat).length;
+        pills.push(
+          `<button type="button" data-menu-cat="${escapeHtml(cat)}" class="${activeMenuCat === cat ? activeCls : inactiveCls}">${escapeHtml(cat)} (${cnt})</button>`
+        );
+      });
+
+      tabsEl.innerHTML = pills.join('');
+      tabsEl.querySelectorAll('[data-menu-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeMenuCat = btn.getAttribute('data-menu-cat') || 'all';
+          selectedIdx = 0;
+          renderMenuTabsAndList();
+        });
+      });
+    }
+
+    filteredMenuItems =
+      activeMenuCat === 'all'
+        ? allMenuItems
+        : allMenuItems.filter((item) => item.category === activeMenuCat);
+
+    if (selectedIdx >= filteredMenuItems.length) selectedIdx = 0;
+
+    listEl.innerHTML = filteredMenuItems
+      .map((item, idx) => {
+        const desc = lang === 'en' ? item.descEn || item.descVi || '' : item.descVi || '';
+        const thumb = item.photo
+          ? `<img src="${escapeHtml(item.photo)}" alt="" loading="lazy" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-light-surface-container">`
+          : `<span class="w-11 h-11 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/50 text-light-secondary inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">local_cafe</span></span>`;
+
+        return `
+        <li>
+          <button
+            type="button"
+            data-select-drink="${idx}"
+            class="w-full p-3.5 rounded-lg bg-light-surface-container-low/55 border border-light-outline-variant/40 hover:border-light-primary/60 hover:bg-light-surface-variant/40 flex items-start justify-between gap-3 text-left transition-all group"
+          >
+            <div class="flex items-start gap-3 min-w-0">
+              ${thumb}
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-title text-body-md text-light-on-surface group-hover:text-light-primary">${escapeHtml(item.name)}</span>
+                  ${item.nameEn ? `<span class="font-label text-label-sm text-light-on-surface-variant">• ${escapeHtml(item.nameEn)}</span>` : ''}
+                </div>
+                ${desc ? `<p class="font-body text-label-sm text-light-on-surface-variant line-clamp-2">${escapeHtml(desc)}</p>` : ''}
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-light-primary font-semibold tabular-nums shrink-0 pt-0.5">${escapeHtml(formatVnd(item.price, lang))}</span>
+          </button>
+        </li>`;
+      })
+      .join('');
+
+    listEl.querySelectorAll('[data-select-drink]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedIdx = Number(btn.getAttribute('data-select-drink')) || 0;
+        renderSelectedDrinkPreview();
+      });
+    });
+
+    renderSelectedDrinkPreview();
+  }
+
   function renderCafe(data) {
-    const { escapeHtml, formatVnd, getGalleryPhotos } = window.NatifWebUtils;
+    const { getGalleryPhotos } = window.NatifWebUtils;
     const lang = window.NatifI18n.getLang();
     const cafe = data?.cafe || {};
     const spaceList = getGalleryPhotos(data, 'coffeeSpace');
@@ -100,22 +272,8 @@
         lang === 'en' ? `View Menu Photos (${menuPhotos.length})` : `Xem ảnh Menu (${menuPhotos.length})`;
     }
 
-    const menuList = document.getElementById('cafe-menu-list');
-    if (menuList && Array.isArray(cafe.menu)) {
-      const availableItems = cafe.menu.filter((item) => item.status !== 'soldout');
-      menuList.innerHTML = availableItems
-        .map(
-          (item) => `
-          <li class="py-2.5 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-2.5">
-              <span class="font-body text-body-md text-light-on-surface">${escapeHtml(item.name)}</span>
-              <span class="px-2 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">${escapeHtml(item.category)}</span>
-            </div>
-            <span class="font-mono text-mono-md text-light-primary tabular-nums">${escapeHtml(formatVnd(item.price, lang))}</span>
-          </li>`
-        )
-        .join('');
-    }
+    allMenuItems = Array.isArray(cafe.menu) ? cafe.menu.filter((item) => item.status !== 'soldout') : [];
+    renderMenuTabsAndList();
 
     if (!bound) {
       document.getElementById('cafe-slide-prev')?.addEventListener('click', () => {
@@ -140,6 +298,20 @@
           title: curLang === 'en' ? 'NATIF Café — Menu & Signature Drinks' : 'Thực đơn & Đồ uống NATIF Café'
         });
       });
+
+      document.getElementById('drink-preview-prev')?.addEventListener('click', () => {
+        if (filteredMenuItems.length === 0) return;
+        selectedIdx = (selectedIdx - 1 + filteredMenuItems.length) % filteredMenuItems.length;
+        renderSelectedDrinkPreview();
+      });
+      document.getElementById('drink-preview-next')?.addEventListener('click', () => {
+        if (filteredMenuItems.length === 0) return;
+        selectedIdx = (selectedIdx + 1) % filteredMenuItems.length;
+        renderSelectedDrinkPreview();
+      });
+      document.getElementById('drink-preview-img')?.addEventListener('click', openSelectedDrinkZoom);
+      document.getElementById('btn-drink-zoom')?.addEventListener('click', openSelectedDrinkZoom);
+
       bound = true;
     }
   }

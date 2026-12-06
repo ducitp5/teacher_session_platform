@@ -138,16 +138,24 @@
   <!-- 3. Firebase Media Store Manager (Add, Edit, Delete, Filter) -->
   <div class="bg-light-surface-container-lowest rounded-lg p-6 shadow-sm flex flex-col gap-6">
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-light-outline-variant/50 pb-5">
-      <div class="flex flex-col gap-1">
-        <div class="flex items-center gap-2.5">
+      <div class="flex flex-col gap-1.5">
+        <div class="flex flex-wrap items-center gap-2.5">
           <h2 class="font-title text-title-lg text-light-on-surface">Kho Ảnh Firebase (Media Store)</h2>
           <span id="store-total-badge" class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-mono text-label-sm tabular-nums">0 ảnh</span>
+          <span id="store-size-badge" class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/60 text-light-on-surface font-mono text-label-sm tabular-nums">0.00 MB / 50 MB</span>
+        </div>
+        <div class="w-full max-w-sm h-2 rounded-full bg-light-surface-container overflow-hidden">
+          <div id="store-size-bar" class="h-full bg-light-primary transition-all duration-300" style="width: 0%"></div>
         </div>
         <p class="font-body text-body-md text-light-on-surface-variant">Thêm, sửa tên/nhóm, thay ảnh hoặc xóa ảnh lưu trực tiếp trên Firebase. Mọi thay đổi tự động đồng bộ lên thư viện ảnh trang chủ &amp; trang chi tiết.</p>
       </div>
 
       <!-- Multi-file Upload & Create Album Bar -->
       <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <label class="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface cursor-pointer select-none" title="Bật để giữ 100% kích thước & chất lượng ảnh gốc; tắt để nén nhẹ WebP tối ưu tốc độ tải">
+          <input id="chk-keep-original" type="checkbox" class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+          <span>Giữ nguyên ảnh gốc</span>
+        </label>
         <button id="btn-toggle-create-album" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-md bg-light-surface-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-high transition-colors">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">create_new_folder</span>
           <span>Tạo album</span>

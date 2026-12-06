@@ -34,12 +34,20 @@
   }
 
   /**
-   * Resizes & compresses an uploaded image File via <canvas> so Firebase RTDB stays fast & lightweight.
+   * Preserves original sharp quality for files <= 1.5MB.
+   * For larger files, resizes gently via <canvas> at high resolution (1920-2560px)
+   * and high quality (WebP / JPEG 0.92) so text & interior details never blur.
    */
-  function compressImageFile(file, maxDim = 1200, quality = 0.78) {
+  function compressImageFile(file, maxDim = 1920, quality = 0.92) {
+    const KEEP_ORIGINAL_MAX_BYTES = 1.5 * 1024 * 1024;
     return new Promise((resolve, reject) => {
       readFileAsDataUrl(file)
         .then((rawUrl) => {
+          if (file.size && file.size <= KEEP_ORIGINAL_MAX_BYTES) {
+            resolve(rawUrl);
+            return;
+          }
+
           const img = new Image();
           img.onload = () => {
             let w = img.naturalWidth || img.width;
@@ -57,10 +65,17 @@
             canvas.width = w;
             canvas.height = h;
             const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
             ctx.drawImage(img, 0, 0, w, h);
-            const isPngLogo = file.type === 'image/png' && w <= 320 && h <= 320;
-            const mime = isPngLogo ? 'image/png' : 'image/jpeg';
-            resolve(canvas.toDataURL(mime, quality));
+
+            // Prefer WebP for much sharper text & smaller size; fallback to JPEG
+            const webpUrl = canvas.toDataURL('image/webp', quality);
+            if (webpUrl.startsWith('data:image/webp')) {
+              resolve(webpUrl);
+            } else {
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            }
           };
           img.onerror = () => resolve(rawUrl);
           img.src = rawUrl;

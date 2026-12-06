@@ -47,8 +47,23 @@
     </div>
 
     <div class="lg:col-span-6">
-      <div class="relative rounded-xl overflow-hidden shadow-md bg-light-surface-container-low">
-        <img id="hero-photo" src="./img/hero_hang_bun.jpg" alt="Tòa nhà NATIF Café &amp; Residences tại số 3 Hàng Bún, Hà Nội" class="w-full h-[260px] sm:h-[360px] lg:h-[460px] object-cover">
+      <div id="hero-slider-box" class="relative rounded-xl overflow-hidden shadow-md bg-light-surface-container-low group">
+        <img id="hero-photo" src="./img/hero_hang_bun.jpg" alt="Tòa nhà NATIF Café &amp; Residences tại số 3 Hàng Bún, Hà Nội" class="w-full h-[260px] sm:h-[360px] lg:h-[460px] object-cover cursor-zoom-in transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+
+        <button id="hero-slide-prev" type="button" aria-label="Previous cover photo" class="hidden absolute left-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 rounded-full bg-black/50 hover:bg-light-primary text-white backdrop-blur-sm transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+        </button>
+        <button id="hero-slide-next" type="button" aria-label="Next cover photo" class="hidden absolute right-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 rounded-full bg-black/50 hover:bg-light-primary text-white backdrop-blur-sm transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+        </button>
+
+        <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+          <span id="hero-slide-counter" class="hidden px-3 py-1 rounded-full bg-black/60 text-white font-mono text-label-sm tabular-nums backdrop-blur-sm">1 / 1</span>
+          <button id="btn-hero-lightbox" type="button" class="ml-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 hover:bg-light-primary text-white font-label text-label-sm backdrop-blur-sm transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">fullscreen</span>
+            <span data-i18n="btnZoomGallery">Phóng to</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>

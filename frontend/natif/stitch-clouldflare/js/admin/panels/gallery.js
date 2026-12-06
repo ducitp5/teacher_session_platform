@@ -10,6 +10,7 @@
     const {
       escapeHtml,
       loadPanelTemplate,
+      readFileAsDataUrl,
       compressImageFile,
       ensureMediaAlbums,
       ensureMediaStore,
@@ -18,6 +19,74 @@
     } = window.NatifAdminUtils;
 
     await loadPanelTemplate(mainEl, './components/admin/panels/gallery.html');
+
+    const KEEP_ORIG_KEY = 'natif_keep_original_img';
+    const keepOrigCheckbox = document.getElementById('chk-keep-original');
+    if (keepOrigCheckbox) {
+      try {
+        keepOrigCheckbox.checked = localStorage.getItem(KEEP_ORIG_KEY) === '1';
+      } catch (_) {}
+      keepOrigCheckbox.addEventListener('change', () => {
+        try {
+          localStorage.setItem(KEEP_ORIG_KEY, keepOrigCheckbox.checked ? '1' : '0');
+        } catch (_) {}
+      });
+    }
+
+    const MAX_STORE_MB = 50;
+    const MAX_STORE_BYTES = MAX_STORE_MB * 1024 * 1024;
+
+    function getDataUrlBytes(dataUrl) {
+      return typeof dataUrl === 'string' ? dataUrl.length : 0;
+    }
+
+    function getTotalStoreBytes() {
+      return store.reduce((sum, item) => sum + getDataUrlBytes(item?.dataUrl), 0);
+    }
+
+    function formatBytes(bytes) {
+      if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+    }
+
+    function updateStorageMeter() {
+      const totalBytes = getTotalStoreBytes();
+      const pct = Math.min(100, (totalBytes / MAX_STORE_BYTES) * 100);
+      const sizeBadge = document.getElementById('store-size-badge');
+      const sizeBar = document.getElementById('store-size-bar');
+
+      if (sizeBadge) {
+        sizeBadge.textContent = `${(totalBytes / (1024 * 1024)).toFixed(2)} MB / ${MAX_STORE_MB} MB`;
+      }
+      if (sizeBar) {
+        sizeBar.style.width = `${pct.toFixed(1)}%`;
+        sizeBar.className =
+          pct >= 95
+            ? 'h-full bg-light-error transition-all duration-300'
+            : pct >= 80
+              ? 'h-full bg-light-secondary transition-all duration-300'
+              : 'h-full bg-light-primary transition-all duration-300';
+      }
+    }
+
+    function checkQuotaOrToast(addedBytes, replacedBytes = 0) {
+      const projected = getTotalStoreBytes() - replacedBytes + addedBytes;
+      if (projected > MAX_STORE_BYTES) {
+        showToast(
+          `Vượt giới hạn ${MAX_STORE_MB} MB của Kho Ảnh (${(projected / (1024 * 1024)).toFixed(2)} MB). Vui lòng xóa bớt ảnh hoặc tắt "Giữ nguyên ảnh gốc".`,
+          'err'
+        );
+        return false;
+      }
+      return true;
+    }
+
+    async function processUploadFile(file, maxDim = 1920, quality = 0.92) {
+      if (keepOrigCheckbox?.checked) {
+        return await readFileAsDataUrl(file);
+      }
+      return await compressImageFile(file, maxDim, quality);
+    }
 
     siteData.theme = siteData.theme || {
       bgMode: 'color',
@@ -122,7 +191,8 @@
       const file = e.target.files?.[0];
       if (!file) return;
       try {
-        const dataUrl = await compressImageFile(file, 1280, 0.78);
+        const dataUrl = await processUploadFile(file, 1920, 0.92);
+        if (!checkQuotaOrToast(getDataUrlBytes(dataUrl))) return;
         store.unshift({
           id: 'bg-' + Date.now(),
           name: file.name.replace(/\.[^.]+$/, '') || 'Ảnh nền website',
@@ -200,7 +270,8 @@
         const target = input.getAttribute('data-photo-target');
         const catMap = { '1br': 'apt1br', '2br': 'apt2br', cafe: 'coffeeSpace', facade: 'general' };
         try {
-          const dataUrl = await compressImageFile(file, 1280, 0.78);
+          const dataUrl = await processUploadFile(file, 1920, 0.92);
+          if (!checkQuotaOrToast(getDataUrlBytes(dataUrl))) return;
           store.unshift({
             id: 'img-' + Date.now(),
             name: file.name.replace(/\.[^.]+$/, '') || `Ảnh ${target}`,
@@ -272,6 +343,7 @@
     function renderStoreFilterTabs() {
       const badgeEl = document.getElementById('store-total-badge');
       if (badgeEl) badgeEl.textContent = `${store.length} ảnh`;
+      updateStorageMeter();
 
       const tabsEl = document.getElementById('store-filter-tabs');
       if (!tabsEl) return;
@@ -347,6 +419,7 @@
           <div class="relative h-40 bg-light-surface-container">
             <img src="${escapeHtml(item.dataUrl)}" alt="${escapeHtml(item.name)}" loading="lazy" class="w-full h-full object-cover">
             <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/65 text-white font-label text-[11px] backdrop-blur-sm">${escapeHtml(getAlbumLabel(item.category))}</span>
+            <span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/65 text-white font-mono text-[11px] tabular-nums backdrop-blur-sm">${escapeHtml(formatBytes(getDataUrlBytes(item.dataUrl)))}</span>
           </div>
 
           <div class="p-3.5 flex flex-col gap-2.5">
@@ -415,7 +488,10 @@
           const target = store.find((x) => x.id === id);
           if (!target) return;
           try {
-            target.dataUrl = await compressImageFile(file, 1200, 0.78);
+            const isMenu = target.category === 'coffeeMenu';
+            const nextUrl = await processUploadFile(file, isMenu ? 2560 : 1920, isMenu ? 0.95 : 0.92);
+            if (!checkQuotaOrToast(getDataUrlBytes(nextUrl), getDataUrlBytes(target.dataUrl))) return;
+            target.dataUrl = nextUrl;
             renderStore();
             await persist(siteData, 'Đã thay ảnh mới lên Firebase!');
           } catch (err) {
@@ -445,9 +521,12 @@
       const cat = document.getElementById('store-upload-cat')?.value || 'apt1br';
       showToast(`Đang nén & tải ${files.length} ảnh lên Firebase...`, 'ok');
       try {
+        let addedCount = 0;
         for (let i = 0; i < files.length; i++) {
           const f = files[i];
-          const dataUrl = await compressImageFile(f, 1200, 0.76);
+          const isMenu = cat === 'coffeeMenu';
+          const dataUrl = await processUploadFile(f, isMenu ? 2560 : 1920, isMenu ? 0.95 : 0.92);
+          if (!checkQuotaOrToast(getDataUrlBytes(dataUrl))) break;
           store.unshift({
             id: `media-${Date.now()}-${i}`,
             name: f.name.replace(/\.[^.]+$/, '') || `${getAlbumLabel(cat)} mới`,
@@ -455,10 +534,13 @@
             dataUrl,
             createdAt: new Date().toISOString()
           });
+          addedCount++;
         }
-        activeStoreCat = cat;
-        renderStore();
-        await persist(siteData, `Đã thêm ${files.length} ảnh vào "${getAlbumLabel(cat)}"!`);
+        if (addedCount > 0) {
+          activeStoreCat = cat;
+          renderStore();
+          await persist(siteData, `Đã thêm ${addedCount} ảnh vào "${getAlbumLabel(cat)}"!`);
+        }
       } catch (err) {
         showToast(err.message || 'Lỗi khi tải ảnh lên.', 'err');
       } finally {

@@ -1,17 +1,74 @@
 /**
- * Web Section Controller: Hero & Quick Search (js/web/hero.js)
+ * Web Section Controller: Hero, Cover Slider & Zoom Lightbox (js/web/hero.js)
  * Component: components/web/hero.html
  */
 (function () {
   'use strict';
 
   let bound = false;
+  let coverPhotos = [];
+  let slideIdx = 0;
+  let autoTimer = null;
+
+  function buildCoverPhotos(data) {
+    const info = data?.info || {};
+    const store = Array.isArray(data?.mediaStore) ? data.mediaStore : [];
+    const generalPhotos = store
+      .filter((item) => item && item.category === 'general' && item.id !== 'core-logo' && item.dataUrl)
+      .map((item) => item.dataUrl);
+
+    const result = [];
+    if (info.heroPhoto) result.push(info.heroPhoto);
+    generalPhotos.forEach((src) => {
+      if (!result.includes(src)) result.push(src);
+    });
+    return result;
+  }
+
+  function updateHeroSlide() {
+    const photoEl = document.getElementById('hero-photo');
+    const prevBtn = document.getElementById('hero-slide-prev');
+    const nextBtn = document.getElementById('hero-slide-next');
+    const counterEl = document.getElementById('hero-slide-counter');
+    if (!photoEl || coverPhotos.length === 0) return;
+
+    photoEl.src = coverPhotos[slideIdx];
+    const hasMultiple = coverPhotos.length > 1;
+    prevBtn?.classList.toggle('hidden', !hasMultiple);
+    nextBtn?.classList.toggle('hidden', !hasMultiple);
+    counterEl?.classList.toggle('hidden', !hasMultiple);
+    if (counterEl && hasMultiple) {
+      counterEl.textContent = `${slideIdx + 1} / ${coverPhotos.length}`;
+    }
+  }
+
+  function startAutoSlide() {
+    clearInterval(autoTimer);
+    if (coverPhotos.length <= 1) return;
+    autoTimer = setInterval(() => {
+      slideIdx = (slideIdx + 1) % coverPhotos.length;
+      updateHeroSlide();
+    }, 5000);
+  }
+
+  function openHeroLightbox() {
+    if (coverPhotos.length === 0) return;
+    const lang = window.NatifI18n.getLang();
+    window.NatifLightbox?.open({
+      images: coverPhotos,
+      index: slideIdx,
+      title: lang === 'en' ? 'NATIF Building — No. 3 Hang Bun, Hanoi' : 'Tòa nhà NATIF — Số 3 Hàng Bún, Hà Nội'
+    });
+  }
 
   function renderHero(data) {
     const info = data?.info || {};
     const lang = window.NatifI18n.getLang();
-    const photoEl = document.getElementById('hero-photo');
-    if (photoEl && info.heroPhoto) photoEl.src = info.heroPhoto;
+
+    coverPhotos = buildCoverPhotos(data);
+    if (slideIdx >= coverPhotos.length) slideIdx = 0;
+    updateHeroSlide();
+    startAutoSlide();
 
     const heroDescEl = document.getElementById('hero-desc');
     const customHeroDesc = lang === 'en' ? info.heroDescEn : info.heroDescVi;
@@ -30,6 +87,27 @@
     }
 
     if (!bound) {
+      document.getElementById('hero-slide-prev')?.addEventListener('click', () => {
+        if (coverPhotos.length <= 1) return;
+        slideIdx = (slideIdx - 1 + coverPhotos.length) % coverPhotos.length;
+        updateHeroSlide();
+        startAutoSlide();
+      });
+
+      document.getElementById('hero-slide-next')?.addEventListener('click', () => {
+        if (coverPhotos.length <= 1) return;
+        slideIdx = (slideIdx + 1) % coverPhotos.length;
+        updateHeroSlide();
+        startAutoSlide();
+      });
+
+      document.getElementById('hero-photo')?.addEventListener('click', openHeroLightbox);
+      document.getElementById('btn-hero-lightbox')?.addEventListener('click', openHeroLightbox);
+
+      const box = document.getElementById('hero-slider-box');
+      box?.addEventListener('mouseenter', () => clearInterval(autoTimer));
+      box?.addEventListener('mouseleave', startAutoSlide);
+
       const form = document.getElementById('quick-search-form');
       if (form) {
         form.addEventListener('submit', (e) => {
@@ -42,8 +120,8 @@
           if (bookingDate && date) bookingDate.value = date;
           document.getElementById('lien-he')?.scrollIntoView({ behavior: 'smooth' });
         });
-        bound = true;
       }
+      bound = true;
     }
   }
 

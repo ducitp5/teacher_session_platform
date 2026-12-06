@@ -5,38 +5,71 @@
 (function () {
   'use strict';
 
+  const MENU_CATEGORIES = [
+    'Signature',
+    'Cà phê phin',
+    'Cold Brew',
+    'Cà phê máy',
+    'Đồ nóng',
+    'Trà hoa quả',
+    'Matcha',
+    'Nước ép',
+    'Trà sữa',
+    'Topping'
+  ];
+
+  function renderCategoryOptions(selected, escapeHtml) {
+    const list = MENU_CATEGORIES.includes(selected) || !selected ? MENU_CATEGORIES : [selected, ...MENU_CATEGORIES];
+    return list
+      .map((cat) => `<option value="${escapeHtml(cat)}" ${cat === selected ? 'selected' : ''}>${escapeHtml(cat)}</option>`)
+      .join('');
+  }
+
   function renderMenuRows(tbody, menu, onReRender) {
-    const { escapeHtml } = window.NatifAdminUtils;
+    const { escapeHtml, compressImageFile, showToast } = window.NatifAdminUtils;
+
     tbody.innerHTML = menu
-      .map(
-        (item, idx) => `
-      <tr>
-        <td class="px-6 py-3">
-          <input type="text" data-menu-field="name" data-idx="${idx}" value="${escapeHtml(item.name)}" placeholder="Tên món mới..." class="w-full px-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+      .map((item, idx) => {
+        const preview = item.photo
+          ? `<img src="${escapeHtml(item.photo)}" alt="" class="w-12 h-12 rounded-md object-cover border border-light-outline-variant/60">`
+          : `<span class="w-12 h-12 rounded-md bg-light-surface-container-low border border-dashed border-light-outline-variant inline-flex items-center justify-center text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md" aria-hidden="true">add_a_photo</span></span>`;
+
+        return `
+      <tr class="align-top">
+        <td class="px-4 py-3">
+          <label class="cursor-pointer inline-block" title="Chọn ảnh riêng cho món này">
+            ${preview}
+            <input type="file" accept="image/*" class="hidden" data-menu-photo="${idx}">
+          </label>
         </td>
-        <td class="px-6 py-3">
+        <td class="px-4 py-3 min-w-[260px]">
+          <div class="flex flex-col gap-1.5">
+            <input type="text" data-menu-field="name" data-idx="${idx}" value="${escapeHtml(item.name)}" placeholder="Tên món (VN)..." class="w-full px-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+            <input type="text" data-menu-field="nameEn" data-idx="${idx}" value="${escapeHtml(item.nameEn || '')}" placeholder="Tên tiếng Anh (tùy chọn)..." class="w-full px-3 py-1 rounded-md bg-light-surface-container-low/70 border border-light-outline-variant/70 text-label-sm text-light-on-surface-variant focus:border-light-primary focus:outline-none">
+            <input type="text" data-menu-field="descVi" data-idx="${idx}" value="${escapeHtml(item.descVi || '')}" placeholder="Mô tả ngắn khi khách bấm xem món..." class="w-full px-3 py-1 rounded-md bg-light-surface-container-low/70 border border-light-outline-variant/70 text-label-sm text-light-on-surface-variant focus:border-light-primary focus:outline-none">
+          </div>
+        </td>
+        <td class="px-4 py-3">
           <select data-menu-field="category" data-idx="${idx}" class="px-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:outline-none">
-            <option value="Cà phê" ${item.category === 'Cà phê' ? 'selected' : ''}>Cà phê</option>
-            <option value="Trà & Thảo mộc" ${item.category === 'Trà & Thảo mộc' ? 'selected' : ''}>Trà &amp; Thảo mộc</option>
-            <option value="Bánh ngọt" ${item.category === 'Bánh ngọt' ? 'selected' : ''}>Bánh ngọt</option>
+            ${renderCategoryOptions(item.category || 'Signature', escapeHtml)}
           </select>
         </td>
-        <td class="px-6 py-3">
-          <input type="text" data-menu-field="price" data-idx="${idx}" value="${escapeHtml(item.price)}" class="w-32 px-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-primary tabular-nums focus:border-light-primary focus:outline-none">
+        <td class="px-4 py-3">
+          <input type="text" data-menu-field="price" data-idx="${idx}" value="${escapeHtml(item.price)}" class="w-28 px-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-primary tabular-nums focus:border-light-primary focus:outline-none">
         </td>
-        <td class="px-6 py-3">
+        <td class="px-4 py-3">
           <select data-menu-field="status" data-idx="${idx}" class="px-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary focus:outline-none">
             <option value="available" ${item.status !== 'soldout' ? 'selected' : ''}>Đang bán</option>
             <option value="soldout" ${item.status === 'soldout' ? 'selected' : ''}>Tạm hết</option>
           </select>
         </td>
-        <td class="px-6 py-3">
+        <td class="px-4 py-3">
           <button type="button" data-delete-menu="${idx}" class="p-1.5 rounded-md text-light-error hover:bg-light-error-container/40" title="Xóa món">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
           </button>
         </td>
-      </tr>`
-      )
+      </tr>`;
+      })
       .join('');
 
     tbody.querySelectorAll('[data-menu-field]').forEach((el) => {
@@ -45,6 +78,24 @@
         const i = Number(el.getAttribute('data-idx'));
         const field = el.getAttribute('data-menu-field');
         if (menu[i]) menu[i][field] = el.value;
+      });
+    });
+
+    tbody.querySelectorAll('[data-menu-photo]').forEach((input) => {
+      input.addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const i = Number(input.getAttribute('data-menu-photo'));
+        if (!menu[i]) return;
+        try {
+          menu[i].photo = await compressImageFile(file, 900, 0.88);
+          onReRender();
+          showToast('Đã gắn ảnh cho món! Nhấn "Lưu & Cập nhật web" để lưu lên Firebase.', 'ok');
+        } catch (err) {
+          showToast(err.message || 'Không thể đọc ảnh.', 'err');
+        } finally {
+          e.target.value = '';
+        }
       });
     });
 
@@ -89,11 +140,14 @@
     redraw();
 
     document.getElementById('btn-add-drink')?.addEventListener('click', () => {
-      cafe.menu.push({
+      cafe.menu.unshift({
         id: 'm-' + Date.now(),
         name: '',
-        category: 'Cà phê',
-        price: '50.000',
+        nameEn: '',
+        category: 'Signature',
+        price: '55.000',
+        descVi: '',
+        descEn: '',
         status: 'available'
       });
       redraw();
