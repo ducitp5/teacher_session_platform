@@ -1,23 +1,19 @@
 <!-- Detail Page Top Navigation (components/web/detail/header.html) -->
 <header class="sticky top-0 z-30 bg-light-surface/95 backdrop-blur border-b border-light-outline-variant/50">
-  <div class="max-w-7xl mx-auto px-4 sm:px-page-margin py-3 sm:py-4 flex items-center justify-between gap-3 sm:gap-6">
-    <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-      <a href="./index.html" aria-label="Quay lại Trang chủ" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-surface-container-low text-light-primary hover:bg-light-surface-variant shrink-0">
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
-      </a>
-      <a href="./index.html" class="flex items-center gap-2.5 sm:gap-3 shrink-0 min-w-0">
-        <img id="nav-logo" src="./img/logo.png" alt="NATIF Logo" class="w-9 h-9 sm:w-10 sm:h-10 rounded-md object-cover shrink-0">
-        <div class="flex flex-col min-w-0">
-          <span class="font-title text-title-md text-light-primary tracking-tight leading-tight">NATIF</span>
-          <span data-i18n="brandSub" class="font-label text-label-sm text-light-on-surface-variant truncate">Số 3 Hàng Bún • Hà Nội</span>
-        </div>
-      </a>
-    </div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-page-margin py-3 sm:py-4 flex items-center justify-between gap-2.5 sm:gap-6">
+    <a href="./index.html" class="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0">
+      <img id="nav-logo" src="./img/logo.png" alt="NATIF Logo" class="w-9 h-9 sm:w-10 sm:h-10 rounded-md object-cover shrink-0">
+      <div class="flex flex-col min-w-0">
+        <span class="font-title text-title-md text-light-primary tracking-tight leading-tight">NATIF</span>
+        <span data-i18n="brandSub" class="hidden sm:block font-label text-label-sm text-light-on-surface-variant truncate">Số 3 Hàng Bún • Hà Nội</span>
+      </div>
+    </a>
 
-    <nav aria-label="Breadcrumb" class="hidden md:flex items-center gap-6">
-      <a href="./index.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:underline">
+    <!-- Single Responsive Back Link (Icon button on mobile <-> Icon + Label on desktop) -->
+    <nav aria-label="Breadcrumb" class="flex items-center">
+      <a href="./index.html" class="inline-flex items-center gap-1.5 px-2.5 md:px-0 py-1.5 md:py-0 rounded-md bg-light-surface-container-low md:bg-transparent font-label text-label-sm md:text-label-lg text-light-primary hover:underline">
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
-        <span data-i18n="backHome">Quay lại Trang chủ</span>
+        <span data-i18n="backHome" class="hidden md:inline">Quay lại Trang chủ</span>
       </a>
     </nav>
 
@@ -31,7 +27,7 @@
         </button>
       </div>
 
-      <a href="#reserve-card" class="inline-flex items-center justify-center gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm sm:text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
+      <a href="#reserve-card" class="inline-flex items-center justify-center gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm sm:text-label-lg transition-colors duration-state-change hover:bg-light-primary-container whitespace-nowrap">
         <span data-i18n="navBook">Đặt phòng</span>
       </a>
     </div>
