@@ -15,6 +15,10 @@
     const counts = countAvailableUnits(data);
     const aptPhotos = getGalleryPhotos(data, 'apartment');
 
+    const aptSubEl = document.getElementById('apt-section-sub');
+    const customAptSub = lang === 'en' ? data?.info?.aptSubEn : data?.info?.aptSubVi;
+    if (aptSubEl && customAptSub) aptSubEl.textContent = customAptSub;
+
     document.querySelectorAll('.apt-gallery-btn-label').forEach((el) => {
       el.textContent =
         lang === 'en' ? `${aptPhotos.length} real photos` : `${aptPhotos.length} ảnh thực tế`;

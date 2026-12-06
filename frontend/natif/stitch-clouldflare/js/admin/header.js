@@ -51,6 +51,10 @@
   function initHeader(ctx) {
     const { persist, showToast } = window.NatifAdminUtils;
 
+    document.getElementById('btn-admin-cancel')?.addEventListener('click', () => {
+      if (typeof ctx.onRevert === 'function') ctx.onRevert();
+    });
+
     document.getElementById('btn-admin-publish')?.addEventListener('click', async () => {
       const data = ctx.getSiteData();
       if (data) await persist(data, 'Đã lưu & cập nhật website NATIF!');

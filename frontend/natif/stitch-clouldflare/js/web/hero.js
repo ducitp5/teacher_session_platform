@@ -9,8 +9,13 @@
 
   function renderHero(data) {
     const info = data?.info || {};
+    const lang = window.NatifI18n.getLang();
     const photoEl = document.getElementById('hero-photo');
     if (photoEl && info.heroPhoto) photoEl.src = info.heroPhoto;
+
+    const heroDescEl = document.getElementById('hero-desc');
+    const customHeroDesc = lang === 'en' ? info.heroDescEn : info.heroDescVi;
+    if (heroDescEl && customHeroDesc) heroDescEl.textContent = customHeroDesc;
 
     const totalEl = document.getElementById('stat-total-units');
     if (totalEl && Array.isArray(data?.units)) {

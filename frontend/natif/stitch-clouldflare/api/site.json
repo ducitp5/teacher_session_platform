@@ -8,11 +8,15 @@
     "shortAddressVi": "Số 3 Hàng Bún • Hà Nội",
     "shortAddressEn": "3 Hang Bun • Hanoi Old Quarter",
     "buildingArea": "145m²",
-    "phone": "+84 912 345 678",
-    "zaloUrl": "https://zalo.me",
-    "whatsappUrl": "https://wa.me/84912345678",
+    "phone": "093 305 1007",
+    "zaloUrl": "https://zalo.me/0933051007",
+    "whatsappUrl": "https://wa.me/84933051007",
     "logo": "./img/logo.png",
-    "heroPhoto": "./img/hero_hang_bun.jpg"
+    "heroPhoto": "./img/hero_hang_bun.jpg",
+    "heroDescVi": "Tòa nhà 6 tầng giữa lòng Phố Cổ: Tầng 1 và tầng lửng là không gian cà phê NATIF sang trọng tiện tiếp khách, tầng 3–6 gồm 12 căn hộ nội thất cao cấp view đẹp — dành riêng cho chuyên gia công tác, khách VIP & thượng lưu.",
+    "heroDescEn": "A 6-story boutique residence in Hanoi's Old Quarter: NATIF Café on the ground and mezzanine floors offers an elegant lounge for hosting guests, with 12 luxury designer apartments above for executives, VIPs, and discerning travelers.",
+    "aptSubVi": "Nội thất cao cấp, view đẹp khu Phố Cổ — lựa chọn lý tưởng cho chuyên gia công tác, khách VIP và khách thượng lưu.",
+    "aptSubEn": "Luxury designer interiors with scenic Old Quarter views — tailored for expatriate executives, VIP guests, and luxury stays."
   },
   "theme": {
     "bgMode": "color",
@@ -28,25 +32,25 @@
       "floors": "Tầng 3–6",
       "floorsEn": "Floors 3–6",
       "priceNight": "1.450.000",
-      "priceMonth": "12.500.000",
+      "priceMonth": "17.000.000",
       "photo": "./img/apt_1br_30m2.jpg",
       "vi": {
         "title": "Căn hộ 1 Phòng ngủ — 30m²",
         "shortTitle": "Căn hộ 1 Phòng ngủ",
-        "meta": "Phù hợp 1–2 khách • Chuyên gia & khách công tác",
+        "meta": "Chuyên gia công tác • Khách VIP & thượng lưu",
         "guests": "1–2 khách",
         "count": "8 căn",
-        "desc": "Thiết kế tinh gọn, giường Queen nệm cao cấp, khu bếp từ đầy đủ dụng cụ, bàn làm việc cạnh cửa sổ và phòng tắm kính hiện đại.",
-        "detailDesc": "Căn hộ 30m² được thiết kế tối ưu cho sự yên tĩnh giữa lòng Phố Cổ Hà Nội. Trang bị giường Queen nệm cao cấp, khu bếp từ tách biệt, máy giặt sấy riêng, bàn làm việc cạnh cửa sổ lớn đón sáng tự nhiên và phòng tắm vách kính hiện đại."
+        "desc": "Nội thất cao cấp, view đẹp khu Phố Cổ. Giường Queen nệm sang trọng, bếp từ đầy đủ dụng cụ, bàn làm việc cạnh cửa sổ lớn và phòng tắm kính hiện đại.",
+        "detailDesc": "Căn hộ 30m² nội thất cao cấp với tầm nhìn đẹp giữa lòng Phố Cổ Hà Nội, lý tưởng cho chuyên gia công tác, khách VIP và khách thượng lưu. Trang bị giường Queen sang trọng, bếp từ riêng, máy giặt sấy, bàn làm việc đón sáng tự nhiên và đặc quyền tiếp khách ngay tại NATIF Café tầng 1 & tầng lửng."
       },
       "en": {
         "title": "1-Bedroom Residence — 30m²",
         "shortTitle": "1-Bedroom Apartment",
-        "meta": "Ideal for 1–2 guests • Solo travelers & expats",
+        "meta": "Executive business stays • VIP & luxury guests",
         "guests": "1–2 guests",
         "count": "8 units",
-        "desc": "Streamlined layout with a Queen bed, fully equipped induction kitchen, sunlit work desk, and modern walk-in glass shower.",
-        "detailDesc": "Our 30m² 1-bedroom residence is thoughtfully designed for quiet comfort in Hanoi’s Old Quarter. Features a Queen bed, private induction kitchen, in-unit washer, sunlit work desk, and modern walk-in glass shower."
+        "desc": "Luxury designer interiors with scenic Old Quarter views. Features a plush Queen bed, private induction kitchen, sunlit executive desk, and modern walk-in glass shower.",
+        "detailDesc": "Our 30m² 1-bedroom residence blends luxury interiors with scenic Hanoi Old Quarter views — tailored for expatriate executives, VIPs, and discerning travelers. Includes a Queen bed, private induction kitchen, in-unit washer, sunlit desk, and seamless guest hosting at NATIF Café downstairs."
       }
     },
     "2br": {
@@ -56,25 +60,25 @@
       "floors": "Tầng 3–6",
       "floorsEn": "Floors 3–6",
       "priceNight": "2.250.000",
-      "priceMonth": "19.800.000",
+      "priceMonth": "21.000.000",
       "photo": "./img/apt_2br_50m2.jpg",
       "vi": {
         "title": "Căn hộ 2 Phòng ngủ — 50m²",
         "shortTitle": "Căn hộ 2 Phòng ngủ",
-        "meta": "Phù hợp 3–4 khách • Gia đình & nhóm bạn",
+        "meta": "Khách VIP & thượng lưu • Chuyên gia & gia đình",
         "guests": "3–4 khách",
         "count": "4 căn",
-        "desc": "Phòng khách rộng rãi liên thông bàn ăn 4 người, 2 phòng ngủ riêng biệt, ban công thoáng nhìn xuống phố Hàng Bún và nội thất gỗ tự nhiên.",
-        "detailDesc": "Căn hộ 50m² rộng rãi với phòng khách liên thông bàn ăn 4 người, 2 phòng ngủ riêng biệt nội thất gỗ tự nhiên và ban công thoáng nhìn xuống phố Hàng Bún. Lý tưởng cho gia đình hoặc nhóm bạn lưu trú dài ngày."
+        "desc": "Nội thất cao cấp gỗ tự nhiên, view đẹp khu Phố Cổ với ban công thoáng nhìn xuống Hàng Bún, phòng khách rộng rãi liên thông bàn ăn và 2 phòng ngủ riêng biệt.",
+        "detailDesc": "Căn hộ 50m² đẳng cấp dành cho chuyên gia cao cấp, khách VIP và gia đình thượng lưu. Phòng khách rộng rãi liên thông bàn ăn 4 người, 2 phòng ngủ riêng biệt nội thất gỗ tự nhiên sang trọng và ban công view đẹp khu Phố Cổ. Ngay tầng 1 & tầng lửng là NATIF Café sang trọng, cực kỳ thuận tiện tiếp khách và đối tác."
       },
       "en": {
         "title": "2-Bedroom Residence — 50m²",
         "shortTitle": "2-Bedroom Apartment",
-        "meta": "Ideal for 3–4 guests • Families & small groups",
+        "meta": "VIP & luxury stays • Executives & families",
         "guests": "3–4 guests",
         "count": "4 units",
-        "desc": "Generous living room with 4-seat dining area, two private bedrooms, street-facing balcony over Hang Bun, and warm timber furnishings.",
-        "detailDesc": "A spacious 50m² 2-bedroom suite with a sunlit living and 4-seat dining area, two private bedrooms in warm natural wood, and a balcony overlooking Hang Bun Street. Ideal for families or longer stays."
+        "desc": "Luxury natural-wood interiors and scenic Old Quarter views from a private Hang Bun balcony, with a spacious living & dining room and two private bedrooms.",
+        "detailDesc": "A refined 50m² 2-bedroom suite crafted for senior executives, VIPs, and luxury travelers. Features a sunlit living & 4-seat dining room, two private bedrooms in warm natural wood, and a balcony overlooking the Old Quarter, with the elegant NATIF Café downstairs for hosting clients and guests."
       }
     }
   },
@@ -98,8 +102,8 @@
     "hoursTextEn": "07:00 – 22:30 daily",
     "discountVi": "Giảm 15% toàn bộ thực đơn",
     "discountEn": "15% off the entire menu",
-    "descVi": "Ngay dưới chân tòa căn hộ là không gian NATIF Café với tầng trệt mở thoáng và tầng lửng yên tĩnh cho đọc sách, gặp gỡ hoặc làm việc từ xa. Cư dân lưu trú được giảm 15% toàn bộ thực đơn.",
-    "descEn": "Right downstairs, NATIF Café offers an airy ground-floor espresso bar and a quiet wooden mezzanine for reading or remote work. Residents enjoy 15% off the entire menu.",
+    "descVi": "Ngay tầng 1 và tầng lửng tòa nhà là không gian NATIF Café sang trọng, tinh tế — cực kỳ thuận tiện để cư dân tiếp khách, gặp gỡ đối tác hay thư giãn thưởng thức cà phê đặc sản. Cư dân lưu trú được giảm 15% toàn bộ thực đơn.",
+    "descEn": "Occupying the ground and mezzanine floors, the refined NATIF Café lounge provides an elegant setting right downstairs for hosting clients, business meetings, or quiet relaxation. Residents enjoy 15% off the entire menu.",
     "photo": "./img/natif_cafe_mezzanine.jpg",
     "menu": [
       { "id": "m1", "name": "Cà phê Sữa Đá NATIF", "category": "Cà phê", "price": "48.000", "status": "available" },

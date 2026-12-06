@@ -1,17 +1,22 @@
 /**
  * Admin Dashboard Orchestrator (js/admin.js)
  *
- * Mirrors Hibiki's admin.js architecture:
+ * Mirrors Hibiki's admin.js architecture + snapshot-based Cancel/Revert support:
  *  - Loads HTML components (`components/admin/header.html`, `components/admin/kpis.html`)
  *  - Instant render from IndexedDB cache + background sync from Firebase / Cloudflare KV / `./api/site.json`
- *  - Renders active tab panel dynamically from `window.NatifAdminPanels[activeTab]`
+ *  - Keeps `savedSnapshot` so clicking Cancel restores the last saved state immediately
  */
 (function () {
   'use strict';
 
   let siteData = null;
+  let savedSnapshot = null;
   let activeTab = 'rooms';
   let headerInitialized = false;
+
+  function cloneData(obj) {
+    return obj ? JSON.parse(JSON.stringify(obj)) : null;
+  }
 
   async function render() {
     if (!siteData) return;
@@ -30,7 +35,22 @@
     }
   }
 
+  async function revertChanges() {
+    if (!savedSnapshot) return;
+    siteData = cloneData(savedSnapshot);
+    await render();
+    const msg =
+      window.NatifI18n.getLang() === 'en'
+        ? 'Changes discarded — restored previous saved data.'
+        : 'Đã hủy thay đổi — khôi phục về dữ liệu cũ.';
+    window.NatifAdminUtils.showToast(msg, 'ok');
+  }
+
   document.addEventListener('DOMContentLoaded', async () => {
+    window.NatifAdminUtils.setOnPersist((saved) => {
+      savedSnapshot = cloneData(saved);
+    });
+
     window.NatifI18n.onChange(() => {
       if (siteData) {
         window.NatifAdminHeader.updateKPIs(siteData);
@@ -48,12 +68,14 @@
           setActiveTab: (tab) => {
             activeTab = tab;
           },
+          onRevert: revertChanges,
           onRender: render
         });
         headerInitialized = true;
       }
 
-      siteData = data;
+      savedSnapshot = cloneData(data);
+      siteData = cloneData(data);
       await render();
     });
   });

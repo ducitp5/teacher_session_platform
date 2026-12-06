@@ -76,9 +76,16 @@
     return siteData.mediaStore;
   }
 
+  let onPersistHook = null;
+
+  function setOnPersist(fn) {
+    onPersistHook = typeof fn === 'function' ? fn : null;
+  }
+
   async function persist(siteData, message = 'Đã lưu thay đổi & đồng bộ lên web!') {
     try {
       const result = await window.SiteStorage.saveSiteDataToHost(siteData);
+      if (onPersistHook) onPersistHook(siteData);
       showToast(`${message} (${result.path})`, 'ok');
     } catch (err) {
       showToast(err.message || 'Không thể lưu dữ liệu.', 'err');
@@ -102,6 +109,7 @@
     readFileAsDataUrl,
     compressImageFile,
     ensureMediaStore,
+    setOnPersist,
     persist,
     loadPanelTemplate
   };
