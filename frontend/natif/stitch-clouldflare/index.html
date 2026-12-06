@@ -23,39 +23,26 @@
     <link rel="stylesheet" href="./css/style.css" />
   </head>
   <body class="bg-light-surface text-light-on-surface font-body antialiased">
-    <div id="page-shell" class="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
-      <!-- Reusable Web Section Components (./components/web/) -->
-      <a data-component href="./components/web/header.html" hidden></a>
-
-      <main id="top" class="flex-1">
-        <a data-component href="./components/web/hero.html" hidden></a>
-        <a data-component href="./components/web/apartments.html" hidden></a>
-        <a data-component href="./components/web/cafe.html" hidden></a>
-        <a data-component href="./components/web/gallery.html" hidden></a>
-        <a data-component href="./components/web/pricing.html" hidden></a>
-        <a data-component href="./components/web/contact.html" hidden></a>
-      </main>
-
-      <a data-component href="./components/web/footer.html" hidden></a>
-      <a data-component href="./components/web/lightbox.html" hidden></a>
+    <!-- @extends('./components/web/layout.html') -->
+    <div data-extends="./components/web/layout.html">
+      <a data-component href="./components/web/hero.html" hidden></a>
+      <a data-component href="./components/web/apartments.html" hidden></a>
+      <a data-component href="./components/web/cafe.html" hidden></a>
+      <a data-component href="./components/web/gallery.html" hidden></a>
+      <a data-component href="./components/web/pricing.html" hidden></a>
+      <a data-component href="./components/web/contact.html" hidden></a>
     </div>
 
-    <!-- Core Configuration, i18n, Storage & Component Loader -->
-    <script src="./js/config/core.js"></script>
+    <!-- Shared Client Core (loads core.js, utils.js, lightbox.js, header.js, footer.js) -->
+    <script src="./js/web/client-core.js"></script>
 
-    <!-- Reusable Web Section JS Controllers (./js/web/) -->
-    <script src="./js/web/utils.js"></script>
-    <script src="./js/web/lightbox.js"></script>
-    <script src="./js/web/header.js"></script>
+    <!-- Homepage-Specific Section Controllers -->
     <script src="./js/web/hero.js"></script>
     <script src="./js/web/apartments.js"></script>
     <script src="./js/web/cafe.js"></script>
     <script src="./js/web/gallery.js"></script>
     <script src="./js/web/pricing.js"></script>
     <script src="./js/web/contact.js"></script>
-    <script src="./js/web/footer.js"></script>
-
-    <!-- Main Homepage Orchestrator -->
     <script src="./js/main.js"></script>
   </body>
 </html>

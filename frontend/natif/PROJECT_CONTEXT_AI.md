@@ -39,18 +39,20 @@ frontend/natif/
     │   ├── apt_1br_30m2.jpg        <-- 1-Bedroom 30m² apartment photo
     │   ├── apt_2br_50m2.jpg        <-- 2-Bedroom 50m² apartment photo
     │   └── natif_cafe_mezzanine.jpg<-- NATIF Café 1F & mezzanine photo
-    ├── components/                 <-- Modular HTML Section Components loaded via [data-component]
+    ├── components/                 <-- Modular HTML Layouts & Section Components (data-extends / data-component)
     │   ├── web/
-    │   │   ├── header.html         <-- Sticky top navigation + VN/EN toggle + Book CTA
+    │   │   ├── layout.html         <-- Master client layout (header + [data-yield="content"] + footer + lightbox)
+    │   │   ├── header.html         <-- Unified top navigation shared by index.html & detail.html
     │   │   ├── hero.html           <-- Split editorial hero, building stats & Quick Availability Bar
     │   │   ├── apartments.html     <-- 1BR (30m²) & 2BR (50m²) cards with live availability & detail links
-    │   │   ├── cafe.html           <-- NATIF Café spotlight + live drink menu preview
+    │   │   ├── cafe.html           <-- NATIF Café spotlight + interactive 20-photo slider & menu modal
+    │   │   ├── gallery.html        <-- Filterable real photo gallery (All / Apartments / Café Space / Menu)
     │   │   ├── pricing.html        <-- Transparent pricing & building overview table
     │   │   ├── contact.html        <-- Direct booking form (persists inquiries) + Zalo / WhatsApp / Address
     │   │   ├── footer.html         <-- Brand footer + Admin CMS link
+    │   │   ├── lightbox.html       <-- Reusable full-screen photo lightbox slider modal
     │   │   └── detail/
-    │   │       ├── header.html     <-- Detail page top nav with Back to Homepage link
-    │   │       └── content.html    <-- Unit switcher (1BR/2BR), gallery, specs, amenities & reservation card
+    │   │       └── content.html    <-- Unit switcher (1BR/2BR), slider gallery, specs, amenities & reservation card
     │   └── admin/
     │       ├── header.html         <-- Admin top bar (logo, VN/EN toggle, View Site, Save & Publish)
     │       ├── kpis.html           <-- 4 live KPI cards, Tab navigation & site.json Export/Import buttons
@@ -77,7 +79,9 @@ frontend/natif/
         │       ├── providers.js    <-- Firebase (with `updatedAt` check), Cloudflare KV & local `api/site.json` I/O
         │       └── file-io.js      <-- JSON download (`site.json`) & file import utilities
         ├── web/                    <-- Public Web JS Controllers (1-to-1 with ./components/web/*.html)
-        │   ├── utils.js            <-- Shared helpers (escapeHtml, formatVnd, countAvailableUnits, applySiteTheme)
+        │   ├── client-core.js      <-- Shared client bootstrap (loads core/utils/lightbox/header/footer + NatifClientApp.boot)
+        │   ├── utils.js            <-- Shared helpers (escapeHtml, formatVnd, countAvailableUnits, getGalleryPhotos, applySiteTheme)
+        │   ├── lightbox.js         <-- Full-screen photo lightbox slider modal controller
         │   ├── header.js           <-- Renders logo & brand name
         │   ├── hero.js             <-- Renders hero photo, unit count & Quick Search form
         │   ├── apartments.js       <-- Renders live 1BR/2BR availability, rates, photos & booking shortcuts
