@@ -121,6 +121,7 @@
       detailPerNight: 'mỗi đêm (đã gồm dọn phòng)',
       detailPerMonth: 'thuê theo tháng',
       btnReserve: 'Đặt căn hộ này ngay',
+      directBookHint: 'Liên hệ trực tiếp chủ nhà qua điện thoại hoặc Zalo để kiểm tra phòng trống, xem video thực tế và giữ căn nhanh nhất.',
       // Admin page
       adminSub: 'Cập nhật thông tin căn hộ, giá thuê & NATIF Café',
       viewSite: 'Xem trang chủ',
@@ -273,6 +274,7 @@
       detailPerNight: 'per night (housekeeping included)',
       detailPerMonth: 'monthly stay rate',
       btnReserve: 'Reserve This Apartment',
+      directBookHint: 'Contact the host directly by phone or Zalo to check real-time availability, request a room video tour, and reserve your apartment.',
       // Admin page
       adminSub: 'Manage apartments, rates & NATIF Café details',
       viewSite: 'View Homepage',

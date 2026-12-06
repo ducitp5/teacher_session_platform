@@ -17,6 +17,13 @@
     const customHeroDesc = lang === 'en' ? info.heroDescEn : info.heroDescVi;
     if (heroDescEl && customHeroDesc) heroDescEl.textContent = customHeroDesc;
 
+    const heroPhoneText = document.getElementById('hero-phone-text');
+    if (heroPhoneText && info.phone) heroPhoneText.textContent = info.phone;
+    const heroPhoneLink = document.getElementById('hero-phone-link');
+    if (heroPhoneLink && info.phone) heroPhoneLink.href = 'tel:' + String(info.phone).replace(/\s+/g, '');
+    const heroZaloLink = document.getElementById('hero-zalo-link');
+    if (heroZaloLink && info.zaloUrl) heroZaloLink.href = info.zaloUrl;
+
     const totalEl = document.getElementById('stat-total-units');
     if (totalEl && Array.isArray(data?.units)) {
       totalEl.textContent = String(data.units.length);

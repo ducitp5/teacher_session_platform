@@ -140,6 +140,13 @@
           : 'Tạm hết phòng'
     );
 
+    const detailPhoneText = document.getElementById('detail-phone-text');
+    if (detailPhoneText && data.info?.phone) detailPhoneText.textContent = data.info.phone;
+    const detailPhoneLink = document.getElementById('detail-phone-link');
+    if (detailPhoneLink && data.info?.phone) {
+      detailPhoneLink.href = 'tel:' + String(data.info.phone).replace(/\s+/g, '');
+    }
+
     const zaloEl = document.getElementById('detail-zalo-link');
     if (zaloEl && data.info?.zaloUrl) zaloEl.href = data.info.zaloUrl;
     const waEl = document.getElementById('detail-wa-link');

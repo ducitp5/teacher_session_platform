@@ -12,11 +12,18 @@
       <p id="hero-desc" data-i18n="heroDesc" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">Tòa nhà 6 tầng giữa lòng Phố Cổ: Tầng 1 và tầng lửng là không gian cà phê NATIF ấm cúng, tầng 3 đến tầng 6 gồm 12 căn hộ đầy đủ tiện nghi cao cấp.</p>
 
       <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
+        <!-- Hidden Online Check CTA (uncomment to re-enable):
         <a href="#lien-he" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
           <span data-i18n="heroCtaPrimary">Kiểm tra phòng trống</span>
         </a>
+        -->
 
-        <a href="#lien-he" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change hover:opacity-90">
+        <a id="hero-phone-link" href="tel:0933051007" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+          <span id="hero-phone-text" class="font-mono tabular-nums">093 305 1007</span>
+        </a>
+
+        <a id="hero-zalo-link" href="https://zalo.me/0933051007" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change hover:opacity-90">
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
           <span data-i18n="heroCtaZalo">Nhắn Zalo / WhatsApp</span>
         </a>
@@ -46,7 +53,7 @@
     </div>
   </div>
 
-  <!-- Floating Quick Availability Bar -->
+  <!-- Hidden Quick Availability Bar (uncomment to re-enable):
   <form id="quick-search-form" class="mt-7 sm:mt-10 bg-light-surface-container-lowest rounded-lg p-4 sm:p-5 shadow-md grid grid-cols-1 md:grid-cols-4 gap-3.5 sm:gap-4 items-end">
     <label class="flex flex-col gap-1.5">
       <span data-i18n="searchCheckin" class="font-label text-label-sm text-light-on-surface-variant">Ngày nhận phòng</span>
@@ -71,4 +78,5 @@
       <span data-i18n="searchBtn">Tìm phòng trống</span>
     </button>
   </form>
+  -->
 </section>

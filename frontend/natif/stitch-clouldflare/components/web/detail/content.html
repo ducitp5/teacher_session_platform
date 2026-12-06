@@ -140,6 +140,7 @@
         </div>
       </div>
 
+      <!-- Hidden Online Reservation Form (uncomment to re-enable):
       <form id="detail-reserve-form" class="flex flex-col gap-4">
         <label class="flex flex-col gap-1.5">
           <span data-i18n="lblDate" class="font-label text-label-lg text-light-on-surface">Ngày nhận phòng</span>
@@ -164,14 +165,26 @@
           Đã ghi nhận yêu cầu giữ căn! Quản lý tại Số 3 Hàng Bún sẽ liên hệ bạn trong 15 phút.
         </div>
       </form>
+      -->
 
-      <div class="grid grid-cols-2 gap-3 pt-2">
-        <a id="detail-zalo-link" href="https://zalo.me/0933051007" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-light-surface-container-low text-light-on-surface font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">chat</span>
-          <span>Zalo</span>
+      <!-- Direct Booking via Phone / Zalo -->
+      <div class="flex flex-col gap-3">
+        <p data-i18n="directBookHint" class="font-body text-body-md text-light-on-surface-variant">
+          Liên hệ trực tiếp chủ nhà qua điện thoại hoặc Zalo để kiểm tra phòng trống, xem video thực tế và giữ căn nhanh nhất.
+        </p>
+
+        <a id="detail-phone-link" href="tel:0933051007" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+          <span id="detail-phone-text" class="font-mono tabular-nums">093 305 1007</span>
         </a>
-        <a id="detail-wa-link" href="https://wa.me/84933051007" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-light-surface-container-low text-light-on-surface font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">call</span>
+
+        <a id="detail-zalo-link" href="https://zalo.me/0933051007" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-light-secondary text-light-on-secondary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+          <span data-i18n="chZaloTitle">Nhắn tin qua Zalo</span>
+        </a>
+
+        <a id="detail-wa-link" href="https://wa.me/84933051007" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-light-surface-container-low text-light-on-surface font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">forum</span>
           <span>WhatsApp</span>
         </a>
       </div>
