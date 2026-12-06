@@ -80,21 +80,21 @@ globalThis.tailwind.config = {
         'dark-inverse-primary': '#336762'
       },
       borderRadius: {
-        'sm': '4px',
-        'DEFAULT': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
+        'sm': '0.25rem',
+        'DEFAULT': '0.5rem',
+        'md': '0.75rem',
+        'lg': '1rem',
+        'xl': '1.5rem',
         'full': '9999px'
       },
       spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '64px',
-        'page-margin': '24px'
+        'gutter-xs': '0.25rem',
+        'gutter-sm': '0.5rem',
+        'gutter-md': '1rem',
+        'gutter-lg': '1.5rem',
+        'gutter-xl': '2rem',
+        'section': '4rem',
+        'page-margin': '1.5rem'
       },
       fontFamily: {
         'display': ['"Lora"', 'Georgia', 'serif'],
@@ -105,18 +105,18 @@ globalThis.tailwind.config = {
         'mono': ['"JetBrains Mono"', 'monospace']
       },
       fontSize: {
-        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
-        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
-        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }]
+        'display-lg': ['2.65rem', { lineHeight: '1.16', letterSpacing: '-0.02rem', fontWeight: '600' }],
+        'display-lg-mobile': ['1.85rem', { lineHeight: '1.18', letterSpacing: '-0.015rem', fontWeight: '600' }],
+        'headline-lg': ['2.05rem', { lineHeight: '1.2', letterSpacing: '-0.015rem', fontWeight: '600' }],
+        'headline-lg-mobile': ['1.5rem', { lineHeight: '1.22', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['1.6rem', { lineHeight: '1.25', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['1.3rem', { lineHeight: '1.28', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['1.125rem', { lineHeight: '1.3', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['1.15rem', { lineHeight: '1.42', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['1.0625rem', { lineHeight: '1.4', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['1.04rem', { lineHeight: '1.28', letterSpacing: '0.005rem', fontWeight: '600' }],
+        'label-sm': ['0.94rem', { lineHeight: '1.25', letterSpacing: '0.008rem', fontWeight: '500' }],
+        'mono-md': ['1.0625rem', { lineHeight: '1.28', letterSpacing: '0px', fontWeight: '500' }]
       },
       transitionDuration: {
         'state-change': '150ms',

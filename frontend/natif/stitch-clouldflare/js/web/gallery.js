@@ -8,7 +8,7 @@
 (function () {
   'use strict';
 
-  const INITIAL_VISIBLE = 8;
+  const INITIAL_VISIBLE = 10;
   let activeCategory = 'all';
   let expanded = false;
   let latestData = null;

@@ -1,11 +1,11 @@
 <!-- NATIF Café Spotlight + Full-Width Interactive Menu (components/web/cafe.html) -->
-<section id="cafe" class="max-w-7xl mx-auto px-4 sm:px-page-margin py-12 sm:py-16 flex flex-col gap-10 sm:gap-12">
+<section id="cafe" class="max-w-[78rem] mx-auto px-4 sm:px-8 xl:px-12 py-10 sm:py-12 flex flex-col gap-8 sm:gap-10">
   <!-- Row 1: Balanced 2-Column Editorial Spotlight -->
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
     <!-- Left: Interactive Café Photo Slider -->
     <div class="lg:col-span-6 flex flex-col gap-3">
       <div class="relative rounded-xl overflow-hidden shadow-md bg-light-surface-container-low group">
-        <img id="cafe-photo" src="./img/natif_cafe_mezzanine.jpg" alt="Không gian cà phê NATIF tại tầng 1 và tầng lửng" class="w-full h-[260px] sm:h-[360px] lg:h-[420px] object-cover cursor-zoom-in">
+        <img id="cafe-photo" src="./img/natif_cafe_mezzanine.jpg" alt="Không gian cà phê NATIF tại tầng 1 và tầng lửng" class="w-full h-[16rem] sm:h-[20rem] lg:h-[22rem] object-cover cursor-zoom-in">
 
         <button id="cafe-slide-prev" type="button" aria-label="Previous café photo" class="absolute left-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 rounded-full bg-black/50 hover:bg-light-primary text-white backdrop-blur-sm transition-colors">
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
@@ -78,12 +78,12 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <!-- Left: Scrollable Drink List with Info -->
       <div class="lg:col-span-7 order-2 lg:order-1">
-        <ul id="cafe-menu-list" class="flex flex-col gap-2.5 max-h-[500px] overflow-y-auto natif-scrollbar pr-1.5"></ul>
+        <ul id="cafe-menu-list" class="flex flex-col gap-2 max-h-[27rem] overflow-y-auto natif-scrollbar pr-1.5"></ul>
       </div>
 
       <!-- Right: Live Drink Photo & Detail Card -->
-      <aside id="drink-preview-card" class="lg:col-span-5 order-1 lg:order-2 lg:sticky lg:top-24 rounded-xl overflow-hidden border border-light-outline-variant/60 bg-light-surface-container-low/50 shadow-sm flex flex-col">
-        <div class="relative h-64 sm:h-72 lg:h-80 bg-light-surface-container group">
+      <aside id="drink-preview-card" class="lg:col-span-5 order-1 lg:order-2 lg:sticky lg:top-20 rounded-xl overflow-hidden border border-light-outline-variant/60 bg-light-surface-container-low/50 shadow-sm flex flex-col">
+        <div class="relative h-56 sm:h-64 lg:h-68 bg-light-surface-container group">
           <img id="drink-preview-img" src="./img/natif_cafe_mezzanine.jpg" alt="NATIF Drink" class="w-full h-full object-cover cursor-zoom-in transition-transform duration-500 group-hover:scale-[1.03]">
           <span id="drink-preview-cat" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shadow">Signature</span>
           <button id="btn-drink-zoom" type="button" aria-label="Phóng to ảnh món" class="absolute bottom-3 right-3 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-black/60 hover:bg-light-primary text-white font-label text-label-sm backdrop-blur-sm transition-colors">

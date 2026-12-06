@@ -12,6 +12,21 @@
 
 html {
   scroll-behavior: smooth;
+  font-size: 14.5px;
+}
+
+/* Desktop viewport proportion: keeps airy wide margins & compact layout at 100% zoom
+   while preserving crisp, easy-to-read 14px–15px body typography */
+@media (min-width: 1024px) {
+  html {
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 1680px) {
+  html {
+    font-size: 14px;
+  }
 }
 
 .material-symbols-outlined,
