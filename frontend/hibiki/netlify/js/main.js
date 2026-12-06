@@ -20,9 +20,26 @@
     if (s.renderFooter) s.renderFooter(data);
   }
 
+  let initialHashHandled = false;
+
+  function scrollToInitialHash() {
+    if (initialHashHandled || !window.location.hash) return;
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    initialHashHandled = true;
+    requestAnimationFrame(() => {
+      target.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', async () => {
     await window.SiteStorage.bindCachedData((data) => {
       renderSite(data);
+      scrollToInitialHash();
     });
+    scrollToInitialHash();
   });
 })();
