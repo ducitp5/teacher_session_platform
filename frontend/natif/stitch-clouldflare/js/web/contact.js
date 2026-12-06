@@ -21,6 +21,20 @@
     const phoneEl = document.getElementById('contact-phone');
     if (phoneEl && info.phone) phoneEl.textContent = info.phone;
 
+    const visitPhoneText = document.getElementById('visit-phone-text');
+    if (visitPhoneText && info.phone) visitPhoneText.textContent = info.phone;
+
+    const visitPhoneLink = document.getElementById('visit-phone-link');
+    if (visitPhoneLink && info.phone) {
+      visitPhoneLink.href = 'tel:' + String(info.phone).replace(/\s+/g, '');
+    }
+
+    const visitZaloInline = document.getElementById('visit-zalo-inline');
+    if (visitZaloInline && info.zaloUrl) {
+      visitZaloInline.href = info.zaloUrl;
+      visitZaloInline.textContent = info.zaloUrl.replace(/^https?:\/\//i, '');
+    }
+
     if (!bound) {
       const form = document.getElementById('booking-form');
       if (form) {
