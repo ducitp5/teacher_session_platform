@@ -1,9 +1,9 @@
 /**
- * Web Section Controller: Real Photo Gallery (js/web/gallery.js)
+ * Web Section Controller: Dynamic Real Photo Gallery (js/web/gallery.js)
  * Component: components/web/gallery.html
  *
- * Displays photos from `data.galleries` (apartment, coffeeSpace, coffeeMenu)
- * with category tabs, expand/collapse, and full-screen Lightbox modal on click.
+ * Dynamically renders album filter tabs from `data.mediaAlbums` (1BR, 2BR, Café Space,
+ * Café Menu, plus any custom albums with photos) and opens the Lightbox on click.
  */
 (function () {
   'use strict';
@@ -14,38 +14,62 @@
   let latestData = null;
   let bound = false;
 
-  function getCategoryPhotos(data, cat) {
-    return window.NatifWebUtils.getGalleryPhotos(data, cat);
+  function getPublicAlbums(data) {
+    const { getMediaAlbums, getGalleryPhotos } = window.NatifWebUtils;
+    return getMediaAlbums(data).filter((a) => {
+      if (a.id === 'general') return false;
+      // Show system albums + any custom album that has at least 1 photo
+      return a.system || getGalleryPhotos(data, a.id).length > 0;
+    });
   }
 
   function getCategoryTitle(cat, lang) {
-    const map = {
-      vi: {
-        all: 'Thư viện ảnh NATIF — Số 3 Hàng Bún',
-        apartment: 'Hình ảnh thực tế Căn hộ NATIF',
-        coffeeSpace: 'Không gian NATIF Café (Tầng 1 & Tầng lửng)',
-        coffeeMenu: 'Thực đơn & Đồ uống NATIF Café'
-      },
-      en: {
-        all: 'NATIF Photo Gallery — 3 Hang Bun',
-        apartment: 'NATIF Serviced Apartments Gallery',
-        coffeeSpace: 'NATIF Café Space (Ground & Mezzanine)',
-        coffeeMenu: 'NATIF Café Menu & Drinks'
-      }
-    };
-    return (map[lang] || map.vi)[cat] || map.vi.all;
+    if (cat === 'all') {
+      return lang === 'en' ? 'NATIF Photo Gallery — 3 Hang Bun' : 'Thư viện ảnh NATIF — Số 3 Hàng Bún';
+    }
+    const albums = window.NatifWebUtils.getMediaAlbums(latestData);
+    const found = albums.find((a) => a.id === cat);
+    if (found) return lang === 'en' ? found.nameEn || found.nameVi : found.nameVi;
+    return 'NATIF Gallery';
   }
 
-  function updateTabStyles() {
+  function renderFilterTabs() {
+    const tabsEl = document.getElementById('gallery-filter-tabs');
+    if (!tabsEl || !latestData) return;
+
+    const { escapeHtml, getGalleryPhotos } = window.NatifWebUtils;
+    const lang = window.NatifI18n.getLang();
+    const albums = getPublicAlbums(latestData);
+
     const activeCls =
       'px-3.5 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change';
     const inactiveCls =
       'px-3.5 py-2 rounded-md text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface transition-colors duration-state-change';
 
-    document.querySelectorAll('#gallery-filter-tabs [data-gallery-tab]').forEach((btn) => {
-      const isCurrent = btn.getAttribute('data-gallery-tab') === activeCategory;
-      btn.className = isCurrent ? activeCls : inactiveCls;
-      btn.setAttribute('aria-selected', String(isCurrent));
+    const allCount = getGalleryPhotos(latestData, 'all').length;
+    const allLabel = lang === 'en' ? 'All' : 'Tất cả';
+
+    const tabsHtml = [
+      `<button type="button" data-gallery-tab="all" role="tab" aria-selected="${activeCategory === 'all'}" class="${activeCategory === 'all' ? activeCls : inactiveCls}">${allLabel} (${allCount})</button>`
+    ];
+
+    albums.forEach((a) => {
+      const cnt = getGalleryPhotos(latestData, a.id).length;
+      const label = lang === 'en' ? a.nameEn || a.nameVi : a.nameVi;
+      const isCur = activeCategory === a.id;
+      tabsHtml.push(
+        `<button type="button" data-gallery-tab="${escapeHtml(a.id)}" role="tab" aria-selected="${isCur}" class="${isCur ? activeCls : inactiveCls}">${escapeHtml(label)} (${cnt})</button>`
+      );
+    });
+
+    tabsEl.innerHTML = tabsHtml.join('');
+
+    tabsEl.querySelectorAll('[data-gallery-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.getAttribute('data-gallery-tab') || 'all';
+        expanded = false;
+        drawGrid();
+      });
     });
   }
 
@@ -53,8 +77,11 @@
     const grid = document.getElementById('natif-gallery-grid');
     if (!grid || !latestData) return;
 
+    renderFilterTabs();
+
+    const { getGalleryPhotos, escapeHtml } = window.NatifWebUtils;
     const lang = window.NatifI18n.getLang();
-    const list = getCategoryPhotos(latestData, activeCategory);
+    const list = getGalleryPhotos(latestData, activeCategory);
     const visibleList = expanded ? list : list.slice(0, INITIAL_VISIBLE);
     const title = getCategoryTitle(activeCategory, lang);
 
@@ -66,7 +93,7 @@
         data-gal-open="${idx}"
         class="group relative aspect-[4/3] rounded-lg overflow-hidden bg-light-surface-container-low shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
       >
-        <img src="${src}" alt="${title} #${idx + 1}" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+        <img src="${src}" alt="${escapeHtml(title)} #${idx + 1}" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
         <div class="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors flex items-center justify-center">
           <span class="material-symbols-outlined text-white text-headline-md opacity-0 group-hover:opacity-100 transition-opacity drop-shadow" aria-hidden="true">zoom_in</span>
         </div>
@@ -97,39 +124,16 @@
         moreWrap.classList.add('hidden');
       }
     }
-
-    updateTabStyles();
   }
 
   function renderGallery(data) {
     latestData = data;
-    const aptCount = getCategoryPhotos(data, 'apartment').length;
-    const cafeCount = getCategoryPhotos(data, 'coffeeSpace').length;
-    const menuCount = getCategoryPhotos(data, 'coffeeMenu').length;
-
-    const setTxt = (id, val) => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = String(val);
-    };
-    setTxt('gal-count-all', aptCount + cafeCount + menuCount);
-    setTxt('gal-count-apt', aptCount);
-    setTxt('gal-count-cafe', cafeCount);
-    setTxt('gal-count-menu', menuCount);
 
     if (!bound) {
-      document.querySelectorAll('#gallery-filter-tabs [data-gallery-tab]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeCategory = btn.getAttribute('data-gallery-tab') || 'all';
-          expanded = false;
-          drawGrid();
-        });
-      });
-
       document.getElementById('btn-gallery-toggle')?.addEventListener('click', () => {
         expanded = !expanded;
         drawGrid();
       });
-
       bound = true;
     }
 

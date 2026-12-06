@@ -1,23 +1,17 @@
 /**
- * Admin Panel Controller: Photo Gallery, Firebase Media Store & Background Customizer
+ * Admin Panel Controller: Photo Gallery, Dynamic Albums, Firebase Media Store & Background Customizer
  * (js/admin/panels/gallery.js)
  * Template: components/admin/panels/gallery.html
  */
 (function () {
   'use strict';
 
-  const CAT_LABELS = {
-    apartment: 'Căn hộ',
-    coffeeSpace: 'Không gian Café',
-    coffeeMenu: 'Thực đơn Café',
-    general: 'Bìa & Chung'
-  };
-
   async function panelRenderer(mainEl, siteData) {
     const {
       escapeHtml,
       loadPanelTemplate,
       compressImageFile,
+      ensureMediaAlbums,
       ensureMediaStore,
       persist,
       showToast
@@ -32,11 +26,26 @@
       bgImage: ''
     };
     const theme = siteData.theme;
+    const albums = ensureMediaAlbums(siteData);
     const store = ensureMediaStore(siteData);
 
     let activeStoreCat = 'all';
     let pickerCat = 'all';
     let pickerCallback = null;
+
+    function getAlbumLabel(albumId) {
+      const found = albums.find((a) => a.id === albumId);
+      return found ? found.nameVi : 'Bìa & Chung';
+    }
+
+    function renderAlbumSelectOptions(selectedId, withPrefix = false) {
+      return albums
+        .map((a) => {
+          const text = withPrefix ? `Nhóm: ${a.nameVi}` : a.nameVi;
+          return `<option value="${escapeHtml(a.id)}" ${a.id === selectedId ? 'selected' : ''}>${escapeHtml(text)}</option>`;
+        })
+        .join('');
+    }
 
     // ─── 1. Background Customizer ───────────────────────────────────────────
     const cBtn = document.getElementById('bg-mode-color');
@@ -172,11 +181,15 @@
           cafe: 'Chọn ảnh đại diện NATIF Café',
           facade: 'Chọn ảnh bìa Mặt tiền Hàng Bún'
         };
-        const slotCats = { '1br': 'apartment', '2br': 'apartment', cafe: 'coffeeSpace', facade: 'all' };
-        openPicker(slotTitles[slot] || 'Chọn ảnh từ Kho', async (item) => {
-          applySlotPhoto(slot, item.dataUrl);
-          await persist(siteData, 'Đã cập nhật ảnh đại diện từ Kho Ảnh!');
-        }, slotCats[slot] || 'all');
+        const slotCats = { '1br': 'apt1br', '2br': 'apt2br', cafe: 'coffeeSpace', facade: 'all' };
+        openPicker(
+          slotTitles[slot] || 'Chọn ảnh từ Kho',
+          async (item) => {
+            applySlotPhoto(slot, item.dataUrl);
+            await persist(siteData, 'Đã cập nhật ảnh đại diện từ Kho Ảnh!');
+          },
+          slotCats[slot] || 'all'
+        );
       });
     });
 
@@ -185,7 +198,7 @@
         const file = e.target.files?.[0];
         if (!file) return;
         const target = input.getAttribute('data-photo-target');
-        const catMap = { '1br': 'apartment', '2br': 'apartment', cafe: 'coffeeSpace', facade: 'general' };
+        const catMap = { '1br': 'apt1br', '2br': 'apt2br', cafe: 'coffeeSpace', facade: 'general' };
         try {
           const dataUrl = await compressImageFile(file, 1280, 0.78);
           store.unshift({
@@ -206,32 +219,115 @@
       });
     });
 
-    // ─── 3. Firebase Media Store (Add, Edit, Delete, Filter) ────────────────
-    function updateStoreCounts() {
-      const setTxt = (id, v) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = String(v);
+    // ─── 3. Custom Album Creator ────────────────────────────────────────────
+    const albumForm = document.getElementById('form-create-album');
+    const albumViInput = document.getElementById('input-new-album-vi');
+    const albumEnInput = document.getElementById('input-new-album-en');
+
+    document.getElementById('btn-toggle-create-album')?.addEventListener('click', () => {
+      albumForm?.classList.toggle('hidden');
+      if (albumForm && !albumForm.classList.contains('hidden')) {
+        albumViInput?.focus();
+      }
+    });
+
+    document.getElementById('btn-cancel-create-album')?.addEventListener('click', () => {
+      albumForm?.classList.add('hidden');
+      albumForm?.reset();
+    });
+
+    albumForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nameVi = (albumViInput?.value || '').trim();
+      const nameEn = (albumEnInput?.value || '').trim() || nameVi;
+      if (!nameVi) return;
+
+      const newAlbum = {
+        id: 'album-' + Date.now(),
+        nameVi,
+        nameEn,
+        system: false
       };
-      setTxt('store-total-badge', `${store.length} ảnh`);
-      setTxt('st-cnt-all', store.length);
-      setTxt('st-cnt-apt', store.filter((x) => x.category === 'apartment').length);
-      setTxt('st-cnt-space', store.filter((x) => x.category === 'coffeeSpace').length);
-      setTxt('st-cnt-menu', store.filter((x) => x.category === 'coffeeMenu').length);
-      setTxt('st-cnt-gen', store.filter((x) => x.category === 'general').length);
+      // Insert custom albums before 'general'
+      const genIdx = albums.findIndex((a) => a.id === 'general');
+      if (genIdx >= 0) albums.splice(genIdx, 0, newAlbum);
+      else albums.push(newAlbum);
+
+      activeStoreCat = newAlbum.id;
+      albumForm.reset();
+      albumForm.classList.add('hidden');
+      renderStore();
+      await persist(siteData, `Đã tạo album "${nameVi}"!`);
+    });
+
+    // ─── 4. Firebase Media Store (Dynamic Albums + CRUD) ────────────────────
+    function syncUploadSelect() {
+      const sel = document.getElementById('store-upload-cat');
+      if (!sel) return;
+      const prev = sel.value || (activeStoreCat !== 'all' ? activeStoreCat : 'apt1br');
+      const validPrev = albums.some((a) => a.id === prev) ? prev : albums[0]?.id || 'apt1br';
+      sel.innerHTML = renderAlbumSelectOptions(validPrev, true);
     }
 
-    function updateStoreFilterButtons() {
-      const activeCls = 'px-3.5 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm';
+    function renderStoreFilterTabs() {
+      const badgeEl = document.getElementById('store-total-badge');
+      if (badgeEl) badgeEl.textContent = `${store.length} ảnh`;
+
+      const tabsEl = document.getElementById('store-filter-tabs');
+      if (!tabsEl) return;
+
+      const activeCls =
+        'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm';
       const inactiveCls =
-        'px-3.5 py-1.5 rounded-md bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-variant';
-      mainEl.querySelectorAll('#store-filter-tabs [data-store-cat]').forEach((btn) => {
-        btn.className = btn.getAttribute('data-store-cat') === activeStoreCat ? activeCls : inactiveCls;
+        'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-variant';
+
+      const allBtn = `<button type="button" data-store-cat="all" class="${activeStoreCat === 'all' ? activeCls : inactiveCls}"><span>Tất cả (${store.length})</span></button>`;
+
+      const albumBtns = albums
+        .map((a) => {
+          const count = store.filter((x) => x.category === a.id).length;
+          const isCur = activeStoreCat === a.id;
+          const delBtn = !a.system
+            ? `<span role="button" tabindex="0" data-delete-album="${escapeHtml(a.id)}" title="Xóa album" class="ml-0.5 inline-flex items-center justify-center w-4 h-4 rounded-full hover:bg-black/20 text-[13px] leading-none">×</span>`
+            : '';
+          return `<button type="button" data-store-cat="${escapeHtml(a.id)}" class="${isCur ? activeCls : inactiveCls}"><span>${escapeHtml(a.nameVi)} (${count})</span>${delBtn}</button>`;
+        })
+        .join('');
+
+      tabsEl.innerHTML = allBtn + albumBtns;
+
+      tabsEl.querySelectorAll('[data-store-cat]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          if (e.target.closest('[data-delete-album]')) return;
+          activeStoreCat = btn.getAttribute('data-store-cat') || 'all';
+          const uploadSel = document.getElementById('store-upload-cat');
+          if (uploadSel && activeStoreCat !== 'all') uploadSel.value = activeStoreCat;
+          renderStore();
+        });
+      });
+
+      tabsEl.querySelectorAll('[data-delete-album]').forEach((delEl) => {
+        delEl.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          const albumId = delEl.getAttribute('data-delete-album');
+          const idx = albums.findIndex((a) => a.id === albumId && !a.system);
+          if (idx === -1) return;
+          const removed = albums[idx];
+          // Move any photos from deleted custom album safely to 'general'
+          store.forEach((item) => {
+            if (item.category === albumId) item.category = 'general';
+          });
+          albums.splice(idx, 1);
+          if (activeStoreCat === albumId) activeStoreCat = 'all';
+          renderStore();
+          await persist(siteData, `Đã xóa album "${removed.nameVi}" (ảnh được chuyển về Bìa & Chung).`);
+        });
       });
     }
 
     function renderStore() {
-      updateStoreCounts();
-      updateStoreFilterButtons();
+      syncUploadSelect();
+      renderStoreFilterTabs();
 
       const grid = document.getElementById('media-store-grid');
       if (!grid) return;
@@ -240,7 +336,7 @@
         activeStoreCat === 'all' ? store : store.filter((item) => item.category === activeStoreCat);
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full py-10 text-center text-body-md text-light-on-surface-variant">Chưa có ảnh trong nhóm này. Bấm "Thêm ảnh vào kho" để tải lên.</div>`;
+        grid.innerHTML = `<div class="col-span-full py-10 text-center text-body-md text-light-on-surface-variant">Chưa có ảnh trong album này. Bấm "Thêm ảnh vào kho" để tải lên.</div>`;
         return;
       }
 
@@ -250,7 +346,7 @@
         <article class="bg-light-surface-container-low/50 rounded-lg overflow-hidden border border-light-outline-variant/50 flex flex-col justify-between">
           <div class="relative h-40 bg-light-surface-container">
             <img src="${escapeHtml(item.dataUrl)}" alt="${escapeHtml(item.name)}" loading="lazy" class="w-full h-full object-cover">
-            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/65 text-white font-label text-[11px] backdrop-blur-sm">${escapeHtml(CAT_LABELS[item.category] || 'Chung')}</span>
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/65 text-white font-label text-[11px] backdrop-blur-sm">${escapeHtml(getAlbumLabel(item.category))}</span>
           </div>
 
           <div class="p-3.5 flex flex-col gap-2.5">
@@ -265,10 +361,7 @@
               data-edit-cat="${escapeHtml(item.id)}"
               class="w-full px-2.5 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none"
             >
-              <option value="apartment" ${item.category === 'apartment' ? 'selected' : ''}>Căn hộ</option>
-              <option value="coffeeSpace" ${item.category === 'coffeeSpace' ? 'selected' : ''}>Không gian Café</option>
-              <option value="coffeeMenu" ${item.category === 'coffeeMenu' ? 'selected' : ''}>Thực đơn Café</option>
-              <option value="general" ${item.category === 'general' ? 'selected' : ''}>Bìa &amp; Chung</option>
+              ${renderAlbumSelectOptions(item.category, false)}
             </select>
 
             <div class="flex items-center justify-between gap-2 pt-1">
@@ -291,7 +384,6 @@
         )
         .join('');
 
-      // Edit title on blur/change
       grid.querySelectorAll('[data-edit-name]').forEach((input) => {
         input.addEventListener('change', async () => {
           const id = input.getAttribute('data-edit-name');
@@ -303,7 +395,6 @@
         });
       });
 
-      // Edit category
       grid.querySelectorAll('[data-edit-cat]').forEach((sel) => {
         sel.addEventListener('change', async () => {
           const id = sel.getAttribute('data-edit-cat');
@@ -311,12 +402,11 @@
           if (target) {
             target.category = sel.value;
             renderStore();
-            await persist(siteData, 'Đã đổi nhóm ảnh!');
+            await persist(siteData, 'Đã chuyển album ảnh!');
           }
         });
       });
 
-      // Replace photo file
       grid.querySelectorAll('[data-replace-id]').forEach((input) => {
         input.addEventListener('change', async (e) => {
           const file = e.target.files?.[0];
@@ -336,7 +426,6 @@
         });
       });
 
-      // Delete photo
       grid.querySelectorAll('[data-delete-id]').forEach((btn) => {
         btn.addEventListener('click', async () => {
           const id = btn.getAttribute('data-delete-id');
@@ -349,18 +438,11 @@
       });
     }
 
-    mainEl.querySelectorAll('#store-filter-tabs [data-store-cat]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeStoreCat = btn.getAttribute('data-store-cat') || 'all';
-        renderStore();
-      });
-    });
-
     // Multi-file upload into Media Store
     document.getElementById('input-store-upload')?.addEventListener('change', async (e) => {
       const files = Array.from(e.target.files || []);
       if (files.length === 0) return;
-      const cat = document.getElementById('store-upload-cat')?.value || 'apartment';
+      const cat = document.getElementById('store-upload-cat')?.value || 'apt1br';
       showToast(`Đang nén & tải ${files.length} ảnh lên Firebase...`, 'ok');
       try {
         for (let i = 0; i < files.length; i++) {
@@ -368,7 +450,7 @@
           const dataUrl = await compressImageFile(f, 1200, 0.76);
           store.unshift({
             id: `media-${Date.now()}-${i}`,
-            name: f.name.replace(/\.[^.]+$/, '') || `${CAT_LABELS[cat]} mới`,
+            name: f.name.replace(/\.[^.]+$/, '') || `${getAlbumLabel(cat)} mới`,
             category: cat,
             dataUrl,
             createdAt: new Date().toISOString()
@@ -376,7 +458,7 @@
         }
         activeStoreCat = cat;
         renderStore();
-        await persist(siteData, `Đã thêm ${files.length} ảnh vào Kho Firebase!`);
+        await persist(siteData, `Đã thêm ${files.length} ảnh vào "${getAlbumLabel(cat)}"!`);
       } catch (err) {
         showToast(err.message || 'Lỗi khi tải ảnh lên.', 'err');
       } finally {
@@ -386,9 +468,10 @@
 
     renderStore();
 
-    // ─── 4. Media Picker Modal ──────────────────────────────────────────────
+    // ─── 5. Media Picker Modal (Dynamic Album Tabs) ─────────────────────────
     const modal = document.getElementById('media-picker-modal');
     const pickerTitleEl = document.getElementById('picker-modal-title');
+    const pickerTabsEl = document.getElementById('picker-filter-tabs');
     const pickerGrid = document.getElementById('picker-grid');
 
     function closePicker() {
@@ -398,16 +481,30 @@
 
     function renderPickerGrid() {
       if (!pickerGrid) return;
-      const activeCls = 'px-3 py-1 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm';
+      const activeCls = 'px-3.5 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm';
       const inactiveCls =
-        'px-3 py-1 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-variant';
-      mainEl.querySelectorAll('#picker-filter-tabs [data-picker-cat]').forEach((btn) => {
-        btn.className = btn.getAttribute('data-picker-cat') === pickerCat ? activeCls : inactiveCls;
-      });
+        'px-3.5 py-1.5 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-variant';
+
+      if (pickerTabsEl) {
+        const allTab = `<button type="button" data-picker-cat="all" class="${pickerCat === 'all' ? activeCls : inactiveCls}">Tất cả</button>`;
+        const albumTabs = albums
+          .map(
+            (a) =>
+              `<button type="button" data-picker-cat="${escapeHtml(a.id)}" class="${pickerCat === a.id ? activeCls : inactiveCls}">${escapeHtml(a.nameVi)}</button>`
+          )
+          .join('');
+        pickerTabsEl.innerHTML = allTab + albumTabs;
+        pickerTabsEl.querySelectorAll('[data-picker-cat]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            pickerCat = btn.getAttribute('data-picker-cat') || 'all';
+            renderPickerGrid();
+          });
+        });
+      }
 
       const list = pickerCat === 'all' ? store : store.filter((x) => x.category === pickerCat);
       if (list.length === 0) {
-        pickerGrid.innerHTML = `<div class="col-span-full py-10 text-center text-body-md text-light-on-surface-variant">Chưa có ảnh trong nhóm này.</div>`;
+        pickerGrid.innerHTML = `<div class="col-span-full py-10 text-center text-body-md text-light-on-surface-variant">Chưa có ảnh trong album này.</div>`;
         return;
       }
 
@@ -417,7 +514,7 @@
         <button type="button" data-pick-item="${escapeHtml(item.id)}" class="group block w-full text-left rounded-lg overflow-hidden border border-light-outline-variant/60 hover:border-light-primary hover:ring-2 hover:ring-light-primary/30 transition-all bg-light-surface-container-low shadow-sm">
           <div class="relative w-full h-32 sm:h-44 lg:h-48 overflow-hidden bg-light-surface-container">
             <img src="${escapeHtml(item.dataUrl)}" alt="${escapeHtml(item.name)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/65 text-white font-label text-[11px] backdrop-blur-sm">${escapeHtml(CAT_LABELS[item.category] || 'Chung')}</span>
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/65 text-white font-label text-[11px] backdrop-blur-sm">${escapeHtml(getAlbumLabel(item.category))}</span>
           </div>
           <div class="px-3 py-2.5 truncate font-label text-label-sm text-light-on-surface bg-light-surface-container-lowest border-t border-light-outline-variant/40">${escapeHtml(item.name || item.id)}</div>
         </button>`
@@ -448,12 +545,6 @@
     document.getElementById('btn-close-picker')?.addEventListener('click', closePicker);
     modal?.addEventListener('click', (e) => {
       if (e.target === modal) closePicker();
-    });
-    mainEl.querySelectorAll('#picker-filter-tabs [data-picker-cat]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        pickerCat = btn.getAttribute('data-picker-cat') || 'all';
-        renderPickerGrid();
-      });
     });
   }
 

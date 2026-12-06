@@ -146,14 +146,13 @@
         <p class="font-body text-body-md text-light-on-surface-variant">Thêm, sửa tên/nhóm, thay ảnh hoặc xóa ảnh lưu trực tiếp trên Firebase. Mọi thay đổi tự động đồng bộ lên thư viện ảnh trang chủ &amp; trang chi tiết.</p>
       </div>
 
-      <!-- Multi-file Upload Bar -->
+      <!-- Multi-file Upload & Create Album Bar -->
       <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-        <select id="store-upload-cat" class="px-3 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
-          <option value="apartment">Nhóm: Căn hộ</option>
-          <option value="coffeeSpace">Nhóm: Không gian Café</option>
-          <option value="coffeeMenu">Nhóm: Thực đơn Café</option>
-          <option value="general">Nhóm: Bìa &amp; Chung</option>
-        </select>
+        <button id="btn-toggle-create-album" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-md bg-light-surface-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-high transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">create_new_folder</span>
+          <span>Tạo album</span>
+        </button>
+        <select id="store-upload-cat" class="px-3 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none"></select>
         <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors cursor-pointer">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_photo_alternate</span>
           <span>Thêm ảnh vào kho</span>
@@ -162,14 +161,24 @@
       </div>
     </div>
 
-    <!-- Store Category Filter Tabs -->
-    <div id="store-filter-tabs" class="flex items-center gap-2 overflow-x-auto natif-scrollbar whitespace-nowrap pb-1">
-      <button type="button" data-store-cat="all" class="px-3.5 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm">Tất cả (<span id="st-cnt-all">0</span>)</button>
-      <button type="button" data-store-cat="apartment" class="px-3.5 py-1.5 rounded-md bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-variant">Căn hộ (<span id="st-cnt-apt">0</span>)</button>
-      <button type="button" data-store-cat="coffeeSpace" class="px-3.5 py-1.5 rounded-md bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-variant">Không gian Café (<span id="st-cnt-space">0</span>)</button>
-      <button type="button" data-store-cat="coffeeMenu" class="px-3.5 py-1.5 rounded-md bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-variant">Thực đơn Café (<span id="st-cnt-menu">0</span>)</button>
-      <button type="button" data-store-cat="general" class="px-3.5 py-1.5 rounded-md bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-variant">Bìa &amp; Chung (<span id="st-cnt-gen">0</span>)</button>
-    </div>
+    <!-- Inline Custom Album Creator (hidden until clicked) -->
+    <form id="form-create-album" class="hidden rounded-lg bg-light-surface-container-low/80 border border-light-outline-variant/60 p-4 flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
+      <label class="flex-1 flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Tên album mới (Tiếng Việt)</span>
+        <input id="input-new-album-vi" type="text" required placeholder="VD: Tầng lửng, Ban công, Phòng tắm..." class="w-full px-3.5 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+      </label>
+      <label class="flex-1 flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Tên tiếng Anh (tùy chọn)</span>
+        <input id="input-new-album-en" type="text" placeholder="e.g. Mezzanine, Balcony..." class="w-full px-3.5 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+      </label>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="submit" class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container">Lưu album</button>
+        <button id="btn-cancel-create-album" type="button" class="px-3.5 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-high">Hủy</button>
+      </div>
+    </form>
+
+    <!-- Dynamic Store Album Filter Tabs -->
+    <div id="store-filter-tabs" class="flex items-center gap-2 overflow-x-auto natif-scrollbar whitespace-nowrap pb-1"></div>
 
     <!-- Media Store Grid -->
     <div id="media-store-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
@@ -188,13 +197,7 @@
         </button>
       </div>
 
-      <div id="picker-filter-tabs" class="px-4 sm:px-6 py-2.5 sm:py-3 border-b border-light-outline-variant/40 flex items-center gap-2 overflow-x-auto natif-scrollbar whitespace-nowrap bg-light-surface-container-low/50 shrink-0">
-        <button type="button" data-picker-cat="all" class="px-3.5 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm">Tất cả</button>
-        <button type="button" data-picker-cat="apartment" class="px-3.5 py-1.5 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-variant">Căn hộ</button>
-        <button type="button" data-picker-cat="coffeeSpace" class="px-3.5 py-1.5 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-variant">Không gian Café</button>
-        <button type="button" data-picker-cat="coffeeMenu" class="px-3.5 py-1.5 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-variant">Thực đơn Café</button>
-        <button type="button" data-picker-cat="general" class="px-3.5 py-1.5 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-variant">Bìa &amp; Chung</button>
-      </div>
+      <div id="picker-filter-tabs" class="px-4 sm:px-6 py-2.5 sm:py-3 border-b border-light-outline-variant/40 flex items-center gap-2 overflow-x-auto natif-scrollbar whitespace-nowrap bg-light-surface-container-low/50 shrink-0"></div>
 
       <div class="flex-1 min-h-0 overflow-y-auto p-3.5 sm:p-6">
         <div id="picker-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>

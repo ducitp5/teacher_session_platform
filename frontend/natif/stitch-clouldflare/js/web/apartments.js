@@ -1,6 +1,7 @@
 /**
  * Web Section Controller: Apartments Collection (js/web/apartments.js)
  * Component: components/web/apartments.html
+ * Uses OOP models: `OneBedroomApartment` & `TwoBedroomApartment` (extending `Apartment`).
  */
 (function () {
   'use strict';
@@ -10,40 +11,25 @@
 
   function renderApartments(data) {
     latestData = data;
-    const { formatVnd, countAvailableUnits, getGalleryPhotos } = window.NatifWebUtils;
+    const { ApartmentFactory } = window.NatifModels;
     const lang = window.NatifI18n.getLang();
-    const counts = countAvailableUnits(data);
-    const aptPhotos = getGalleryPhotos(data, 'apartment');
 
     const aptSubEl = document.getElementById('apt-section-sub');
     const customAptSub = lang === 'en' ? data?.info?.aptSubEn : data?.info?.aptSubVi;
     if (aptSubEl && customAptSub) aptSubEl.textContent = customAptSub;
 
-    document.querySelectorAll('.apt-gallery-btn-label').forEach((el) => {
-      el.textContent =
-        lang === 'en' ? `${aptPhotos.length} real photos` : `${aptPhotos.length} ảnh thực tế`;
-    });
-
-    ['1br', '2br'].forEach((key) => {
-      const apt = data?.apartments?.[key];
-      if (!apt) return;
-      const copy = apt[lang] || apt.vi;
-      const avail = key === '1br' ? counts.avail1br : counts.avail2br;
+    ApartmentFactory.createList(data).forEach((apt) => {
+      const key = apt.id;
+      const copy = apt.getCopy(lang);
 
       const photoEl = document.getElementById(`apt-${key}-photo`);
       if (photoEl && apt.photo) photoEl.src = apt.photo;
 
       const badgeEl = document.getElementById(`apt-${key}-avail-badge`);
-      if (badgeEl) {
-        badgeEl.textContent =
-          lang === 'en'
-            ? avail > 0
-              ? `${avail} available`
-              : 'Fully booked'
-            : avail > 0
-              ? `Còn ${avail} căn trống`
-              : 'Tạm hết phòng';
-      }
+      if (badgeEl) badgeEl.textContent = apt.getAvailabilityLabel(data?.units, lang);
+
+      const galLabel = document.getElementById(`apt-${key}-gallery-label`);
+      if (galLabel) galLabel.textContent = apt.getGalleryButtonLabel(data, lang);
 
       const titleEl = document.getElementById(`apt-${key}-title`);
       if (titleEl) titleEl.textContent = copy.title;
@@ -55,10 +41,10 @@
       if (descEl) descEl.textContent = copy.desc;
 
       const nightEl = document.getElementById(`apt-${key}-price-night`);
-      if (nightEl) nightEl.textContent = formatVnd(apt.priceNight, lang);
+      if (nightEl) nightEl.textContent = apt.getFormattedNightRate(lang);
 
       const monthEl = document.getElementById(`apt-${key}-price-month`);
-      if (monthEl) monthEl.textContent = formatVnd(apt.priceMonth, lang);
+      if (monthEl) monthEl.textContent = apt.getFormattedMonthRate(lang);
     });
 
     if (!bound) {
@@ -71,17 +57,18 @@
         });
       });
 
-      document.querySelectorAll('[data-open-apt-gallery]').forEach((btn) => {
+      document.querySelectorAll('[data-open-apt-album]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.preventDefault();
-          const list = window.NatifWebUtils.getGalleryPhotos(latestData, 'apartment');
+          const albumId = btn.getAttribute('data-open-apt-album') || 'apt1br';
+          const unitType = albumId === 'apt2br' ? '2br' : '1br';
+          const apt = window.NatifModels.ApartmentFactory.create(unitType, latestData?.apartments?.[unitType]);
+          const list = apt.getAlbumPhotos(latestData);
           if (list.length === 0) return;
-          const startIdx = Number(btn.getAttribute('data-open-apt-gallery')) || 0;
-          const curLang = window.NatifI18n.getLang();
           window.NatifLightbox?.open({
             images: list,
-            index: Math.min(startIdx, list.length - 1),
-            title: curLang === 'en' ? 'NATIF Serviced Apartments — Real Photos' : 'Hình ảnh thực tế Căn hộ NATIF'
+            index: 0,
+            title: apt.getLightboxTitle(window.NatifI18n.getLang())
           });
         });
       });

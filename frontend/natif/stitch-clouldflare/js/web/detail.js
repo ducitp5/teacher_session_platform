@@ -73,29 +73,23 @@
   function openMainLightbox() {
     if (slidePhotos.length === 0) return;
     const lang = window.NatifI18n.getLang();
-    const apt = latestData?.apartments?.[currentUnit];
-    const title = apt?.[lang]?.title || 'NATIF Residence';
-    window.NatifLightbox?.open({ images: slidePhotos, index: slideIdx, title });
+    const apt = window.NatifModels.ApartmentFactory.create(currentUnit, latestData?.apartments?.[currentUnit]);
+    window.NatifLightbox?.open({ images: slidePhotos, index: slideIdx, title: apt.getLightboxTitle(lang) });
   }
 
   function renderDetail(data) {
     if (!data) return;
     latestData = data;
-    const { formatVnd, countAvailableUnits, getGalleryPhotos } = window.NatifWebUtils;
+    const { getGalleryPhotos } = window.NatifWebUtils;
+    const { ApartmentFactory } = window.NatifModels;
     const lang = window.NatifI18n.getLang();
-    const apt = data?.apartments?.[currentUnit] || data?.apartments?.['1br'];
-    if (!apt) return;
+    const apt = ApartmentFactory.create(currentUnit, data?.apartments?.[currentUnit] || data?.apartments?.['1br']);
+    const copy = apt.getCopy(lang);
 
-    const copy = apt[lang] || apt.vi;
-    const counts = countAvailableUnits(data);
-    const avail = currentUnit === '1br' ? counts.avail1br : counts.avail2br;
-
-    const aptRealPhotos = getGalleryPhotos(data, 'apartment');
     const cafeSpacePhotos = getGalleryPhotos(data, 'coffeeSpace');
     const cafeMenuPhotos = getGalleryPhotos(data, 'coffeeMenu');
 
-    // Lead with the selected unit's cover photo followed by all 18 real apartment photos
-    slidePhotos = apt.photo ? [apt.photo, ...aptRealPhotos] : [...aptRealPhotos];
+    slidePhotos = apt.getSlidePhotos(data);
     if (slideIdx >= slidePhotos.length) slideIdx = 0;
 
     renderDetailThumbs();
@@ -124,21 +118,12 @@
     setText('apt-title', copy.title);
     setText('spec-area', apt.area);
     setText('spec-count', copy.count);
-    setText('spec-floors', lang === 'en' ? apt.floorsEn || apt.floors : apt.floors);
+    setText('spec-floors', apt.getFloors(lang));
     setText('spec-guests', copy.guests);
     setText('apt-desc', copy.detailDesc || copy.desc);
-    setText('price-night', formatVnd(apt.priceNight, lang));
-    setText('price-month', formatVnd(apt.priceMonth, lang));
-    setText(
-      'detail-avail-badge',
-      lang === 'en'
-        ? avail > 0
-          ? `${avail} available`
-          : 'Fully booked'
-        : avail > 0
-          ? `Còn ${avail} căn trống`
-          : 'Tạm hết phòng'
-    );
+    setText('price-night', apt.getFormattedNightRate(lang));
+    setText('price-month', apt.getFormattedMonthRate(lang));
+    setText('detail-avail-badge', apt.getAvailabilityLabel(data?.units, lang));
 
     const detailPhoneText = document.getElementById('detail-phone-text');
     if (detailPhoneText && data.info?.phone) detailPhoneText.textContent = data.info.phone;

@@ -12,6 +12,7 @@
   const SHARED_CLIENT_SCRIPTS = [
     './js/config/core.js',
     './js/web/utils.js',
+    './js/models/apartment.js',
     './js/web/lightbox.js',
     './js/web/header.js',
     './js/web/footer.js'

@@ -69,10 +69,39 @@
     });
   }
 
+  const DEFAULT_ALBUMS = [
+    { id: 'apt1br', nameVi: 'Căn 1 ngủ', nameEn: '1-Bedroom', system: true },
+    { id: 'apt2br', nameVi: 'Căn 2 ngủ', nameEn: '2-Bedroom', system: true },
+    { id: 'coffeeSpace', nameVi: 'Không gian Café', nameEn: 'Café Space', system: true },
+    { id: 'coffeeMenu', nameVi: 'Thực đơn Café', nameEn: 'Café Menu', system: true },
+    { id: 'general', nameVi: 'Bìa & Chung', nameEn: 'General', system: true }
+  ];
+
+  function ensureMediaAlbums(siteData) {
+    if (!Array.isArray(siteData.mediaAlbums) || siteData.mediaAlbums.length === 0) {
+      siteData.mediaAlbums = DEFAULT_ALBUMS.map((a) => ({ ...a }));
+    }
+    return siteData.mediaAlbums;
+  }
+
   function ensureMediaStore(siteData) {
     if (!Array.isArray(siteData.mediaStore)) {
       siteData.mediaStore = [];
     }
+    // Auto-migrate any legacy 'apartment' category items into 'apt1br' / 'apt2br'
+    let legacyIdx = 0;
+    siteData.mediaStore.forEach((item) => {
+      if (item && item.category === 'apartment') {
+        if (item.id === 'core-2br') {
+          item.category = 'apt2br';
+        } else if (item.id === 'core-1br') {
+          item.category = 'apt1br';
+        } else {
+          item.category = legacyIdx < 9 ? 'apt1br' : 'apt2br';
+          legacyIdx++;
+        }
+      }
+    });
     return siteData.mediaStore;
   }
 
@@ -108,6 +137,7 @@
     showToast,
     readFileAsDataUrl,
     compressImageFile,
+    ensureMediaAlbums,
     ensureMediaStore,
     setOnPersist,
     persist,

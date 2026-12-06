@@ -30,22 +30,53 @@
     };
   }
 
+  const DEFAULT_ALBUMS = [
+    { id: 'apt1br', nameVi: 'Căn 1 ngủ', nameEn: '1-Bedroom', system: true },
+    { id: 'apt2br', nameVi: 'Căn 2 ngủ', nameEn: '2-Bedroom', system: true },
+    { id: 'coffeeSpace', nameVi: 'Không gian Café', nameEn: 'Café Space', system: true },
+    { id: 'coffeeMenu', nameVi: 'Thực đơn Café', nameEn: 'Café Menu', system: true },
+    { id: 'general', nameVi: 'Bìa & Chung', nameEn: 'General', system: true }
+  ];
+
+  function getMediaAlbums(data) {
+    const custom = Array.isArray(data?.mediaAlbums) ? data.mediaAlbums : [];
+    if (custom.length > 0) return custom;
+    return DEFAULT_ALBUMS.map((a) => ({ ...a }));
+  }
+
   /**
-   * Resolves gallery photos by category ('apartment' | 'coffeeSpace' | 'coffeeMenu' | 'all').
-   * Reads from Firebase `data.mediaStore` first so Admin add/edit/delete updates live automatically,
-   * falling back to `data.galleries` if mediaStore is empty.
+   * Resolves gallery photos by album id ('apt1br' | 'apt2br' | 'coffeeSpace' | 'coffeeMenu' | custom | 'all').
+   * Reads from Firebase `data.mediaStore` first so Admin add/edit/delete/album changes sync live.
    */
   function getGalleryPhotos(data, category) {
     const store = Array.isArray(data?.mediaStore) ? data.mediaStore : [];
     if (store.length > 0) {
-      const galleryCats = new Set(['apartment', 'coffeeSpace', 'coffeeMenu']);
-      const filtered =
-        category === 'all'
-          ? store.filter((item) => galleryCats.has(item.category) && !String(item.id || '').startsWith('core-'))
-          : store.filter((item) => item.category === category && !String(item.id || '').startsWith('core-'));
-      if (filtered.length > 0) {
-        return filtered.map((item) => item.dataUrl).filter(Boolean);
+      const publicItems = store.filter(
+        (item) => item.category !== 'general' && !String(item.id || '').startsWith('core-')
+      );
+
+      if (category === 'all') {
+        return publicItems.map((item) => item.dataUrl).filter(Boolean);
       }
+
+      if (category === 'apartment') {
+        return publicItems
+          .filter((item) => item.category === 'apt1br' || item.category === 'apt2br' || item.category === 'apartment')
+          .map((item) => item.dataUrl)
+          .filter(Boolean);
+      }
+
+      const exact = publicItems.filter((item) => item.category === category);
+      if (exact.length > 0) {
+        return exact.map((item) => item.dataUrl).filter(Boolean);
+      }
+
+      // Backward compatibility if older cache still has category === 'apartment'
+      if (category === 'apt1br' || category === 'apt2br') {
+        const legacy = publicItems.filter((item) => item.category === 'apartment');
+        if (legacy.length > 0) return legacy.map((item) => item.dataUrl).filter(Boolean);
+      }
+      return [];
     }
 
     const g = data?.galleries || {};
@@ -53,10 +84,11 @@
     const space = Array.isArray(g.coffeeSpace) ? g.coffeeSpace : [];
     const menu = Array.isArray(g.coffeeMenu) ? g.coffeeMenu : [];
 
-    if (category === 'apartment') return apt;
+    if (category === 'apartment' || category === 'apt1br' || category === 'apt2br') return apt;
     if (category === 'coffeeSpace') return space;
     if (category === 'coffeeMenu') return menu;
-    return [...apt, ...space, ...menu];
+    if (category === 'all') return [...apt, ...space, ...menu];
+    return [];
   }
 
   function applySiteTheme(data) {
@@ -80,6 +112,7 @@
     escapeHtml,
     formatVnd,
     countAvailableUnits,
+    getMediaAlbums,
     getGalleryPhotos,
     applySiteTheme
   };
