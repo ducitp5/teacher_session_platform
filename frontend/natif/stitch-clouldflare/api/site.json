@@ -198,7 +198,8 @@
         "price": "65.000",
         "descVi": "Cà phê đặc sản kết hợp chuối chín nướng caramel béo thơm — món Signature bán chạy nhất tại NATIF.",
         "descEn": "Specialty coffee layered with caramelized banana cream — NATIF's signature bestseller.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/01.jpg"
       },
       {
         "id": "sig-2",
@@ -208,7 +209,8 @@
         "price": "65.000",
         "descVi": "Nước ép cam tươi và dứa chín mọng thanh mát, giàu vitamin C tự nhiên.",
         "descEn": "Freshly pressed sweet orange and ripe pineapple blend — bright, tropical, and refreshing.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/02.jpg"
       },
       {
         "id": "vn-1",
@@ -218,7 +220,8 @@
         "price": "40.000",
         "descVi": "Cà phê phin truyền thống đậm đà hương vị Hà Nội, rang mộc nguyên chất.",
         "descEn": "Traditional Vietnamese phin-brewed black coffee with bold, aromatic depth.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/03.jpg"
       },
       {
         "id": "vn-2",
@@ -228,7 +231,8 @@
         "price": "45.000",
         "descVi": "Cà phê phin đậm kết hợp sữa đặc ngọt béo hài hòa.",
         "descEn": "Rich Vietnamese phin coffee balanced with velvety condensed milk.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/04.jpg"
       },
       {
         "id": "vn-3",
@@ -238,7 +242,8 @@
         "price": "50.000",
         "descVi": "Nhiều sữa béo thơm nhẹ nhàng, hòa quyện lớp cà phê mịn phía trên.",
         "descEn": "Creamy milk-forward Vietnamese coffee topped with a delicate espresso layer.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/05.jpg"
       },
       {
         "id": "vn-4",
@@ -248,7 +253,8 @@
         "price": "55.000",
         "descVi": "Cà phê đậm phủ lớp kem muối sánh mịn, mặn ngọt hài hòa đặc trưng.",
         "descEn": "Bold Vietnamese coffee crowned with house-whipped salted cream foam.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/06.jpg"
       },
       {
         "id": "cb-1",
@@ -258,7 +264,8 @@
         "price": "55.000",
         "descVi": "Cà phê Arabica ủ lạnh 18 giờ, vị êm mượt, hậu ngọt thanh và ít đắng.",
         "descEn": "18-hour slow-steeped cold brew with smooth body and crisp natural sweetness.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/07.jpg"
       },
       {
         "id": "cb-2",
@@ -268,7 +275,8 @@
         "price": "60.000",
         "descVi": "Cold Brew thanh mát kết hợp chanh vàng thơm dịu, cực kỳ tỉnh táo.",
         "descEn": "Bright cold brew infused with fresh yellow lemon zest and juice.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/08.jpg"
       },
       {
         "id": "cb-3",
@@ -278,7 +286,8 @@
         "price": "60.000",
         "descVi": "Cà phê ủ lạnh hòa quyện mơ vàng ngâm chua ngọt tinh tế.",
         "descEn": "Smooth cold brew paired with sweet-tart Hanoi yellow plum.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/09.jpg"
       },
       {
         "id": "it-1",
@@ -288,7 +297,8 @@
         "price": "45.000",
         "descVi": "Chiết xuất áp suất chuẩn Ý, lớp crema dày mịn và hương rang thơm nồng.",
         "descEn": "Classic Italian single-origin espresso shot with rich golden crema.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/10.jpg"
       },
       {
         "id": "it-2",
@@ -298,7 +308,8 @@
         "price": "50.000",
         "descVi": "Espresso pha loãng chuẩn vị, thanh nhẹ, phục vụ nóng hoặc đá.",
         "descEn": "Clean, balanced espresso over hot or chilled water.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/11.jpg"
       },
       {
         "id": "it-3",
@@ -308,7 +319,8 @@
         "price": "55.000",
         "descVi": "Espresso hòa cùng sữa tươi đánh nóng mịn màng, vị êm dịu.",
         "descEn": "Silky steamed milk poured over freshly pulled espresso, hot or iced.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/12.jpg"
       },
       {
         "id": "it-4",
@@ -318,7 +330,8 @@
         "price": "55.000",
         "descVi": "Tỷ lệ chuẩn giữa espresso, sữa nóng và lớp bọt sữa dày bồng bềnh.",
         "descEn": "Equal harmony of espresso, steamed milk, and airy microfoam.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/13.jpg"
       },
       {
         "id": "it-5",
@@ -328,7 +341,8 @@
         "price": "55.000",
         "descVi": "Cà phê pha máy kết hợp kem béo mịn thơm ngậy, dịu nhẹ dễ uống.",
         "descEn": "Smooth espresso blended with rich, velvety cream.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/14.jpg"
       },
       {
         "id": "it-6",
@@ -338,7 +352,8 @@
         "price": "60.000",
         "descVi": "Cà phê máy kết hợp sữa và kem hạnh nhân thơm bùi tinh tế.",
         "descEn": "Espresso layered with nutty roasted almond cream.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/15.jpg"
       },
       {
         "id": "it-7",
@@ -348,7 +363,8 @@
         "price": "55.000",
         "descVi": "Americano mát lạnh pha cùng chanh vàng tươi, sảng khoái tức thì.",
         "descEn": "Iced Americano brightened with fresh yellow lemon.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/16.jpg"
       },
       {
         "id": "hot-1",
@@ -358,7 +374,8 @@
         "price": "60.000",
         "descVi": "Cacao nguyên chất ấm nóng kết hợp hương hạnh nhân bùi thơm.",
         "descEn": "Warm rich dark cacao infused with roasted almond notes.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/17.jpg"
       },
       {
         "id": "hot-2",
@@ -368,7 +385,8 @@
         "price": "60.000",
         "descVi": "Trà gạo lứt Nhật Bản ấm thơm, điểm nhấn bỏng ngô giòn nhẹ độc đáo.",
         "descEn": "Toasty Japanese roasted-rice green tea topped with light popcorn.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/18.jpg"
       },
       {
         "id": "hot-3",
@@ -378,7 +396,8 @@
         "price": "55.000",
         "descVi": "Trà Oolong sữa ấm nhẹ nhàng cùng hương thảo mộc thư giãn.",
         "descEn": "Soothing warm Oolong milk tea infused with gentle aromatic herbs.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/19.jpg"
       },
       {
         "id": "ft-1",
@@ -388,7 +407,8 @@
         "price": "55.000",
         "descVi": "Trà nhài thanh khiết kết hợp ổi hồng tươi ngọt dịu, thơm mát.",
         "descEn": "Fragrant jasmine tea shaken with fresh pink guava.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/20.jpg"
       },
       {
         "id": "ft-2",
@@ -398,7 +418,8 @@
         "price": "60.000",
         "descVi": "Trà Oolong kết hợp đào giòn và mâm xôi chua ngọt thanh lịch.",
         "descEn": "Crisp Oolong tea with sweet peach and tangy raspberry.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/21.jpg"
       },
       {
         "id": "ft-3",
@@ -408,7 +429,8 @@
         "price": "60.000",
         "descVi": "Trà Oolong thơm nồng kết hợp hồng bì đặc sản Hà Nội và chanh tươi.",
         "descEn": "Aromatic Oolong tea with Hanoi wampee fruit and fresh citrus.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/22.jpg"
       },
       {
         "id": "ft-4",
@@ -418,7 +440,8 @@
         "price": "60.000",
         "descVi": "Hồng trà đậm vị hòa cùng mơ vàng ngâm chua ngọt giải nhiệt.",
         "descEn": "Full-bodied black tea infused with Hanoi yellow plum.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/23.jpg"
       },
       {
         "id": "ma-1",
@@ -428,7 +451,8 @@
         "price": "60.000",
         "descVi": "Bột Matcha Nhật Bản đánh mịn cùng sữa tươi thanh béo, phục vụ nóng hoặc đá.",
         "descEn": "Ceremonial Japanese matcha whisked with fresh milk, hot or iced.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/24.jpg"
       },
       {
         "id": "ma-2",
@@ -438,7 +462,8 @@
         "price": "65.000",
         "descVi": "Matcha đậm vị kết hợp hương gạo rang thơm bùi đặc trưng.",
         "descEn": "Japanese matcha paired with warm, nutty roasted rice aroma.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/25.jpg"
       },
       {
         "id": "ma-3",
@@ -448,7 +473,8 @@
         "price": "65.000",
         "descVi": "Ba tầng sắc màu từ mứt dâu tươi, sữa tươi và lớp matcha đậm mịn.",
         "descEn": "Layered fresh strawberry compote, cold milk, and whisked matcha.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/26.jpg"
       },
       {
         "id": "ma-4",
@@ -458,7 +484,8 @@
         "price": "65.000",
         "descVi": "Matcha nguyên chất phủ lớp kem cheese mặn béo sánh mịn.",
         "descEn": "Rich Japanese matcha topped with velvety salted cheese foam.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/27.jpg"
       },
       {
         "id": "ju-1",
@@ -468,7 +495,8 @@
         "price": "45.000",
         "descVi": "Nước chanh tươi vắt trong ngày, chua ngọt dịu nhẹ giải khát.",
         "descEn": "Freshly squeezed lemonade, crisp and naturally refreshing.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/28.jpg"
       },
       {
         "id": "ju-2",
@@ -478,7 +506,8 @@
         "price": "55.000",
         "descVi": "100% cam tươi vắt nguyên chất không pha loãng.",
         "descEn": "100% freshly squeezed pure orange juice.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/29.jpg"
       },
       {
         "id": "ju-3",
@@ -488,7 +517,8 @@
         "price": "55.000",
         "descVi": "Nước ép dứa tươi ngọt thanh tự nhiên, giàu vitamin.",
         "descEn": "Freshly pressed sweet tropical pineapple juice.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/30.jpg"
       },
       {
         "id": "ju-4",
@@ -498,7 +528,8 @@
         "price": "55.000",
         "descVi": "Nước ép mix cam, dứa và cà rốt tươi bổ dưỡng, đẹp da.",
         "descEn": "Vibrant cold-pressed blend of orange, pineapple, and carrot.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/31.jpg"
       },
       {
         "id": "ju-5",
@@ -508,7 +539,8 @@
         "price": "60.000",
         "descVi": "Dứa tươi ép hòa quyện nước cốt dừa béo thơm mát lạnh.",
         "descEn": "Refreshing pineapple juice swirled with creamy coconut.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/32.jpg"
       },
       {
         "id": "mt-1",
@@ -518,7 +550,8 @@
         "price": "60.000",
         "descVi": "Trà Oolong ủ đậm kết hợp sữa béo mượt, hậu trà thơm lâu.",
         "descEn": "Richly brewed Oolong tea blended with creamy milk.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/33.jpg"
       },
       {
         "id": "mt-2",
@@ -528,7 +561,8 @@
         "price": "60.000",
         "descVi": "Hồng trà đậm đà hòa quyện vị sữa ngọt thanh, chuẩn gu trà sữa.",
         "descEn": "Bold black milk tea with balanced sweetness and smooth finish.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/34.jpg"
       },
       {
         "id": "mt-3",
@@ -538,7 +572,8 @@
         "price": "60.000",
         "descVi": "Trà Oolong sữa hương hạnh nhân phủ lớp kem cheese mặn béo.",
         "descEn": "Almond Oolong milk tea finished with house cheese cream.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/35.jpg"
       },
       {
         "id": "mt-4",
@@ -548,7 +583,8 @@
         "price": "60.000",
         "descVi": "Hồng trà sữa đậm vị kết hợp lớp kem muối sánh mịn.",
         "descEn": "Bold black milk tea topped with whipped salted cream.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/36.jpg"
       },
       {
         "id": "mt-5",
@@ -558,7 +594,8 @@
         "price": "55.000",
         "descVi": "Sữa tươi thanh mát phủ lớp kem cheese béo ngậy thơm dịu.",
         "descEn": "Chilled fresh milk crowned with creamy cheese foam.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/37.jpg"
       },
       {
         "id": "tp-1",
@@ -568,7 +605,8 @@
         "price": "10.000",
         "descVi": "Lớp kem phô mai mặn béo đánh bông mịn.",
         "descEn": "Velvety house-whipped salted cheese cream.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/37.jpg"
       },
       {
         "id": "tp-2",
@@ -578,7 +616,8 @@
         "price": "8.000",
         "descVi": "Kem muối mịn nhẹ, tôn vị cà phê và trà sữa.",
         "descEn": "Light whipped salted cream topping.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/06.jpg"
       },
       {
         "id": "tp-3",
@@ -588,7 +627,8 @@
         "price": "8.000",
         "descVi": "Dứa tươi sên đường vàng dẻo thơm tự nhiên.",
         "descEn": "House-made candied pineapple bits.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/32.jpg"
       },
       {
         "id": "tp-4",
@@ -598,7 +638,8 @@
         "price": "8.000",
         "descVi": "Thạch cam tươi giòn mát, thơm vị vỏ cam tự nhiên.",
         "descEn": "Refreshing citrus orange jelly.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/29.jpg"
       },
       {
         "id": "tp-5",
@@ -608,7 +649,8 @@
         "price": "8.000",
         "descVi": "Trân châu đen nấu mới trong ngày, dẻo mềm thơm đường nâu.",
         "descEn": "Freshly cooked chewy brown-sugar tapioca pearls.",
-        "status": "available"
+        "status": "available",
+        "photo": "./img/menu/33.jpg"
       }
     ]
   },

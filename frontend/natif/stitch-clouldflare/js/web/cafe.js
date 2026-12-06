@@ -83,7 +83,7 @@
     return './img/natif_cafe_mezzanine.jpg';
   }
 
-  function renderSelectedDrinkPreview() {
+  function renderSelectedDrinkPreview(shouldScroll = false) {
     const item = filteredMenuItems[selectedIdx];
     if (!item) return;
 
@@ -119,12 +119,15 @@
     setTxt('drink-preview-desc', desc);
     setTxt('drink-preview-counter', `${selectedIdx + 1} / ${filteredMenuItems.length}`);
 
-    // Highlight active row in list
+    // Highlight active row in list & scroll smoothly when stepping
     document.querySelectorAll('#cafe-menu-list [data-select-drink]').forEach((btn) => {
       const idx = Number(btn.getAttribute('data-select-drink'));
       if (idx === selectedIdx) {
         btn.classList.add('bg-light-surface-variant/75', 'border-light-primary', 'ring-1', 'ring-light-primary/20');
         btn.classList.remove('bg-light-surface-container-low/55', 'border-light-outline-variant/40');
+        if (shouldScroll) {
+          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
       } else {
         btn.classList.remove('bg-light-surface-variant/75', 'border-light-primary', 'ring-1', 'ring-light-primary/20');
         btn.classList.add('bg-light-surface-container-low/55', 'border-light-outline-variant/40');
@@ -132,13 +135,39 @@
     });
   }
 
+  function stepSelectedDrink(delta, shouldFocus = false) {
+    if (filteredMenuItems.length === 0) return;
+    selectedIdx = (selectedIdx + delta + filteredMenuItems.length) % filteredMenuItems.length;
+    renderSelectedDrinkPreview(true);
+    if (shouldFocus) {
+      document.querySelector(`#cafe-menu-list [data-select-drink="${selectedIdx}"]`)?.focus({ preventScroll: true });
+    }
+  }
+
   function openSelectedDrinkZoom() {
-    const item = filteredMenuItems[selectedIdx];
-    if (!item) return;
+    if (filteredMenuItems.length === 0) return;
+    const { formatVnd } = window.NatifWebUtils;
+    const lang = window.NatifI18n.getLang();
+    const slides = filteredMenuItems.map((m, idx) => {
+      const priceText = formatVnd(m.price, lang);
+      return {
+        src: getDrinkPhoto(m, idx),
+        caption: `${m.name}${m.nameEn ? ' — ' + m.nameEn : ''} • ${priceText}`,
+        title: m.name || '',
+        subtitle: m.nameEn || m.category || '',
+        price: priceText
+      };
+    });
     window.NatifLightbox?.open({
-      images: [getDrinkPhoto(item, selectedIdx)],
-      index: 0,
-      title: `${item.name}${item.nameEn ? ' — ' + item.nameEn : ''}`
+      images: slides,
+      index: selectedIdx,
+      title: lang === 'en' ? 'NATIF Café Menu' : 'Thực đơn NATIF Café',
+      sidebar: true,
+      sidebarTitle: lang === 'en' ? `Menu (${slides.length})` : `Thực đơn (${slides.length})`,
+      onChange: (idx) => {
+        selectedIdx = idx;
+        renderSelectedDrinkPreview(true);
+      }
     });
   }
 
@@ -299,18 +328,25 @@
         });
       });
 
-      document.getElementById('drink-preview-prev')?.addEventListener('click', () => {
-        if (filteredMenuItems.length === 0) return;
-        selectedIdx = (selectedIdx - 1 + filteredMenuItems.length) % filteredMenuItems.length;
-        renderSelectedDrinkPreview();
-      });
-      document.getElementById('drink-preview-next')?.addEventListener('click', () => {
-        if (filteredMenuItems.length === 0) return;
-        selectedIdx = (selectedIdx + 1) % filteredMenuItems.length;
-        renderSelectedDrinkPreview();
-      });
+      document.getElementById('drink-preview-prev')?.addEventListener('click', () => stepSelectedDrink(-1));
+      document.getElementById('drink-preview-next')?.addEventListener('click', () => stepSelectedDrink(1));
       document.getElementById('drink-preview-img')?.addEventListener('click', openSelectedDrinkZoom);
       document.getElementById('btn-drink-zoom')?.addEventListener('click', openSelectedDrinkZoom);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+        const lb = document.getElementById('natif-lightbox');
+        if (lb && !lb.classList.contains('hidden')) return; // Lightbox handles Up/Down when open
+        const tag = (document.activeElement?.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+        const menuRoot = document.getElementById('cafe-menu-list')?.closest('.rounded-xl');
+        const focusedInsideMenu = menuRoot && menuRoot.contains(document.activeElement);
+        if (!focusedInsideMenu) return;
+
+        e.preventDefault();
+        stepSelectedDrink(e.key === 'ArrowDown' ? 1 : -1, true);
+      });
 
       bound = true;
     }

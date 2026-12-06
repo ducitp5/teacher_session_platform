@@ -10,22 +10,28 @@
 
   let images = [];
   let currentIndex = 0;
+  let defaultTitle = 'NATIF Gallery';
+  let onChangeCb = null;
   let bound = false;
   let touchStartX = 0;
 
   function renderSlide() {
     const imgEl = document.getElementById('lb-img');
+    const titleEl = document.getElementById('lb-title');
     const counterEl = document.getElementById('lb-counter');
     const thumbsEl = document.getElementById('lb-thumbs');
     if (!imgEl || images.length === 0) return;
 
     const item = images[currentIndex];
     const src = typeof item === 'string' ? item : item.src;
-    const alt = typeof item === 'string' ? 'NATIF Photo' : item.caption || 'NATIF Photo';
+    const caption = typeof item === 'string' ? '' : item.caption || '';
+    const alt = caption || 'NATIF Photo';
 
     imgEl.src = src;
     imgEl.alt = alt;
+    if (titleEl) titleEl.textContent = caption || defaultTitle;
     if (counterEl) counterEl.textContent = `${currentIndex + 1} / ${images.length}`;
+    if (typeof onChangeCb === 'function') onChangeCb(currentIndex);
 
     if (thumbsEl) {
       thumbsEl.querySelectorAll('[data-lb-idx]').forEach((btn) => {
@@ -40,6 +46,77 @@
         }
       });
     }
+
+    const sideListEl = document.getElementById('lb-sidebar-list');
+    if (sideListEl) {
+      sideListEl.querySelectorAll('[data-lb-side-idx]').forEach((btn) => {
+        const idx = Number(btn.getAttribute('data-lb-side-idx'));
+        if (idx === currentIndex) {
+          btn.classList.add('bg-white/20', 'border-light-secondary-container', 'text-white');
+          btn.classList.remove('bg-white/5', 'border-transparent', 'text-white/75');
+          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else {
+          btn.classList.remove('bg-white/20', 'border-light-secondary-container', 'text-white');
+          btn.classList.add('bg-white/5', 'border-transparent', 'text-white/75');
+        }
+      });
+    }
+  }
+
+  function renderSidebar(showSidebar, sidebarTitle) {
+    const sideEl = document.getElementById('lb-sidebar');
+    const sideListEl = document.getElementById('lb-sidebar-list');
+    const sideTitleEl = document.getElementById('lb-sidebar-title');
+    const thumbsBar = document.getElementById('lb-thumbs-bar');
+    if (!sideEl || !sideListEl) return;
+
+    if (!showSidebar) {
+      sideEl.classList.add('hidden');
+      sideEl.classList.remove('lg:flex');
+      thumbsBar?.classList.remove('lg:hidden');
+      sideListEl.innerHTML = '';
+      return;
+    }
+
+    sideEl.classList.add('hidden', 'lg:flex');
+    thumbsBar?.classList.add('lg:hidden');
+    if (sideTitleEl) sideTitleEl.textContent = sidebarTitle || 'Danh sách món';
+
+    const esc = (s) =>
+      String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+    sideListEl.innerHTML = images
+      .map((item, idx) => {
+        const src = typeof item === 'string' ? item : item.src;
+        const title = typeof item === 'string' ? `#${idx + 1}` : item.title || item.caption || `#${idx + 1}`;
+        const sub = typeof item === 'string' ? '' : item.subtitle || '';
+        const price = typeof item === 'string' ? '' : item.price || '';
+        return `
+        <li>
+          <button type="button" data-lb-side-idx="${idx}" class="w-full p-2 rounded-lg border border-transparent bg-white/5 hover:bg-white/15 text-white/75 flex items-center justify-between gap-2.5 text-left transition-colors focus:outline-none">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img src="${esc(src)}" alt="" loading="lazy" class="w-10 h-10 rounded-md object-cover shrink-0 bg-white/10">
+              <div class="flex flex-col min-w-0">
+                <span class="font-title text-label-lg truncate">${esc(title)}</span>
+                ${sub ? `<span class="font-body text-label-sm text-white/60 truncate">${esc(sub)}</span>` : ''}
+              </div>
+            </div>
+            ${price ? `<span class="font-mono text-label-sm text-light-secondary-container tabular-nums shrink-0">${esc(price)}</span>` : ''}
+          </button>
+        </li>`;
+      })
+      .join('');
+
+    sideListEl.querySelectorAll('[data-lb-side-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentIndex = Number(btn.getAttribute('data-lb-side-idx'));
+        renderSlide();
+      });
+    });
   }
 
   function renderThumbs() {
@@ -110,8 +187,13 @@
       const el = document.getElementById('natif-lightbox');
       if (!el || el.classList.contains('hidden')) return;
       if (e.key === 'Escape') close();
-      else if (e.key === 'ArrowLeft') step(-1);
-      else if (e.key === 'ArrowRight') step(1);
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        step(-1);
+      } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        step(1);
+      }
     });
 
     bound = true;
@@ -124,9 +206,11 @@
 
     images = list;
     currentIndex = Math.max(0, Math.min(opts.index || 0, images.length - 1));
+    defaultTitle = opts.title || 'NATIF Gallery';
+    onChangeCb = typeof opts.onChange === 'function' ? opts.onChange : null;
 
     const titleEl = document.getElementById('lb-title');
-    if (titleEl) titleEl.textContent = opts.title || 'NATIF Gallery';
+    if (titleEl) titleEl.textContent = defaultTitle;
 
     const modal = document.getElementById('natif-lightbox');
     if (!modal) return;
@@ -134,6 +218,7 @@
     document.body.style.overflow = 'hidden';
 
     renderThumbs();
+    renderSidebar(Boolean(opts.sidebar), opts.sidebarTitle);
     renderSlide();
   }
 

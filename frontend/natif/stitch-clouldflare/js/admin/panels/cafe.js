@@ -31,16 +31,22 @@
     tbody.innerHTML = menu
       .map((item, idx) => {
         const preview = item.photo
-          ? `<img src="${escapeHtml(item.photo)}" alt="" class="w-12 h-12 rounded-md object-cover border border-light-outline-variant/60">`
-          : `<span class="w-12 h-12 rounded-md bg-light-surface-container-low border border-dashed border-light-outline-variant inline-flex items-center justify-center text-light-on-surface-variant"><span class="material-symbols-outlined text-title-md" aria-hidden="true">add_a_photo</span></span>`;
+          ? `<div class="relative inline-block group">
+               <label class="cursor-pointer block" title="Thay ảnh món (chỉ 1 ảnh/món)">
+                 <img src="${escapeHtml(item.photo)}" alt="" class="w-14 h-14 rounded-md object-cover border border-light-outline-variant/60">
+                 <input type="file" accept="image/*" class="hidden" data-menu-photo="${idx}">
+               </label>
+               <button type="button" data-clear-menu-photo="${idx}" title="Xóa ảnh món" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-light-error text-white inline-flex items-center justify-center shadow text-[12px] opacity-90 hover:opacity-100">×</button>
+             </div>`
+          : `<label class="cursor-pointer inline-block" title="Chọn 1 ảnh cho món này">
+               <span class="w-14 h-14 rounded-md bg-light-surface-container-low border border-dashed border-light-outline-variant inline-flex items-center justify-center text-light-on-surface-variant hover:border-light-primary hover:text-light-primary transition-colors"><span class="material-symbols-outlined text-title-md" aria-hidden="true">add_a_photo</span></span>
+               <input type="file" accept="image/*" class="hidden" data-menu-photo="${idx}">
+             </label>`;
 
         return `
       <tr class="align-top">
         <td class="px-4 py-3">
-          <label class="cursor-pointer inline-block" title="Chọn ảnh riêng cho món này">
-            ${preview}
-            <input type="file" accept="image/*" class="hidden" data-menu-photo="${idx}">
-          </label>
+          ${preview}
         </td>
         <td class="px-4 py-3 min-w-[260px]">
           <div class="flex flex-col gap-1.5">
@@ -88,14 +94,26 @@
         const i = Number(input.getAttribute('data-menu-photo'));
         if (!menu[i]) return;
         try {
+          // Enforce strictly 1 photo per drink (replaces existing photo cleanly)
           menu[i].photo = await compressImageFile(file, 900, 0.88);
+          delete menu[i].photos;
           onReRender();
-          showToast('Đã gắn ảnh cho món! Nhấn "Lưu & Cập nhật web" để lưu lên Firebase.', 'ok');
+          showToast('Đã cập nhật 1 ảnh duy nhất cho món! Nhấn "Lưu & Cập nhật web" để đồng bộ Firebase.', 'ok');
         } catch (err) {
           showToast(err.message || 'Không thể đọc ảnh.', 'err');
         } finally {
           e.target.value = '';
         }
+      });
+    });
+
+    tbody.querySelectorAll('[data-clear-menu-photo]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.getAttribute('data-clear-menu-photo'));
+        if (!menu[i]) return;
+        menu[i].photo = '';
+        delete menu[i].photos;
+        onReRender();
       });
     });
 
