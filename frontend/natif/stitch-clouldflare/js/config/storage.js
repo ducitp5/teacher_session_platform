@@ -36,7 +36,10 @@ async function loadSiteData(forceSource = null, existingCachedData = null, force
   if (cfg.firebaseDatabaseUrl) {
     const result = await providers.fetchFromFirebase(cfg.firebaseDatabaseUrl, cached, forceRefresh);
     if (result?.data) {
-      if (!result.fromCache) await cache.setCachedSiteData(result.data);
+      if (!result.fromCache) {
+        // Persist to IndexedDB asynchronously so large media payloads never block UI render
+        cache.setCachedSiteData(result.data).catch((err) => console.error('Cache write error:', err));
+      }
       return result.data;
     }
   }
@@ -45,7 +48,7 @@ async function loadSiteData(forceSource = null, existingCachedData = null, force
   if (cfg.cloudflareWorkerApiUrl) {
     const kvData = await providers.fetchFromCloudflare(cfg.cloudflareWorkerApiUrl, forceRefresh);
     if (kvData) {
-      await cache.setCachedSiteData(kvData);
+      cache.setCachedSiteData(kvData).catch((err) => console.error('Cache write error:', err));
       return kvData;
     }
   }
@@ -106,7 +109,7 @@ async function bindCachedData(onBind) {
     if (freshData && typeof onBind === 'function') {
       const sameVersion =
         !forceRefresh && Boolean(cachedData?.updatedAt && freshData.updatedAt === cachedData.updatedAt);
-      if (!sameVersion && (forceRefresh || !cachedData || JSON.stringify(freshData) !== JSON.stringify(cachedData))) {
+      if (!sameVersion && (forceRefresh || !cachedData || freshData !== cachedData)) {
         await onBind(freshData, { isCached: false });
       }
     }

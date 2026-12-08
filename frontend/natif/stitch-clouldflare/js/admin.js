@@ -15,7 +15,13 @@
   let headerInitialized = false;
 
   function cloneData(obj) {
-    return obj ? JSON.parse(JSON.stringify(obj)) : null;
+    if (!obj) return null;
+    if (typeof structuredClone === 'function') {
+      try {
+        return structuredClone(obj);
+      } catch (_) {}
+    }
+    return JSON.parse(JSON.stringify(obj));
   }
 
   async function render() {
@@ -57,6 +63,12 @@
       }
     });
 
+    const panelRoot = document.getElementById('admin-panel-root');
+    if (panelRoot && !panelRoot.innerHTML.trim()) {
+      panelRoot.innerHTML =
+        '<div class="bg-light-surface-container-lowest rounded-lg p-8 shadow-sm flex items-center justify-center gap-3 text-body-md text-light-on-surface-variant"><span class="material-symbols-outlined animate-spin text-light-primary" aria-hidden="true">progress_activity</span><span>Đang tải dữ liệu mới nhất từ Firebase...</span></div>';
+    }
+
     await window.SiteStorage.bindCachedData(async (data) => {
       if (!headerInitialized && window.NatifAdminHeader) {
         window.NatifAdminHeader.initHeader({
@@ -74,8 +86,8 @@
         headerInitialized = true;
       }
 
+      siteData = data;
       savedSnapshot = cloneData(data);
-      siteData = cloneData(data);
       await render();
     });
   });

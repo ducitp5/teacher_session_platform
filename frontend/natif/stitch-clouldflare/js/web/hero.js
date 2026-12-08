@@ -13,6 +13,15 @@
   function buildCoverPhotos(data) {
     const info = data?.info || {};
     const store = Array.isArray(data?.mediaStore) ? data.mediaStore : [];
+
+    // 1. Custom cover photos explicitly selected in Admin (ordered, zero base64 duplication)
+    if (Array.isArray(info.heroPhotoIds) && info.heroPhotoIds.length > 0) {
+      const byId = new Map(store.filter((item) => item && item.id && item.dataUrl).map((item) => [item.id, item.dataUrl]));
+      const chosen = info.heroPhotoIds.map((id) => byId.get(id)).filter(Boolean);
+      if (chosen.length > 0) return chosen;
+    }
+
+    // 2. Fallback: featured heroPhoto + general album photos
     const generalPhotos = store
       .filter((item) => item && item.category === 'general' && item.id !== 'core-logo' && item.dataUrl)
       .map((item) => item.dataUrl);
