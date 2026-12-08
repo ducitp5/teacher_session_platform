@@ -14,6 +14,35 @@
   let onChangeCb = null;
   let bound = false;
   let touchStartX = 0;
+  let zoom = 1;
+  let panX = 0;
+  let panY = 0;
+  let dragging = false;
+  let dragMoved = false;
+  let startX = 0;
+  let startY = 0;
+
+  function updateTransform() {
+    const imgEl = document.getElementById('lb-img');
+    if (!imgEl) return;
+    imgEl.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+    imgEl.classList.toggle('cursor-grab', zoom > 1 && !dragging);
+    imgEl.classList.toggle('cursor-grabbing', zoom > 1 && dragging);
+    imgEl.classList.toggle('cursor-zoom-in', zoom <= 1);
+    imgEl.classList.toggle('transition-none', dragging);
+    imgEl.classList.toggle('transition-transform', !dragging);
+  }
+
+  function applyZoom(nextZoom) {
+    zoom = Math.max(0.5, Math.min(3, Math.round(nextZoom * 100) / 100));
+    if (zoom <= 1) {
+      panX = 0;
+      panY = 0;
+    }
+    updateTransform();
+    const resetBtn = document.getElementById('lb-zoom-reset');
+    if (resetBtn) resetBtn.textContent = `${Math.round(zoom * 100)}%`;
+  }
 
   function renderSlide() {
     const imgEl = document.getElementById('lb-img');
@@ -21,6 +50,8 @@
     const counterEl = document.getElementById('lb-counter');
     const thumbsEl = document.getElementById('lb-thumbs');
     if (!imgEl || images.length === 0) return;
+
+    applyZoom(1);
 
     const item = images[currentIndex];
     const src = typeof item === 'string' ? item : item.src;
@@ -161,11 +192,56 @@
     document.getElementById('lb-close')?.addEventListener('click', close);
     document.getElementById('lb-prev')?.addEventListener('click', () => step(-1));
     document.getElementById('lb-next')?.addEventListener('click', () => step(1));
+    document.getElementById('lb-zoom-in')?.addEventListener('click', () => applyZoom(zoom + 0.25));
+    document.getElementById('lb-zoom-out')?.addEventListener('click', () => applyZoom(zoom - 0.25));
+    document.getElementById('lb-zoom-reset')?.addEventListener('click', () => applyZoom(1));
+
+    const imgEl = document.getElementById('lb-img');
+    imgEl?.addEventListener('mousedown', (e) => {
+      if (zoom <= 1 || e.button !== 0) return;
+      e.preventDefault();
+      dragging = true;
+      dragMoved = false;
+      startX = e.clientX - panX;
+      startY = e.clientY - panY;
+      updateTransform();
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!dragging) return;
+      const nextX = e.clientX - startX;
+      const nextY = e.clientY - startY;
+      if (Math.abs(nextX - panX) > 2 || Math.abs(nextY - panY) > 2) dragMoved = true;
+      panX = nextX;
+      panY = nextY;
+      updateTransform();
+    });
+    window.addEventListener('mouseup', () => {
+      if (!dragging) return;
+      dragging = false;
+      updateTransform();
+    });
+    imgEl?.addEventListener('click', () => {
+      if (dragMoved) {
+        dragMoved = false;
+        return;
+      }
+      applyZoom(zoom > 1 ? 1 : 2);
+    });
 
     const stage = document.getElementById('lb-stage');
     stage?.addEventListener('click', (e) => {
       if (e.target === stage) close();
     });
+    stage?.addEventListener(
+      'wheel',
+      (e) => {
+        const el = document.getElementById('natif-lightbox');
+        if (!el || el.classList.contains('hidden')) return;
+        e.preventDefault();
+        applyZoom(zoom + (e.deltaY < 0 ? 0.2 : -0.2));
+      },
+      { passive: false }
+    );
     stage?.addEventListener(
       'touchstart',
       (e) => {
@@ -176,6 +252,7 @@
     stage?.addEventListener(
       'touchend',
       (e) => {
+        if (zoom > 1) return;
         const endX = e.changedTouches[0]?.screenX || 0;
         const diff = endX - touchStartX;
         if (Math.abs(diff) > 40) step(diff < 0 ? 1 : -1);
@@ -193,6 +270,15 @@
       } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
         e.preventDefault();
         step(1);
+      } else if (e.key === '+' || e.key === '=') {
+        e.preventDefault();
+        applyZoom(zoom + 0.25);
+      } else if (e.key === '-') {
+        e.preventDefault();
+        applyZoom(zoom - 0.25);
+      } else if (e.key === '0') {
+        e.preventDefault();
+        applyZoom(1);
       }
     });
 
