@@ -30,33 +30,38 @@ export function getCloudConfig() {
   const base = window.CLOUD_CONFIG || {
     firebaseDatabaseUrl: '',
     cloudflareWorkerApiUrl: '',
-    apiSecret: ''
+    apiSecret: '',
+    imageHostProvider: '',
+    cloudinaryCloudName: '',
+    cloudinaryUploadPreset: '',
+    cloudinaryFolder: 'natif',
+    imgbbApiKey: ''
   };
 
+  let parsed = {};
   try {
     const saved = localStorage.getItem(CONFIG_OVERRIDE_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      return {
-        firebaseDatabaseUrl: (parsed.firebaseDatabaseUrl ?? base.firebaseDatabaseUrl ?? '').trim(),
-        cloudflareWorkerApiUrl: (parsed.cloudflareWorkerApiUrl ?? base.cloudflareWorkerApiUrl ?? '').trim(),
-        apiSecret: (parsed.apiSecret ?? base.apiSecret ?? '').trim()
-      };
-    }
+    if (saved) parsed = JSON.parse(saved) || {};
   } catch (error) {
     console.error('getCloudConfig error:', error);
   }
 
   return {
-    firebaseDatabaseUrl: (base.firebaseDatabaseUrl || '').trim(),
-    cloudflareWorkerApiUrl: (base.cloudflareWorkerApiUrl || '').trim(),
-    apiSecret: (base.apiSecret || '').trim()
+    firebaseDatabaseUrl: (parsed.firebaseDatabaseUrl ?? base.firebaseDatabaseUrl ?? '').trim(),
+    cloudflareWorkerApiUrl: (parsed.cloudflareWorkerApiUrl ?? base.cloudflareWorkerApiUrl ?? '').trim(),
+    apiSecret: (parsed.apiSecret ?? base.apiSecret ?? '').trim(),
+    imageHostProvider: (parsed.imageHostProvider ?? base.imageHostProvider ?? '').trim(),
+    cloudinaryCloudName: (parsed.cloudinaryCloudName ?? base.cloudinaryCloudName ?? '').trim(),
+    cloudinaryUploadPreset: (parsed.cloudinaryUploadPreset ?? base.cloudinaryUploadPreset ?? '').trim(),
+    cloudinaryFolder: (parsed.cloudinaryFolder ?? base.cloudinaryFolder ?? 'natif').trim(),
+    imgbbApiKey: (parsed.imgbbApiKey ?? base.imgbbApiKey ?? '').trim()
   };
 }
 
 export function saveCloudConfigOverride(cfg) {
   try {
-    localStorage.setItem(CONFIG_OVERRIDE_KEY, JSON.stringify(cfg));
+    const merged = { ...getCloudConfig(), ...(cfg || {}) };
+    localStorage.setItem(CONFIG_OVERRIDE_KEY, JSON.stringify(merged));
   } catch (error) {
     console.error('saveCloudConfigOverride error:', error);
   }

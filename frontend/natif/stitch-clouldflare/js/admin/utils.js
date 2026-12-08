@@ -34,16 +34,16 @@
   }
 
   /**
-   * Preserves original sharp quality for files <= 1.5MB.
-   * For larger files, resizes gently via <canvas> at high resolution (1920-2560px)
-   * and high quality (WebP / JPEG 0.92) so text & interior details never blur.
+   * Optimizes uploaded images via <canvas> into crisp WebP (fallback JPEG)
+   * to keep Firebase bandwidth low while preserving sharp visual detail.
+   * Files <= 150 KB are kept as-is; users can still toggle "Giữ nguyên ảnh gốc" in Gallery.
    */
-  function compressImageFile(file, maxDim = 1920, quality = 0.92) {
-    const KEEP_ORIGINAL_MAX_BYTES = 1.5 * 1024 * 1024;
+  function compressImageFile(file, maxDim = 1440, quality = 0.82) {
+    const KEEP_SMALL_MAX_BYTES = 150 * 1024;
     return new Promise((resolve, reject) => {
       readFileAsDataUrl(file)
         .then((rawUrl) => {
-          if (file.size && file.size <= KEEP_ORIGINAL_MAX_BYTES) {
+          if (file.size && file.size <= KEEP_SMALL_MAX_BYTES) {
             resolve(rawUrl);
             return;
           }
@@ -71,17 +71,76 @@
 
             // Prefer WebP for much sharper text & smaller size; fallback to JPEG
             const webpUrl = canvas.toDataURL('image/webp', quality);
-            if (webpUrl.startsWith('data:image/webp')) {
-              resolve(webpUrl);
-            } else {
-              resolve(canvas.toDataURL('image/jpeg', quality));
-            }
+            const candidate = webpUrl.startsWith('data:image/webp')
+              ? webpUrl
+              : canvas.toDataURL('image/jpeg', quality);
+            resolve(candidate.length < rawUrl.length ? candidate : rawUrl);
           };
           img.onerror = () => resolve(rawUrl);
           img.src = rawUrl;
         })
         .catch(reject);
     });
+  }
+
+  function isDataUrl(str) {
+    return typeof str === 'string' && str.startsWith('data:image/');
+  }
+
+  /**
+   * Uploads a compressed/original Data URL to configured external image host
+   * (Cloudinary unsigned preset or ImgBB API). Returns CDN https:// URL.
+   * If no external image host is configured, returns the original Data URL.
+   */
+  async function uploadImageToCloud(dataUrl, fileName = 'natif-photo') {
+    if (!isDataUrl(dataUrl)) return dataUrl;
+    const cfg = window.SiteStorage?.getCloudConfig?.() || {};
+    const provider = cfg.imageHostProvider;
+
+    if (provider === 'cloudinary' && cfg.cloudinaryCloudName && cfg.cloudinaryUploadPreset) {
+      const fd = new FormData();
+      fd.append('file', dataUrl);
+      fd.append('upload_preset', cfg.cloudinaryUploadPreset);
+      if (cfg.cloudinaryFolder) fd.append('folder', cfg.cloudinaryFolder);
+
+      const endpoint = `https://api.cloudinary.com/v1_1/${encodeURIComponent(cfg.cloudinaryCloudName)}/image/upload`;
+      const res = await fetch(endpoint, { method: 'POST', body: fd });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.secure_url) {
+        throw new Error(json?.error?.message || `Cloudinary upload failed (${res.status})`);
+      }
+      // Inject automatic format + quality optimization (f_auto,q_auto) for fastest CDN delivery
+      return json.secure_url.replace('/upload/', '/upload/f_auto,q_auto/');
+    }
+
+    if (provider === 'imgbb' && cfg.imgbbApiKey) {
+      const base64Only = dataUrl.includes(',') ? dataUrl.split(',', 2)[1] : dataUrl;
+      const cleanName = String(fileName || 'natif-photo').replace(/\.[^.]+$/, '').slice(0, 60);
+      const fd = new FormData();
+      fd.append('image', base64Only);
+      if (cleanName) fd.append('name', cleanName);
+
+      const endpoint = `https://api.imgbb.com/1/upload?key=${encodeURIComponent(cfg.imgbbApiKey)}`;
+      const res = await fetch(endpoint, { method: 'POST', body: fd });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json?.data?.url) {
+        throw new Error(json?.error?.message || `ImgBB upload failed (${res.status})`);
+      }
+      return json.data.url;
+    }
+
+    return dataUrl;
+  }
+
+  function hasExternalImageHost() {
+    const cfg = window.SiteStorage?.getCloudConfig?.() || {};
+    if (cfg.imageHostProvider === 'cloudinary') {
+      return Boolean(cfg.cloudinaryCloudName && cfg.cloudinaryUploadPreset);
+    }
+    if (cfg.imageHostProvider === 'imgbb') {
+      return Boolean(cfg.imgbbApiKey);
+    }
+    return false;
   }
 
   const DEFAULT_ALBUMS = [
@@ -152,6 +211,9 @@
     showToast,
     readFileAsDataUrl,
     compressImageFile,
+    isDataUrl,
+    uploadImageToCloud,
+    hasExternalImageHost,
     ensureMediaAlbums,
     ensureMediaStore,
     setOnPersist,

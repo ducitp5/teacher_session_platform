@@ -24,5 +24,12 @@ window.CLOUD_CONFIG = {
   cloudflareWorkerApiUrl: '',
 
   // Optional secret key / auth token:
-  apiSecret: ''
+  apiSecret: '',
+
+  // Free External Image CDN (Cloudinary) — keeps Firebase /site.json under ~40 KB
+  imageHostProvider: 'cloudinary',
+  cloudinaryCloudName: 'dxr3fz1s',
+  cloudinaryUploadPreset: 'w47wuqhx',
+  cloudinaryFolder: 'natif',
+  imgbbApiKey: ''
 };

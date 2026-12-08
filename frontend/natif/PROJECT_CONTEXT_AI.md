@@ -1,147 +1,191 @@
-# NATIF Café & Residences Website — AI Context & Architecture Guide
+# NATIF Café & Residences — AI Context, System Design & Handoff Guide
 
-> **Purpose of this document**: This file is the single source of truth for any AI coding assistant working on the **NATIF Café & Residences (Số 3 Hàng Bún, Hà Nội)** website project inside `/frontend/natif/`. Read this file first before making any changes.
-
----
-
-## 1. Project Overview
-
-- **Business Context**:
-  - 6-story building (145m²) at **Số 3 Hàng Bún, Phố Cổ, Hà Nội**.
-  - **Floor 1 + Mezzanine**: **NATIF Café** (specialty coffee, tea, pastries, quiet workspace; 15% discount for residents).
-  - **Floors 3, 4, 5, 6**: **12 fully furnished serviced apartments** for nightly and monthly rental — **8× 30m² (1-Bedroom)** and **4× 50m² (2-Bedroom)**.
-- **Project Folder**: `/frontend/natif/`
-- **Production Website Root**: `/frontend/natif/stitch-clouldflare/`
-  - This folder (`stitch-clouldflare/`) is the self-contained static web root deployed directly to **Cloudflare Workers Static Assets** (`Workers & Pages -> Upload static files`) and runnable locally via any static HTTP server or IDE preview.
-- **Cloud Database (Live CMS Persistence)**: **Firebase Realtime Database** (`natif-firebase` project, URL: `https://natif-firebase-default-rtdb.asia-southeast1.firebasedatabase.app/site.json`), with optional **Cloudflare Workers KV**, **IndexedDB** (`natif_cache_idb`) for instant 0ms rendering, and `./api/site.json` as initial seed/fallback.
-- **Tech Stack**: Pure, unminified **Vanilla HTML5, CSS3, Tailwind CDN (Hanoi Jade tokens), and ES6+ JavaScript** (zero build step, no bundler/Webpack/Vite required).
-- **Bilingual Support**: Full **Vietnamese (`vi`) & English (`en`)** toggle synchronized across `index.html`, `detail.html`, and `admin.html` via `js/config/i18n.js`.
+> **Single Source of Truth for AI Assistants**: Read this document completely before modifying any code inside `/frontend/natif/`. It summarizes the business domain, system architecture, live cloud configuration, data schema, UX workflows, and strict constraints of the **NATIF Café & Residences (Số 3 Hàng Bún, Hà Nội)** web platform.
 
 ---
 
-## 2. Directory & File Structure
+## 1. Business Overview & Domain Rules
+
+- **Property**: **NATIF Café & Residences** — Số 3 Hàng Bún, Phố Cổ, Ba Đình, Hà Nội (`145m²` footprint).
+  - **Floor 1 + Mezzanine**: **NATIF Café** — specialty coffee, cold brew, fruit tea, matcha, juice, milk tea, and quiet workspace/guest reception (`07:00 – 22:30`, **15% discount** for apartment residents).
+  - **Floors 3–6**: **12 fully furnished luxury serviced apartments** for nightly & monthly stays:
+    - **8× 1-Bedroom (`30m²`)** — units `P.301, P.302, P.401, P.402, P.501, P.502, P.601, P.602` (`1.450.000đ/đêm`, `17.000.000đ/tháng`).
+    - **4× 2-Bedroom (`50m²`)** — units `P.303, P.403, P.503, P.603` (`2.250.000đ/đêm`, `21.000.000đ/tháng`).
+- **Booking Channel Policy**:
+  - **Direct Phone / Zalo / WhatsApp only**: Hotline `093 305 1007` (`https://zalo.me/0933051007`, `https://wa.me/84933051007`).
+  - Online booking forms & quick-book CTAs are **intentionally commented out** (re-enableable without rewriting) in `header.html`, `hero.html`, `apartments.html`, `contact.html` (`contact/booking-form.html`), and `detail/content.html`.
+- **Production URLs & Hosting**:
+  - **Static Production Root**: `/frontend/natif/stitch-clouldflare/` *(keep exact folder spelling — do not rename)*.
+  - **Live Cloudflare Workers Static Assets**: `https://natif.vn-jp.workers.dev`
+  - **Local Dev Preview**: Any static server or IntelliJ built-in server (`http://localhost:63342/.../frontend/natif/stitch-clouldflare/index.html`).
+
+---
+
+## 2. Technology Stack & Cloud Configuration
+
+| Layer | Technology | Live Configuration / Details |
+| :--- | :--- | :--- |
+| **Frontend** | Zero-build Vanilla **HTML5, CSS3, Tailwind CSS CDN, ES6+ JS** | Unminified, no bundler/Webpack/Vite. Hanoi Jade design tokens in `js/config/tailwind-config.js`. |
+| **Cloud Database** | **Firebase Realtime Database** (Spark Free — 1 GB storage, 10 GB/mo downloads) | Project `natif-firebase` (`asia-southeast1`): `https://natif-firebase-default-rtdb.asia-southeast1.firebasedatabase.app/site.json`. Currently **~87 KB** (all images hosted on Cloudinary CDN). Optional Cloudflare Workers KV also supported. |
+| **Image CDN** | **Cloudinary** (Free — 25 GB/mo, auto WebP/AVIF via `f_auto,q_auto`) | Pre-configured in `js/config/config.js`: `cloudName: 'dxr3fz1s'`, unsigned `uploadPreset: 'w47wuqhx'`, `folder: 'natif'`. **ImgBB** API also supported as an alternative in Admin. |
+| **Client Cache** | **IndexedDB** (`natif_cache_idb` → `site_cache`) | Split into 2 keys (`natif_site_meta_v2` + `natif_site_media_v2`) with `db.close()`, `onversionchange`, `onblocked`, and timeout guards (`2s` open / `8s` read). |
+| **i18n** | Custom bilingual engine (`js/config/i18n.js`) | Full **Vietnamese (`vi`) / English (`en`)** switcher synced across `index.html`, `detail.html`, and `admin.html`. |
+
+---
+
+## 3. Directory & File Structure
 
 ```text
 frontend/natif/
-├── PROJECT_CONTEXT_AI.md           <-- This AI Context & Architecture Resume
-├── stich-html/                     <-- Original Stitch raw HTML exports & stitch-resume.md (reference only)
-└── stitch-clouldflare/             <-- MAIN PRODUCTION WEBSITE ROOT (upload this folder to Cloudflare)
-    ├── index.html                  <-- Public Homepage shell composing ./components/web/*.html
-    ├── detail.html                 <-- Apartment Detail page shell (?unit=1br | ?unit=2br)
-    ├── admin.html                  <-- Visual CMS Admin Dashboard (5 management tabs)
+├── PROJECT_CONTEXT_AI.md                 <-- This AI handoff & architecture document
+├── stich-html/                           <-- Original Stitch raw HTML exports (reference only)
+└── stitch-clouldflare/                   <-- PRODUCTION STATIC WEB ROOT (upload this folder to Cloudflare)
+    ├── index.html                        <-- Public Homepage shell (@extends ./components/web/layout.html)
+    ├── detail.html                       <-- Apartment Detail shell (?unit=1br | ?unit=2br)
+    ├── admin.html                        <-- Visual CMS Admin Dashboard (6 tabs)
     ├── api/
-    │   └── site.json               <-- Editable JSON seed & fallback data (info, theme, apartments, units[12], cafe, inquiries)
+    │   └── site.json                     <-- Seed & fallback JSON (info, theme, apartments, units[12], cafe.menu[42], inquiries)
     ├── css/
-    │   └── style.css               <-- Shared custom styles, Material Symbols helper, toast & live background theme
+    │   └── style.css                     <-- Responsive root rem scale (13px desktop / 14.5px mobile), Material Symbols, toast, scrollbars
     ├── img/
-    │   ├── logo.png                <-- NATIF brand logo (extracted from Stitch export)
-    │   ├── hero_hang_bun.jpg       <-- Building facade hero photo
-    │   ├── apt_1br_30m2.jpg        <-- 1-Bedroom 30m² apartment photo
-    │   ├── apt_2br_50m2.jpg        <-- 2-Bedroom 50m² apartment photo
-    │   └── natif_cafe_mezzanine.jpg<-- NATIF Café 1F & mezzanine photo
-    ├── components/                 <-- Modular HTML Layouts & Section Components (data-extends / data-component)
+    │   ├── logo.png, hero_hang_bun.jpg, apt_1br_30m2.jpg, apt_2br_50m2.jpg, natif_cafe_mezzanine.jpg
+    │   └── menu/01.jpg .. 37.jpg         <-- Local backup of 37 cropped HD drink photos (synced to Cloudinary CDN)
+    ├── components/
     │   ├── web/
-    │   │   ├── layout.html         <-- Master client layout (header + [data-yield="content"] + footer + lightbox)
-    │   │   ├── header.html         <-- Unified top navigation shared by index.html & detail.html
-    │   │   ├── hero.html           <-- Split editorial hero, building stats & Quick Availability Bar
-    │   │   ├── apartments.html     <-- 1BR (30m²) & 2BR (50m²) cards with live availability & detail links
-    │   │   ├── cafe.html           <-- NATIF Café spotlight + interactive 20-photo slider & menu modal
-    │   │   ├── gallery.html        <-- Filterable real photo gallery (All / Apartments / Café Space / Menu)
-    │   │   ├── pricing.html        <-- Transparent pricing & building overview table
-    │   │   ├── contact.html        <-- Direct booking form (persists inquiries) + Zalo / WhatsApp / Address
-    │   │   ├── footer.html         <-- Brand footer + Admin CMS link
-    │   │   ├── lightbox.html       <-- Reusable full-screen photo lightbox slider modal
+    │   │   ├── layout.html               <-- Master layout (header + <main data-yield="content"> + footer + lightbox)
+    │   │   ├── header.html               <-- Unified single-tag responsive nav (no duplicate mobile/desktop DOM)
+    │   │   ├── hero.html                 <-- Split editorial hero + Cover Photo Slider + Zoom Lightbox
+    │   │   ├── apartments.html           <-- 1BR (30m²) & 2BR (50m²) cards + album lightbox shortcuts
+    │   │   ├── cafe.html                 <-- Row 1: Café space slider + story | Row 2: 2-column split drink menu
+    │   │   ├── gallery.html              <-- Dynamic album-filtered photo grid (5 cols on xl:)
+    │   │   ├── pricing.html              <-- Transparent nightly/monthly pricing & building overview table
+    │   │   ├── contact.html              <-- Composes contact/channels.html + contact/visit.html (booking-form commented out)
+    │   │   ├── contact/
+    │   │   │   ├── channels.html         <-- Direct Hotline, Zalo, WhatsApp & address card
+    │   │   │   ├── visit.html            <-- Hibiki-style "Ghé thăm NATIF / Visit Us" card
+    │   │   │   └── booking-form.html     <-- Optional online booking form (currently commented out in contact.html)
+    │   │   ├── footer.html               <-- Footer + Admin CMS link
+    │   │   ├── lightbox.html             <-- Full-screen Lightbox with optional drink menu sidebar (#lb-sidebar)
     │   │   └── detail/
-    │   │       └── content.html    <-- Unit switcher (1BR/2BR), slider gallery, specs, amenities & reservation card
+    │   │       └── content.html          <-- 1BR/2BR switcher, tall object-contain album slider, specs & direct contact card
     │   └── admin/
-    │       ├── header.html         <-- Admin top bar (logo, VN/EN toggle, View Site, Save & Publish)
-    │       ├── kpis.html           <-- 4 live KPI cards, Tab navigation & site.json Export/Import buttons
+    │       ├── header.html               <-- Clickable NATIF Admin logo (-> index.html), VN/EN toggle, Cancel/Revert, Save & Publish
+    │       ├── kpis.html                 <-- 4 live KPI cards, 6-tab nav & site.json Export/Import
     │       └── panels/
-    │           ├── rooms.html      <-- Tab 1: Nightly/Monthly rate editor + 12-unit status table (P.301–P.603)
-    │           ├── cafe.html       <-- Tab 2: NATIF Café hours, resident discount, description & Drink Menu CRUD
-    │           ├── gallery.html    <-- Tab 3: Website background color/image customizer & 4-photo library
-    │           ├── inquiries.html  <-- Tab 4: Live booking inquiries table (Confirm / Delete)
-    │           └── database.html   <-- Tab 5: Cloud DB config (Firebase Realtime DB / Cloudflare KV)
+    │           ├── rooms.html            <-- Tab 1: Nightly/Monthly rates + 12-unit (P.301–P.603) status table
+    │           ├── info.html             <-- Tab 2: Hotline + 1-click Zalo/WhatsApp generator, Hero & Apartment VN/EN copy
+    │           ├── cafe.html             <-- Tab 3: Café hours/discount/desc + 42-item Menu CRUD (strictly 1 photo/drink)
+    │           ├── gallery.html          <-- Tab 4: Theme bg, 4 slots, Hero Cover Photos manager, Media Store (List/Grid, Sort, Multi-Select, Zoom/Pan)
+    │           ├── inquiries.html        <-- Tab 5: Booking inquiries list (Confirm / Delete)
+    │           └── database.html         <-- Tab 6: Firebase/KV config + Cloudinary/ImgBB config + 1-click Base64→Cloud migration
     └── js/
-        ├── main.js                 <-- Public Homepage orchestrator (index.html)
-        ├── detail.js               <-- Apartment Detail orchestrator (detail.html)
-        ├── admin.js                <-- Admin CMS orchestrator (admin.html)
-        ├── config/                 <-- Core Configuration, i18n, Storage & Component Loader
-        │   ├── core.js             <-- Shared bootstrap script included in index.html, detail.html & admin.html
-        │   ├── tailwind-config.js  <-- Hanoi Jade Tailwind theme tokens
-        │   ├── config.js           <-- Cloud Database credentials & endpoints (Firebase / Cloudflare KV)
-        │   ├── components.js       <-- Dynamic loader injecting ./components/**.html into [data-component]
-        │   ├── i18n.js             <-- Shared bilingual VI/EN state & dictionaries (`window.NatifI18n`)
-        │   ├── storage.js          <-- Storage facade (`window.SiteStorage`: bindCachedData, loadSiteData, saveSiteDataToHost)
+        ├── main.js                       <-- Homepage orchestrator (boots via NatifClientApp.boot)
+        ├── detail.js                     <-- Detail page orchestrator
+        ├── admin.js                      <-- Admin orchestrator (loading state, savedSnapshot Cancel/Revert via structuredClone)
+        ├── models/
+        │   └── apartment.js              <-- OOP models: Apartment, OneBedroomApartment, TwoBedroomApartment, ApartmentFactory
+        ├── config/
+        │   ├── core.js                   <-- Shared loader injecting config.js, components.js, i18n.js & storage.js (module)
+        │   ├── tailwind-config.js        <-- Hanoi Jade colors & rem-based typography/spacing/radius tokens
+        │   ├── config.js                 <-- Firebase (`natif-firebase`) & Cloudinary (`dxr3fz1s` / `w47wuqhx`) credentials
+        │   ├── components.js             <-- Recursive layout inheritance (`data-extends`, `data-yield`, `data-component`)
+        │   ├── i18n.js                   <-- Shared VI/EN translation dictionaries (`window.NatifI18n`)
+        │   ├── storage.js                <-- Unified data loader (`bindCachedData`, `loadSiteData`, `saveSiteDataToHost`, hard-reload detection)
         │   └── storage/
-        │       ├── cache.js        <-- IndexedDB cache (`natif_cache_idb`) for instant 0ms rendering
-        │       ├── settings.js     <-- Active data source (`firebase` vs `local`) & cloud config overrides
-        │       ├── providers.js    <-- Firebase (with `updatedAt` check), Cloudflare KV & local `api/site.json` I/O
-        │       └── file-io.js      <-- JSON download (`site.json`) & file import utilities
-        ├── web/                    <-- Public Web JS Controllers (1-to-1 with ./components/web/*.html)
-        │   ├── client-core.js      <-- Shared client bootstrap (loads core/utils/lightbox/header/footer + NatifClientApp.boot)
-        │   ├── utils.js            <-- Shared helpers (escapeHtml, formatVnd, countAvailableUnits, getGalleryPhotos, applySiteTheme)
-        │   ├── lightbox.js         <-- Full-screen photo lightbox slider modal controller
-        │   ├── header.js           <-- Renders logo & brand name
-        │   ├── hero.js             <-- Renders hero photo, unit count & Quick Search form
-        │   ├── apartments.js       <-- Renders live 1BR/2BR availability, rates, photos & booking shortcuts
-        │   ├── cafe.js             <-- Renders café hours, description, discount & live drink menu
-        │   ├── pricing.js          <-- Renders synced pricing & building overview table
-        │   ├── contact.js          <-- Renders Zalo/WhatsApp links & persists new booking inquiries
-        │   ├── footer.js           <-- Renders footer brand & year
-        │   └── detail.js           <-- Renders detail.html unit switcher, gallery, specs & reservation form
-        └── admin/                  <-- Modular Admin JS Controllers
-            ├── utils.js            <-- Shared Admin helpers (escapeHtml, showToast, readFileAsDataUrl, persist, loadPanelTemplate)
-            ├── header.js           <-- KPIs, Tab switcher, Publish button & JSON Export/Import
+        │       ├── cache.js              <-- Split-key IndexedDB cache (`natif_site_meta_v2` + `natif_site_media_v2`) with timeout/unlock safety
+        │       ├── settings.js           <-- Data source (`firebase`|`local`) + cloud & imageHost config overrides
+        │       ├── providers.js          <-- Firebase (`updatedAt` check + `forceRefresh`), Cloudflare KV & local `api/site.json` I/O
+        │       └── file-io.js            <-- JSON Export/Import utilities
+        ├── web/
+        │   ├── client-core.js            <-- Shared public bootstrap (`NatifClientApp.boot(renderPage)`)
+        │   ├── utils.js                  <-- `escapeHtml`, `formatVnd`, `getGalleryPhotos`, `applySiteTheme`, etc.
+        │   ├── lightbox.js               <-- Full-screen Lightbox (`←/→/↑/↓`, dynamic per-slide captions, optional `#lb-sidebar`, `onChange` sync)
+        │   ├── header.js, hero.js, apartments.js, cafe.js, gallery.js, pricing.js, contact.js, footer.js, detail.js
+        └── admin/
+            ├── utils.js                  <-- `compressImageFile` (WebP 1440px/0.82), `uploadImageToCloud` (Cloudinary/ImgBB), `persist`, `showToast`
+            ├── header.js                 <-- KPIs, Tab switcher, Cancel/Publish & JSON Export/Import
             └── panels/
-                ├── rooms.js        <-- Rate editor & 12-unit (P.301–P.603) status/note editor
-                ├── cafe.js         <-- Café settings & drink menu CRUD
-                ├── gallery.js      <-- Website background color/image customizer & photo uploader
-                ├── inquiries.js    <-- Booking inquiries management
-                └── database.js     <-- Firebase Realtime DB & Cloudflare KV setup panel
+                └── rooms.js, info.js, cafe.js, gallery.js, inquiries.js, database.js
 ```
 
 ---
 
-## 3. Data Flow & Persistence Architecture
+## 4. Data Flow, Caching & Persistence Mechanics
 
-### Public Pages (`index.html`, `detail.html`):
-1. Load `js/config/core.js` -> loads `config.js`, `components.js`, `i18n.js`, and `storage.js` (ES module).
-2. On `DOMContentLoaded`, `main.js` / `detail.js` calls `window.SiteStorage.bindCachedData()`.
-3. `bindCachedData()` loads HTML components and IndexedDB cache in parallel (0ms render), then fetches fresh data in priority order:
-   - **Priority 1**: Firebase Realtime Database (`GET <firebaseDatabaseUrl>/site.json` after lightweight `updatedAt` check)
-   - **Priority 2**: Cloudflare Workers KV (`GET <cloudflareWorkerApiUrl>/api/site`)
-   - **Priority 3**: Local IndexedDB cache (if edits were made locally)
-   - **Priority 4**: Local JSON seed (`GET ./api/site.json`)
-4. Submitting a booking request on `index.html` or `detail.html` appends a new inquiry into `siteData.inquiries` and saves via `SiteStorage.saveSiteDataToHost()`.
+### A. Public Page Boot Flow (`index.html`, `detail.html`)
+1. `js/web/client-core.js` loads `core.js` → `config.js`, `components.js`, `i18n.js`, `storage.js` (ES module), plus `utils.js`, `models/apartment.js`, `lightbox.js`, `header.js`, `footer.js`.
+2. `NatifClientApp.boot(renderPage)` calls `window.SiteStorage.bindCachedData()`:
+   - Resolves `data-extends` / `data-component` HTML templates and reads IndexedDB cache in parallel.
+   - Immediately renders cached data (0ms first paint) if present.
+   - **Normal Navigation (`type === 'navigate'`)**: Checks lightweight `/site/updatedAt.json` on Firebase first; skips downloading `/site.json` if unchanged.
+   - **Reload / Hard Reload (`F5`, `Ctrl+F5`, `Ctrl+Shift+R`, or `?refresh=1`)**: `isPageReload()` sets `forceRefresh = true`, bypassing `updatedAt` check and **always** fetching fresh `/site.json` from Firebase (`cache: 'no-store'`), updating IndexedDB asynchronously (non-blocking), and re-rendering the UI.
+   - **Fallback Chain**: Firebase Realtime DB → Cloudflare KV → IndexedDB Cache → `./api/site.json`.
 
-### Admin CMS (`admin.html`):
-1. Manages 5 panels: **Rooms & Pricing (12 units)**, **NATIF Café & Menu**, **Photos & Background**, **Booking Inquiries**, and **Cloud Database**.
-2. Clicking **Lưu & Cập nhật web / Save & Publish** calls `window.SiteStorage.saveSiteDataToHost(siteData)`, syncing to Firebase / Cloudflare KV (if configured) and IndexedDB.
-3. Supports **Export (`site.json`)** and **Import** JSON backup directly from the toolbar.
+### B. Firebase `/site.json` Schema (~87 KB)
+```json
+{
+  "updatedAt": "2026-12-08T14:46:49.000Z",
+  "info": {
+    "phone": "093 305 1007",
+    "zaloUrl": "https://zalo.me/0933051007",
+    "whatsappUrl": "https://wa.me/84933051007",
+    "heroPhoto": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/...",
+    "heroPhotoIds": ["media-...", "space-18"],
+    "heroDescVi": "...", "heroDescEn": "...",
+    "aptSubVi": "...", "aptSubEn": "..."
+  },
+  "theme": { "bgMode": "color|image", "bgColor": "#F8FAF8", "bgLabel": "...", "bgImage": "" },
+  "apartments": { "1br": { "nightly", "monthly", "photo", "descVi", "descEn" }, "2br": { ... } },
+  "units": [ { "code": "P.301", "floor": 3, "type": "1br|2br", "status": "available|occupied|maintenance", "note": "" } ],
+  "cafe": {
+    "hours": "07:00 – 22:30", "hoursTextVi": "...", "discountVi": "...", "descVi": "...", "descEn": "...", "photo": "https://...",
+    "menu": [ { "id": "m-1", "name": "...", "nameEn": "...", "category": "Signature", "price": "65.000", "descVi": "...", "descEn": "...", "status": "available|soldout", "photo": "https://..." } ]
+  },
+  "mediaAlbums": [ { "id": "apt1br", "nameVi": "Căn 1 ngủ", "nameEn": "1-Bedroom", "system": true }, ... ],
+  "mediaStore": [ { "id": "media-...", "name": "...", "category": "apt1br", "dataUrl": "https://res.cloudinary.com/...", "createdAt": "..." } ],
+  "inquiries": [ { "id": "...", "name": "...", "phone": "...", "roomType": "1br", "status": "new|confirmed" } ]
+}
+```
+- **Important**: `info.heroPhotoIds` stores **IDs** referencing `mediaStore` items (resolved dynamically in `js/web/hero.js`) so Cover Photos never duplicate URLs or bytes.
+
+### C. Image Upload & Migration Pipeline
+1. When an admin uploads an image (in **Gallery** or **Café Menu**):
+   - If **"Giữ nguyên ảnh gốc"** (`localStorage: natif_keep_original_img`) is OFF (default), `compressImageFile()` compresses files `> 150 KB` to WebP (`1440px @ 0.82`; `2200px @ 0.86` for `coffeeMenu`).
+   - `uploadImageToCloud()` automatically uploads to **Cloudinary** (`POST https://api.cloudinary.com/v1_1/dxr3fz1s/image/upload` with unsigned preset `w47wuqhx`, folder `natif`) and returns the `https://res.cloudinary.com/.../upload/f_auto,q_auto/...` CDN URL.
+   - Only the short CDN URL is saved in Firebase (`0 KB` toward the 50 MB Firebase quota bar; displayed as `Cloud CDN`).
+2. In **Admin → Cơ sở dữ liệu (Cloud)**, a **1-click Base64 → Cloud Migration** tool deduplicates and migrates any remaining `data:image/...` strings to Cloudinary/ImgBB and saves the updated `/site.json` to Firebase.
 
 ---
 
-## 4. Design System (Hanoi Jade)
+## 5. Key UI/UX Features & Workflows
 
-- **Colors**:
-  - Primary (Hanoi Jade): `#003633` (`light-primary`), container `#164E4A`
-  - Secondary / Accent (Warm Amber): `#8C4F00` (`light-secondary`), `#C67D30` (`accent`)
-  - Surface (Giấy Dó Light Paper): `#F8FAF8` (`light-surface`), `#F3F4F2` (`light-surface-container-low`)
-  - Text: `#191C1C` (`light-on-surface`), `#404847` (`light-on-surface-variant`)
-- **Typography**:
-  - Display & Headlines: `"Lora", Georgia, serif`
-  - UI & Body: `"Inter", system-ui, sans-serif`
-  - Prices & Specs: `"JetBrains Mono", monospace`
+### Public Client (`index.html`, `detail.html`)
+- **Responsive Wide-View Scale**: `css/style.css` sets `html { font-size: 14.5px }` on mobile, `13px` on `>= 1024px`, `14px` on `>= 1680px`. All containers use `max-w-[78rem]` and all `tailwind-config.js` typography/spacing/radius tokens are `rem`-based so 100% browser zoom renders with crisp `14–15px` body text, tight line-heights (`1.16–1.42`), and generous side margins.
+- **Hero Cover Slider (`hero.js`)**: Renders `info.heroPhotoIds` in chosen order (fallback: `info.heroPhoto` + `general` album), auto-slides every 5s (pauses on hover), subtle hover zoom, prev/next arrows, and full-screen Lightbox.
+- **Apartment Detail (`detail.js`)**: Shows **only** the selected apartment's album (`apt1br` or `apt2br`) in a tall full-view slider (`h-[340px] sm:h-[520px] lg:h-[680px] xl:h-[76vh] object-contain`), thumbnail strip, and Lightbox.
+- **NATIF Café Split Menu (`cafe.js` + `lightbox.js`)**:
+  - 42 drinks across 10 categories (`Signature`, `Cà phê phin`, `Cold Brew`, `Cà phê máy`, `Đồ nóng`, `Trà hoa quả`, `Matcha`, `Nước ép`, `Trà sữa`, `Topping`).
+  - Left scrollable drink list + Right sticky live photo & details card with auto-calculated `-15%` resident price.
+  - Supports **`↑ / ↓`** keyboard navigation in the menu list AND inside the zoomed Lightbox, where `#lb-sidebar` displays the synchronized drink list beside the zoomed image.
+- **Photo Gallery (`gallery.js`)**: Dynamic album tabs from `mediaAlbums`, `xl:grid-cols-5` grid, `INITIAL_VISIBLE = 10` with "Xem thêm" button.
+
+### Admin CMS (`admin.html` — 6 Tabs)
+- **Header (`components/admin/header.html`)**: Clickable NATIF Admin logo returns to `./index.html` (`Xem trang chủ` button removed). Global **Hủy / Cancel** restores `savedSnapshot`; **Lưu & Cập nhật web** persists to Firebase.
+- **Café Menu CRUD (`panels/cafe.js`)**: Strictly **1 photo per drink** (`item.photo`, never an array) with click-to-replace and `×` remove button.
+- **Media Store & Cover Photos (`panels/gallery.js`)**:
+  - **Hero Cover Photos Manager**: Multi-select picker modal (`#1`, `#2`, `#3` order badges), left/right reorder, remove, reset to default, plus 1-click **Đặt làm Cover** from Media Store selection.
+  - **Dynamic Custom Albums**: Create & delete custom albums (deleting moves photos safely to `general`).
+  - **List / Grid Segmented Switcher** (`localStorage: natif_media_view_mode`) + **Column Sorting** (`Default`, `Name`, `Album`, `Size` asc/desc).
+  - **Instant Multi-Select**: `syncSelectionUI()` toggles classes/checkboxes in `< 1ms` without rebuilding `innerHTML`; supports **`Shift + Click`** range selection, **Chọn tất cả**, **Bỏ chọn**, **Chuyển album** (bulk move), **Đặt làm Cover**, and **Xóa đã chọn** (bulk delete).
+  - **Media Detail & Zoom Modal**: Click any thumbnail to inspect resolution (`naturalWidth × naturalHeight`), file size, format, and timestamp; zoom `50%–300%` (buttons, scroll wheel, click, `+`/`-`/`0`), **drag-to-pan hand cursor (`cursor-grab` / `cursor-grabbing`)** when zoomed `> 100%`, and `←/→/↑/↓` navigation with synced selection checkbox.
 
 ---
 
-## 5. Deployment & Developer Constraints (Cloudflare Static Assets)
+## 6. Strict Constraints for AI Maintainers
 
-1. **Keep `/frontend/natif/stitch-clouldflare/` Pure Static-Assets-Compatible**:
-   - Deploy `/frontend/natif/stitch-clouldflare/` directly via **Cloudflare Dashboard -> Workers & Pages -> Upload static files**.
-   - **DO NOT** place `wrangler.jsonc`, `wrangler.toml`, or `_worker.js` inside `/frontend/natif/stitch-clouldflare/`, because Cloudflare's static file uploader rejects folders containing Wrangler config files.
-2. **No Build Step / No Minified Bundles**:
-   - Keep all HTML, CSS, and JS unminified and directly editable inside `/frontend/natif/stitch-clouldflare/`.
-3. **Syncing New Fields**:
-   - Add defaults to `stitch-clouldflare/api/site.json`, render in `stitch-clouldflare/js/web/`, and add editor controls in `stitch-clouldflare/js/admin/panels/`.
+1. **Cloudflare Static Uploader Rule**: **NEVER** place `wrangler.jsonc`, `wrangler.toml`, or `_worker.js` inside `/frontend/natif/stitch-clouldflare/` (Cloudflare Dashboard's static file uploader rejects folders containing Wrangler files).
+2. **Preserve Folder Name**: Keep exact path `/frontend/natif/stitch-clouldflare/` (do not fix the typo `clouldflare`).
+3. **Single-Tag Responsive Rule**: Never duplicate DOM elements (`<nav>`, buttons, links) for mobile vs desktop — always reuse 1 element with responsive Tailwind classes.
+4. **Zero-Build Pure Static**: Keep all HTML, CSS, and JS unminified and runnable directly without any build step.
+5. **Firebase Bandwidth Discipline**: Never store uncompressed Base64 images in Firebase when Cloudinary is configured; always route new uploads through `window.NatifAdminUtils.uploadImageToCloud()`.
+6. **Syntax Verification**: After editing JS files, verify plain scripts with `node --check <file>` and ES modules (`storage.js`, `storage/*.js`) with `node --input-type=module --check`.

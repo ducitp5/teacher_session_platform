@@ -94,8 +94,9 @@
         const i = Number(input.getAttribute('data-menu-photo'));
         if (!menu[i]) return;
         try {
-          // Enforce strictly 1 photo per drink (replaces existing photo cleanly)
-          menu[i].photo = await compressImageFile(file, 900, 0.88);
+          // Enforce strictly 1 photo per drink (uploads to Cloud CDN if configured)
+          const compressed = await compressImageFile(file, 900, 0.85);
+          menu[i].photo = await window.NatifAdminUtils.uploadImageToCloud(compressed, file.name || `drink-${i + 1}`);
           delete menu[i].photos;
           onReRender();
           showToast('Đã cập nhật 1 ảnh duy nhất cho món! Nhấn "Lưu & Cập nhật web" để đồng bộ Firebase.', 'ok');

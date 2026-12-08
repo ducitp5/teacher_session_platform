@@ -12,6 +12,7 @@
       loadPanelTemplate,
       readFileAsDataUrl,
       compressImageFile,
+      uploadImageToCloud,
       ensureMediaAlbums,
       ensureMediaStore,
       persist,
@@ -37,7 +38,9 @@
     const MAX_STORE_BYTES = MAX_STORE_MB * 1024 * 1024;
 
     function getDataUrlBytes(dataUrl) {
-      return typeof dataUrl === 'string' ? dataUrl.length : 0;
+      if (typeof dataUrl !== 'string') return 0;
+      if (!dataUrl.startsWith('data:image/')) return 0; // External CDN / static file uses 0 Firebase bytes
+      return dataUrl.length;
     }
 
     function getTotalStoreBytes() {
@@ -45,6 +48,7 @@
     }
 
     function formatBytes(bytes) {
+      if (!bytes) return 'Cloud CDN';
       if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
       return Math.max(1, Math.round(bytes / 1024)) + ' KB';
     }
@@ -81,11 +85,11 @@
       return true;
     }
 
-    async function processUploadFile(file, maxDim = 1920, quality = 0.92) {
-      if (keepOrigCheckbox?.checked) {
-        return await readFileAsDataUrl(file);
-      }
-      return await compressImageFile(file, maxDim, quality);
+    async function processUploadFile(file, maxDim = 1440, quality = 0.82) {
+      const localDataUrl = keepOrigCheckbox?.checked
+        ? await readFileAsDataUrl(file)
+        : await compressImageFile(file, maxDim, quality);
+      return await uploadImageToCloud(localDataUrl, file?.name || 'natif-photo');
     }
 
     siteData.theme = siteData.theme || {
@@ -191,7 +195,7 @@
       const file = e.target.files?.[0];
       if (!file) return;
       try {
-        const dataUrl = await processUploadFile(file, 1920, 0.92);
+        const dataUrl = await processUploadFile(file, 1440, 0.82);
         if (!checkQuotaOrToast(getDataUrlBytes(dataUrl))) return;
         store.unshift({
           id: 'bg-' + Date.now(),
@@ -492,7 +496,7 @@
         const target = input.getAttribute('data-photo-target');
         const catMap = { '1br': 'apt1br', '2br': 'apt2br', cafe: 'coffeeSpace', facade: 'general' };
         try {
-          const dataUrl = await processUploadFile(file, 1920, 0.92);
+          const dataUrl = await processUploadFile(file, 1440, 0.82);
           if (!checkQuotaOrToast(getDataUrlBytes(dataUrl))) return;
           store.unshift({
             id: 'img-' + Date.now(),
@@ -1002,7 +1006,7 @@
           if (!target) return;
           try {
             const isMenu = target.category === 'coffeeMenu';
-            const nextUrl = await processUploadFile(file, isMenu ? 2560 : 1920, isMenu ? 0.95 : 0.92);
+            const nextUrl = await processUploadFile(file, isMenu ? 2200 : 1440, isMenu ? 0.86 : 0.82);
             if (!checkQuotaOrToast(getDataUrlBytes(nextUrl), getDataUrlBytes(target.dataUrl))) return;
             target.dataUrl = nextUrl;
             renderStore();
@@ -1121,7 +1125,7 @@
         for (let i = 0; i < files.length; i++) {
           const f = files[i];
           const isMenu = cat === 'coffeeMenu';
-          const dataUrl = await processUploadFile(f, isMenu ? 2560 : 1920, isMenu ? 0.95 : 0.92);
+          const dataUrl = await processUploadFile(f, isMenu ? 2200 : 1440, isMenu ? 0.86 : 0.82);
           if (!checkQuotaOrToast(getDataUrlBytes(dataUrl))) break;
           store.unshift({
             id: `media-${Date.now()}-${i}`,
