@@ -188,6 +188,46 @@
     <!-- Dynamic Store Album Filter Tabs -->
     <div id="store-filter-tabs" class="flex items-center gap-2 overflow-x-auto natif-scrollbar whitespace-nowrap pb-1"></div>
 
+    <!-- Bulk Multi-Select & View Switch Toolbar -->
+    <div id="store-bulk-bar" class="flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-lg bg-light-surface-container-low/70 border border-light-outline-variant/50">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button id="btn-media-select-all" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">select_all</span>
+          <span id="btn-media-select-all-label">Chọn tất cả</span>
+        </button>
+        <span id="store-selected-count" class="font-label text-label-sm text-light-on-surface-variant">Nhấn chọn hoặc giữ Shift để chọn nhiều ảnh liên tiếp</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div id="store-bulk-actions" class="hidden flex flex-wrap items-center gap-2">
+          <div class="inline-flex items-center gap-1.5">
+            <select id="select-bulk-move-album" aria-label="Chọn album đích" class="px-2.5 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none"></select>
+            <button id="btn-media-move-sel" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">drive_file_move</span>
+              <span>Chuyển album</span>
+            </button>
+          </div>
+          <button id="btn-media-clear-sel" type="button" class="px-3 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-high transition-colors">Bỏ chọn</button>
+          <button id="btn-media-delete-sel" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-light-error text-white font-label text-label-sm hover:opacity-90 transition-opacity">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_sweep</span>
+            <span id="btn-media-delete-sel-label">Xóa đã chọn (0)</span>
+          </button>
+        </div>
+
+        <!-- Material 3 Segmented Pill: List / Grid Layout Switcher -->
+        <div role="group" aria-label="Chế độ hiển thị" class="inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden shrink-0">
+          <button id="btn-view-list" type="button" title="Dạng danh sách (List)" aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 border-r border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors">
+            <span data-view-check class="hidden material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_list</span>
+          </button>
+          <button id="btn-view-grid" type="button" title="Dạng lưới (Grid)" aria-pressed="true" class="inline-flex items-center gap-1 px-3 py-1.5 bg-light-surface-variant text-light-primary transition-colors">
+            <span data-view-check class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_view</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- Media Store Grid -->
     <div id="media-store-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
   </div>

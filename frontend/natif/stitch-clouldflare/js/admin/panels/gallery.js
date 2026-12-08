@@ -331,13 +331,130 @@
       await persist(siteData, `Đã tạo album "${nameVi}"!`);
     });
 
-    // ─── 4. Firebase Media Store (Dynamic Albums + CRUD) ────────────────────
+    // ─── 4. Firebase Media Store (Dynamic Albums + Multi-Select + List/Grid) ─
+    const VIEW_MODE_KEY = 'natif_media_view_mode';
+    let viewMode = localStorage.getItem(VIEW_MODE_KEY) === 'list' ? 'list' : 'grid';
+    const selectedIds = new Set();
+    let lastSelectedId = null;
+
+    function syncViewToggleUI() {
+      const listBtn = document.getElementById('btn-view-list');
+      const gridBtn = document.getElementById('btn-view-grid');
+      const activeCls = ['bg-light-surface-variant', 'text-light-primary'];
+      const inactiveCls = ['text-light-on-surface', 'hover:bg-light-surface-container-low'];
+
+      const applyState = (btn, isActive) => {
+        if (!btn) return;
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        const chk = btn.querySelector('[data-view-check]');
+        if (isActive) {
+          btn.classList.add(...activeCls);
+          btn.classList.remove(...inactiveCls);
+          chk?.classList.remove('hidden');
+        } else {
+          btn.classList.remove(...activeCls);
+          btn.classList.add(...inactiveCls);
+          chk?.classList.add('hidden');
+        }
+      };
+
+      applyState(listBtn, viewMode === 'list');
+      applyState(gridBtn, viewMode === 'grid');
+    }
+
+    function getFilteredStore() {
+      return activeStoreCat === 'all' ? store : store.filter((item) => item.category === activeStoreCat);
+    }
+
+    function updateBulkBar() {
+      // Remove any stale ids no longer in store
+      const validIds = new Set(store.map((x) => x.id));
+      Array.from(selectedIds).forEach((id) => {
+        if (!validIds.has(id)) selectedIds.delete(id);
+      });
+      if (lastSelectedId && !validIds.has(lastSelectedId)) lastSelectedId = null;
+
+      const filtered = getFilteredStore();
+      const allFilteredSelected =
+        filtered.length > 0 && filtered.every((item) => selectedIds.has(item.id));
+
+      const selectAllLbl = document.getElementById('btn-media-select-all-label');
+      if (selectAllLbl) {
+        selectAllLbl.textContent = allFilteredSelected
+          ? `Bỏ chọn nhóm này (${filtered.length})`
+          : `Chọn tất cả (${filtered.length})`;
+      }
+
+      const countEl = document.getElementById('store-selected-count');
+      const actionsEl = document.getElementById('store-bulk-actions');
+      const delLbl = document.getElementById('btn-media-delete-sel-label');
+
+      if (selectedIds.size > 0) {
+        if (countEl) {
+          countEl.textContent = `Đã chọn ${selectedIds.size} ảnh (giữ Shift để chọn khoảng)`;
+          countEl.classList.add('text-light-primary', 'font-semibold');
+          countEl.classList.remove('text-light-on-surface-variant');
+        }
+        if (delLbl) delLbl.textContent = `Xóa đã chọn (${selectedIds.size})`;
+        actionsEl?.classList.remove('hidden');
+      } else {
+        if (countEl) {
+          countEl.textContent = 'Nhấn chọn hoặc giữ Shift để chọn nhiều ảnh liên tiếp';
+          countEl.classList.remove('text-light-primary', 'font-semibold');
+          countEl.classList.add('text-light-on-surface-variant');
+        }
+        actionsEl?.classList.add('hidden');
+      }
+    }
+
+    function syncSelectionUI() {
+      const grid = document.getElementById('media-store-grid');
+      if (grid) {
+        const isList = viewMode === 'list';
+        grid.querySelectorAll('[data-card-id]').forEach((card) => {
+          const id = card.getAttribute('data-card-id');
+          const isSel = selectedIds.has(id);
+          const chk = card.querySelector('[data-select-media]');
+          if (chk) chk.checked = isSel;
+
+          if (isList) {
+            card.classList.toggle('ring-2', isSel);
+            card.classList.toggle('ring-light-primary', isSel);
+            card.classList.toggle('border-light-primary', isSel);
+            card.classList.toggle('bg-light-surface-variant/35', isSel);
+            card.classList.toggle('border-light-outline-variant/50', !isSel);
+            card.classList.toggle('bg-light-surface-container-low/45', !isSel);
+          } else {
+            card.classList.toggle('ring-2', isSel);
+            card.classList.toggle('ring-light-primary', isSel);
+            card.classList.toggle('border-light-primary', isSel);
+            card.classList.toggle('bg-light-surface-variant/30', isSel);
+            card.classList.toggle('border-light-outline-variant/50', !isSel);
+            card.classList.toggle('bg-light-surface-container-low/50', !isSel);
+            const img = card.querySelector('img');
+            img?.classList.toggle('opacity-90', isSel);
+          }
+        });
+      }
+      updateBulkBar();
+    }
+
     function syncUploadSelect() {
       const sel = document.getElementById('store-upload-cat');
-      if (!sel) return;
-      const prev = sel.value || (activeStoreCat !== 'all' ? activeStoreCat : 'apt1br');
-      const validPrev = albums.some((a) => a.id === prev) ? prev : albums[0]?.id || 'apt1br';
-      sel.innerHTML = renderAlbumSelectOptions(validPrev, true);
+      if (sel) {
+        const prev = sel.value || (activeStoreCat !== 'all' ? activeStoreCat : 'apt1br');
+        const validPrev = albums.some((a) => a.id === prev) ? prev : albums[0]?.id || 'apt1br';
+        sel.innerHTML = renderAlbumSelectOptions(validPrev, true);
+      }
+
+      const bulkMoveSel = document.getElementById('select-bulk-move-album');
+      if (bulkMoveSel) {
+        const prevMove = bulkMoveSel.value;
+        const fallbackMove =
+          albums.find((a) => a.id !== activeStoreCat)?.id || albums[0]?.id || 'general';
+        const validMove = albums.some((a) => a.id === prevMove) ? prevMove : fallbackMove;
+        bulkMoveSel.innerHTML = renderAlbumSelectOptions(validMove, false);
+      }
     }
 
     function renderStoreFilterTabs() {
@@ -400,44 +517,59 @@
     function renderStore() {
       syncUploadSelect();
       renderStoreFilterTabs();
+      syncViewToggleUI();
 
       const grid = document.getElementById('media-store-grid');
       if (!grid) return;
 
-      const filtered =
-        activeStoreCat === 'all' ? store : store.filter((item) => item.category === activeStoreCat);
+      const filtered = getFilteredStore();
+      updateBulkBar();
+
+      if (viewMode === 'list') {
+        grid.className = 'flex flex-col gap-2';
+      } else {
+        grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4';
+      }
 
       if (filtered.length === 0) {
         grid.innerHTML = `<div class="col-span-full py-10 text-center text-body-md text-light-on-surface-variant">Chưa có ảnh trong album này. Bấm "Thêm ảnh vào kho" để tải lên.</div>`;
         return;
       }
 
-      grid.innerHTML = filtered
-        .map(
-          (item) => `
-        <article class="bg-light-surface-container-low/50 rounded-lg overflow-hidden border border-light-outline-variant/50 flex flex-col justify-between">
-          <div class="relative h-40 bg-light-surface-container">
-            <img src="${escapeHtml(item.dataUrl)}" alt="${escapeHtml(item.name)}" loading="lazy" class="w-full h-full object-cover">
-            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/65 text-white font-label text-[11px] backdrop-blur-sm">${escapeHtml(getAlbumLabel(item.category))}</span>
-            <span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/65 text-white font-mono text-[11px] tabular-nums backdrop-blur-sm">${escapeHtml(formatBytes(getDataUrlBytes(item.dataUrl)))}</span>
-          </div>
+      if (viewMode === 'list') {
+        grid.innerHTML = filtered
+          .map((item) => {
+            const isSel = selectedIds.has(item.id);
+            const rowCls = isSel
+              ? 'ring-2 ring-light-primary border-light-primary bg-light-surface-variant/35'
+              : 'border-light-outline-variant/50 bg-light-surface-container-low/45 hover:bg-light-surface-container-low';
+            return `
+          <article data-card-id="${escapeHtml(item.id)}" class="${rowCls} rounded-lg border px-3 py-2 flex flex-wrap md:flex-nowrap items-center gap-3 transition-all">
+            <div class="flex items-center gap-3 shrink-0 select-none cursor-pointer" data-toggle-card="${escapeHtml(item.id)}" title="Nhấn chọn (giữ Shift để chọn khoảng)">
+              <input type="checkbox" data-select-media="${escapeHtml(item.id)}" ${isSel ? 'checked' : ''} class="w-4 h-4 rounded border-light-outline text-light-primary focus:ring-light-primary cursor-pointer">
+              <img src="${escapeHtml(item.dataUrl)}" alt="${escapeHtml(item.name)}" loading="lazy" class="w-16 h-12 rounded-md object-cover bg-light-surface-container border border-light-outline-variant/40">
+            </div>
 
-          <div class="p-3.5 flex flex-col gap-2.5">
-            <input
-              type="text"
-              data-edit-name="${escapeHtml(item.id)}"
-              value="${escapeHtml(item.name || '')}"
-              placeholder="Tên / Chú thích ảnh..."
-              class="w-full px-2.5 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none"
-            />
+            <div class="flex-1 min-w-[180px]">
+              <input
+                type="text"
+                data-edit-name="${escapeHtml(item.id)}"
+                value="${escapeHtml(item.name || '')}"
+                placeholder="Tên / Chú thích ảnh..."
+                class="w-full px-2.5 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none"
+              />
+            </div>
+
             <select
               data-edit-cat="${escapeHtml(item.id)}"
-              class="w-full px-2.5 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none"
+              class="w-40 shrink-0 px-2.5 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none"
             >
               ${renderAlbumSelectOptions(item.category, false)}
             </select>
 
-            <div class="flex items-center justify-between gap-2 pt-1">
+            <span class="w-20 text-right font-mono text-label-sm text-light-on-surface-variant tabular-nums shrink-0">${escapeHtml(formatBytes(getDataUrlBytes(item.dataUrl)))}</span>
+
+            <div class="flex items-center gap-1.5 shrink-0">
               <label class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-light-surface-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-high cursor-pointer">
                 <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_horiz</span>
                 <span>Đổi ảnh</span>
@@ -452,10 +584,97 @@
                 <span>Xóa</span>
               </button>
             </div>
-          </div>
-        </article>`
-        )
-        .join('');
+          </article>`;
+          })
+          .join('');
+      } else {
+        grid.innerHTML = filtered
+          .map((item) => {
+            const isSel = selectedIds.has(item.id);
+            const cardCls = isSel
+              ? 'ring-2 ring-light-primary border-light-primary bg-light-surface-variant/30'
+              : 'border-light-outline-variant/50 bg-light-surface-container-low/50';
+            return `
+          <article data-card-id="${escapeHtml(item.id)}" class="${cardCls} rounded-lg overflow-hidden border flex flex-col justify-between transition-all">
+            <div class="relative h-40 bg-light-surface-container cursor-pointer select-none group" data-toggle-card="${escapeHtml(item.id)}" title="Nhấn chọn (giữ Shift để chọn khoảng)">
+              <img src="${escapeHtml(item.dataUrl)}" alt="${escapeHtml(item.name)}" loading="lazy" class="w-full h-full object-cover ${isSel ? 'opacity-90' : ''}">
+              <label class="absolute top-2 left-2 z-10 inline-flex items-center justify-center w-6 h-6 rounded-md bg-white/95 shadow border border-light-outline-variant cursor-pointer">
+                <input type="checkbox" data-select-media="${escapeHtml(item.id)}" ${isSel ? 'checked' : ''} class="w-4 h-4 rounded border-light-outline text-light-primary focus:ring-light-primary cursor-pointer">
+              </label>
+              <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-black/65 text-white font-label text-[11px] backdrop-blur-sm">${escapeHtml(getAlbumLabel(item.category))}</span>
+              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/65 text-white font-mono text-[11px] tabular-nums backdrop-blur-sm">${escapeHtml(formatBytes(getDataUrlBytes(item.dataUrl)))}</span>
+            </div>
+
+            <div class="p-3.5 flex flex-col gap-2.5">
+              <input
+                type="text"
+                data-edit-name="${escapeHtml(item.id)}"
+                value="${escapeHtml(item.name || '')}"
+                placeholder="Tên / Chú thích ảnh..."
+                class="w-full px-2.5 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none"
+              />
+              <select
+                data-edit-cat="${escapeHtml(item.id)}"
+                class="w-full px-2.5 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none"
+              >
+                ${renderAlbumSelectOptions(item.category, false)}
+              </select>
+
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <label class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-light-surface-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-high cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_horiz</span>
+                  <span>Đổi ảnh</span>
+                  <input type="file" accept="image/*" class="hidden" data-replace-id="${escapeHtml(item.id)}">
+                </label>
+                <button
+                  type="button"
+                  data-delete-id="${escapeHtml(item.id)}"
+                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-light-error hover:bg-light-error-container/40 font-label text-label-sm"
+                >
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                  <span>Xóa</span>
+                </button>
+              </div>
+            </div>
+          </article>`;
+          })
+          .join('');
+      }
+
+      const handleSelect = (id, shiftKey) => {
+        if (shiftKey && lastSelectedId) {
+          const startIdx = filtered.findIndex((x) => x.id === lastSelectedId);
+          const endIdx = filtered.findIndex((x) => x.id === id);
+          if (startIdx !== -1 && endIdx !== -1) {
+            const from = Math.min(startIdx, endIdx);
+            const to = Math.max(startIdx, endIdx);
+            for (let i = from; i <= to; i++) {
+              selectedIds.add(filtered[i].id);
+            }
+            lastSelectedId = id;
+            syncSelectionUI();
+            return;
+          }
+        }
+        if (selectedIds.has(id)) selectedIds.delete(id);
+        else selectedIds.add(id);
+        lastSelectedId = id;
+        syncSelectionUI();
+      };
+
+      grid.querySelectorAll('[data-select-media]').forEach((chk) => {
+        chk.addEventListener('click', (e) => {
+          e.stopPropagation();
+          handleSelect(chk.getAttribute('data-select-media'), e.shiftKey);
+        });
+      });
+
+      grid.querySelectorAll('[data-toggle-card]').forEach((box) => {
+        box.addEventListener('click', (e) => {
+          if (e.target.closest('input[type="checkbox"]')) return;
+          handleSelect(box.getAttribute('data-toggle-card'), e.shiftKey);
+        });
+      });
 
       grid.querySelectorAll('[data-edit-name]').forEach((input) => {
         input.addEventListener('change', async () => {
@@ -508,11 +727,77 @@
           const idx = store.findIndex((x) => x.id === id);
           if (idx === -1) return;
           store.splice(idx, 1);
+          selectedIds.delete(id);
           renderStore();
           await persist(siteData, 'Đã xóa ảnh khỏi Kho Firebase!');
         });
       });
     }
+
+    // List / Grid layout switcher
+    document.getElementById('btn-view-list')?.addEventListener('click', () => {
+      viewMode = 'list';
+      localStorage.setItem(VIEW_MODE_KEY, 'list');
+      renderStore();
+    });
+    document.getElementById('btn-view-grid')?.addEventListener('click', () => {
+      viewMode = 'grid';
+      localStorage.setItem(VIEW_MODE_KEY, 'grid');
+      renderStore();
+    });
+
+    // Bulk multi-select toolbar events
+    document.getElementById('btn-media-select-all')?.addEventListener('click', () => {
+      const filtered = getFilteredStore();
+      if (filtered.length === 0) return;
+      const allSelected = filtered.every((item) => selectedIds.has(item.id));
+      filtered.forEach((item) => {
+        if (allSelected) selectedIds.delete(item.id);
+        else selectedIds.add(item.id);
+      });
+      lastSelectedId = null;
+      syncSelectionUI();
+    });
+
+    document.getElementById('btn-media-clear-sel')?.addEventListener('click', () => {
+      selectedIds.clear();
+      lastSelectedId = null;
+      syncSelectionUI();
+    });
+
+    document.getElementById('btn-media-move-sel')?.addEventListener('click', async () => {
+      const count = selectedIds.size;
+      if (count === 0) return;
+      const targetCat = document.getElementById('select-bulk-move-album')?.value;
+      if (!targetCat) return;
+      let moved = 0;
+      store.forEach((item) => {
+        if (selectedIds.has(item.id) && item.category !== targetCat) {
+          item.category = targetCat;
+          moved++;
+        }
+      });
+      selectedIds.clear();
+      lastSelectedId = null;
+      renderStore();
+      if (moved > 0) {
+        await persist(siteData, `Đã chuyển ${moved} ảnh sang album "${getAlbumLabel(targetCat)}"!`);
+      } else {
+        showToast(`Các ảnh đã chọn đều đang ở trong "${getAlbumLabel(targetCat)}".`, 'ok');
+      }
+    });
+
+    document.getElementById('btn-media-delete-sel')?.addEventListener('click', async () => {
+      const count = selectedIds.size;
+      if (count === 0) return;
+      if (!window.confirm(`Bạn có chắc muốn xóa ${count} ảnh đã chọn khỏi Kho Firebase không?`)) return;
+      for (let i = store.length - 1; i >= 0; i--) {
+        if (selectedIds.has(store[i].id)) store.splice(i, 1);
+      }
+      selectedIds.clear();
+      renderStore();
+      await persist(siteData, `Đã xóa ${count} ảnh khỏi Kho Firebase!`);
+    });
 
     // Multi-file upload into Media Store
     document.getElementById('input-store-upload')?.addEventListener('change', async (e) => {
