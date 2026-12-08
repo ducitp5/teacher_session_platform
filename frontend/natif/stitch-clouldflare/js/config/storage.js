@@ -9,7 +9,16 @@ import * as settings from './storage/settings.js';
 import * as providers from './storage/providers.js';
 import * as fileIO from './storage/file-io.js';
 
-async function loadSiteData(forceSource = null, existingCachedData = null) {
+function isPageReload() {
+  try {
+    const navEntry = performance.getEntriesByType?.('navigation')?.[0];
+    if (navEntry && navEntry.type) return navEntry.type === 'reload';
+    if (performance.navigation) return performance.navigation.type === 1;
+  } catch (_) {}
+  return false;
+}
+
+async function loadSiteData(forceSource = null, existingCachedData = null, forceRefresh = false) {
   const source = forceSource || settings.getDataSource();
   const isHttp = window.location.protocol.startsWith('http');
 
@@ -23,9 +32,9 @@ async function loadSiteData(forceSource = null, existingCachedData = null) {
   const cfg = settings.getCloudConfig();
   const cached = existingCachedData || (await cache.getCachedSiteData());
 
-  // 2. Firebase Realtime Database (checks lightweight `updatedAt` first)
+  // 2. Firebase Realtime Database (bypasses `updatedAt` cache check on reload/hard-reload)
   if (cfg.firebaseDatabaseUrl) {
-    const result = await providers.fetchFromFirebase(cfg.firebaseDatabaseUrl, cached);
+    const result = await providers.fetchFromFirebase(cfg.firebaseDatabaseUrl, cached, forceRefresh);
     if (result?.data) {
       if (!result.fromCache) await cache.setCachedSiteData(result.data);
       return result.data;
@@ -34,7 +43,7 @@ async function loadSiteData(forceSource = null, existingCachedData = null) {
 
   // 3. Cloudflare Workers KV API
   if (cfg.cloudflareWorkerApiUrl) {
-    const kvData = await providers.fetchFromCloudflare(cfg.cloudflareWorkerApiUrl);
+    const kvData = await providers.fetchFromCloudflare(cfg.cloudflareWorkerApiUrl, forceRefresh);
     if (kvData) {
       await cache.setCachedSiteData(kvData);
       return kvData;
@@ -92,10 +101,12 @@ async function bindCachedData(onBind) {
       await onBind(cachedData, { isCached: true });
     }
 
-    const freshData = await loadSiteData(null, cachedData);
+    const forceRefresh = isPageReload() || new URLSearchParams(window.location.search).has('refresh');
+    const freshData = await loadSiteData(null, cachedData, forceRefresh);
     if (freshData && typeof onBind === 'function') {
-      const sameVersion = Boolean(cachedData?.updatedAt && freshData.updatedAt === cachedData.updatedAt);
-      if (!sameVersion && (!cachedData || JSON.stringify(freshData) !== JSON.stringify(cachedData))) {
+      const sameVersion =
+        !forceRefresh && Boolean(cachedData?.updatedAt && freshData.updatedAt === cachedData.updatedAt);
+      if (!sameVersion && (forceRefresh || !cachedData || JSON.stringify(freshData) !== JSON.stringify(cachedData))) {
         await onBind(freshData, { isCached: false });
       }
     }

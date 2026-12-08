@@ -40,9 +40,9 @@ async function isFirebaseUnchanged(dbUrl, cachedUpdatedAt) {
   }
 }
 
-export async function fetchFromFirebase(dbUrl, cachedData) {
+export async function fetchFromFirebase(dbUrl, cachedData, forceRefresh = false) {
   try {
-    if (cachedData && (await isFirebaseUnchanged(dbUrl, cachedData.updatedAt))) {
+    if (!forceRefresh && cachedData && (await isFirebaseUnchanged(dbUrl, cachedData.updatedAt))) {
       return { data: cachedData, fromCache: true };
     }
 
@@ -56,9 +56,11 @@ export async function fetchFromFirebase(dbUrl, cachedData) {
   }
 }
 
-export async function fetchFromCloudflare(workerUrl) {
+export async function fetchFromCloudflare(workerUrl, forceRefresh = false) {
   try {
-    const res = await fetch(buildCloudflareUrl(workerUrl));
+    const base = buildCloudflareUrl(workerUrl);
+    const url = forceRefresh ? `${base}?t=${Date.now()}` : base;
+    const res = await fetch(url, forceRefresh ? { cache: 'no-store' } : undefined);
     if (!res.ok) return null;
     const data = await res.json();
     return data && data.info ? data : null;
