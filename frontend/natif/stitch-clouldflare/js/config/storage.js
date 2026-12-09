@@ -53,17 +53,10 @@ async function loadSiteData(forceSource = null, existingCachedData = null, force
     }
   }
 
-  // 4. Always ensure newly added seed sections (like `galleries`) are merged from `./api/site.json`
-  const fallbackData = await providers.fetchFromLocalJson(false);
-  if (cached) {
-    if (fallbackData && (!cached.galleries || !cached.galleries.apartment?.length)) {
-      cached.galleries = fallbackData.galleries;
-      await cache.setCachedSiteData(cached);
-    }
-    return cached;
-  }
+  // 4. Fallback to cached data or local `./api/site.json`
+  if (cached) return cached;
 
-  // 5. Fallback to `./api/site.json`
+  const fallbackData = await providers.fetchFromLocalJson(false);
   if (fallbackData) await cache.setCachedSiteData(fallbackData);
   return fallbackData;
 }
