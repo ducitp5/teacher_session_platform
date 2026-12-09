@@ -28,7 +28,7 @@
 | **Frontend** | Zero-build Vanilla **HTML5, CSS3, Tailwind CSS CDN, ES6+ JS** | Unminified, no bundler/Webpack/Vite. Hanoi Jade design tokens in `js/config/tailwind-config.js`. |
 | **Cloud Database** | **Firebase Realtime Database** (Spark Free — 1 GB storage, 10 GB/mo downloads) | Project `natif-firebase` (`asia-southeast1`): `https://natif-firebase-default-rtdb.asia-southeast1.firebasedatabase.app/site.json`. Currently **~87 KB** (all images hosted on Cloudinary CDN). Optional Cloudflare Workers KV also supported. |
 | **Image CDN** | **Cloudinary** (Free — 25 GB/mo, auto WebP/AVIF via `f_auto,q_auto`) | Pre-configured in `js/config/config.js`: `cloudName: 'dxr3fz1s'`, unsigned `uploadPreset: 'w47wuqhx'`, `folder: 'natif'`. **ImgBB** API also supported as an alternative in Admin. |
-| **Client Cache** | **IndexedDB** (`natif_cache_idb` → `site_cache`) | Split into 2 keys (`natif_site_meta_v2` + `natif_site_media_v2`) with `db.close()`, `onversionchange`, `onblocked`, and timeout guards (`2s` open / `8s` read). |
+| **Client Cache** | **IndexedDB** (`natif_cache_idb` → `site_cache`) | Single key `site` mirroring Firebase `/site` 1-to-1 (`~87 KB`), with `objStore.clear()` before write, `db.close()`, `onversionchange`, `onblocked`, and timeout guards (`2s` open / `3s` read). Actual Cloudinary images are cached automatically by browser HTTP Disk Cache (`max-age=31536000, immutable`). |
 | **i18n** | Custom bilingual engine (`js/config/i18n.js`) | Full **Vietnamese (`vi`) / English (`en`)** switcher synced across `index.html`, `detail.html`, and `admin.html`. |
 
 ---
@@ -44,12 +44,15 @@ frontend/natif/
     ├── detail.html                       <-- Apartment Detail shell (?unit=1br | ?unit=2br)
     ├── admin.html                        <-- Visual CMS Admin Dashboard (6 tabs)
     ├── api/
-    │   └── site.json                     <-- Seed & fallback JSON (info, theme, apartments, units[12], cafe.menu[42], inquiries)
+    │   ├── site.json                     <-- Seed & fallback JSON (currently synced with Cloudinary CDN links)
+    │   ├── site-cloudinary-backup.json   <-- Full Cloudinary CDN backup JSON (importable via Admin)
+    │   └── site-local-img-backup.json    <-- Local ./img/<album>/ backup JSON (1-click failover if needed)
     ├── css/
     │   └── style.css                     <-- Responsive root rem scale (13px desktop / 14.5px mobile), Material Symbols, toast, scrollbars
     ├── img/
     │   ├── logo.png, hero_hang_bun.jpg, apt_1br_30m2.jpg, apt_2br_50m2.jpg, natif_cafe_mezzanine.jpg
-    │   └── menu/01.jpg .. 37.jpg         <-- Local backup of 37 cropped HD drink photos (synced to Cloudinary CDN)
+    │   ├── apt1br/ (10), apt2br/ (10), coffeeSpace/ (21), coffeeMenu/ (5), caphe-t1-2-anh-that/ (26), general/ (1)
+    │   └── menu/01.jpg .. 37.jpg         <-- Local deduplicated backup of all album & drink photos (organized by album)
     ├── components/
     │   ├── web/
     │   │   ├── layout.html               <-- Master layout (header + <main data-yield="content"> + footer + lightbox)
@@ -92,7 +95,7 @@ frontend/natif/
         │   ├── i18n.js                   <-- Shared VI/EN translation dictionaries (`window.NatifI18n`)
         │   ├── storage.js                <-- Unified data loader (`bindCachedData`, `loadSiteData`, `saveSiteDataToHost`, hard-reload detection)
         │   └── storage/
-        │       ├── cache.js              <-- Split-key IndexedDB cache (`natif_site_meta_v2` + `natif_site_media_v2`) with timeout/unlock safety
+        │       ├── cache.js              <-- Single-key IndexedDB cache (`site` in `natif_cache_idb`) with timeout/unlock safety
         │       ├── settings.js           <-- Data source (`firebase`|`local`) + cloud & imageHost config overrides
         │       ├── providers.js          <-- Firebase (`updatedAt` check + `forceRefresh`), Cloudflare KV & local `api/site.json` I/O
         │       └── file-io.js            <-- JSON Export/Import utilities
@@ -167,6 +170,9 @@ frontend/natif/
   - 42 drinks across 10 categories (`Signature`, `Cà phê phin`, `Cold Brew`, `Cà phê máy`, `Đồ nóng`, `Trà hoa quả`, `Matcha`, `Nước ép`, `Trà sữa`, `Topping`).
   - Left scrollable drink list + Right sticky live photo & details card with auto-calculated `-15%` resident price.
   - Supports **`↑ / ↓`** keyboard navigation in the menu list AND inside the zoomed Lightbox, where `#lb-sidebar` displays the synchronized drink list beside the zoomed image.
+- **Public Lightbox Zoom & Pan (`lightbox.html` + `lightbox.js`)**:
+  - Full-screen dark backdrop (`bg-black/90`) with high-contrast top bar (`bg-black/60`), **Zoom (`50%–300%`)** via `-`/`100%`/`+` buttons, scroll wheel, click toggle (`100% ↔ 200%`), or `+`/`-`/`0` keys.
+  - **Drag-to-pan hand cursor (`cursor-grab` / `cursor-grabbing`)** whenever zoomed `> 100%`, resetting cleanly on slide change (`←/→/↑/↓`).
 - **Photo Gallery (`gallery.js`)**: Dynamic album tabs from `mediaAlbums`, `xl:grid-cols-5` grid, `INITIAL_VISIBLE = 10` with "Xem thêm" button.
 
 ### Admin CMS (`admin.html` — 6 Tabs)
@@ -181,7 +187,24 @@ frontend/natif/
 
 ---
 
-## 6. Strict Constraints for AI Maintainers
+## 6. Operations, Backup & Failover Runbook
+
+### Daily Operations (No Redeploy Needed)
+- **Content / Pricing / Availability / Menu / Photos**: Edit directly in `admin.html` and click **Lưu & Cập nhật web** → writes `/site.json` (`~87 KB`) to Firebase with a new `updatedAt`. New images automatically upload to Cloudinary CDN (`dxr3fz1s`, folder `natif`).
+- **Verify Latest Live Data**: Press **Reload / Hard Reload (`F5` / `Ctrl+F5`)** or append `?refresh=1` to bypass the `updatedAt` cache check and force a fresh Firebase fetch.
+- **Static Code / UI Changes**: Upload `/frontend/natif/stitch-clouldflare/` to **Cloudflare Dashboard → Workers & Pages → `natif` → Upload static files**.
+
+### Backup & Disaster Recovery
+- **Active Production Mode**: Firebase Realtime DB (`~87 KB` JSON) + Cloudinary CDN (`https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/...`, Free 25 Credits/30 days).
+- **Local Backup (Ready for Instant Failover)**:
+  - All album & drink photos are stored locally and deduplicated by SHA-256 inside `stitch-clouldflare/img/<album>/`.
+  - To switch from Cloudinary to local Cloudflare static images (`./img/...`) at any time: open `admin.html` → click **Import** → select `api/site-local-img-backup.json` → click **Lưu & Cập nhật web**.
+  - To switch back to Cloudinary: import `api/site-cloudinary-backup.json` → click **Lưu & Cập nhật web**.
+- **Cloudinary Hardening (Recommended)**: In Cloudinary Console → *Settings → Upload → Upload Presets (`w47wuqhx`)*, restrict allowed formats (`jpg, jpeg, png, webp`) and asset folder (`natif`); optionally restrict allowed domains in *Settings → Security* to `natif.vn-jp.workers.dev`.
+
+---
+
+## 7. Strict Constraints for AI Maintainers
 
 1. **Cloudflare Static Uploader Rule**: **NEVER** place `wrangler.jsonc`, `wrangler.toml`, or `_worker.js` inside `/frontend/natif/stitch-clouldflare/` (Cloudflare Dashboard's static file uploader rejects folders containing Wrangler files).
 2. **Preserve Folder Name**: Keep exact path `/frontend/natif/stitch-clouldflare/` (do not fix the typo `clouldflare`).

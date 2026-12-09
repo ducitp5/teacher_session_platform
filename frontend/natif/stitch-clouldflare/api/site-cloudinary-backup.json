@@ -1,0 +1,1245 @@
+{
+  "apartments": {
+    "1br": {
+      "area": "30m²",
+      "en": {
+        "count": "8 units",
+        "desc": "Luxury designer interiors with scenic Old Quarter views. Features a plush Queen bed, private induction kitchen, sunlit executive desk, and modern walk-in glass shower.",
+        "detailDesc": "Our 30m² 1-bedroom residence blends luxury interiors with scenic Hanoi Old Quarter views — tailored for expatriate executives, VIPs, and discerning travelers. Includes a Queen bed, private induction kitchen, in-unit washer, sunlit desk, and seamless guest hosting at NATIF Café downstairs.",
+        "guests": "1–2 guests",
+        "meta": "Executive business stays • VIP & luxury guests",
+        "shortTitle": "1-Bedroom Apartment",
+        "title": "1-Bedroom Residence — 30m²"
+      },
+      "floors": "Tầng 3–6",
+      "floorsEn": "Floors 3–6",
+      "id": "1br",
+      "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741201/natif/wtmlog8uatm3u5whc2jw.jpg",
+      "priceMonth": "17.000.000",
+      "priceNight": "1.450.000",
+      "totalUnits": 8,
+      "vi": {
+        "count": "8 căn",
+        "desc": "Nội thất cao cấp, view đẹp khu Phố Cổ. Giường Queen nệm sang trọng, bếp từ đầy đủ dụng cụ, bàn làm việc cạnh cửa sổ lớn và phòng tắm kính hiện đại.",
+        "detailDesc": "Căn hộ 30m² nội thất cao cấp với tầm nhìn đẹp giữa lòng Phố Cổ Hà Nội, lý tưởng cho chuyên gia công tác, khách VIP và khách thượng lưu. Trang bị giường Queen sang trọng, bếp từ riêng, máy giặt sấy, bàn làm việc đón sáng tự nhiên và đặc quyền tiếp khách ngay tại NATIF Café tầng 1 & tầng lửng.",
+        "guests": "1–2 khách",
+        "meta": "Chuyên gia công tác • Khách VIP & thượng lưu",
+        "shortTitle": "Căn hộ 1 Phòng ngủ",
+        "title": "Căn hộ 1 Phòng ngủ — 30m²"
+      }
+    },
+    "2br": {
+      "area": "50m²",
+      "en": {
+        "count": "4 units",
+        "desc": "Luxury natural-wood interiors and scenic Old Quarter views from a private Hang Bun balcony, with a spacious living & dining room and two private bedrooms.",
+        "detailDesc": "A refined 50m² 2-bedroom suite crafted for senior executives, VIPs, and luxury travelers. Features a sunlit living & 4-seat dining room, two private bedrooms in warm natural wood, and a balcony overlooking the Old Quarter, with the elegant NATIF Café downstairs for hosting clients and guests.",
+        "guests": "3–4 guests",
+        "meta": "VIP & luxury stays • Executives & families",
+        "shortTitle": "2-Bedroom Apartment",
+        "title": "2-Bedroom Residence — 50m²"
+      },
+      "floors": "Tầng 3–6",
+      "floorsEn": "Floors 3–6",
+      "id": "2br",
+      "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741200/natif/jnybnkc0cu3reuicljqn.jpg",
+      "priceMonth": "21.000.000",
+      "priceNight": "2.250.000",
+      "totalUnits": 4,
+      "vi": {
+        "count": "4 căn",
+        "desc": "Nội thất cao cấp gỗ tự nhiên, view đẹp khu Phố Cổ với ban công thoáng nhìn xuống Hàng Bún, phòng khách rộng rãi liên thông bàn ăn và 2 phòng ngủ riêng biệt.",
+        "detailDesc": "Căn hộ 50m² đẳng cấp dành cho chuyên gia cao cấp, khách VIP và gia đình thượng lưu. Phòng khách rộng rãi liên thông bàn ăn 4 người, 2 phòng ngủ riêng biệt nội thất gỗ tự nhiên sang trọng và ban công view đẹp khu Phố Cổ. Ngay tầng 1 & tầng lửng là NATIF Café sang trọng, cực kỳ thuận tiện tiếp khách và đối tác.",
+        "guests": "3–4 khách",
+        "meta": "Khách VIP & thượng lưu • Chuyên gia & gia đình",
+        "shortTitle": "Căn hộ 2 Phòng ngủ",
+        "title": "Căn hộ 2 Phòng ngủ — 50m²"
+      }
+    }
+  },
+  "cafe": {
+    "descEn": "Occupying the ground and mezzanine floors, the refined NATIF Café lounge provides an elegant setting right downstairs for hosting clients, business meetings, or quiet relaxation. Residents enjoy 15% off the entire menu.",
+    "descVi": "Ngay tầng 1 và tầng lửng tòa nhà là không gian NATIF Café sang trọng, tinh tế — cực kỳ thuận tiện để cư dân tiếp khách, gặp gỡ đối tác hay thư giãn thưởng thức cà phê đặc sản. Cư dân lưu trú được giảm 15% toàn bộ thực đơn.",
+    "discountEn": "15% off the entire menu",
+    "discountVi": "Giảm 15% toàn bộ thực đơn",
+    "hours": "07:00 – 22:30",
+    "hoursTextEn": "07:00 – 22:30 daily",
+    "hoursTextVi": "07:00 – 22:30 hàng ngày",
+    "menu": [
+      {
+        "category": "Signature",
+        "descEn": "Specialty coffee layered with caramelized banana cream — NATIF's signature bestseller.",
+        "descVi": "Cà phê đặc sản kết hợp chuối chín nướng caramel béo thơm — món Signature bán chạy nhất tại NATIF.",
+        "id": "sig-1",
+        "name": "Cafe Chuối Caramel",
+        "nameEn": "Caramel Banana Coffee",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741205/natif/e1lubrlkn6goylq6t5ym.jpg",
+        "price": "65.000",
+        "status": "available"
+      },
+      {
+        "category": "Signature",
+        "descEn": "Freshly pressed sweet orange and ripe pineapple blend — bright, tropical, and refreshing.",
+        "descVi": "Nước ép cam tươi và dứa chín mọng thanh mát, giàu vitamin C tự nhiên.",
+        "id": "sig-2",
+        "name": "Cam Dứa",
+        "nameEn": "Orange Pineapple Juice",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741205/natif/ouxzh3lrblvxqenpan7h.jpg",
+        "price": "65.000",
+        "status": "available"
+      },
+      {
+        "category": "Cà phê phin",
+        "descEn": "Traditional Vietnamese phin-brewed black coffee with bold, aromatic depth.",
+        "descVi": "Cà phê phin truyền thống đậm đà hương vị Hà Nội, rang mộc nguyên chất.",
+        "id": "vn-1",
+        "name": "Cafe Đen",
+        "nameEn": "Black Coffee",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741205/natif/vvgnwwm6m63odo8x8kbz.jpg",
+        "price": "40.000",
+        "status": "available"
+      },
+      {
+        "category": "Cà phê phin",
+        "descEn": "Rich Vietnamese phin coffee balanced with velvety condensed milk.",
+        "descVi": "Cà phê phin đậm kết hợp sữa đặc ngọt béo hài hòa.",
+        "id": "vn-2",
+        "name": "Cafe Nâu",
+        "nameEn": "Milk Coffee",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741206/natif/eq6uksncwud3kzpo6xrb.jpg",
+        "price": "45.000",
+        "status": "available"
+      },
+      {
+        "category": "Cà phê phin",
+        "descEn": "Creamy milk-forward Vietnamese coffee topped with a delicate espresso layer.",
+        "descVi": "Nhiều sữa béo thơm nhẹ nhàng, hòa quyện lớp cà phê mịn phía trên.",
+        "id": "vn-3",
+        "name": "Bạc Sỉu",
+        "nameEn": "Vietnamese White Coffee",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741206/natif/g5radl7dgpn4dvimn6dm.jpg",
+        "price": "50.000",
+        "status": "available"
+      },
+      {
+        "category": "Cà phê phin",
+        "descEn": "Bold Vietnamese coffee crowned with house-whipped salted cream foam.",
+        "descVi": "Cà phê đậm phủ lớp kem muối sánh mịn, mặn ngọt hài hòa đặc trưng.",
+        "id": "vn-4",
+        "name": "Cafe Kem Muối",
+        "nameEn": "Salted Cream Coffee",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741206/natif/rs3lg2mhzkrxezl8u9wx.jpg",
+        "price": "55.000",
+        "status": "available"
+      },
+      {
+        "category": "Cold Brew",
+        "descEn": "18-hour slow-steeped cold brew with smooth body and crisp natural sweetness.",
+        "descVi": "Cà phê Arabica ủ lạnh 18 giờ, vị êm mượt, hậu ngọt thanh và ít đắng.",
+        "id": "cb-1",
+        "name": "Coldbrew Original",
+        "nameEn": "Cà Phê Ủ Lạnh Nguyên Bản",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741206/natif/iywweatqcplofzfxrzxx.jpg",
+        "price": "55.000",
+        "status": "available"
+      },
+      {
+        "category": "Cold Brew",
+        "descEn": "Bright cold brew infused with fresh yellow lemon zest and juice.",
+        "descVi": "Cold Brew thanh mát kết hợp chanh vàng thơm dịu, cực kỳ tỉnh táo.",
+        "id": "cb-2",
+        "name": "Coldbrew Chanh Vàng",
+        "nameEn": "Lemon Coldbrew",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741206/natif/umowilla5qwrhfp27zd5.jpg",
+        "price": "60.000",
+        "status": "available"
+      },
+      {
+        "category": "Cold Brew",
+        "descEn": "Smooth cold brew paired with sweet-tart Hanoi yellow plum.",
+        "descVi": "Cà phê ủ lạnh hòa quyện mơ vàng ngâm chua ngọt tinh tế.",
+        "id": "cb-3",
+        "name": "Coldbrew Mơ Vàng",
+        "nameEn": "Yellow Plum Coldbrew",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741206/natif/othu5dq7sikxtqrvmt9u.jpg",
+        "price": "60.000",
+        "status": "available"
+      },
+      {
+        "category": "Cà phê máy",
+        "descEn": "Classic Italian single-origin espresso shot with rich golden crema.",
+        "descVi": "Chiết xuất áp suất chuẩn Ý, lớp crema dày mịn và hương rang thơm nồng.",
+        "id": "it-1",
+        "name": "Espresso",
+        "nameEn": "Espresso (Hot)",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741206/natif/ewcwxxfkjpydzj9fnrty.jpg",
+        "price": "45.000",
+        "status": "available"
+      },
+      {
+        "category": "Cà phê máy",
+        "descEn": "Clean, balanced espresso over hot or chilled water.",
+        "descVi": "Espresso pha loãng chuẩn vị, thanh nhẹ, phục vụ nóng hoặc đá.",
+        "id": "it-2",
+        "name": "Americano",
+        "nameEn": "Americano (Hot / Iced)",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741206/natif/byl2wdpp2m1a3p2jiobs.jpg",
+        "price": "50.000",
+        "status": "available"
+      },
+      {
+        "category": "Cà phê máy",
+        "descEn": "Silky steamed milk poured over freshly pulled espresso, hot or iced.",
+        "descVi": "Espresso hòa cùng sữa tươi đánh nóng mịn màng, vị êm dịu.",
+        "id": "it-3",
+        "name": "Latte",
+        "nameEn": "Latte (Hot / Iced)",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741206/natif/awtpylso3yr20p2si0hv.jpg",
+        "price": "55.000",
+        "status": "available"
+      },
+      {
+        "category": "Cà phê máy",
+        "descEn": "Equal harmony of espresso, steamed milk, and airy microfoam.",
+        "descVi": "Tỷ lệ chuẩn giữa espresso, sữa nóng và lớp bọt sữa dày bồng bềnh.",
+        "id": "it-4",
+        "name": "Cappuccino",
+        "nameEn": "Cappuccino (Hot / Iced)",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741206/natif/jyp4i9n0epwbbgylwzd9.jpg",
+        "price": "55.000",
+        "status": "available"
+      },
+      {
+        "category": "Cà phê máy",
+        "descEn": "Smooth espresso blended with rich, velvety cream.",
+        "descVi": "Cà phê pha máy kết hợp kem béo mịn thơm ngậy, dịu nhẹ dễ uống.",
+        "id": "it-5",
+        "name": "Sapa",
+        "nameEn": "Cafe Kem Béo",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741207/natif/btm5sbqniyvqv710ond2.jpg",
+        "price": "55.000",
+        "status": "available"
+      },
+      {
+        "category": "Cà phê máy",
+        "descEn": "Espresso layered with nutty roasted almond cream.",
+        "descVi": "Cà phê máy kết hợp sữa và kem hạnh nhân thơm bùi tinh tế.",
+        "id": "it-6",
+        "name": "Almond Creamy",
+        "nameEn": "Almond Cream Coffee",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741207/natif/r0o2pkw0gsfkbumqoato.jpg",
+        "price": "60.000",
+        "status": "available"
+      },
+      {
+        "category": "Cà phê máy",
+        "descEn": "Iced Americano brightened with fresh yellow lemon.",
+        "descVi": "Americano mát lạnh pha cùng chanh vàng tươi, sảng khoái tức thì.",
+        "id": "it-7",
+        "name": "Memon",
+        "nameEn": "Americano Lemon",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741207/natif/aj7dtr0ekmr8ujmlce4n.jpg",
+        "price": "55.000",
+        "status": "available"
+      },
+      {
+        "category": "Đồ nóng",
+        "descEn": "Warm rich dark cacao infused with roasted almond notes.",
+        "descVi": "Cacao nguyên chất ấm nóng kết hợp hương hạnh nhân bùi thơm.",
+        "id": "hot-1",
+        "name": "Cacao Hạnh Nhân",
+        "nameEn": "Almond Cacao",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741207/natif/jqhmpymlibjsthbcg4xa.jpg",
+        "price": "60.000",
+        "status": "available"
+      },
+      {
+        "category": "Đồ nóng",
+        "descEn": "Toasty Japanese roasted-rice green tea topped with light popcorn.",
+        "descVi": "Trà gạo lứt Nhật Bản ấm thơm, điểm nhấn bỏng ngô giòn nhẹ độc đáo.",
+        "id": "hot-2",
+        "name": "Genmaicha Popcorn",
+        "nameEn": "Genmaicha Popcorn Tea",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741207/natif/wgpqamwnqlkft8cmwanu.jpg",
+        "price": "60.000",
+        "status": "available"
+      },
+      {
+        "category": "Đồ nóng",
+        "descEn": "Soothing warm Oolong milk tea infused with gentle aromatic herbs.",
+        "descVi": "Trà Oolong sữa ấm nhẹ nhàng cùng hương thảo mộc thư giãn.",
+        "id": "hot-3",
+        "name": "Olong Sữa Thảo Mộc",
+        "nameEn": "Oolong Herbal Milk Tea",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741207/natif/xtacqlzghbbfychosgtg.jpg",
+        "price": "55.000",
+        "status": "available"
+      },
+      {
+        "category": "Trà hoa quả",
+        "descEn": "Fragrant jasmine tea shaken with fresh pink guava.",
+        "descVi": "Trà nhài thanh khiết kết hợp ổi hồng tươi ngọt dịu, thơm mát.",
+        "id": "ft-1",
+        "name": "Nhài Ổi Hồng",
+        "nameEn": "Pink Guava Jasmine Tea",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741207/natif/kvhihmeqruevvprqzlj5.jpg",
+        "price": "55.000",
+        "status": "available"
+      },
+      {
+        "category": "Trà hoa quả",
+        "descEn": "Crisp Oolong tea with sweet peach and tangy raspberry.",
+        "descVi": "Trà Oolong kết hợp đào giòn và mâm xôi chua ngọt thanh lịch.",
+        "id": "ft-2",
+        "name": "Olong Đào Mâm Xôi",
+        "nameEn": "Peach Raspberry Oolong Tea",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741208/natif/elu2ezfk4bocq7vijkda.jpg",
+        "price": "60.000",
+        "status": "available"
+      },
+      {
+        "category": "Trà hoa quả",
+        "descEn": "Aromatic Oolong tea with Hanoi wampee fruit and fresh citrus.",
+        "descVi": "Trà Oolong thơm nồng kết hợp hồng bì đặc sản Hà Nội và chanh tươi.",
+        "id": "ft-3",
+        "name": "Olong Chanh Hồng Bì",
+        "nameEn": "Wampee Lemon Oolong Tea",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741208/natif/p6traouairl9l4bfdeiz.jpg",
+        "price": "60.000",
+        "status": "available"
+      },
+      {
+        "category": "Trà hoa quả",
+        "descEn": "Full-bodied black tea infused with Hanoi yellow plum.",
+        "descVi": "Hồng trà đậm vị hòa cùng mơ vàng ngâm chua ngọt giải nhiệt.",
+        "id": "ft-4",
+        "name": "Hồng Trà Mơ Vàng",
+        "nameEn": "Yellow Plum Black Tea",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741208/natif/uryjmsy5paumiirqogs4.jpg",
+        "price": "60.000",
+        "status": "available"
+      },
+      {
+        "category": "Matcha",
+        "descEn": "Ceremonial Japanese matcha whisked with fresh milk, hot or iced.",
+        "descVi": "Bột Matcha Nhật Bản đánh mịn cùng sữa tươi thanh béo, phục vụ nóng hoặc đá.",
+        "id": "ma-1",
+        "name": "Matcha Latte",
+        "nameEn": "Matcha Latte (Hot / Iced)",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741208/natif/rngslmx1jgdsfylufw8a.jpg",
+        "price": "60.000",
+        "status": "available"
+      },
+      {
+        "category": "Matcha",
+        "descEn": "Japanese matcha paired with warm, nutty roasted rice aroma.",
+        "descVi": "Matcha đậm vị kết hợp hương gạo rang thơm bùi đặc trưng.",
+        "id": "ma-2",
+        "name": "Matcha Gạo Rang",
+        "nameEn": "Roasted Rice Matcha",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741208/natif/re49qbfpuqofyapmrn4h.jpg",
+        "price": "65.000",
+        "status": "available"
+      },
+      {
+        "category": "Matcha",
+        "descEn": "Layered fresh strawberry compote, cold milk, and whisked matcha.",
+        "descVi": "Ba tầng sắc màu từ mứt dâu tươi, sữa tươi và lớp matcha đậm mịn.",
+        "id": "ma-3",
+        "name": "Matcha Dâu",
+        "nameEn": "Strawberry Matcha",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741208/natif/plrgz19a3uwbnl450mhw.jpg",
+        "price": "65.000",
+        "status": "available"
+      },
+      {
+        "category": "Matcha",
+        "descEn": "Rich Japanese matcha topped with velvety salted cheese foam.",
+        "descVi": "Matcha nguyên chất phủ lớp kem cheese mặn béo sánh mịn.",
+        "id": "ma-4",
+        "name": "Matcha Kem Cheese",
+        "nameEn": "Cheese Cream Matcha",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741208/natif/mzrhar2ggmtpgiyvyetv.jpg",
+        "price": "65.000",
+        "status": "available"
+      },
+      {
+        "category": "Nước ép",
+        "descEn": "Freshly squeezed lemonade, crisp and naturally refreshing.",
+        "descVi": "Nước chanh tươi vắt trong ngày, chua ngọt dịu nhẹ giải khát.",
+        "id": "ju-1",
+        "name": "Nước Chanh Tươi",
+        "nameEn": "Fresh Lemonade",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741208/natif/lvymtxyg4swphalgty3k.jpg",
+        "price": "45.000",
+        "status": "available"
+      },
+      {
+        "category": "Nước ép",
+        "descEn": "100% freshly squeezed pure orange juice.",
+        "descVi": "100% cam tươi vắt nguyên chất không pha loãng.",
+        "id": "ju-2",
+        "name": "Nước Cam",
+        "nameEn": "Fresh Orange Juice",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/uac8vd6pvokd2f3sfd51.jpg",
+        "price": "55.000",
+        "status": "available"
+      },
+      {
+        "category": "Nước ép",
+        "descEn": "Freshly pressed sweet tropical pineapple juice.",
+        "descVi": "Nước ép dứa tươi ngọt thanh tự nhiên, giàu vitamin.",
+        "id": "ju-3",
+        "name": "Nước Dứa",
+        "nameEn": "Fresh Pineapple Juice",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/tnu0tbgospxlxpguznum.jpg",
+        "price": "55.000",
+        "status": "available"
+      },
+      {
+        "category": "Nước ép",
+        "descEn": "Vibrant cold-pressed blend of orange, pineapple, and carrot.",
+        "descVi": "Nước ép mix cam, dứa và cà rốt tươi bổ dưỡng, đẹp da.",
+        "id": "ju-4",
+        "name": "Cam Dứa Carot",
+        "nameEn": "Orange Pineapple Carrot Juice",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/bdeebqvsp5tdamcld3cl.jpg",
+        "price": "55.000",
+        "status": "available"
+      },
+      {
+        "category": "Nước ép",
+        "descEn": "Refreshing pineapple juice swirled with creamy coconut.",
+        "descVi": "Dứa tươi ép hòa quyện nước cốt dừa béo thơm mát lạnh.",
+        "id": "ju-5",
+        "name": "Dứa Dừa",
+        "nameEn": "Pineapple Coconut Juice",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/p0cyxqgsk0x8vrccrboa.jpg",
+        "price": "60.000",
+        "status": "available"
+      },
+      {
+        "category": "Trà sữa",
+        "descEn": "Richly brewed Oolong tea blended with creamy milk.",
+        "descVi": "Trà Oolong ủ đậm kết hợp sữa béo mượt, hậu trà thơm lâu.",
+        "id": "mt-1",
+        "name": "Olong Sữa Đậm Vị",
+        "nameEn": "Bold Milk Oolong Tea",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/c9xybfvphzvvmvzthmjn.jpg",
+        "price": "60.000",
+        "status": "available"
+      },
+      {
+        "category": "Trà sữa",
+        "descEn": "Bold black milk tea with balanced sweetness and smooth finish.",
+        "descVi": "Hồng trà đậm đà hòa quyện vị sữa ngọt thanh, chuẩn gu trà sữa.",
+        "id": "mt-2",
+        "name": "Hồng Trà Sữa Đậm Vị",
+        "nameEn": "Bold Milk Black Tea",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/q5c3gehsnkex2lzocjin.jpg",
+        "price": "60.000",
+        "status": "available"
+      },
+      {
+        "category": "Trà sữa",
+        "descEn": "Almond Oolong milk tea finished with house cheese cream.",
+        "descVi": "Trà Oolong sữa hương hạnh nhân phủ lớp kem cheese mặn béo.",
+        "id": "mt-3",
+        "name": "Olong Sữa Hạnh Nhân Kem Cheese",
+        "nameEn": "Cheese Cream Almond Milk Oolong Tea",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/pbp2hnmtlpaqx9aqs7cz.jpg",
+        "price": "60.000",
+        "status": "available"
+      },
+      {
+        "category": "Trà sữa",
+        "descEn": "Bold black milk tea topped with whipped salted cream.",
+        "descVi": "Hồng trà sữa đậm vị kết hợp lớp kem muối sánh mịn.",
+        "id": "mt-4",
+        "name": "Hồng Trà Sữa Kem Muối",
+        "nameEn": "Salted Cream Black Milk Tea",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/jynxnitcf6zjje8pmzpz.jpg",
+        "price": "60.000",
+        "status": "available"
+      },
+      {
+        "category": "Trà sữa",
+        "descEn": "Chilled fresh milk crowned with creamy cheese foam.",
+        "descVi": "Sữa tươi thanh mát phủ lớp kem cheese béo ngậy thơm dịu.",
+        "id": "mt-5",
+        "name": "Sữa Tươi Kem Cheese",
+        "nameEn": "Cheese Cream Fresh Milk",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/yzf9s62idi2gxyop3fur.jpg",
+        "price": "55.000",
+        "status": "available"
+      },
+      {
+        "category": "Topping",
+        "descEn": "Velvety house-whipped salted cheese cream.",
+        "descVi": "Lớp kem phô mai mặn béo đánh bông mịn.",
+        "id": "tp-1",
+        "name": "Kem Cheese",
+        "nameEn": "Cheese Cream",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/yzf9s62idi2gxyop3fur.jpg",
+        "price": "10.000",
+        "status": "available"
+      },
+      {
+        "category": "Topping",
+        "descEn": "Light whipped salted cream topping.",
+        "descVi": "Kem muối mịn nhẹ, tôn vị cà phê và trà sữa.",
+        "id": "tp-2",
+        "name": "Kem Muối",
+        "nameEn": "Salted Cream",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741206/natif/rs3lg2mhzkrxezl8u9wx.jpg",
+        "price": "8.000",
+        "status": "available"
+      },
+      {
+        "category": "Topping",
+        "descEn": "House-made candied pineapple bits.",
+        "descVi": "Dứa tươi sên đường vàng dẻo thơm tự nhiên.",
+        "id": "tp-3",
+        "name": "Dứa Sên",
+        "nameEn": "Candied Pineapple",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/p0cyxqgsk0x8vrccrboa.jpg",
+        "price": "8.000",
+        "status": "available"
+      },
+      {
+        "category": "Topping",
+        "descEn": "Refreshing citrus orange jelly.",
+        "descVi": "Thạch cam tươi giòn mát, thơm vị vỏ cam tự nhiên.",
+        "id": "tp-4",
+        "name": "Thạch Cam",
+        "nameEn": "Orange Jelly",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/uac8vd6pvokd2f3sfd51.jpg",
+        "price": "8.000",
+        "status": "available"
+      },
+      {
+        "category": "Topping",
+        "descEn": "Freshly cooked chewy brown-sugar tapioca pearls.",
+        "descVi": "Trân châu đen nấu mới trong ngày, dẻo mềm thơm đường nâu.",
+        "id": "tp-5",
+        "name": "Trân Châu Đen",
+        "nameEn": "Black Tapioca Pearls",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/c9xybfvphzvvmvzthmjn.jpg",
+        "price": "8.000",
+        "status": "available"
+      }
+    ],
+    "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741202/natif/mkpi5576dxyjsab5aa7c.jpg"
+  },
+  "info": {
+    "addressEn": "No. 3 Hang Bun, Old Quarter, Hanoi",
+    "addressVi": "Số 3 Hàng Bún, Phố Cổ, Hà Nội",
+    "aptSubEn": "Luxury designer interiors with scenic Old Quarter views — tailored for expatriate executives, VIP guests, and luxury stays.",
+    "aptSubVi": "Nội thất cao cấp, view đẹp khu Phố Cổ — lựa chọn lý tưởng cho chuyên gia công tác, khách VIP và khách thượng lưu.",
+    "brandName": "NATIF",
+    "buildingArea": "145m²",
+    "fullName": "NATIF Café & Residences",
+    "heroDescEn": "A 9-story boutique residence in Hanoi's Old Quarter: NATIF Café on the ground and mezzanine floors offers an elegant lounge for hosting guests, with 12 luxury designer apartments above for executives, VIPs, and discerning travelers.",
+    "heroDescVi": "Tòa nhà 9 tầng giữa lòng Phố Cổ: Tầng 1 và tầng lửng là không gian cà phê NATIF sang trọng tiện tiếp khách, tầng 3–6 gồm 12 căn hộ nội thất cao cấp view đẹp — dành riêng cho chuyên gia công tác, khách VIP & thượng lưu.",
+    "heroPhoto": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741205/natif/dmflgdepz2rlncpyfeei.jpg",
+    "heroPhotoIds": [
+      "media-1796583933483-0",
+      "media-1796723380400-21",
+      "space-18"
+    ],
+    "logo": "data:image/png;base64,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",
+    "phone": "093 305 1007",
+    "shortAddressEn": "3 Hang Bun • Hanoi Old Quarter",
+    "shortAddressVi": "Số 3 Hàng Bún • Hà Nội",
+    "whatsappUrl": "https://wa.me/84933051007",
+    "zaloUrl": "https://zalo.me/0933051007"
+  },
+  "inquiries": [
+    {
+      "channel": "Web",
+      "checkin": "2026-12-10",
+      "id": "inq-1",
+      "name": "Nguyễn Thảo Vy",
+      "note": "Muốn xem phòng tầng cao, thuê theo tháng",
+      "phone": "0984 211 905",
+      "roomType": "1br",
+      "status": "confirmed"
+    },
+    {
+      "channel": "WhatsApp",
+      "checkin": "2026-12-15",
+      "id": "inq-2",
+      "name": "David Miller",
+      "note": "Family of 3, staying 10 nights",
+      "phone": "+84 912 883 410",
+      "roomType": "2br",
+      "status": "new"
+    },
+    {
+      "channel": "Zalo",
+      "checkin": "2026-12-20",
+      "id": "inq-3",
+      "name": "Trần Quang Huy",
+      "note": "Hẹn xem căn 30m² chiều thứ Sáu",
+      "phone": "0903 551 209",
+      "roomType": "1br",
+      "status": "new"
+    }
+  ],
+  "mediaAlbums": [
+    {
+      "id": "apt1br",
+      "nameEn": "1-Bedroom",
+      "nameVi": "Căn 1 ngủ",
+      "system": true
+    },
+    {
+      "id": "apt2br",
+      "nameEn": "2-Bedroom",
+      "nameVi": "Căn 2 ngủ",
+      "system": true
+    },
+    {
+      "id": "coffeeSpace",
+      "nameEn": "Café Space",
+      "nameVi": "Không gian Café",
+      "system": true
+    },
+    {
+      "id": "coffeeMenu",
+      "nameEn": "Café Menu",
+      "nameVi": "Thực đơn Café",
+      "system": true
+    },
+    {
+      "id": "album-1796723370351",
+      "nameEn": "coffee T1+2 realty",
+      "nameVi": "caphe T1+2 ảnh thật",
+      "system": false
+    },
+    {
+      "id": "general",
+      "nameEn": "General",
+      "nameVi": "Bìa & Chung",
+      "system": true
+    }
+  ],
+  "mediaStore": [
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.412Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741195/natif/n4u8hhvnndccbnyrx5mj.jpg",
+      "id": "media-1796723380412-25",
+      "name": "1796640135742_6705273380054170328_6705273380054170328_b10f4a471564029d5a553f0c67cd7136"
+    },
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.410Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741195/natif/htalh1gdnm6mcarhvdk0.jpg",
+      "id": "media-1796723380410-24",
+      "name": "1796640135740_6705273380054170328_6705273380054170328_ba51b244b1796e97b925c3eda6ad2411"
+    },
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.407Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741195/natif/hycqkdhtzljuqjrr8ssc.jpg",
+      "id": "media-1796723380407-23",
+      "name": "1796640135738_6705273380054170328_6705273380054170328_d5583d8190dd9a86afe40d9cc0ef3520"
+    },
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.403Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741195/natif/tztpgjvxadh6z5cndazy.jpg",
+      "id": "media-1796723380403-22",
+      "name": "1796640135736_6705273380054170328_6705273380054170328_ff515d2e49492a86c64d50d6790a9328"
+    },
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.400Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741196/natif/bhiapx8o7juvzvmcdu14.jpg",
+      "id": "media-1796723380400-21",
+      "name": "1796640135679_6705273380054170328_6705273380054170328_1e108be4684f6aacd53add087493ca5d"
+    },
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.396Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741196/natif/wcsc4sru81zavuyhapnu.jpg",
+      "id": "media-1796723380396-20",
+      "name": "1796640135734_6705273380054170328_6705273380054170328_c868de9ea32981b985207dcb1a520f30"
+    },
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.393Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741197/natif/klyrfwku7dltvxh9i4rq.jpg",
+      "id": "media-1796723380393-19",
+      "name": "1796640135732_6705273380054170328_6705273380054170328_7f8891d200c00419e26cd55ffc02ea3a"
+    },
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.389Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741196/natif/g0dv45kujuycgfcz6wkx.jpg",
+      "id": "media-1796723380389-18",
+      "name": "1796640135730_6705273380054170328_6705273380054170328_2f275824071ae98ec5b9a2f7f1fd83fd"
+    },
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.385Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741196/natif/lrbet85u7ko1ff6taefd.jpg",
+      "id": "media-1796723380385-17",
+      "name": "1796640135728_6705273380054170328_6705273380054170328_50598ff8e20ad37d84cc9c594b19a4a4"
+    },
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.383Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741197/natif/wfjstn3gclbaw8ofjb4d.jpg",
+      "id": "media-1796723380383-16",
+      "name": "1796640135726_6705273380054170328_6705273380054170328_ff3514983ba23993f9870d7fba38df8a"
+    },
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.381Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741197/natif/ojacxnbplawy3rb28fkn.jpg",
+      "id": "media-1796723380381-15",
+      "name": "1796640135724_6705273380054170328_6705273380054170328_c350f68a754b1beea1dbe80ad982f31a"
+    },
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.378Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741197/natif/ijtlkbiiyiqs4w0puqg5.jpg",
+      "id": "media-1796723380378-14",
+      "name": "1796640135722_6705273380054170328_6705273380054170328_8065ce116f347c70549c4017b3171eca"
+    },
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.373Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741197/natif/yytv7e0953vsp6qww94d.jpg",
+      "id": "media-1796723380373-13",
+      "name": "1796640135720_6705273380054170328_6705273380054170328_5170aa8f4dafeaf00637b527041e6b84"
+    },
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.368Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741197/natif/lsi0wqcypflxq41d7zm2.jpg",
+      "id": "media-1796723380368-12",
+      "name": "1796640135718_6705273380054170328_6705273380054170328_4e3c902f5ac0df360e3cc59a6015b535"
+    },
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.363Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741197/natif/ftfyr1w6j7fflueacpb8.jpg",
+      "id": "media-1796723380363-11",
+      "name": "1796640135716_6705273380054170328_6705273380054170328_6091ae1d56ec2aca879e97ff09763e13"
+    },
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.361Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741197/natif/m4deujndf87rrz5tvlxk.jpg",
+      "id": "media-1796723380361-10",
+      "name": "1796640135714_6705273380054170328_6705273380054170328_b553fd979341c396b6ba16bcc3c3a0a1"
+    },
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.358Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741198/natif/tukx02bc92jfslfsah40.jpg",
+      "id": "media-1796723380358-9",
+      "name": "1796640135711_6705273380054170328_6705273380054170328_afb10167f194b87ea1434c8d579f91b5"
+    },
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.354Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741198/natif/f6a0nsujkiizuzcfwpsr.jpg",
+      "id": "media-1796723380354-8",
+      "name": "1796640135709_6705273380054170328_6705273380054170328_1e4c0ec1c01d168c4ad541ee48c12095"
+    },
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.350Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741198/natif/fviy1zmeedw5sqzrz7er.jpg",
+      "id": "media-1796723380350-7",
+      "name": "1796640135707_6705273380054170328_6705273380054170328_f72c9da876c08c3e82938d307636d310"
+    },
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.346Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741198/natif/gecqbhyvotzlzbyzeub4.jpg",
+      "id": "media-1796723380346-6",
+      "name": "1796640135704_6705273380054170328_6705273380054170328_6525091c6bbf0672e0a57372eded53b5"
+    },
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.338Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741198/natif/cbhnwqllo5p1ayd9n73v.jpg",
+      "id": "media-1796723380338-5",
+      "name": "1796640135700_6705273380054170328_6705273380054170328_fd4f5be55cc0bfee443c777ebbd96791"
+    },
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.334Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741199/natif/ga2adlkzdx7eo5vinyqx.jpg",
+      "id": "media-1796723380334-4",
+      "name": "1796640135702_6705273380054170328_6705273380054170328_f5a504dad8b6306613fe7fb1563c5b7b"
+    },
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.330Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741199/natif/vw2gx5m1cc6pieag1n6d.jpg",
+      "id": "media-1796723380330-3",
+      "name": "1796640135698_6705273380054170328_6705273380054170328_e4860d9eba1b0f4b20aee7ca526b9741"
+    },
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.324Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741199/natif/jftvvimjbhbc2oo5bhco.jpg",
+      "id": "media-1796723380324-2",
+      "name": "1796640135695_6705273380054170328_6705273380054170328_c434daec2461757a37a7c2d604ca1bb8"
+    },
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.319Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741199/natif/ya7fejdcfnuzvznxgcxw.jpg",
+      "id": "media-1796723380319-1",
+      "name": "1796640135691_6705273380054170328_6705273380054170328_be2651358a425cbde8edc683a1caf13c"
+    },
+    {
+      "category": "album-1796723370351",
+      "createdAt": "2026-12-08T09:49:40.316Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741199/natif/a7ovodns6inpccldz8jd.jpg",
+      "id": "media-1796723380316-0",
+      "name": "1796640135688_6705273380054170328_6705273380054170328_6316b3a77226cf9fe1f52b723d602dbf"
+    },
+    {
+      "category": "coffeeMenu",
+      "createdAt": "2026-12-06T19:05:33.483Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741199/natif/rlmdzc8ch8382l9vusbe.jpg",
+      "id": "media-1796583933483-0",
+      "name": "NATIF - MENU (50 x 35 cm)-1"
+    },
+    {
+      "category": "general",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741199/natif/umjnvpa6hrj7xnxv3ngj.png",
+      "id": "core-logo",
+      "name": "NATIF Logo"
+    },
+    {
+      "category": "apt1br",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741199/natif/xpnzvqv9yglha6telfcd.jpg",
+      "id": "core-1br",
+      "name": "Căn hộ 1PN — 30m² (Bìa)"
+    },
+    {
+      "category": "apt2br",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741199/natif/lkpzd85b7zjub2hkbwrc.jpg",
+      "id": "core-2br",
+      "name": "Căn hộ 2PN — 50m² (Bìa)"
+    },
+    {
+      "category": "coffeeSpace",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741200/natif/lz7elimu6rujqkdwjlqn.jpg",
+      "id": "core-cafe",
+      "name": "NATIF Café (Bìa)"
+    },
+    {
+      "category": "apt1br",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741200/natif/uuffbjpoko0mqux0e4m8.jpg",
+      "id": "apt-1",
+      "name": "Căn hộ NATIF #1"
+    },
+    {
+      "category": "apt1br",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741200/natif/qn2kzxybgvuvacaocsl0.jpg",
+      "id": "apt-2",
+      "name": "Căn hộ NATIF #2"
+    },
+    {
+      "category": "apt1br",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741200/natif/g2wvwcqsdfl6kywhoiqr.jpg",
+      "id": "apt-3",
+      "name": "Căn hộ NATIF #3"
+    },
+    {
+      "category": "apt1br",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741200/natif/b5wgmqa6w60okt2knmxm.jpg",
+      "id": "apt-4",
+      "name": "Căn hộ NATIF #4"
+    },
+    {
+      "category": "apt1br",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741200/natif/qdmqdt2xmvbkb0bkoom6.jpg",
+      "id": "apt-5",
+      "name": "Căn hộ NATIF #5"
+    },
+    {
+      "category": "apt1br",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741200/natif/mzktlo55qq6bbtkvbkft.jpg",
+      "id": "apt-6",
+      "name": "Căn hộ NATIF #6"
+    },
+    {
+      "category": "apt1br",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741200/natif/jnybnkc0cu3reuicljqn.jpg",
+      "id": "apt-7",
+      "name": "Căn hộ NATIF #7"
+    },
+    {
+      "category": "apt1br",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741201/natif/cpqv60arwsnp1ifs0tys.jpg",
+      "id": "apt-8",
+      "name": "Căn hộ NATIF #8"
+    },
+    {
+      "category": "apt1br",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741201/natif/rlis4hthsawqh9d1pzmj.jpg",
+      "id": "apt-9",
+      "name": "Căn hộ NATIF #9"
+    },
+    {
+      "category": "apt2br",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741201/natif/bnfremgj4gq8ca5dtztf.jpg",
+      "id": "apt-10",
+      "name": "Căn hộ NATIF #10"
+    },
+    {
+      "category": "apt2br",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741201/natif/tdcbaf8m9uxmpelvoflj.jpg",
+      "id": "apt-11",
+      "name": "Căn hộ NATIF #11"
+    },
+    {
+      "category": "apt2br",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741201/natif/deyisdtnkzfslk80lo68.jpg",
+      "id": "apt-12",
+      "name": "Căn hộ NATIF #12"
+    },
+    {
+      "category": "apt2br",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741201/natif/xc9kphwxkosz5cxaevna.jpg",
+      "id": "apt-13",
+      "name": "Căn hộ NATIF #13"
+    },
+    {
+      "category": "apt2br",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741201/natif/wtmlog8uatm3u5whc2jw.jpg",
+      "id": "apt-14",
+      "name": "Căn hộ NATIF #14"
+    },
+    {
+      "category": "apt2br",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741201/natif/c4ygksd9rnypanoibuey.jpg",
+      "id": "apt-15",
+      "name": "Căn hộ NATIF #15"
+    },
+    {
+      "category": "apt2br",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741202/natif/a6lnodhqwkqiprusukuf.jpg",
+      "id": "apt-16",
+      "name": "Căn hộ NATIF #16"
+    },
+    {
+      "category": "apt2br",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741202/natif/xjgzs0vg4qe9orwnpvrl.jpg",
+      "id": "apt-17",
+      "name": "Căn hộ NATIF #17"
+    },
+    {
+      "category": "apt2br",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741202/natif/c53l19hcrvn9oirdtkhi.jpg",
+      "id": "apt-18",
+      "name": "Căn hộ NATIF #18"
+    },
+    {
+      "category": "coffeeSpace",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741202/natif/ucob77t1ycuppboz1nvu.jpg",
+      "id": "space-1",
+      "name": "Không gian NATIF Café #1"
+    },
+    {
+      "category": "coffeeSpace",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741202/natif/mkpi5576dxyjsab5aa7c.jpg",
+      "id": "space-2",
+      "name": "Không gian NATIF Café #2"
+    },
+    {
+      "category": "coffeeSpace",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741202/natif/lskl1exxiyia4z7jt5va.jpg",
+      "id": "space-3",
+      "name": "Không gian NATIF Café #3"
+    },
+    {
+      "category": "coffeeSpace",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741202/natif/omgyegfn3hcxqj39n4ce.jpg",
+      "id": "space-4",
+      "name": "Không gian NATIF Café #4"
+    },
+    {
+      "category": "coffeeSpace",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741203/natif/kueppjewdf5xfpkanair.jpg",
+      "id": "space-5",
+      "name": "Không gian NATIF Café #5"
+    },
+    {
+      "category": "coffeeSpace",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741203/natif/c6l52ogotxdmnd2ve1ww.jpg",
+      "id": "space-6",
+      "name": "Không gian NATIF Café #6"
+    },
+    {
+      "category": "coffeeSpace",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741203/natif/bv1kpuxnxngr9sfiyx6m.jpg",
+      "id": "space-7",
+      "name": "Không gian NATIF Café #7"
+    },
+    {
+      "category": "coffeeSpace",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741203/natif/kysn71oxkvefmtepb8eo.jpg",
+      "id": "space-8",
+      "name": "Không gian NATIF Café #8"
+    },
+    {
+      "category": "coffeeSpace",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741203/natif/ebmzd1lctna0obs7rl0d.jpg",
+      "id": "space-9",
+      "name": "Không gian NATIF Café #9"
+    },
+    {
+      "category": "coffeeSpace",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741203/natif/rwd9vueqgbqfrgrkffa9.jpg",
+      "id": "space-10",
+      "name": "Không gian NATIF Café #10"
+    },
+    {
+      "category": "coffeeSpace",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741203/natif/ntjiemutkleje2e8dhv4.jpg",
+      "id": "space-11",
+      "name": "Không gian NATIF Café #11"
+    },
+    {
+      "category": "coffeeSpace",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741203/natif/m94zpdfquks3zny1whrj.jpg",
+      "id": "space-12",
+      "name": "Không gian NATIF Café #12"
+    },
+    {
+      "category": "coffeeSpace",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741203/natif/ui6qbogorimismr9xe5j.jpg",
+      "id": "space-13",
+      "name": "Không gian NATIF Café #13"
+    },
+    {
+      "category": "coffeeSpace",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741204/natif/yt29thv2mucgmrzyemqz.jpg",
+      "id": "space-14",
+      "name": "Không gian NATIF Café #14"
+    },
+    {
+      "category": "coffeeSpace",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741204/natif/pxvkyrucwsdsvyxledeh.jpg",
+      "id": "space-15",
+      "name": "Không gian NATIF Café #15"
+    },
+    {
+      "category": "coffeeSpace",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741204/natif/pvmzko4hmpfaeraygefg.jpg",
+      "id": "space-16",
+      "name": "Không gian NATIF Café #16"
+    },
+    {
+      "category": "coffeeSpace",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741204/natif/cyx0ay9tqvrrrpt1nylh.jpg",
+      "id": "space-17",
+      "name": "Không gian NATIF Café #17"
+    },
+    {
+      "category": "coffeeSpace",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741204/natif/bwuxadqbyik5uhrfydtd.jpg",
+      "id": "space-18",
+      "name": "Không gian NATIF Café #18"
+    },
+    {
+      "category": "coffeeSpace",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741204/natif/ereu64nrh5gdqhx2vjkx.jpg",
+      "id": "space-19",
+      "name": "Không gian NATIF Café #19"
+    },
+    {
+      "category": "coffeeSpace",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741204/natif/zrni7homg7qbh86vypll.jpg",
+      "id": "space-20",
+      "name": "Không gian NATIF Café #20"
+    },
+    {
+      "category": "coffeeMenu",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741204/natif/z2navbmygns1pvamtuax.jpg",
+      "id": "menu-2",
+      "name": "Thực đơn NATIF Café #2"
+    },
+    {
+      "category": "coffeeMenu",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741204/natif/gtstf3wzaks7ejlwmgam.jpg",
+      "id": "menu-3",
+      "name": "Thực đơn NATIF Café #3"
+    },
+    {
+      "category": "coffeeMenu",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741205/natif/axavjw2ysta3kuuhuehq.jpg",
+      "id": "menu-4",
+      "name": "Thực đơn NATIF Café #4"
+    },
+    {
+      "category": "coffeeMenu",
+      "createdAt": "2026-12-05T21:08:06.993Z",
+      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741205/natif/m0ar3s7uflkonkkwrbvr.jpg",
+      "id": "menu-5",
+      "name": "Thực đơn NATIF Café #5"
+    }
+  ],
+  "theme": {
+    "bgColor": "#F8FAF8",
+    "bgImage": "",
+    "bgLabel": "Giấy dó (Mặc định)",
+    "bgMode": "color"
+  },
+  "units": [
+    {
+      "area": "30m²",
+      "code": "P.301",
+      "floor": 3,
+      "note": "Sẵn sàng nhận khách",
+      "status": "avail",
+      "type": "1br"
+    },
+    {
+      "area": "30m²",
+      "code": "P.302",
+      "floor": 3,
+      "note": "Hợp đồng tháng (Kenji T.)",
+      "status": "occupied",
+      "type": "1br"
+    },
+    {
+      "area": "50m²",
+      "code": "P.303",
+      "floor": 3,
+      "note": "Gia đình anh Minh (đến 18/12)",
+      "status": "occupied",
+      "type": "2br"
+    },
+    {
+      "area": "30m²",
+      "code": "P.401",
+      "floor": 4,
+      "note": "Sẵn sàng nhận khách",
+      "status": "avail",
+      "type": "1br"
+    },
+    {
+      "area": "30m²",
+      "code": "P.402",
+      "floor": 4,
+      "note": "Hợp đồng 6 tháng (Claire L.)",
+      "status": "occupied",
+      "type": "1br"
+    },
+    {
+      "area": "50m²",
+      "code": "P.403",
+      "floor": 4,
+      "note": "Khách công tác (đến 25/12)",
+      "status": "occupied",
+      "type": "2br"
+    },
+    {
+      "area": "30m²",
+      "code": "P.501",
+      "floor": 5,
+      "note": "Hợp đồng tháng (Minh Quân)",
+      "status": "occupied",
+      "type": "1br"
+    },
+    {
+      "area": "30m²",
+      "code": "P.502",
+      "floor": 5,
+      "note": "Hợp đồng tháng (Sora K.)",
+      "status": "occupied",
+      "type": "1br"
+    },
+    {
+      "area": "50m²",
+      "code": "P.503",
+      "floor": 5,
+      "note": "Ban công Hàng Bún • Trống",
+      "status": "avail",
+      "type": "2br"
+    },
+    {
+      "area": "30m²",
+      "code": "P.601",
+      "floor": 6,
+      "note": "Sẵn sàng nhận khách",
+      "status": "avail",
+      "type": "1br"
+    },
+    {
+      "area": "30m²",
+      "code": "P.602",
+      "floor": 6,
+      "note": "Khách dài hạn (Thomas B.)",
+      "status": "occupied",
+      "type": "1br"
+    },
+    {
+      "area": "50m²",
+      "code": "P.603",
+      "floor": 6,
+      "note": "Hợp đồng năm (Gia đình chị Lan)",
+      "status": "occupied",
+      "type": "2br"
+    }
+  ],
+  "updatedAt": "2026-12-08T14:46:50.217Z"
+}
