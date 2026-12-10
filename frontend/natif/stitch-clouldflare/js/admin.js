@@ -91,6 +91,7 @@
           onRevert: revertChanges,
           onRender: render
         });
+        window.NatifAdminAuth?.initChangePasswordModal?.(() => siteData);
         headerInitialized = true;
       }
 
