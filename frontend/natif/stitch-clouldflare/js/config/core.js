@@ -10,6 +10,8 @@
   const CORE_SCRIPTS = [
     './js/config/config.js',
     './js/config/components.js',
+    './js/config/i18n/vi.js',
+    './js/config/i18n/en.js',
     './js/config/i18n.js'
   ];
 

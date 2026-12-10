@@ -73,12 +73,21 @@ frontend/natif/
     │   │       └── content.html          <-- 1BR/2BR switcher, tall object-contain album slider, specs & direct contact card
     │   └── admin/
     │       ├── header.html               <-- Clickable NATIF Admin logo (-> index.html), VN/EN toggle, Cancel/Revert, Save & Publish
-    │       ├── kpis.html                 <-- 4 live KPI cards, 6-tab nav & site.json Export/Import
+    │       ├── dashboard.html            <-- Composes dashboard/kpi-summary.html + dashboard/tab-navigation.html
+    │       ├── dashboard/
+    │       │   ├── kpi-summary.html      <-- 4 live KPI cards (2x2 mobile, 4-col desktop)
+    │       │   └── tab-navigation.html   <-- 6-tab nav bar + site.json Export/Import
     │       └── panels/
     │           ├── rooms.html            <-- Tab 1: Nightly/Monthly rates + 12-unit (P.301–P.603) status table
     │           ├── info.html             <-- Tab 2: Hotline + 1-click Zalo/WhatsApp generator, Hero & Apartment VN/EN copy
-    │           ├── cafe.html             <-- Tab 3: Café hours/discount/desc + 42-item Menu CRUD (strictly 1 photo/drink)
-    │           ├── gallery.html          <-- Tab 4: Theme bg, 4 slots, Hero Cover Photos manager, Media Store (List/Grid, Sort, Multi-Select, Zoom/Pan)
+    │           ├── cafe.html             <-- Tab 3: Café hours/discount/desc + 42-item Menu CRUD (in-header sort/filter, active/pending/deleted)
+    │           ├── gallery.html          <-- Tab 4: Shell composing 5 child components under panels/gallery/
+    │           ├── gallery/
+    │           │   ├── background-customizer.html <-- Theme bg color/image & overlay customizer
+    │           │   ├── featured-slots.html        <-- 4 Featured Slots (Hero -> 1BR -> 2BR -> NATIF Café) with Slide/Cover CRUD
+    │           │   ├── media-store.html           <-- Media Store manager (Upload, Albums, Grid/List, Sort, Multi-Select, 50MB meter)
+    │           │   ├── media-picker-modal.html    <-- Unified Slide & Cover Picker Modal (★ Cover, Grid/List, Shift+Click, Select All)
+    │           │   └── media-detail-modal.html    <-- Media Detail & Zoom/Pan Modal (50–300%, drag-to-pan, keyboard nav)
     │           ├── inquiries.html        <-- Tab 5: Booking inquiries list (Confirm / Delete)
     │           └── database.html         <-- Tab 6: Firebase/KV config + Cloudinary/ImgBB config + 1-click Base64→Cloud migration
     └── js/
@@ -88,11 +97,14 @@ frontend/natif/
         ├── models/
         │   └── apartment.js              <-- OOP models: Apartment, OneBedroomApartment, TwoBedroomApartment, ApartmentFactory
         ├── config/
-        │   ├── core.js                   <-- Shared loader injecting config.js, components.js, i18n.js & storage.js (module)
+        │   ├── core.js                   <-- Shared loader injecting config.js, components.js, i18n/{vi,en}.js, i18n.js & storage.js (module)
         │   ├── tailwind-config.js        <-- Hanoi Jade colors & rem-based typography/spacing/radius tokens
         │   ├── config.js                 <-- Firebase (`natif-firebase`) & Cloudinary (`dxr3fz1s` / `w47wuqhx`) credentials
         │   ├── components.js             <-- Recursive layout inheritance (`data-extends`, `data-yield`, `data-component`)
-        │   ├── i18n.js                   <-- Shared VI/EN translation dictionaries (`window.NatifI18n`)
+        │   ├── i18n.js                   <-- Bilingual VI/EN engine (`window.NatifI18n`), reads `window.NatifI18nDicts`
+        │   ├── i18n/
+        │   │   ├── vi.js                 <-- Vietnamese UI dictionary (`window.NatifI18nDicts.vi`)
+        │   │   └── en.js                 <-- English UI dictionary (`window.NatifI18nDicts.en`)
         │   ├── storage.js                <-- Unified data loader (`bindCachedData`, `loadSiteData`, `saveSiteDataToHost`, hard-reload detection)
         │   └── storage/
         │       ├── cache.js              <-- Single-key IndexedDB cache (`site` in `natif_cache_idb`) with timeout/unlock safety
@@ -101,14 +113,31 @@ frontend/natif/
         │       └── file-io.js            <-- JSON Export/Import utilities
         ├── web/
         │   ├── client-core.js            <-- Shared public bootstrap (`NatifClientApp.boot(renderPage)`)
-        │   ├── utils.js                  <-- `escapeHtml`, `formatVnd`, `getGalleryPhotos`, `applySiteTheme`, etc.
-        │   ├── lightbox.js               <-- Full-screen Lightbox (`←/→/↑/↓`, dynamic per-slide captions, optional `#lb-sidebar`, `onChange` sync)
-        │   ├── header.js, hero.js, apartments.js, cafe.js, gallery.js, pricing.js, contact.js, footer.js, detail.js
+        │   ├── utils.js                  <-- `escapeHtml`, `formatVnd`, `getGalleryPhotos`, `resolveSlidePhotos`, `applySiteTheme`
+        │   ├── lightbox.js               <-- Full-screen Lightbox (`←/→/↑/↓`, zoom/pan, dynamic captions, optional `#lb-sidebar`, `onChange` sync)
+        │   ├── cafe.js                   <-- Thin orchestrator composing `CafeSpaceSlider` & `CafeDrinkMenu` (`window.NatifCafeWebModules`)
+        │   ├── cafe/
+        │   │   ├── space-slider.js       <-- `class CafeSpaceSlider` (Row 1: Café space slider, thumbs, hours/discount, menu photos button)
+        │   │   └── drink-menu.js         <-- `class CafeDrinkMenu` (Row 2: 2-col split menu, -15% calc, Up/Down keys, Lightbox sidebar)
+        │   └── header.js, hero.js, apartments.js, gallery.js, pricing.js, contact.js, footer.js, detail.js
         └── admin/
-            ├── utils.js                  <-- `compressImageFile` (WebP 1440px/0.82), `uploadImageToCloud` (Cloudinary/ImgBB), `persist`, `showToast`
+            ├── utils.js                  <-- `loadPanelTemplate` (resolves nested `[data-component]`), `compressImageFile`, `uploadImageToCloud`, `persist`, `showToast`
             ├── header.js                 <-- KPIs, Tab switcher, Cancel/Publish & JSON Export/Import
             └── panels/
-                └── rooms.js, info.js, cafe.js, gallery.js, inquiries.js, database.js
+                ├── rooms.js, info.js, inquiries.js, database.js
+                ├── cafe.js               <-- Thin orchestrator composing `CafeInfoForm` & `CafeMenuTable` (`window.NatifCafeAdminModules`)
+                ├── cafe/
+                │   ├── cafe-info-form.js        <-- `class CafeInfoForm` (hours, discount, VI/EN descriptions)
+                │   └── cafe-menu-table.js       <-- `class CafeMenuTable` (42-item CRUD, in-header sort/filter, 3-state status, 1-photo/drink)
+                ├── gallery.js            <-- Thin mediator/orchestrator instantiating the 5 OOP classes in `window.NatifGalleryModules`
+                └── gallery/
+                    ├── background-customizer.js <-- `class BackgroundCustomizer`
+                    ├── featured-slots.js        <-- `class FeaturedSlotsManager`
+                    ├── media-store.js           <-- `class MediaStoreManager` (Grid/List render, sort, single-item CRUD)
+                    ├── media-store-albums.js    <-- `class MediaStoreAlbums` (album filter tabs, create/delete custom albums, batch upload)
+                    ├── media-store-bulk.js      <-- `class MediaStoreBulkActions` (Shift+Click, instant selection UI, bulk move/cover/delete)
+                    ├── media-picker-modal.js    <-- `class MediaPickerModal`
+                    └── media-detail-modal.js    <-- `class MediaDetailModal`
 ```
 
 ---
@@ -138,18 +167,19 @@ frontend/natif/
     "aptSubVi": "...", "aptSubEn": "..."
   },
   "theme": { "bgMode": "color|image", "bgColor": "#F8FAF8", "bgLabel": "...", "bgImage": "" },
-  "apartments": { "1br": { "nightly", "monthly", "photo", "descVi", "descEn" }, "2br": { ... } },
+  "apartments": { "1br": { "nightly", "monthly", "photo", "slidePhotoIds": ["..."], "descVi", "descEn" }, "2br": { ... } },
   "units": [ { "code": "P.301", "floor": 3, "type": "1br|2br", "status": "available|occupied|maintenance", "note": "" } ],
   "cafe": {
-    "hours": "07:00 – 22:30", "hoursTextVi": "...", "discountVi": "...", "descVi": "...", "descEn": "...", "photo": "https://...",
-    "menu": [ { "id": "m-1", "name": "...", "nameEn": "...", "category": "Signature", "price": "65.000", "descVi": "...", "descEn": "...", "status": "available|soldout", "photo": "https://..." } ]
+    "hours": "07:00 – 22:30", "hoursTextVi": "...", "discountVi": "...", "descVi": "...", "descEn": "...", "photo": "https://...", "slidePhotoIds": ["..."],
+    "menu": [ { "id": "m-1", "name": "...", "nameEn": "...", "category": "Signature", "price": "65.000", "descVi": "...", "descEn": "...", "status": "active|pending|deleted", "photo": "https://..." } ]
   },
   "mediaAlbums": [ { "id": "apt1br", "nameVi": "Căn 1 ngủ", "nameEn": "1-Bedroom", "system": true }, ... ],
   "mediaStore": [ { "id": "media-...", "name": "...", "category": "apt1br", "dataUrl": "https://res.cloudinary.com/...", "createdAt": "..." } ],
   "inquiries": [ { "id": "...", "name": "...", "phone": "...", "roomType": "1br", "status": "new|confirmed" } ]
 }
 ```
-- **Important**: `info.heroPhotoIds` stores **IDs** referencing `mediaStore` items (resolved dynamically in `js/web/hero.js`) so Cover Photos never duplicate URLs or bytes.
+- **Important**: `info.heroPhotoIds`, `apartments['1br'].slidePhotoIds`, `apartments['2br'].slidePhotoIds`, and `cafe.slidePhotoIds` store **IDs** referencing `mediaStore` items (resolved dynamically via `resolveSlidePhotos()` in `js/web/utils.js`) so section slides never duplicate URLs or bytes.
+- **Café Menu Status Lifecycle**: `active` (Đang bán — shown on public site), `pending` (Tạm ngừng — shown as sold out on public site), `deleted` (Đã xóa — soft-deleted and hidden from public site; restorable or permanently deletable in Admin). Legacy `available`/`soldout` values are normalized automatically.
 
 ### C. Image Upload & Migration Pipeline
 1. When an admin uploads an image (in **Gallery** or **Café Menu**):
@@ -166,7 +196,7 @@ frontend/natif/
 - **Responsive Wide-View Scale**: `css/style.css` sets `html { font-size: 14.5px }` on mobile, `13px` on `>= 1024px`, `14px` on `>= 1680px`. All containers use `max-w-[78rem]` and all `tailwind-config.js` typography/spacing/radius tokens are `rem`-based so 100% browser zoom renders with crisp `14–15px` body text, tight line-heights (`1.16–1.42`), and generous side margins.
 - **Hero Cover Slider (`hero.js`)**: Renders `info.heroPhotoIds` in chosen order (fallback: `info.heroPhoto` + `general` album), auto-slides every 5s (pauses on hover), subtle hover zoom, prev/next arrows, and full-screen Lightbox.
 - **Apartment Detail (`detail.js`)**: Shows **only** the selected apartment's album (`apt1br` or `apt2br`) in a tall full-view slider (`h-[340px] sm:h-[520px] lg:h-[680px] xl:h-[76vh] object-contain`), thumbnail strip, and Lightbox.
-- **NATIF Café Split Menu (`cafe.js` + `lightbox.js`)**:
+- **NATIF Café Split Menu (`web/cafe.js` → `CafeSpaceSlider` + `CafeDrinkMenu`, `lightbox.js`)**:
   - 42 drinks across 10 categories (`Signature`, `Cà phê phin`, `Cold Brew`, `Cà phê máy`, `Đồ nóng`, `Trà hoa quả`, `Matcha`, `Nước ép`, `Trà sữa`, `Topping`).
   - Left scrollable drink list + Right sticky live photo & details card with auto-calculated `-15%` resident price.
   - Supports **`↑ / ↓`** keyboard navigation in the menu list AND inside the zoomed Lightbox, where `#lb-sidebar` displays the synchronized drink list beside the zoomed image.
@@ -176,14 +206,17 @@ frontend/natif/
 - **Photo Gallery (`gallery.js`)**: Dynamic album tabs from `mediaAlbums`, `xl:grid-cols-5` grid, `INITIAL_VISIBLE = 10` with "Xem thêm" button.
 
 ### Admin CMS (`admin.html` — 6 Tabs)
-- **Header (`components/admin/header.html`)**: Clickable NATIF Admin logo returns to `./index.html` (`Xem trang chủ` button removed). Global **Hủy / Cancel** restores `savedSnapshot`; **Lưu & Cập nhật web** persists to Firebase.
-- **Café Menu CRUD (`panels/cafe.js`)**: Strictly **1 photo per drink** (`item.photo`, never an array) with click-to-replace and `×` remove button.
-- **Media Store & Cover Photos (`panels/gallery.js`)**:
-  - **Hero Cover Photos Manager**: Multi-select picker modal (`#1`, `#2`, `#3` order badges), left/right reorder, remove, reset to default, plus 1-click **Đặt làm Cover** from Media Store selection.
-  - **Dynamic Custom Albums**: Create & delete custom albums (deleting moves photos safely to `general`).
-  - **List / Grid Segmented Switcher** (`localStorage: natif_media_view_mode`) + **Column Sorting** (`Default`, `Name`, `Album`, `Size` asc/desc).
-  - **Instant Multi-Select**: `syncSelectionUI()` toggles classes/checkboxes in `< 1ms` without rebuilding `innerHTML`; supports **`Shift + Click`** range selection, **Chọn tất cả**, **Bỏ chọn**, **Chuyển album** (bulk move), **Đặt làm Cover**, and **Xóa đã chọn** (bulk delete).
-  - **Media Detail & Zoom Modal**: Click any thumbnail to inspect resolution (`naturalWidth × naturalHeight`), file size, format, and timestamp; zoom `50%–300%` (buttons, scroll wheel, click, `+`/`-`/`0`), **drag-to-pan hand cursor (`cursor-grab` / `cursor-grabbing`)** when zoomed `> 100%`, and `←/→/↑/↓` navigation with synced selection checkbox.
+- **Header & Dashboard (`components/admin/header.html`, `dashboard.html` → `dashboard/kpi-summary.html` + `dashboard/tab-navigation.html`)**: Clickable NATIF Admin logo returns to `./index.html`. Global **Hủy / Cancel** restores `savedSnapshot`; **Lưu & Cập nhật web** persists to Firebase. `loadPanelTemplate()` in `js/admin/utils.js` resolves nested `[data-component]` children automatically before caching panel HTML.
+- **Café Menu CRUD (`panels/cafe.html` + `panels/cafe.js` → `CafeInfoForm` + `CafeMenuTable`)**:
+  - Strictly **1 photo per drink** (`item.photo`, never an array) with click-to-replace and `×` remove button.
+  - **In-Header Column Sorting & Filtering**: Sort (`↕`) by Name, Category, Price, or Status; filter directly inside column headers (`Tên món` search, `Nhóm` select, `Giá` select, `Trạng thái` select) plus a `Xóa lọc` reset button.
+  - **3-State Status Lifecycle**: `active` (`Đang bán`), `pending` (`Tạm ngừng`), `deleted` (`Đã xóa`, with soft-delete, restore, and permanent delete actions).
+- **Gallery & Media Store OOP Architecture (`panels/gallery.js` + `panels/gallery/*.js`)**:
+  - Orchestrator `gallery.js` wires 5 OOP classes (`BackgroundCustomizer`, `FeaturedSlotsManager`, `MediaStoreManager`, `MediaPickerModal`, `MediaDetailModal`) via a shared mediator `ctx`.
+  - **4 Featured Slots (`featured-slots.js`)**: Ordered **Mặt tiền Hàng Bún → Căn hộ 1PN → Căn hộ 2PN → NATIF Café**. Clicking any slot opens the unified **Slide & Cover Picker Modal** directly (no separate bottom strip).
+  - **Unified Slide & Cover Picker Modal (`media-picker-modal.js`)**: Multi-select slides from any album (`Shift + Click`, Select/Deselect All, Grid/List toggle), pick 1 **`★ Ảnh bìa`** cover photo, reorder left/right, remove, reset to default, and click any thumbnail to zoom in `MediaDetailModal`.
+  - **Media Store (`media-store.js` + `media-store-albums.js` + `media-store-bulk.js`)**: Dynamic custom albums & batch upload (`MediaStoreAlbums`), **List / Grid Segmented Switcher** (`localStorage: natif_media_view_mode`), **Column Sorting** (`Default`, `Name`, `Album`, `Size` asc/desc), instant `< 1ms` multi-select via `syncSelectionUI()` (`MediaStoreBulkActions`: `Shift + Click`, bulk move album, bulk set cover, bulk delete), and 50 MB quota bar.
+  - **Media Detail & Zoom Modal (`media-detail-modal.js`)**: Inspect resolution (`naturalWidth × naturalHeight`), file size, format, and timestamp; zoom `50%–300%` (buttons, scroll wheel, click, `+`/`-`/`0`), **drag-to-pan hand cursor (`cursor-grab` / `cursor-grabbing`)** when zoomed `> 100%`, `←/→/↑/↓` navigation with synced selection checkbox, and automatic global listener cleanup on tab switch.
 
 ---
 

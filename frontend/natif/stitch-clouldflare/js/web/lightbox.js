@@ -64,6 +64,45 @@
     if (counterEl) counterEl.textContent = `${currentIndex + 1} / ${images.length}`;
     if (typeof onChangeCb === 'function') onChangeCb(currentIndex);
 
+    // Populate optional item detail panel (e.g., drink category, name, price, resident discount, description)
+    const detailPanel = document.getElementById('lb-detail-panel');
+    if (detailPanel) {
+      const hasDetail = Boolean(
+        item && typeof item === 'object' && (item.description || item.price || item.category)
+      );
+      detailPanel.classList.toggle('hidden', !hasDetail);
+      detailPanel.classList.toggle('flex', hasDetail);
+      if (hasDetail) {
+        const setDetail = (id, val, hideWhenEmpty = false) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.textContent = val || '';
+          if (hideWhenEmpty) el.classList.toggle('hidden', !val);
+        };
+        setDetail('lb-detail-cat', item.category || '', true);
+        setDetail('lb-detail-name', item.title || item.caption || '');
+        setDetail('lb-detail-sub', item.subtitle || '', true);
+        setDetail('lb-detail-price', item.price || '', true);
+        setDetail('lb-detail-resident', item.residentPrice || '', true);
+        setDetail('lb-detail-desc', item.description || '', true);
+
+        const actionEl = document.getElementById('lb-detail-action');
+        const actionLbl = document.getElementById('lb-detail-action-label');
+        if (actionEl) {
+          const hasAction = Boolean(item.actionUrl);
+          actionEl.classList.toggle('hidden', !hasAction);
+          actionEl.classList.toggle('inline-flex', hasAction);
+          if (hasAction) {
+            actionEl.setAttribute('href', item.actionUrl);
+            if (actionLbl) actionLbl.textContent = item.actionLabel || 'Xem chi tiết';
+            actionEl.onclick = () => {
+              if (String(item.actionUrl).startsWith('#')) close();
+            };
+          }
+        }
+      }
+    }
+
     if (thumbsEl) {
       thumbsEl.querySelectorAll('[data-lb-idx]').forEach((btn) => {
         const idx = Number(btn.getAttribute('data-lb-idx'));

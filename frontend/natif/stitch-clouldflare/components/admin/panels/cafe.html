@@ -41,13 +41,60 @@
 
     <table class="w-full text-left border-collapse whitespace-nowrap">
       <thead>
-        <tr class="bg-light-surface-container-low/60 border-b border-light-outline-variant/60">
-          <th class="px-4 py-3.5 font-label text-label-lg text-light-on-surface">Ảnh (1 ảnh/món)</th>
-          <th class="px-4 py-3.5 font-label text-label-lg text-light-on-surface">Tên món &amp; Mô tả</th>
-          <th class="px-4 py-3.5 font-label text-label-lg text-light-on-surface">Nhóm</th>
-          <th class="px-4 py-3.5 font-label text-label-lg text-light-on-surface">Giá (VNĐ)</th>
-          <th class="px-4 py-3.5 font-label text-label-lg text-light-on-surface">Trạng thái</th>
-          <th class="px-4 py-3.5 font-label text-label-lg text-light-on-surface">Xóa</th>
+        <tr class="bg-light-surface-container-low/70 border-b border-light-outline-variant/60 select-none align-top">
+          <th class="px-4 py-3 font-label text-label-sm text-light-on-surface">
+            <div class="flex flex-col gap-1.5">
+              <span>Ảnh (1/món)</span>
+              <span id="cafe-filter-count" class="font-mono text-[11px] font-normal text-light-primary tabular-nums">0 / 0 món</span>
+            </div>
+          </th>
+          <th class="px-4 py-3 font-label text-label-sm text-light-on-surface">
+            <div class="flex flex-col gap-1.5">
+              <button type="button" data-cafe-sort="name" class="inline-flex items-center gap-1 hover:text-light-primary transition-colors self-start">
+                <span>Tên món &amp; Mô tả</span><span data-sort-icon class="opacity-40 text-[13px]">↕</span>
+              </button>
+              <input id="cafe-filter-name" type="search" placeholder="Lọc theo tên..." class="w-full px-2.5 py-1 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-body font-normal text-[12px] text-light-on-surface focus:border-light-primary focus:outline-none">
+            </div>
+          </th>
+          <th class="px-4 py-3 font-label text-label-sm text-light-on-surface">
+            <div class="flex flex-col gap-1.5">
+              <button type="button" data-cafe-sort="category" class="inline-flex items-center gap-1 hover:text-light-primary transition-colors self-start">
+                <span>Nhóm</span><span data-sort-icon class="opacity-40 text-[13px]">↕</span>
+              </button>
+              <select id="cafe-filter-cat" aria-label="Lọc theo nhóm" class="w-full px-2 py-1 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label font-normal text-[12px] text-light-on-surface focus:border-light-primary focus:outline-none">
+                <option value="all">Tất cả</option>
+              </select>
+            </div>
+          </th>
+          <th class="px-4 py-3 font-label text-label-sm text-light-on-surface">
+            <div class="flex flex-col gap-1.5">
+              <button type="button" data-cafe-sort="price" class="inline-flex items-center gap-1 hover:text-light-primary transition-colors self-start">
+                <span>Giá (VNĐ)</span><span data-sort-icon class="opacity-40 text-[13px]">↕</span>
+              </button>
+              <select id="cafe-filter-price" aria-label="Lọc theo giá" class="w-28 px-2 py-1 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-mono font-normal text-[12px] text-light-on-surface focus:border-light-primary focus:outline-none">
+                <option value="all">Tất cả</option>
+              </select>
+            </div>
+          </th>
+          <th class="px-4 py-3 font-label text-label-sm text-light-on-surface">
+            <div class="flex flex-col gap-1.5">
+              <button type="button" data-cafe-sort="status" class="inline-flex items-center gap-1 hover:text-light-primary transition-colors self-start">
+                <span>Trạng thái</span><span data-sort-icon class="opacity-40 text-[13px]">↕</span>
+              </button>
+              <select id="cafe-filter-status" aria-label="Lọc theo trạng thái" class="w-full px-2 py-1 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label font-normal text-[12px] text-light-on-surface focus:border-light-primary focus:outline-none">
+                <option value="all">Tất cả</option>
+                <option value="active">Active</option>
+                <option value="pending">Pending</option>
+                <option value="deleted">Deleted</option>
+              </select>
+            </div>
+          </th>
+          <th class="px-4 py-3 font-label text-label-sm text-light-on-surface">
+            <div class="flex flex-col gap-1.5">
+              <span>Thao tác</span>
+              <button id="btn-cafe-reset-filters" type="button" class="hidden self-start px-2 py-1 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label font-normal text-[11px] text-light-primary hover:border-light-primary">Xóa lọc</button>
+            </div>
+          </th>
         </tr>
       </thead>
       <tbody id="cafe-menu-tbody" class="divide-y divide-light-outline-variant/40"></tbody>

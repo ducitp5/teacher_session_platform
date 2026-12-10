@@ -1,0 +1,111 @@
+<!-- 3. Firebase Media Store Manager (components/admin/panels/gallery/media-store.html) -->
+<div class="bg-light-surface-container-lowest rounded-lg p-6 shadow-sm flex flex-col gap-6">
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-light-outline-variant/50 pb-5">
+    <div class="flex flex-col gap-1.5">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <h2 class="font-title text-title-lg text-light-on-surface">Kho Ảnh Firebase (Media Store)</h2>
+        <span id="store-total-badge" class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-mono text-label-sm tabular-nums">0 ảnh</span>
+        <span id="store-size-badge" class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/60 text-light-on-surface font-mono text-label-sm tabular-nums">0.00 MB / 50 MB</span>
+      </div>
+      <div class="w-full max-w-sm h-2 rounded-full bg-light-surface-container overflow-hidden">
+        <div id="store-size-bar" class="h-full bg-light-primary transition-all duration-300" style="width: 0%"></div>
+      </div>
+      <p class="font-body text-body-md text-light-on-surface-variant">Thêm, sửa tên/nhóm, thay ảnh hoặc xóa ảnh lưu trực tiếp trên Firebase. Mọi thay đổi tự động đồng bộ lên thư viện ảnh trang chủ &amp; trang chi tiết.</p>
+    </div>
+
+    <!-- Multi-file Upload & Create Album Bar -->
+    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+      <label class="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface cursor-pointer select-none" title="Bật để giữ 100% kích thước & chất lượng ảnh gốc; tắt để nén nhẹ WebP tối ưu tốc độ tải">
+        <input id="chk-keep-original" type="checkbox" class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+        <span>Giữ nguyên ảnh gốc</span>
+      </label>
+      <button id="btn-toggle-create-album" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-md bg-light-surface-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-high transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">create_new_folder</span>
+        <span>Tạo album</span>
+      </button>
+      <select id="store-upload-cat" class="px-3 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none"></select>
+      <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors cursor-pointer">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_photo_alternate</span>
+        <span>Thêm ảnh vào kho</span>
+        <input id="input-store-upload" type="file" accept="image/*" multiple class="hidden">
+      </label>
+    </div>
+  </div>
+
+  <!-- Inline Custom Album Creator (hidden until clicked) -->
+  <form id="form-create-album" class="hidden rounded-lg bg-light-surface-container-low/80 border border-light-outline-variant/60 p-4 flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
+    <label class="flex-1 flex flex-col gap-1">
+      <span class="font-label text-label-sm text-light-on-surface-variant">Tên album mới (Tiếng Việt)</span>
+      <input id="input-new-album-vi" type="text" required placeholder="VD: Tầng lửng, Ban công, Phòng tắm..." class="w-full px-3.5 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+    </label>
+    <label class="flex-1 flex flex-col gap-1">
+      <span class="font-label text-label-sm text-light-on-surface-variant">Tên tiếng Anh (tùy chọn)</span>
+      <input id="input-new-album-en" type="text" placeholder="e.g. Mezzanine, Balcony..." class="w-full px-3.5 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+    </label>
+    <div class="flex items-center gap-2 shrink-0">
+      <button type="submit" class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container">Lưu album</button>
+      <button id="btn-cancel-create-album" type="button" class="px-3.5 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-high">Hủy</button>
+    </div>
+  </form>
+
+  <!-- Dynamic Store Album Filter Tabs -->
+  <div id="store-filter-tabs" class="flex items-center gap-2 overflow-x-auto natif-scrollbar whitespace-nowrap pb-1"></div>
+
+  <!-- Bulk Multi-Select & View Switch Toolbar -->
+  <div id="store-bulk-bar" class="flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-lg bg-light-surface-container-low/70 border border-light-outline-variant/50">
+    <div class="flex flex-wrap items-center gap-2.5">
+      <button id="btn-media-select-all" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">select_all</span>
+        <span id="btn-media-select-all-label">Chọn tất cả</span>
+      </button>
+      <span id="store-selected-count" class="font-label text-label-sm text-light-on-surface-variant">Nhấn chọn hoặc giữ Shift để chọn nhiều ảnh liên tiếp</span>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2.5">
+      <div id="store-bulk-actions" class="hidden flex flex-wrap items-center gap-2">
+        <div class="inline-flex items-center gap-1.5">
+          <select id="select-bulk-move-album" aria-label="Chọn album đích" class="px-2.5 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none"></select>
+          <button id="btn-media-move-sel" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">drive_file_move</span>
+            <span>Chuyển album</span>
+          </button>
+        </div>
+        <button id="btn-media-set-covers" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-light-surface-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-high transition-colors" title="Gán các ảnh đang chọn làm Slide cho mục đang mở phía trên">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">collections</span>
+          <span id="btn-media-set-covers-label">Gán vào Slide</span>
+        </button>
+        <button id="btn-media-clear-sel" type="button" class="px-3 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-high transition-colors">Bỏ chọn</button>
+        <button id="btn-media-delete-sel" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-light-error text-white font-label text-label-sm hover:opacity-90 transition-opacity">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_sweep</span>
+          <span id="btn-media-delete-sel-label">Xóa đã chọn (0)</span>
+        </button>
+      </div>
+
+      <!-- Sort Selector (works in both Grid & List view) -->
+      <select id="select-store-sort" aria-label="Sắp xếp ảnh" class="px-2.5 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
+        <option value="default:desc">Mặc định (Mới nhất)</option>
+        <option value="size:desc">Dung lượng: Lớn → Nhỏ</option>
+        <option value="size:asc">Dung lượng: Nhỏ → Lớn</option>
+        <option value="name:asc">Tên ảnh: A → Z</option>
+        <option value="name:desc">Tên ảnh: Z → A</option>
+        <option value="album:asc">Album: A → Z</option>
+        <option value="album:desc">Album: Z → A</option>
+      </select>
+
+      <!-- Material 3 Segmented Pill: List / Grid Layout Switcher -->
+      <div role="group" aria-label="Chế độ hiển thị" class="inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden shrink-0">
+        <button id="btn-view-list" type="button" title="Dạng danh sách (List)" aria-pressed="false" class="inline-flex items-center gap-1 px-3 py-1.5 border-r border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors">
+          <span data-view-check class="hidden material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_list</span>
+        </button>
+        <button id="btn-view-grid" type="button" title="Dạng lưới (Grid)" aria-pressed="true" class="inline-flex items-center gap-1 px-3 py-1.5 bg-light-surface-variant text-light-primary transition-colors">
+          <span data-view-check class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_view</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Media Store Grid -->
+  <div id="media-store-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+</div>

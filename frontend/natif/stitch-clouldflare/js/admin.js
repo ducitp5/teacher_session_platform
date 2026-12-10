@@ -2,7 +2,7 @@
  * Admin Dashboard Orchestrator (js/admin.js)
  *
  * Mirrors Hibiki's admin.js architecture + snapshot-based Cancel/Revert support:
- *  - Loads HTML components (`components/admin/header.html`, `components/admin/kpis.html`)
+ *  - Loads HTML components (`components/admin/header.html`, `components/admin/dashboard.html`)
  *  - Instant render from IndexedDB cache + background sync from Firebase / Cloudflare KV / `./api/site.json`
  *  - Keeps `savedSnapshot` so clicking Cancel restores the last saved state immediately
  */

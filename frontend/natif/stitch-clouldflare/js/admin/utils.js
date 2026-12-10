@@ -199,10 +199,17 @@
     if (!templateCache[path]) {
       const res = await fetch(path);
       if (res.ok) {
-        templateCache[path] = await res.text();
+        targetEl.innerHTML = await res.text();
+        if (window.ComponentLoader?.loadAllComponents) {
+          await window.ComponentLoader.loadAllComponents();
+        }
+        templateCache[path] = targetEl.innerHTML;
+      } else {
+        targetEl.innerHTML = '';
       }
+    } else {
+      targetEl.innerHTML = templateCache[path];
     }
-    targetEl.innerHTML = templateCache[path] || '';
     window.NatifI18n.applyTranslations();
   }
 

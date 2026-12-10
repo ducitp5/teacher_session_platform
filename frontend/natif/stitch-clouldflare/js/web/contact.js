@@ -1,12 +1,118 @@
 /**
- * Web Section Controller: Booking Form & Contact Channels (js/web/contact.js)
+ * Web Section Controller: Booking Form, Contact Channels & Google Maps Modal (js/web/contact.js)
  * Component: components/web/contact.html
  */
 (function () {
   'use strict';
 
+  const DEFAULT_MAP_QUERY = '3 Hang Bun, Ba Dinh, Hanoi';
+
   let bound = false;
   let latestData = null;
+  let currentMapQuery = DEFAULT_MAP_QUERY;
+
+  function parseMapQuery(raw) {
+    const str = String(raw || '').trim();
+    if (!str) return { query: DEFAULT_MAP_QUERY, coordsText: '' };
+
+    // Match pasted Google Maps coordinates or URLs containing @lat,lng / q=lat,lng / !3dlat!4dlng
+    const bangMatch = str.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/);
+    if (bangMatch) {
+      const coords = `${bangMatch[1]}, ${bangMatch[2]}`;
+      return { query: `${bangMatch[1]},${bangMatch[2]}`, coordsText: coords };
+    }
+    const pairMatch = str.match(/(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);
+    if (pairMatch) {
+      const coords = `${pairMatch[1]}, ${pairMatch[2]}`;
+      return { query: `${pairMatch[1]},${pairMatch[2]}`, coordsText: coords };
+    }
+    return { query: str, coordsText: str };
+  }
+
+  function buildEmbedUrl(query, zoom = 17) {
+    return `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=${zoom}&output=embed`;
+  }
+
+  function buildDirectionsUrl(query) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+  }
+
+  function openMapModal() {
+    const modal = document.getElementById('natif-map-modal');
+    const modalIframe = document.getElementById('map-modal-iframe');
+    if (!modal) return;
+    if (modalIframe) {
+      const targetSrc = buildEmbedUrl(currentMapQuery, 18);
+      if (modalIframe.src !== targetSrc) modalIframe.src = targetSrc;
+    }
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMapModal() {
+    const modal = document.getElementById('natif-map-modal');
+    if (!modal || modal.classList.contains('hidden')) return;
+    modal.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  function bindEventsOnce() {
+    if (bound) return;
+    bound = true;
+
+    document.getElementById('btn-visit-map-zoom')?.addEventListener('click', openMapModal);
+    document.getElementById('btn-close-map-modal')?.addEventListener('click', closeMapModal);
+
+    const mapModal = document.getElementById('natif-map-modal');
+    mapModal?.addEventListener('click', (e) => {
+      if (e.target === mapModal) closeMapModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMapModal();
+    });
+
+    const form = document.getElementById('booking-form');
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('booking-name')?.value.trim();
+        const phone = document.getElementById('booking-phone')?.value.trim();
+        const roomType = document.getElementById('booking-room-select')?.value || '1br';
+        const checkin = document.getElementById('booking-date-input')?.value || '';
+        const note = document.getElementById('booking-note')?.value.trim() || '';
+
+        if (latestData) {
+          latestData.inquiries = Array.isArray(latestData.inquiries) ? latestData.inquiries : [];
+          latestData.inquiries.unshift({
+            id: 'inq-' + Date.now(),
+            name,
+            phone,
+            roomType,
+            checkin,
+            note,
+            status: 'new',
+            channel: 'Web'
+          });
+          try {
+            await window.SiteStorage.saveSiteDataToHost(latestData);
+          } catch (err) {
+            console.warn('Could not persist inquiry remotely:', err);
+          }
+        }
+
+        const fb = document.getElementById('booking-feedback');
+        if (fb) {
+          fb.classList.remove('hidden');
+          fb.textContent =
+            window.NatifI18n.getLang() === 'en'
+              ? 'Request received! Our host at 3 Hang Bun will contact you shortly.'
+              : 'Đã ghi nhận yêu cầu! Quản lý tại Số 3 Hàng Bún sẽ liên hệ bạn ngay.';
+        }
+        form.reset();
+      });
+    }
+  }
 
   function renderContact(data) {
     latestData = data;
@@ -35,49 +141,34 @@
       visitZaloInline.textContent = info.zaloUrl.replace(/^https?:\/\//i, '');
     }
 
-    if (!bound) {
-      const form = document.getElementById('booking-form');
-      if (form) {
-        form.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const name = document.getElementById('booking-name')?.value.trim();
-          const phone = document.getElementById('booking-phone')?.value.trim();
-          const roomType = document.getElementById('booking-room-select')?.value || '1br';
-          const checkin = document.getElementById('booking-date-input')?.value || '';
-          const note = document.getElementById('booking-note')?.value.trim() || '';
+    // Google Maps embed & directions from Admin-configured coordinates
+    const { query, coordsText } = parseMapQuery(info.mapCoords);
+    currentMapQuery = query;
 
-          if (latestData) {
-            latestData.inquiries = Array.isArray(latestData.inquiries) ? latestData.inquiries : [];
-            latestData.inquiries.unshift({
-              id: 'inq-' + Date.now(),
-              name,
-              phone,
-              roomType,
-              checkin,
-              note,
-              status: 'new',
-              channel: 'Web'
-            });
-            try {
-              await window.SiteStorage.saveSiteDataToHost(latestData);
-            } catch (err) {
-              console.warn('Could not persist inquiry remotely:', err);
-            }
-          }
-
-          const fb = document.getElementById('booking-feedback');
-          if (fb) {
-            fb.classList.remove('hidden');
-            fb.textContent =
-              window.NatifI18n.getLang() === 'en'
-                ? 'Request received! Our host at 3 Hang Bun will contact you shortly.'
-                : 'Đã ghi nhận yêu cầu! Quản lý tại Số 3 Hàng Bún sẽ liên hệ bạn ngay.';
-          }
-          form.reset();
-        });
-        bound = true;
-      }
+    const previewIframe = document.getElementById('visit-map-iframe');
+    const previewSrc = buildEmbedUrl(query, 17);
+    if (previewIframe && previewIframe.getAttribute('src') !== previewSrc) {
+      previewIframe.setAttribute('src', previewSrc);
     }
+
+    const dirUrl = buildDirectionsUrl(query);
+    const visitMapLink = document.getElementById('visit-map-link');
+    if (visitMapLink) visitMapLink.href = dirUrl;
+
+    const modalOpenLink = document.getElementById('map-modal-open-link');
+    if (modalOpenLink) modalOpenLink.href = dirUrl;
+
+    const coordsLabel = document.getElementById('visit-coords-label');
+    if (coordsLabel) {
+      coordsLabel.textContent = coordsText ? `Tọa độ: ${coordsText}` : 'Số 3 Hàng Bún • Phố Cổ, Hà Nội';
+    }
+
+    const modalCoords = document.getElementById('map-modal-coords');
+    if (modalCoords) {
+      modalCoords.textContent = coordsText ? `Tọa độ: ${coordsText}` : '3 Hang Bun, Ba Dinh, Hanoi';
+    }
+
+    bindEventsOnce();
   }
 
   window.NatifSections = window.NatifSections || {};

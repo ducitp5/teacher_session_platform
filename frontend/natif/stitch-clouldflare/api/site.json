@@ -14,9 +14,20 @@
       "floors": "Tầng 3–6",
       "floorsEn": "Floors 3–6",
       "id": "1br",
-      "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741201/natif/wtmlog8uatm3u5whc2jw.jpg",
+      "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741200/natif/qn2kzxybgvuvacaocsl0.jpg",
       "priceMonth": "17.000.000",
       "priceNight": "1.450.000",
+      "slidePhotoIds": [
+        "apt-1",
+        "apt-2",
+        "apt-3",
+        "apt-4",
+        "apt-5",
+        "apt-6",
+        "apt-7",
+        "apt-8",
+        "apt-9"
+      ],
       "totalUnits": 8,
       "vi": {
         "count": "8 căn",
@@ -73,7 +84,7 @@
         "id": "sig-1",
         "name": "Cafe Chuối Caramel",
         "nameEn": "Caramel Banana Coffee",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741205/natif/e1lubrlkn6goylq6t5ym.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908833/natif/menu/dtyxouwthji1cd5g1q3l.jpg",
         "price": "65.000",
         "status": "available"
       },
@@ -84,7 +95,7 @@
         "id": "sig-2",
         "name": "Cam Dứa",
         "nameEn": "Orange Pineapple Juice",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741205/natif/ouxzh3lrblvxqenpan7h.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908833/natif/menu/skjvo2w6jtq81e7lqwcb.jpg",
         "price": "65.000",
         "status": "available"
       },
@@ -95,7 +106,7 @@
         "id": "vn-1",
         "name": "Cafe Đen",
         "nameEn": "Black Coffee",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741205/natif/vvgnwwm6m63odo8x8kbz.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908833/natif/menu/k7afostuxp97izrv3q4m.jpg",
         "price": "40.000",
         "status": "available"
       },
@@ -106,7 +117,7 @@
         "id": "vn-2",
         "name": "Cafe Nâu",
         "nameEn": "Milk Coffee",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741206/natif/eq6uksncwud3kzpo6xrb.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908833/natif/menu/b4xhiz5racxi6fqtdbho.jpg",
         "price": "45.000",
         "status": "available"
       },
@@ -117,7 +128,7 @@
         "id": "vn-3",
         "name": "Bạc Sỉu",
         "nameEn": "Vietnamese White Coffee",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741206/natif/g5radl7dgpn4dvimn6dm.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908833/natif/menu/nnwvrgit6xqg8wemm7r3.jpg",
         "price": "50.000",
         "status": "available"
       },
@@ -128,7 +139,7 @@
         "id": "vn-4",
         "name": "Cafe Kem Muối",
         "nameEn": "Salted Cream Coffee",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741206/natif/rs3lg2mhzkrxezl8u9wx.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908832/natif/menu/mn4gtc6opxdigfggf6ns.jpg",
         "price": "55.000",
         "status": "available"
       },
@@ -139,7 +150,7 @@
         "id": "cb-1",
         "name": "Coldbrew Original",
         "nameEn": "Cà Phê Ủ Lạnh Nguyên Bản",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741206/natif/iywweatqcplofzfxrzxx.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908834/natif/menu/fi7bvwajetaplm3ydwpj.jpg",
         "price": "55.000",
         "status": "available"
       },
@@ -150,7 +161,7 @@
         "id": "cb-2",
         "name": "Coldbrew Chanh Vàng",
         "nameEn": "Lemon Coldbrew",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741206/natif/umowilla5qwrhfp27zd5.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908834/natif/menu/c5g0cw3ruvlrnefmlqmi.jpg",
         "price": "60.000",
         "status": "available"
       },
@@ -161,7 +172,7 @@
         "id": "cb-3",
         "name": "Coldbrew Mơ Vàng",
         "nameEn": "Yellow Plum Coldbrew",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741206/natif/othu5dq7sikxtqrvmt9u.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908834/natif/menu/dqokez8ycxewrvwrjjlo.jpg",
         "price": "60.000",
         "status": "available"
       },
@@ -172,7 +183,7 @@
         "id": "it-1",
         "name": "Espresso",
         "nameEn": "Espresso (Hot)",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741206/natif/ewcwxxfkjpydzj9fnrty.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908834/natif/menu/g4gumjhmwztsveh4oc3b.jpg",
         "price": "45.000",
         "status": "available"
       },
@@ -183,7 +194,7 @@
         "id": "it-2",
         "name": "Americano",
         "nameEn": "Americano (Hot / Iced)",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741206/natif/byl2wdpp2m1a3p2jiobs.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908835/natif/menu/et1le4mk5mdkucgpdqim.jpg",
         "price": "50.000",
         "status": "available"
       },
@@ -194,7 +205,7 @@
         "id": "it-3",
         "name": "Latte",
         "nameEn": "Latte (Hot / Iced)",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741206/natif/awtpylso3yr20p2si0hv.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908834/natif/menu/lgxl7di6ly5vepwpcoso.jpg",
         "price": "55.000",
         "status": "available"
       },
@@ -205,7 +216,7 @@
         "id": "it-4",
         "name": "Cappuccino",
         "nameEn": "Cappuccino (Hot / Iced)",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741206/natif/jyp4i9n0epwbbgylwzd9.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908836/natif/menu/t1xmxaxjh6q9glufg39l.jpg",
         "price": "55.000",
         "status": "available"
       },
@@ -216,7 +227,7 @@
         "id": "it-5",
         "name": "Sapa",
         "nameEn": "Cafe Kem Béo",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741207/natif/btm5sbqniyvqv710ond2.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908836/natif/menu/nt5kzsf8uo1exparv0nb.jpg",
         "price": "55.000",
         "status": "available"
       },
@@ -227,7 +238,7 @@
         "id": "it-6",
         "name": "Almond Creamy",
         "nameEn": "Almond Cream Coffee",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741207/natif/r0o2pkw0gsfkbumqoato.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908836/natif/menu/mlfuvqhhdboaz7c0zbvp.jpg",
         "price": "60.000",
         "status": "available"
       },
@@ -238,7 +249,7 @@
         "id": "it-7",
         "name": "Memon",
         "nameEn": "Americano Lemon",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741207/natif/aj7dtr0ekmr8ujmlce4n.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908836/natif/menu/przwm8otxpdgqxkhgixm.jpg",
         "price": "55.000",
         "status": "available"
       },
@@ -249,7 +260,7 @@
         "id": "hot-1",
         "name": "Cacao Hạnh Nhân",
         "nameEn": "Almond Cacao",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741207/natif/jqhmpymlibjsthbcg4xa.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908836/natif/menu/ikg2o76oqztej3dhtgoi.jpg",
         "price": "60.000",
         "status": "available"
       },
@@ -260,7 +271,7 @@
         "id": "hot-2",
         "name": "Genmaicha Popcorn",
         "nameEn": "Genmaicha Popcorn Tea",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741207/natif/wgpqamwnqlkft8cmwanu.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908836/natif/menu/tkkvjrffbbmtaypkbknt.jpg",
         "price": "60.000",
         "status": "available"
       },
@@ -271,7 +282,7 @@
         "id": "hot-3",
         "name": "Olong Sữa Thảo Mộc",
         "nameEn": "Oolong Herbal Milk Tea",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741207/natif/xtacqlzghbbfychosgtg.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908837/natif/menu/tpm0hracbvxqf2vlq64d.jpg",
         "price": "55.000",
         "status": "available"
       },
@@ -282,7 +293,7 @@
         "id": "ft-1",
         "name": "Nhài Ổi Hồng",
         "nameEn": "Pink Guava Jasmine Tea",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741207/natif/kvhihmeqruevvprqzlj5.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908837/natif/menu/oxehzhasrxgozmwemvjy.jpg",
         "price": "55.000",
         "status": "available"
       },
@@ -293,7 +304,7 @@
         "id": "ft-2",
         "name": "Olong Đào Mâm Xôi",
         "nameEn": "Peach Raspberry Oolong Tea",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741208/natif/elu2ezfk4bocq7vijkda.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908837/natif/menu/g4wzetj2kwszmfgzaovz.jpg",
         "price": "60.000",
         "status": "available"
       },
@@ -304,7 +315,7 @@
         "id": "ft-3",
         "name": "Olong Chanh Hồng Bì",
         "nameEn": "Wampee Lemon Oolong Tea",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741208/natif/p6traouairl9l4bfdeiz.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908837/natif/menu/prqce7gk3sjzgyfjxagg.jpg",
         "price": "60.000",
         "status": "available"
       },
@@ -315,7 +326,7 @@
         "id": "ft-4",
         "name": "Hồng Trà Mơ Vàng",
         "nameEn": "Yellow Plum Black Tea",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741208/natif/uryjmsy5paumiirqogs4.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908837/natif/menu/qzpmhzq8bxceawxzna2u.jpg",
         "price": "60.000",
         "status": "available"
       },
@@ -326,7 +337,7 @@
         "id": "ma-1",
         "name": "Matcha Latte",
         "nameEn": "Matcha Latte (Hot / Iced)",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741208/natif/rngslmx1jgdsfylufw8a.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908837/natif/menu/p3clhdk6ngkuriag1bxv.jpg",
         "price": "60.000",
         "status": "available"
       },
@@ -337,7 +348,7 @@
         "id": "ma-2",
         "name": "Matcha Gạo Rang",
         "nameEn": "Roasted Rice Matcha",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741208/natif/re49qbfpuqofyapmrn4h.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908838/natif/menu/ohoxccdykf5okp8luuhi.jpg",
         "price": "65.000",
         "status": "available"
       },
@@ -348,7 +359,7 @@
         "id": "ma-3",
         "name": "Matcha Dâu",
         "nameEn": "Strawberry Matcha",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741208/natif/plrgz19a3uwbnl450mhw.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908839/natif/menu/vnnmeukxfy7kmckzdnbp.jpg",
         "price": "65.000",
         "status": "available"
       },
@@ -359,7 +370,7 @@
         "id": "ma-4",
         "name": "Matcha Kem Cheese",
         "nameEn": "Cheese Cream Matcha",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741208/natif/mzrhar2ggmtpgiyvyetv.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908839/natif/menu/kdbgyrxc2dbsakotd5ep.jpg",
         "price": "65.000",
         "status": "available"
       },
@@ -370,7 +381,7 @@
         "id": "ju-1",
         "name": "Nước Chanh Tươi",
         "nameEn": "Fresh Lemonade",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741208/natif/lvymtxyg4swphalgty3k.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908838/natif/menu/ala0nnvbruwrbxqqjoxt.jpg",
         "price": "45.000",
         "status": "available"
       },
@@ -381,7 +392,7 @@
         "id": "ju-2",
         "name": "Nước Cam",
         "nameEn": "Fresh Orange Juice",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/uac8vd6pvokd2f3sfd51.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908838/natif/menu/gvab96jktplty0ghtvoz.jpg",
         "price": "55.000",
         "status": "available"
       },
@@ -392,7 +403,7 @@
         "id": "ju-3",
         "name": "Nước Dứa",
         "nameEn": "Fresh Pineapple Juice",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/tnu0tbgospxlxpguznum.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908839/natif/menu/njytmnpymnskiqvahs0v.jpg",
         "price": "55.000",
         "status": "available"
       },
@@ -403,7 +414,7 @@
         "id": "ju-4",
         "name": "Cam Dứa Carot",
         "nameEn": "Orange Pineapple Carrot Juice",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/bdeebqvsp5tdamcld3cl.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908840/natif/menu/sayv5wudvygsm9nzrg7v.jpg",
         "price": "55.000",
         "status": "available"
       },
@@ -414,7 +425,7 @@
         "id": "ju-5",
         "name": "Dứa Dừa",
         "nameEn": "Pineapple Coconut Juice",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/p0cyxqgsk0x8vrccrboa.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908840/natif/menu/sjyut3xf4zwj2ohtghgr.jpg",
         "price": "60.000",
         "status": "available"
       },
@@ -425,7 +436,7 @@
         "id": "mt-1",
         "name": "Olong Sữa Đậm Vị",
         "nameEn": "Bold Milk Oolong Tea",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/c9xybfvphzvvmvzthmjn.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908840/natif/menu/a3oirakmhmqg3mxwonln.jpg",
         "price": "60.000",
         "status": "available"
       },
@@ -436,7 +447,7 @@
         "id": "mt-2",
         "name": "Hồng Trà Sữa Đậm Vị",
         "nameEn": "Bold Milk Black Tea",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/q5c3gehsnkex2lzocjin.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908840/natif/menu/jmbtsqu0paq0et4fiobr.jpg",
         "price": "60.000",
         "status": "available"
       },
@@ -447,7 +458,7 @@
         "id": "mt-3",
         "name": "Olong Sữa Hạnh Nhân Kem Cheese",
         "nameEn": "Cheese Cream Almond Milk Oolong Tea",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/pbp2hnmtlpaqx9aqs7cz.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908840/natif/menu/bzqskayqx6oqmhuxigsi.jpg",
         "price": "60.000",
         "status": "available"
       },
@@ -458,7 +469,7 @@
         "id": "mt-4",
         "name": "Hồng Trà Sữa Kem Muối",
         "nameEn": "Salted Cream Black Milk Tea",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/jynxnitcf6zjje8pmzpz.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908840/natif/menu/ddaqarnl9wjy3a8ycrtf.jpg",
         "price": "60.000",
         "status": "available"
       },
@@ -469,7 +480,7 @@
         "id": "mt-5",
         "name": "Sữa Tươi Kem Cheese",
         "nameEn": "Cheese Cream Fresh Milk",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/yzf9s62idi2gxyop3fur.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908841/natif/menu/ixf8tehhzcl5dk24lemb.jpg",
         "price": "55.000",
         "status": "available"
       },
@@ -480,7 +491,7 @@
         "id": "tp-1",
         "name": "Kem Cheese",
         "nameEn": "Cheese Cream",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/yzf9s62idi2gxyop3fur.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908841/natif/menu/ixf8tehhzcl5dk24lemb.jpg",
         "price": "10.000",
         "status": "available"
       },
@@ -491,7 +502,7 @@
         "id": "tp-2",
         "name": "Kem Muối",
         "nameEn": "Salted Cream",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741206/natif/rs3lg2mhzkrxezl8u9wx.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908832/natif/menu/mn4gtc6opxdigfggf6ns.jpg",
         "price": "8.000",
         "status": "available"
       },
@@ -502,7 +513,7 @@
         "id": "tp-3",
         "name": "Dứa Sên",
         "nameEn": "Candied Pineapple",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/p0cyxqgsk0x8vrccrboa.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908840/natif/menu/sjyut3xf4zwj2ohtghgr.jpg",
         "price": "8.000",
         "status": "available"
       },
@@ -513,7 +524,7 @@
         "id": "tp-4",
         "name": "Thạch Cam",
         "nameEn": "Orange Jelly",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/uac8vd6pvokd2f3sfd51.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908838/natif/menu/gvab96jktplty0ghtvoz.jpg",
         "price": "8.000",
         "status": "available"
       },
@@ -524,7 +535,7 @@
         "id": "tp-5",
         "name": "Trân Châu Đen",
         "nameEn": "Black Tapioca Pearls",
-        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741209/natif/c9xybfvphzvvmvzthmjn.jpg",
+        "photo": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796908840/natif/menu/a3oirakmhmqg3mxwonln.jpg",
         "price": "8.000",
         "status": "available"
       }
@@ -834,13 +845,6 @@
       "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741199/natif/lkpzd85b7zjub2hkbwrc.jpg",
       "id": "core-2br",
       "name": "Căn hộ 2PN — 50m² (Bìa)"
-    },
-    {
-      "category": "coffeeSpace",
-      "createdAt": "2026-12-05T21:08:06.993Z",
-      "dataUrl": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/v1796741200/natif/lz7elimu6rujqkdwjlqn.jpg",
-      "id": "core-cafe",
-      "name": "NATIF Café (Bìa)"
     },
     {
       "category": "apt1br",
@@ -1241,5 +1245,5 @@
       "type": "2br"
     }
   ],
-  "updatedAt": "2026-12-09T17:47:50.719Z"
+  "updatedAt": "2026-12-10T13:20:42.618Z"
 }

@@ -49,8 +49,8 @@
     </div>
   </div>
 
-  <!-- Middle Body: Optional Side Menu List + Main Image Stage -->
-  <div class="flex-1 flex min-h-0 overflow-hidden">
+  <!-- Middle Body: Optional Side Menu List + Main Image Stage + Optional Detail Panel -->
+  <div class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
     <!-- Optional Drink / Item List Sidebar (shown when lightbox opened with sidebar: true) -->
     <aside id="lb-sidebar" class="hidden flex-col w-80 xl:w-96 shrink-0 border-r border-white/15 bg-black/60 backdrop-blur-md min-h-0">
       <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-2">
@@ -61,7 +61,7 @@
     </aside>
 
     <!-- Main Zoomable & Pannable Image Stage -->
-    <div id="lb-stage" class="relative flex-1 flex items-center justify-center px-4 sm:px-16 py-4 min-h-0 overflow-hidden">
+    <div id="lb-stage" class="relative flex-1 flex items-center justify-center px-4 sm:px-14 py-4 min-h-0 overflow-hidden">
       <button
         id="lb-prev"
         type="button"
@@ -88,6 +88,43 @@
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chevron_right</span>
       </button>
     </div>
+
+    <!-- Optional Right/Bottom Item Detail Panel (shown when slide includes detail metadata) -->
+    <aside
+      id="lb-detail-panel"
+      class="hidden flex-col justify-between gap-4 w-full lg:w-72 xl:w-80 shrink-0 border-t lg:border-t-0 lg:border-l border-white/15 bg-black/65 backdrop-blur-md p-4 sm:p-5 text-white overflow-y-auto max-h-[30vh] lg:max-h-none"
+    >
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <span id="lb-detail-cat" class="px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm"></span>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <h3 id="lb-detail-name" class="font-headline text-title-lg sm:text-headline-md text-white leading-tight"></h3>
+          <span id="lb-detail-sub" class="font-body text-body-md text-white/70"></span>
+        </div>
+
+        <div class="flex flex-wrap items-baseline justify-between gap-2 py-2.5 border-y border-white/15">
+          <span id="lb-detail-price" class="font-mono text-title-lg text-light-secondary-container font-semibold tabular-nums"></span>
+          <span id="lb-detail-resident" class="font-label text-label-sm text-emerald-300 tabular-nums"></span>
+        </div>
+
+        <p id="lb-detail-desc" class="font-body text-body-md text-white/85 leading-relaxed"></p>
+
+        <a
+          id="lb-detail-action"
+          href="#"
+          class="hidden mt-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-light-primary hover:bg-light-primary-container text-light-on-primary font-label text-label-lg transition-colors"
+        >
+          <span id="lb-detail-action-label">Xem chi tiết</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <p class="hidden lg:block font-label text-label-sm text-white/45 pt-3 border-t border-white/10">
+        Cuộn chuột hoặc nhấn ảnh để phóng to (50%–300%) • Kéo thả để di chuyển
+      </p>
+    </aside>
   </div>
 
   <!-- Bottom Thumbnail Filmstrip -->
