@@ -242,250 +242,137 @@
         siteData.info.heroPhoto = dataUrl;
       }
       syncFeaturedSlots();
-
-    // ─── 2b. Hero Cover Photos Slider Manager ───────────────────────────────
-    function renderHeroCoversStrip() {
-      const stripEl = document.getElementById('hero-covers-strip');
-      const countEl = document.getElementById('hero-covers-count');
-      const resetBtn = document.getElementById('btn-reset-hero-covers');
-      if (!stripEl) return;
-
-      const byId = new Map(store.map((item) => [item.id, item]));
-      const rawIds = Array.isArray(siteData.info?.heroPhotoIds) ? siteData.info.heroPhotoIds : [];
-      const validIds = rawIds.filter((id) => byId.has(id));
-      if (siteData.info && rawIds.length !== validIds.length) {
-        siteData.info.heroPhotoIds = validIds;
-      }
-
-      if (validIds.length === 0) {
-        if (countEl) countEl.textContent = 'Mặc định (Album Bìa & Chung)';
-        resetBtn?.classList.add('hidden');
-        stripEl.innerHTML = `<div class="text-label-sm text-light-on-surface-variant py-2">Đang dùng ảnh bìa mặc định. Bấm <strong>"Chọn Cover Photos từ kho"</strong> để tự chọn danh sách ảnh slide trang chủ.</div>`;
-        return;
-      }
-
-      if (countEl) countEl.textContent = `${validIds.length} ảnh đã chọn`;
-      resetBtn?.classList.remove('hidden');
-
-      stripEl.innerHTML = validIds
-        .map((id, idx) => {
-          const item = byId.get(id);
-          return `
-        <div class="shrink-0 w-36 rounded-lg overflow-hidden border border-light-outline-variant/60 bg-light-surface-container-low shadow-sm flex flex-col">
-          <div class="relative h-22 bg-light-surface-container">
-            <img src="${escapeHtml(item.dataUrl)}" alt="${escapeHtml(item.name)}" class="w-full h-24 object-cover">
-            <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-light-primary text-white font-mono text-[11px] font-semibold">#${idx + 1}</span>
-            <button type="button" data-remove-cover="${escapeHtml(id)}" title="Bỏ khỏi Cover" class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-black/70 hover:bg-light-error text-white inline-flex items-center justify-center text-[13px] leading-none">×</button>
-          </div>
-          <div class="px-2 py-1.5 flex items-center justify-between gap-1 bg-light-surface-container-lowest border-t border-light-outline-variant/40">
-            <button type="button" data-move-cover="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} title="Chuyển sang trái" class="p-0.5 rounded text-light-on-surface-variant hover:text-light-primary disabled:opacity-30">
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
-            </button>
-            <span class="font-label text-[11px] text-light-on-surface-variant truncate">${escapeHtml(item.name || id)}</span>
-            <button type="button" data-move-cover="${idx}" data-dir="1" ${idx === validIds.length - 1 ? 'disabled' : ''} title="Chuyển sang phải" class="p-0.5 rounded text-light-on-surface-variant hover:text-light-primary disabled:opacity-30">
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
-            </button>
-          </div>
-        </div>`;
-        })
-        .join('');
-
-      stripEl.querySelectorAll('[data-remove-cover]').forEach((btn) => {
-        btn.addEventListener('click', async () => {
-          const removeId = btn.getAttribute('data-remove-cover');
-          siteData.info.heroPhotoIds = (siteData.info.heroPhotoIds || []).filter((x) => x !== removeId);
-          if (siteData.info.heroPhotoIds.length > 0) {
-            const first = store.find((x) => x.id === siteData.info.heroPhotoIds[0]);
-            if (first) applySlotPhoto('facade', first.dataUrl);
-          }
-          renderHeroCoversStrip();
-          await persist(siteData, 'Đã cập nhật danh sách Cover Photos!');
-        });
-      });
-
-      stripEl.querySelectorAll('[data-move-cover]').forEach((btn) => {
-        btn.addEventListener('click', async () => {
-          const idx = Number(btn.getAttribute('data-move-cover'));
-          const dir = Number(btn.getAttribute('data-dir'));
-          const arr = [...(siteData.info.heroPhotoIds || [])];
-          const next = idx + dir;
-          if (next < 0 || next >= arr.length) return;
-          [arr[idx], arr[next]] = [arr[next], arr[idx]];
-          siteData.info.heroPhotoIds = arr;
-          const first = store.find((x) => x.id === arr[0]);
-          if (first) applySlotPhoto('facade', first.dataUrl);
-          renderHeroCoversStrip();
-          await persist(siteData, 'Đã đổi thứ tự Cover Photos!');
-        });
-      });
-    }
-
-    async function saveHeroCoverIds(ids) {
-      siteData.info = siteData.info || {};
-      siteData.info.heroPhotoIds = ids;
-      if (ids.length > 0) {
-        const first = store.find((x) => x.id === ids[0]);
-        if (first) applySlotPhoto('facade', first.dataUrl);
-      }
-      renderHeroCoversStrip();
-      await persist(
-        siteData,
-        ids.length > 0
-          ? `Đã chọn ${ids.length} ảnh làm Cover Photos trang chủ!`
-          : 'Đã đưa Cover Photos về mặc định!'
-      );
-    }
-
-    document.getElementById('btn-pick-hero-covers')?.addEventListener('click', () => {
-      const currentIds = Array.isArray(siteData.info?.heroPhotoIds) ? siteData.info.heroPhotoIds : [];
-      openPicker(
-        'Chọn nhiều ảnh cho Slide Cover Trang Chủ',
-        async (pickedIds) => {
-          await saveHeroCoverIds(pickedIds);
-        },
-        'all',
-        { initialIds: currentIds }
-      );
-    });
-
-    document.getElementById('btn-reset-hero-covers')?.addEventListener('click', async () => {
-      await saveHeroCoverIds([]);
-    });
-
-    renderHeroCoversStrip();
     }
 
     syncFeaturedSlots();
 
-    // ─── 2b. Hero Cover Photos Slider Manager ───────────────────────────────
-    function renderHeroCoversStrip() {
-      const stripEl = document.getElementById('hero-covers-strip');
-      const countEl = document.getElementById('hero-covers-count');
-      const resetBtn = document.getElementById('btn-reset-hero-covers');
-      if (!stripEl) return;
+    // ─── 2b. Unified Per-Section Slide & Cover Photo Manager ────────────────
+    const SLIDE_SECTIONS = {
+      facade: {
+        id: 'facade',
+        label: 'Mặt tiền (Hero)',
+        defaultCat: 'all',
+        fallbackNote: 'Album Bìa & Chung',
+        getIds: () => (Array.isArray(siteData.info?.heroPhotoIds) ? siteData.info.heroPhotoIds : []),
+        setIds: (ids) => {
+          siteData.info = siteData.info || {};
+          siteData.info.heroPhotoIds = ids;
+        },
+        getCover: () => siteData.info?.heroPhoto || '',
+        setCover: (url) => applySlotPhoto('facade', url)
+      },
+      '1br': {
+        id: '1br',
+        label: 'Căn hộ 1PN (30m²)',
+        defaultCat: 'apt1br',
+        fallbackNote: 'Album Căn 1 ngủ',
+        getIds: () =>
+          Array.isArray(siteData.apartments?.['1br']?.slidePhotoIds)
+            ? siteData.apartments['1br'].slidePhotoIds
+            : [],
+        setIds: (ids) => {
+          siteData.apartments = siteData.apartments || {};
+          siteData.apartments['1br'] = siteData.apartments['1br'] || {};
+          siteData.apartments['1br'].slidePhotoIds = ids;
+        },
+        getCover: () => siteData.apartments?.['1br']?.photo || '',
+        setCover: (url) => applySlotPhoto('1br', url)
+      },
+      '2br': {
+        id: '2br',
+        label: 'Căn hộ 2PN (50m²)',
+        defaultCat: 'apt2br',
+        fallbackNote: 'Album Căn 2 ngủ',
+        getIds: () =>
+          Array.isArray(siteData.apartments?.['2br']?.slidePhotoIds)
+            ? siteData.apartments['2br'].slidePhotoIds
+            : [],
+        setIds: (ids) => {
+          siteData.apartments = siteData.apartments || {};
+          siteData.apartments['2br'] = siteData.apartments['2br'] || {};
+          siteData.apartments['2br'].slidePhotoIds = ids;
+        },
+        getCover: () => siteData.apartments?.['2br']?.photo || '',
+        setCover: (url) => applySlotPhoto('2br', url)
+      },
+      cafe: {
+        id: 'cafe',
+        label: 'NATIF Café',
+        defaultCat: 'coffeeSpace',
+        fallbackNote: 'Album Không gian Café',
+        getIds: () => (Array.isArray(siteData.cafe?.slidePhotoIds) ? siteData.cafe.slidePhotoIds : []),
+        setIds: (ids) => {
+          siteData.cafe = siteData.cafe || {};
+          siteData.cafe.slidePhotoIds = ids;
+        },
+        getCover: () => siteData.cafe?.photo || '',
+        setCover: (url) => applySlotPhoto('cafe', url)
+      }
+    };
 
+    const SECTION_ORDER = ['facade', '1br', '2br', 'cafe'];
+    let activeSlideSection = 'facade';
+
+    function syncSlotSlideBadges() {
       const byId = new Map(store.map((item) => [item.id, item]));
-      const rawIds = Array.isArray(siteData.info?.heroPhotoIds) ? siteData.info.heroPhotoIds : [];
-      const validIds = rawIds.filter((id) => byId.has(id));
-      if (siteData.info && rawIds.length !== validIds.length) {
-        siteData.info.heroPhotoIds = validIds;
-      }
-
-      if (validIds.length === 0) {
-        if (countEl) countEl.textContent = 'Mặc định (Album Bìa & Chung)';
-        resetBtn?.classList.add('hidden');
-        stripEl.innerHTML = `<div class="text-label-sm text-light-on-surface-variant py-2">Đang dùng ảnh bìa mặc định. Bấm <strong>"Chọn Cover Photos từ kho"</strong> để tự chọn danh sách ảnh slide trang chủ.</div>`;
-        return;
-      }
-
-      if (countEl) countEl.textContent = `${validIds.length} ảnh đã chọn`;
-      resetBtn?.classList.remove('hidden');
-
-      stripEl.innerHTML = validIds
-        .map((id, idx) => {
-          const item = byId.get(id);
-          return `
-        <div class="shrink-0 w-36 rounded-lg overflow-hidden border border-light-outline-variant/60 bg-light-surface-container-low shadow-sm flex flex-col">
-          <div class="relative h-22 bg-light-surface-container">
-            <img src="${escapeHtml(item.dataUrl)}" alt="${escapeHtml(item.name)}" class="w-full h-24 object-cover">
-            <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-light-primary text-white font-mono text-[11px] font-semibold">#${idx + 1}</span>
-            <button type="button" data-remove-cover="${escapeHtml(id)}" title="Bỏ khỏi Cover" class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-black/70 hover:bg-light-error text-white inline-flex items-center justify-center text-[13px] leading-none">×</button>
-          </div>
-          <div class="px-2 py-1.5 flex items-center justify-between gap-1 bg-light-surface-container-lowest border-t border-light-outline-variant/40">
-            <button type="button" data-move-cover="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} title="Chuyển sang trái" class="p-0.5 rounded text-light-on-surface-variant hover:text-light-primary disabled:opacity-30">
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
-            </button>
-            <span class="font-label text-[11px] text-light-on-surface-variant truncate">${escapeHtml(item.name || id)}</span>
-            <button type="button" data-move-cover="${idx}" data-dir="1" ${idx === validIds.length - 1 ? 'disabled' : ''} title="Chuyển sang phải" class="p-0.5 rounded text-light-on-surface-variant hover:text-light-primary disabled:opacity-30">
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
-            </button>
-          </div>
-        </div>`;
-        })
-        .join('');
-
-      stripEl.querySelectorAll('[data-remove-cover]').forEach((btn) => {
-        btn.addEventListener('click', async () => {
-          const removeId = btn.getAttribute('data-remove-cover');
-          siteData.info.heroPhotoIds = (siteData.info.heroPhotoIds || []).filter((x) => x !== removeId);
-          if (siteData.info.heroPhotoIds.length > 0) {
-            const first = store.find((x) => x.id === siteData.info.heroPhotoIds[0]);
-            if (first) applySlotPhoto('facade', first.dataUrl);
-          }
-          renderHeroCoversStrip();
-          await persist(siteData, 'Đã cập nhật danh sách Cover Photos!');
-        });
+      SECTION_ORDER.forEach((key) => {
+        const sec = SLIDE_SECTIONS[key];
+        const rawIds = sec.getIds();
+        const validIds = rawIds.filter((id) => byId.has(id));
+        if (rawIds.length !== validIds.length) sec.setIds(validIds);
+        const badge = document.getElementById(`slot-badge-${key}`);
+        if (badge) {
+          badge.textContent = validIds.length > 0 ? `${validIds.length} ảnh slide` : 'Mặc định';
+        }
       });
-
-      stripEl.querySelectorAll('[data-move-cover]').forEach((btn) => {
-        btn.addEventListener('click', async () => {
-          const idx = Number(btn.getAttribute('data-move-cover'));
-          const dir = Number(btn.getAttribute('data-dir'));
-          const arr = [...(siteData.info.heroPhotoIds || [])];
-          const next = idx + dir;
-          if (next < 0 || next >= arr.length) return;
-          [arr[idx], arr[next]] = [arr[next], arr[idx]];
-          siteData.info.heroPhotoIds = arr;
-          const first = store.find((x) => x.id === arr[0]);
-          if (first) applySlotPhoto('facade', first.dataUrl);
-          renderHeroCoversStrip();
-          await persist(siteData, 'Đã đổi thứ tự Cover Photos!');
-        });
-      });
+      const bulkAssignLbl = document.getElementById('btn-media-set-covers-label');
+      const curSec = SLIDE_SECTIONS[activeSlideSection] || SLIDE_SECTIONS.facade;
+      if (bulkAssignLbl) bulkAssignLbl.textContent = `Gán slide: ${curSec.label}`;
     }
 
-    async function saveHeroCoverIds(ids) {
-      siteData.info = siteData.info || {};
-      siteData.info.heroPhotoIds = ids;
+    async function saveSectionSlideIds(sectionKey, ids, coverId = null) {
+      const sec = SLIDE_SECTIONS[sectionKey] || SLIDE_SECTIONS.facade;
+      sec.setIds(ids);
       if (ids.length > 0) {
-        const first = store.find((x) => x.id === ids[0]);
-        if (first) applySlotPhoto('facade', first.dataUrl);
+        const chosenCoverItem =
+          (coverId && ids.includes(coverId) ? store.find((x) => x.id === coverId) : null) ||
+          store.find((x) => x.id === ids[0]);
+        if (chosenCoverItem) sec.setCover(chosenCoverItem.dataUrl);
       }
-      renderHeroCoversStrip();
+      syncSlotSlideBadges();
       await persist(
         siteData,
         ids.length > 0
-          ? `Đã chọn ${ids.length} ảnh làm Cover Photos trang chủ!`
-          : 'Đã đưa Cover Photos về mặc định!'
+          ? `Đã lưu ${ids.length} ảnh slide cho "${sec.label}"!`
+          : `Đã đưa slide "${sec.label}" về mặc định!`
       );
     }
 
-    document.getElementById('btn-pick-hero-covers')?.addEventListener('click', () => {
-      const currentIds = Array.isArray(siteData.info?.heroPhotoIds) ? siteData.info.heroPhotoIds : [];
+    function openSectionSlidePicker(sectionKey) {
+      activeSlideSection = sectionKey;
+      syncSlotSlideBadges();
+      const sec = SLIDE_SECTIONS[sectionKey] || SLIDE_SECTIONS.facade;
+      const curCoverUrl = sec.getCover();
+      const curCoverItem = store.find((x) => x.dataUrl === curCoverUrl);
       openPicker(
-        'Chọn nhiều ảnh cho Slide Cover Trang Chủ',
-        async (pickedIds) => {
-          await saveHeroCoverIds(pickedIds);
+        `Quản lý Slide & Ảnh Bìa — ${sec.label}`,
+        async (result) => {
+          await saveSectionSlideIds(sectionKey, result.ids, result.coverId);
         },
-        'all',
-        { initialIds: currentIds }
+        sec.defaultCat,
+        {
+          initialIds: sec.getIds(),
+          initialCoverId: curCoverItem?.id || null
+        }
       );
-    });
+    }
 
-    document.getElementById('btn-reset-hero-covers')?.addEventListener('click', async () => {
-      await saveHeroCoverIds([]);
-    });
+    syncSlotSlideBadges();
 
-    renderHeroCoversStrip();
-
-    mainEl.querySelectorAll('[data-pick-slot]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const slot = btn.getAttribute('data-pick-slot');
-        const slotTitles = {
-          '1br': 'Chọn ảnh đại diện Căn hộ 1PN (30m²)',
-          '2br': 'Chọn ảnh đại diện Căn hộ 2PN (50m²)',
-          cafe: 'Chọn ảnh đại diện NATIF Café',
-          facade: 'Chọn ảnh bìa Mặt tiền Hàng Bún'
-        };
-        const slotCats = { '1br': 'apt1br', '2br': 'apt2br', cafe: 'coffeeSpace', facade: 'all' };
-        openPicker(
-          slotTitles[slot] || 'Chọn ảnh từ Kho',
-          async (item) => {
-            applySlotPhoto(slot, item.dataUrl);
-            await persist(siteData, 'Đã cập nhật ảnh đại diện từ Kho Ảnh!');
-          },
-          slotCats[slot] || 'all'
-        );
+    mainEl.querySelectorAll('[data-pick-slot]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const slot = el.getAttribute('data-pick-slot') || 'facade';
+        openSectionSlidePicker(slot);
       });
     });
 
@@ -1094,12 +981,12 @@
 
     document.getElementById('btn-media-set-covers')?.addEventListener('click', async () => {
       if (selectedIds.size === 0) return;
-      // Preserve current visible order of selected photos
-      const ordered = store.filter((item) => selectedIds.has(item.id)).map((item) => item.id);
+      // Preserve current visible sorted order of selected photos
+      const ordered = getFilteredStore().filter((item) => selectedIds.has(item.id)).map((item) => item.id);
       selectedIds.clear();
       lastSelectedId = null;
       syncSelectionUI();
-      await saveHeroCoverIds(ordered);
+      await saveSectionSlideIds(activeSlideSection, ordered);
     });
 
     document.getElementById('btn-media-delete-sel')?.addEventListener('click', async () => {
@@ -1150,29 +1037,162 @@
 
     renderStore();
 
-    // ─── 5. Media Picker Modal (Single & Multi-Select Modes) ────────────────
+    // ─── 5. Media Picker Modal (Single & Multi-Select + List/Grid + Shift) ──
     const modal = document.getElementById('media-picker-modal');
     const pickerTitleEl = document.getElementById('picker-modal-title');
+    const pickerSubEl = document.getElementById('picker-modal-sub');
     const pickerTabsEl = document.getElementById('picker-filter-tabs');
     const pickerGrid = document.getElementById('picker-grid');
     const pickerFooter = document.getElementById('picker-multi-footer');
+    const pickerTools = document.getElementById('picker-multi-tools');
+    const pickerSelectedWrap = document.getElementById('picker-selected-wrap');
+    const pickerSelectedStrip = document.getElementById('picker-selected-strip');
+    const pickerSelectedStripCount = document.getElementById('picker-selected-strip-count');
     const pickerMultiCount = document.getElementById('picker-multi-count');
+    const PICKER_VIEW_KEY = 'natif_picker_view_mode';
+    let pickerViewMode = localStorage.getItem(PICKER_VIEW_KEY) === 'list' ? 'list' : 'grid';
     let pickerMultiMode = false;
     let pickerSelectedIds = [];
+    let pickerCoverId = null;
+    let pickerLastId = null;
+
+    function getPickerList() {
+      return pickerCat === 'all' ? store : store.filter((x) => x.category === pickerCat);
+    }
+
+    function syncPickerViewToggleUI() {
+      const listBtn = document.getElementById('btn-picker-view-list');
+      const gridBtn = document.getElementById('btn-picker-view-grid');
+      const activeCls = ['bg-light-surface-variant', 'text-light-primary'];
+      const inactiveCls = ['text-light-on-surface', 'hover:bg-light-surface-container-low'];
+
+      const applyState = (btn, isActive) => {
+        if (!btn) return;
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        const chk = btn.querySelector('[data-view-check]');
+        if (isActive) {
+          btn.classList.add(...activeCls);
+          btn.classList.remove(...inactiveCls);
+          chk?.classList.remove('hidden');
+        } else {
+          btn.classList.remove(...activeCls);
+          btn.classList.add(...inactiveCls);
+          chk?.classList.add('hidden');
+        }
+      };
+
+      applyState(listBtn, pickerViewMode === 'list');
+      applyState(gridBtn, pickerViewMode === 'grid');
+    }
 
     function closePicker() {
       modal?.classList.add('hidden');
       pickerCallback = null;
       pickerMultiMode = false;
       pickerSelectedIds = [];
+      pickerCoverId = null;
+      pickerLastId = null;
       pickerFooter?.classList.add('hidden');
+      pickerTools?.classList.add('hidden');
+      pickerSelectedWrap?.classList.add('hidden');
+    }
+
+    function renderPickerSelectedStrip() {
+      if (!pickerMultiMode || !pickerSelectedWrap || !pickerSelectedStrip) return;
+      const byId = new Map(store.map((x) => [x.id, x]));
+      pickerSelectedIds = pickerSelectedIds.filter((id) => byId.has(id));
+      if (pickerSelectedIds.length > 0 && !pickerSelectedIds.includes(pickerCoverId)) {
+        pickerCoverId = pickerSelectedIds[0];
+      }
+      if (pickerSelectedIds.length === 0) {
+        pickerCoverId = null;
+        pickerSelectedWrap.classList.add('hidden');
+        pickerSelectedStrip.innerHTML = '';
+        return;
+      }
+
+      pickerSelectedWrap.classList.remove('hidden');
+      if (pickerSelectedStripCount) pickerSelectedStripCount.textContent = `${pickerSelectedIds.length} ảnh`;
+
+      pickerSelectedStrip.innerHTML = pickerSelectedIds
+        .map((id, idx) => {
+          const item = byId.get(id);
+          const isCover = id === pickerCoverId;
+          const borderCls = isCover
+            ? 'ring-2 ring-light-secondary border-light-secondary'
+            : 'border-light-outline-variant/60';
+          const starBtn = isCover
+            ? `<button type="button" data-pstrip-cover="${escapeHtml(id)}" title="Đang là Ảnh bìa" class="w-full py-0.5 px-1 bg-light-secondary text-white font-label text-[10px] font-semibold inline-flex items-center justify-center gap-0.5"><span class="material-symbols-outlined text-[12px]" aria-hidden="true">star</span><span>Ảnh bìa</span></button>`
+            : `<button type="button" data-pstrip-cover="${escapeHtml(id)}" title="Chọn làm Ảnh bìa" class="w-full py-0.5 px-1 bg-light-surface-container-low hover:bg-light-surface-variant text-light-on-surface-variant hover:text-light-primary font-label text-[10px] inline-flex items-center justify-center gap-0.5"><span class="material-symbols-outlined text-[12px]" aria-hidden="true">star_outline</span><span>Làm bìa</span></button>`;
+
+          return `
+        <div class="shrink-0 w-28 rounded-md overflow-hidden border ${borderCls} bg-light-surface-container-lowest shadow-sm flex flex-col">
+          <div class="relative bg-light-surface-container">
+            <img src="${escapeHtml(item.dataUrl)}" alt="${escapeHtml(item.name)}" data-pstrip-zoom="${escapeHtml(id)}" title="Nhấn để phóng to &amp; xem chi tiết ảnh" class="w-full h-16 object-cover cursor-zoom-in hover:opacity-90 transition-opacity">
+            <span class="absolute top-1 left-1 px-1 rounded bg-light-primary text-white font-mono text-[10px] font-semibold pointer-events-none">#${idx + 1}</span>
+            <button type="button" data-pstrip-remove="${escapeHtml(id)}" title="Bỏ ảnh này" class="absolute top-1 right-1 w-4 h-4 rounded-full bg-black/70 hover:bg-light-error text-white inline-flex items-center justify-center text-[11px] leading-none">×</button>
+          </div>
+          ${starBtn}
+          <div class="px-1 py-0.5 flex items-center justify-between border-t border-light-outline-variant/30">
+            <button type="button" data-pstrip-move="${idx}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} title="Sang trái" class="text-light-on-surface-variant hover:text-light-primary disabled:opacity-30"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_left</span></button>
+            <span class="font-label text-[10px] text-light-on-surface-variant truncate px-0.5">${escapeHtml(item.name || id)}</span>
+            <button type="button" data-pstrip-move="${idx}" data-dir="1" ${idx === pickerSelectedIds.length - 1 ? 'disabled' : ''} title="Sang phải" class="text-light-on-surface-variant hover:text-light-primary disabled:opacity-30"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span></button>
+          </div>
+        </div>`;
+        })
+        .join('');
+
+      pickerSelectedStrip.querySelectorAll('[data-pstrip-zoom]').forEach((imgEl) => {
+        imgEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const zid = imgEl.getAttribute('data-pstrip-zoom');
+          const stripItems = pickerSelectedIds.map((id) => byId.get(id)).filter(Boolean);
+          openMediaDetail(zid, stripItems);
+        });
+      });
+
+      pickerSelectedStrip.querySelectorAll('[data-pstrip-cover]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pickerCoverId = btn.getAttribute('data-pstrip-cover');
+          renderPickerSelectedStrip();
+        });
+      });
+
+      pickerSelectedStrip.querySelectorAll('[data-pstrip-remove]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const rid = btn.getAttribute('data-pstrip-remove');
+          pickerSelectedIds = pickerSelectedIds.filter((x) => x !== rid);
+          syncPickerSelectionUI();
+        });
+      });
+
+      pickerSelectedStrip.querySelectorAll('[data-pstrip-move]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-pstrip-move'));
+          const dir = Number(btn.getAttribute('data-dir'));
+          const next = idx + dir;
+          if (next < 0 || next >= pickerSelectedIds.length) return;
+          [pickerSelectedIds[idx], pickerSelectedIds[next]] = [pickerSelectedIds[next], pickerSelectedIds[idx]];
+          syncPickerSelectionUI();
+        });
+      });
     }
 
     function syncPickerSelectionUI() {
       if (!pickerMultiMode) return;
+      renderPickerSelectedStrip();
       if (pickerMultiCount) pickerMultiCount.textContent = `Đã chọn ${pickerSelectedIds.length} ảnh`;
       const confirmBtn = document.getElementById('btn-picker-confirm');
-      if (confirmBtn) confirmBtn.textContent = `Lưu Cover Photos (${pickerSelectedIds.length})`;
+      if (confirmBtn) confirmBtn.textContent = `Lưu danh sách (${pickerSelectedIds.length} ảnh)`;
+
+      const list = getPickerList();
+      const allInTabSelected = list.length > 0 && list.every((x) => pickerSelectedIds.includes(x.id));
+      const selAllLbl = document.getElementById('btn-picker-select-all-label');
+      if (selAllLbl) {
+        selAllLbl.textContent = allInTabSelected
+          ? `Bỏ chọn nhóm này (${list.length})`
+          : `Chọn tất cả (${list.length})`;
+      }
 
       pickerGrid?.querySelectorAll('[data-pick-item]').forEach((btn) => {
         const id = btn.getAttribute('data-pick-item');
@@ -1181,66 +1201,129 @@
         btn.classList.toggle('ring-2', isSel);
         btn.classList.toggle('ring-light-primary', isSel);
         btn.classList.toggle('border-light-primary', isSel);
+        btn.classList.toggle('bg-light-surface-variant/35', isSel && pickerViewMode === 'list');
         const badge = btn.querySelector('[data-pick-order]');
         if (badge) {
           badge.textContent = isSel ? `#${orderIdx + 1}` : '';
           badge.classList.toggle('hidden', !isSel);
         }
+        const chk = btn.querySelector('[data-pick-chk]');
+        if (chk) chk.checked = isSel;
       });
     }
 
     function renderPickerGrid() {
       if (!pickerGrid) return;
+      syncPickerViewToggleUI();
+
       const activeCls = 'px-3.5 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm';
       const inactiveCls =
         'px-3.5 py-1.5 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-variant';
 
       if (pickerTabsEl) {
-        const allTab = `<button type="button" data-picker-cat="all" class="${pickerCat === 'all' ? activeCls : inactiveCls}">Tất cả</button>`;
+        const allTab = `<button type="button" data-picker-cat="all" class="${pickerCat === 'all' ? activeCls : inactiveCls}">Tất cả (${store.length})</button>`;
         const albumTabs = albums
-          .map(
-            (a) =>
-              `<button type="button" data-picker-cat="${escapeHtml(a.id)}" class="${pickerCat === a.id ? activeCls : inactiveCls}">${escapeHtml(a.nameVi)}</button>`
-          )
+          .map((a) => {
+            const cnt = store.filter((x) => x.category === a.id).length;
+            return `<button type="button" data-picker-cat="${escapeHtml(a.id)}" class="${pickerCat === a.id ? activeCls : inactiveCls}">${escapeHtml(a.nameVi)} (${cnt})</button>`;
+          })
           .join('');
         pickerTabsEl.innerHTML = allTab + albumTabs;
         pickerTabsEl.querySelectorAll('[data-picker-cat]').forEach((btn) => {
           btn.addEventListener('click', () => {
             pickerCat = btn.getAttribute('data-picker-cat') || 'all';
+            pickerLastId = null;
             renderPickerGrid();
           });
         });
       }
 
-      const list = pickerCat === 'all' ? store : store.filter((x) => x.category === pickerCat);
+      const list = getPickerList();
+      pickerGrid.className =
+        pickerViewMode === 'list'
+          ? 'flex flex-col gap-2'
+          : 'grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4';
+
       if (list.length === 0) {
         pickerGrid.innerHTML = `<div class="col-span-full py-10 text-center text-body-md text-light-on-surface-variant">Chưa có ảnh trong album này.</div>`;
+        syncPickerSelectionUI();
         return;
       }
 
-      pickerGrid.innerHTML = list
-        .map((item) => {
-          const orderIdx = pickerMultiMode ? pickerSelectedIds.indexOf(item.id) : -1;
-          const isSel = orderIdx !== -1;
-          return `
-        <button type="button" data-pick-item="${escapeHtml(item.id)}" class="group block w-full text-left rounded-lg overflow-hidden border ${isSel ? 'ring-2 ring-light-primary border-light-primary' : 'border-light-outline-variant/60'} hover:border-light-primary hover:ring-2 hover:ring-light-primary/30 transition-all bg-light-surface-container-low shadow-sm">
-          <div class="relative w-full h-32 sm:h-44 lg:h-48 overflow-hidden bg-light-surface-container">
-            <img src="${escapeHtml(item.dataUrl)}" alt="${escapeHtml(item.name)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/65 text-white font-label text-[11px] backdrop-blur-sm">${escapeHtml(getAlbumLabel(item.category))}</span>
-            <span data-pick-order class="${isSel ? '' : 'hidden'} absolute top-2 right-2 px-2 py-0.5 rounded-full bg-light-primary text-white font-mono text-label-sm font-semibold shadow">${isSel ? '#' + (orderIdx + 1) : ''}</span>
-          </div>
-          <div class="px-3 py-2.5 truncate font-label text-label-sm text-light-on-surface bg-light-surface-container-lowest border-t border-light-outline-variant/40">${escapeHtml(item.name || item.id)}</div>
-        </button>`;
-        })
-        .join('');
+      if (pickerViewMode === 'list') {
+        pickerGrid.innerHTML = list
+          .map((item) => {
+            const orderIdx = pickerMultiMode ? pickerSelectedIds.indexOf(item.id) : -1;
+            const isSel = orderIdx !== -1;
+            return `
+          <button type="button" data-pick-item="${escapeHtml(item.id)}" class="w-full px-3 py-2 rounded-lg border ${isSel ? 'ring-2 ring-light-primary border-light-primary bg-light-surface-variant/35' : 'border-light-outline-variant/60 bg-light-surface-container-low/50 hover:bg-light-surface-container-low'} flex items-center justify-between gap-3 text-left transition-all select-none">
+            <div class="flex items-center gap-3 min-w-0">
+              ${pickerMultiMode ? `<input type="checkbox" data-pick-chk ${isSel ? 'checked' : ''} tabindex="-1" class="w-4 h-4 rounded border-light-outline text-light-primary pointer-events-none shrink-0">` : ''}
+              <img src="${escapeHtml(item.dataUrl)}" alt="${escapeHtml(item.name)}" loading="lazy" class="w-16 h-12 rounded-md object-cover bg-light-surface-container border border-light-outline-variant/40 shrink-0">
+              <div class="flex flex-col min-w-0">
+                <span class="font-label text-label-sm text-light-on-surface truncate">${escapeHtml(item.name || item.id)}</span>
+                <span class="font-label text-[11px] text-light-on-surface-variant">${escapeHtml(getAlbumLabel(item.category))}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="font-mono text-[11px] text-light-on-surface-variant tabular-nums">${escapeHtml(formatBytes(getDataUrlBytes(item.dataUrl)))}</span>
+              <span role="button" tabindex="0" data-picker-zoom="${escapeHtml(item.id)}" title="Phóng to ảnh" class="p-1 rounded-md hover:bg-black/10 text-light-on-surface-variant hover:text-light-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">zoom_in</span></span>
+              <span data-pick-order class="${isSel ? '' : 'hidden'} px-2 py-0.5 rounded-full bg-light-primary text-white font-mono text-label-sm font-semibold">${isSel ? '#' + (orderIdx + 1) : ''}</span>
+            </div>
+          </button>`;
+          })
+          .join('');
+      } else {
+        pickerGrid.innerHTML = list
+          .map((item) => {
+            const orderIdx = pickerMultiMode ? pickerSelectedIds.indexOf(item.id) : -1;
+            const isSel = orderIdx !== -1;
+            return `
+          <button type="button" data-pick-item="${escapeHtml(item.id)}" class="group block w-full text-left rounded-lg overflow-hidden border ${isSel ? 'ring-2 ring-light-primary border-light-primary' : 'border-light-outline-variant/60'} hover:border-light-primary hover:ring-2 hover:ring-light-primary/30 transition-all bg-light-surface-container-low shadow-sm select-none">
+            <div class="relative w-full h-32 sm:h-44 lg:h-48 overflow-hidden bg-light-surface-container">
+              <img src="${escapeHtml(item.dataUrl)}" alt="${escapeHtml(item.name)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/65 text-white font-label text-[11px] backdrop-blur-sm">${escapeHtml(getAlbumLabel(item.category))}</span>
+              <span role="button" tabindex="0" data-picker-zoom="${escapeHtml(item.id)}" title="Phóng to ảnh" class="absolute bottom-2 right-2 w-7 h-7 rounded-full bg-black/65 hover:bg-light-primary text-white inline-flex items-center justify-center backdrop-blur-sm transition-colors"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">zoom_in</span></span>
+              <span data-pick-order class="${isSel ? '' : 'hidden'} absolute top-2 right-2 px-2 py-0.5 rounded-full bg-light-primary text-white font-mono text-label-sm font-semibold shadow">${isSel ? '#' + (orderIdx + 1) : ''}</span>
+            </div>
+            <div class="px-3 py-2.5 truncate font-label text-label-sm text-light-on-surface bg-light-surface-container-lowest border-t border-light-outline-variant/40">${escapeHtml(item.name || item.id)}</div>
+          </button>`;
+          })
+          .join('');
+      }
+
+      pickerGrid.querySelectorAll('[data-picker-zoom]').forEach((zBtn) => {
+        zBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          openMediaDetail(zBtn.getAttribute('data-picker-zoom'), list);
+        });
+      });
 
       pickerGrid.querySelectorAll('[data-pick-item]').forEach((btn) => {
-        btn.addEventListener('click', async () => {
+        btn.addEventListener('click', async (e) => {
           const id = btn.getAttribute('data-pick-item');
           if (pickerMultiMode) {
+            if (e.shiftKey && pickerLastId) {
+              const startIdx = list.findIndex((x) => x.id === pickerLastId);
+              const endIdx = list.findIndex((x) => x.id === id);
+              if (startIdx !== -1 && endIdx !== -1) {
+                const from = Math.min(startIdx, endIdx);
+                const to = Math.max(startIdx, endIdx);
+                for (let i = from; i <= to; i++) {
+                  if (!pickerSelectedIds.includes(list[i].id)) {
+                    pickerSelectedIds.push(list[i].id);
+                  }
+                }
+                pickerLastId = id;
+                syncPickerSelectionUI();
+                return;
+              }
+            }
             const pos = pickerSelectedIds.indexOf(id);
             if (pos === -1) pickerSelectedIds.push(id);
             else pickerSelectedIds.splice(pos, 1);
+            pickerLastId = id;
             syncPickerSelectionUI();
             return;
           }
@@ -1261,19 +1344,66 @@
       pickerCat = defaultCat;
       pickerMultiMode = Boolean(multiOpts);
       pickerSelectedIds = pickerMultiMode && Array.isArray(multiOpts.initialIds) ? [...multiOpts.initialIds] : [];
+      pickerCoverId = pickerMultiMode ? multiOpts.initialCoverId || pickerSelectedIds[0] || null : null;
+      pickerLastId = null;
       if (pickerTitleEl) pickerTitleEl.textContent = title;
-      if (pickerMultiMode) pickerFooter?.classList.remove('hidden');
-      else pickerFooter?.classList.add('hidden');
+      if (pickerSubEl) {
+        pickerSubEl.textContent = pickerMultiMode
+          ? 'Chọn nhiều ảnh (giữ Shift để chọn liên tiếp), bấm ★ để chọn 1 Ảnh bìa rồi bấm Lưu'
+          : 'Nhấn vào ảnh bất kỳ để áp dụng ngay';
+      }
+      pickerFooter?.classList.toggle('hidden', !pickerMultiMode);
+      pickerTools?.classList.toggle('hidden', !pickerMultiMode);
       modal?.classList.remove('hidden');
       renderPickerGrid();
     }
 
+    document.getElementById('btn-picker-reset')?.addEventListener('click', async () => {
+      const cb = pickerCallback;
+      closePicker();
+      if (typeof cb === 'function') await cb({ ids: [], coverId: null });
+    });
+
     document.getElementById('btn-picker-confirm')?.addEventListener('click', async () => {
       const cb = pickerCallback;
-      const resultIds = [...pickerSelectedIds];
+      const result = { ids: [...pickerSelectedIds], coverId: pickerCoverId };
       closePicker();
-      if (typeof cb === 'function') await cb(resultIds);
+      if (typeof cb === 'function') await cb(result);
     });
+
+    document.getElementById('btn-picker-view-list')?.addEventListener('click', () => {
+      pickerViewMode = 'list';
+      localStorage.setItem(PICKER_VIEW_KEY, 'list');
+      renderPickerGrid();
+    });
+    document.getElementById('btn-picker-view-grid')?.addEventListener('click', () => {
+      pickerViewMode = 'grid';
+      localStorage.setItem(PICKER_VIEW_KEY, 'grid');
+      renderPickerGrid();
+    });
+    document.getElementById('btn-picker-select-all')?.addEventListener('click', () => {
+      if (!pickerMultiMode) return;
+      const list = getPickerList();
+      if (list.length === 0) return;
+      const allSelected = list.every((x) => pickerSelectedIds.includes(x.id));
+      if (allSelected) {
+        const tabIds = new Set(list.map((x) => x.id));
+        pickerSelectedIds = pickerSelectedIds.filter((id) => !tabIds.has(id));
+      } else {
+        list.forEach((x) => {
+          if (!pickerSelectedIds.includes(x.id)) pickerSelectedIds.push(x.id);
+        });
+      }
+      pickerLastId = null;
+      syncPickerSelectionUI();
+    });
+    document.getElementById('btn-picker-deselect-all')?.addEventListener('click', () => {
+      if (!pickerMultiMode) return;
+      pickerSelectedIds = [];
+      pickerLastId = null;
+      syncPickerSelectionUI();
+    });
+
     document.getElementById('btn-picker-cancel')?.addEventListener('click', closePicker);
     document.getElementById('btn-close-picker')?.addEventListener('click', closePicker);
     modal?.addEventListener('click', (e) => {
@@ -1358,8 +1488,8 @@
       if (mdSelectChk) mdSelectChk.checked = selectedIds.has(item.id);
     }
 
-    function openMediaDetail(id) {
-      mdList = getFilteredStore();
+    function openMediaDetail(id, customList = null) {
+      mdList = Array.isArray(customList) && customList.length > 0 ? customList : getFilteredStore();
       const idx = mdList.findIndex((x) => x.id === id);
       if (idx === -1) return;
       mdIdx = idx;
@@ -1370,7 +1500,9 @@
 
     function closeMediaDetail() {
       mdModal?.classList.add('hidden');
-      document.body.style.overflow = '';
+      if (!modal || modal.classList.contains('hidden')) {
+        document.body.style.overflow = '';
+      }
     }
 
     function stepMediaDetail(delta) {

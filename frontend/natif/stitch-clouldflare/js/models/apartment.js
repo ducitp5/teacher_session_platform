@@ -21,6 +21,7 @@
       this.priceNight = config.priceNight || '';
       this.priceMonth = config.priceMonth || '';
       this.photo = config.photo || '';
+      this.slidePhotoIds = Array.isArray(config.slidePhotoIds) ? config.slidePhotoIds : [];
       this.vi = config.vi || {};
       this.en = config.en || {};
       this.amenities = Array.isArray(config.amenities) ? config.amenities : [];
@@ -56,14 +57,11 @@
     }
 
     getAlbumPhotos(data) {
-      return window.NatifWebUtils.getGalleryPhotos(data, this.albumId);
+      return window.NatifWebUtils.resolveSlidePhotos(data, this.slidePhotoIds, this.photo, this.albumId);
     }
 
     getSlidePhotos(data) {
-      const albumPhotos = this.getAlbumPhotos(data);
-      if (!this.photo) return albumPhotos;
-      const rest = albumPhotos.filter((src) => src !== this.photo);
-      return [this.photo, ...rest];
+      return this.getAlbumPhotos(data);
     }
 
     getGalleryButtonLabel(data, lang = 'vi') {

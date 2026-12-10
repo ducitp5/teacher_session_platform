@@ -91,6 +91,27 @@
     return [];
   }
 
+  /**
+   * Resolves ordered slide photos from explicit `slidePhotoIds` (referencing `mediaStore`),
+   * falling back to `fallbackCategory` album, and placing `coverPhoto` first when present.
+   */
+  function resolveSlidePhotos(data, slidePhotoIds, coverPhoto, fallbackCategory) {
+    const store = Array.isArray(data?.mediaStore) ? data.mediaStore : [];
+    let list = [];
+    if (Array.isArray(slidePhotoIds) && slidePhotoIds.length > 0) {
+      const byId = new Map(store.filter((item) => item && item.id && item.dataUrl).map((item) => [item.id, item.dataUrl]));
+      list = slidePhotoIds.map((id) => byId.get(id)).filter(Boolean);
+    }
+    if (list.length === 0 && fallbackCategory) {
+      list = getGalleryPhotos(data, fallbackCategory);
+    }
+    if (coverPhoto) {
+      const rest = list.filter((src) => src !== coverPhoto);
+      return [coverPhoto, ...rest];
+    }
+    return list;
+  }
+
   function applySiteTheme(data) {
     const theme = data?.theme || {};
     const shell = document.getElementById('page-shell');
@@ -114,6 +135,7 @@
     countAvailableUnits,
     getMediaAlbums,
     getGalleryPhotos,
+    resolveSlidePhotos,
     applySiteTheme
   };
 })();

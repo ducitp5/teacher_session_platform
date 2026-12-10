@@ -14,11 +14,16 @@
     const info = data?.info || {};
     const store = Array.isArray(data?.mediaStore) ? data.mediaStore : [];
 
-    // 1. Custom cover photos explicitly selected in Admin (ordered, zero base64 duplication)
+    // 1. Custom cover photos explicitly selected in Admin (puts chosen cover photo first)
     if (Array.isArray(info.heroPhotoIds) && info.heroPhotoIds.length > 0) {
       const byId = new Map(store.filter((item) => item && item.id && item.dataUrl).map((item) => [item.id, item.dataUrl]));
       const chosen = info.heroPhotoIds.map((id) => byId.get(id)).filter(Boolean);
-      if (chosen.length > 0) return chosen;
+      if (chosen.length > 0) {
+        if (info.heroPhoto && chosen.includes(info.heroPhoto)) {
+          return [info.heroPhoto, ...chosen.filter((src) => src !== info.heroPhoto)];
+        }
+        return chosen;
+      }
     }
 
     // 2. Fallback: featured heroPhoto + general album photos

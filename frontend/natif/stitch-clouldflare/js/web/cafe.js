@@ -265,13 +265,12 @@
   }
 
   function renderCafe(data) {
-    const { getGalleryPhotos } = window.NatifWebUtils;
+    const { getGalleryPhotos, resolveSlidePhotos } = window.NatifWebUtils;
     const lang = window.NatifI18n.getLang();
     const cafe = data?.cafe || {};
-    const spaceList = getGalleryPhotos(data, 'coffeeSpace');
     menuPhotos = getGalleryPhotos(data, 'coffeeMenu');
 
-    cafePhotos = spaceList.length > 0 ? spaceList : cafe.photo ? [cafe.photo] : [];
+    cafePhotos = resolveSlidePhotos(data, cafe.slidePhotoIds, cafe.photo, 'coffeeSpace');
     if (slideIdx >= cafePhotos.length) slideIdx = 0;
 
     renderCafeThumbs();
