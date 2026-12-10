@@ -53,6 +53,14 @@
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
+    if (window.ComponentLoader?.loadAllComponents) {
+      await window.ComponentLoader.loadAllComponents();
+    }
+
+    if (window.NatifAdminAuth?.requireAuth) {
+      await window.NatifAdminAuth.requireAuth();
+    }
+
     window.NatifAdminUtils.setOnPersist((saved) => {
       savedSnapshot = cloneData(saved);
     });

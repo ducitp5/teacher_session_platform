@@ -1,0 +1,81 @@
+<!-- Admin Login Gate Component (components/admin/login.html) -->
+<div
+  id="admin-login-gate"
+  class="min-h-screen w-full flex items-center justify-center px-4 py-10 bg-light-surface-container-low"
+>
+  <div class="w-full max-w-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/60 shadow-lg p-6 sm:p-8 flex flex-col gap-6">
+    <div class="flex flex-col items-center text-center gap-3">
+      <img src="./img/logo.png" alt="NATIF Logo" class="w-14 h-14 rounded-lg object-cover shadow-sm" />
+      <div class="flex flex-col gap-1">
+        <h1 class="font-headline text-headline-md text-light-primary">Đăng nhập NATIF Admin</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant">
+          Vui lòng đăng nhập để quản trị Căn hộ, Thực đơn &amp; Thư viện ảnh
+        </p>
+      </div>
+    </div>
+
+    <form id="admin-login-form" class="flex flex-col gap-4" autocomplete="on">
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-lg text-light-on-surface">Tên đăng nhập</span>
+        <input
+          id="login-username"
+          name="username"
+          type="text"
+          required
+          autocomplete="username"
+          placeholder="Nhập tên đăng nhập..."
+          class="w-full px-4 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"
+        />
+      </label>
+
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-lg text-light-on-surface">Mật khẩu</span>
+        <div class="relative">
+          <input
+            id="login-password"
+            name="password"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder="Nhập mật khẩu..."
+            class="w-full pl-4 pr-11 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"
+          />
+          <button
+            id="btn-toggle-login-pass"
+            type="button"
+            aria-label="Hiện / Ẩn mật khẩu"
+            class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-light-on-surface-variant hover:text-light-primary transition-colors"
+          >
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+          </button>
+        </div>
+      </label>
+
+      <div
+        id="login-error"
+        role="alert"
+        class="hidden px-3.5 py-2.5 rounded-md bg-light-error-container/50 border border-light-error/30 text-light-error font-label text-label-sm"
+      >
+        Tên đăng nhập hoặc mật khẩu không đúng.
+      </div>
+
+      <button
+        type="submit"
+        class="mt-1 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-light-primary hover:bg-light-primary-container text-light-on-primary font-label text-label-lg transition-colors duration-state-change"
+      >
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+        <span>Đăng nhập</span>
+      </button>
+    </form>
+
+    <div class="pt-3 border-t border-light-outline-variant/40 text-center">
+      <a
+        href="./index.html"
+        class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant hover:text-light-primary transition-colors"
+      >
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span>Quay lại Trang chủ NATIF</span>
+      </a>
+    </div>
+  </div>
+</div>
