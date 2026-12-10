@@ -201,7 +201,8 @@
       if (res.ok) {
         targetEl.innerHTML = await res.text();
         if (window.ComponentLoader?.loadAllComponents) {
-          await window.ComponentLoader.loadAllComponents();
+          const baseUrl = new URL(path, window.location.href).href;
+          await window.ComponentLoader.loadAllComponents(targetEl, baseUrl);
         }
         templateCache[path] = targetEl.innerHTML;
       } else {
