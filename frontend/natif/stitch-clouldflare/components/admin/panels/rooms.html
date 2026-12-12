@@ -1,0 +1,67 @@
+<!-- Admin Panel: Rooms & Pricing (components/admin/panels/rooms.html) -->
+<section class="flex flex-col gap-6">
+  <!-- Rate Editor Card -->
+  <div class="bg-light-surface-container-lowest rounded-lg p-6 shadow-sm flex flex-col gap-5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <h2 data-i18n="rateTitle" class="font-title text-title-lg text-light-on-surface">Chỉnh sửa bảng giá niêm yết</h2>
+      <span data-i18n="rateHint" class="font-label text-label-sm text-light-on-surface-variant">Áp dụng trực tiếp cho bảng giá trên trang chủ &amp; trang chi tiết</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="p-4 rounded-lg bg-light-surface-container-low flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <span data-i18n="r1Title" class="font-title text-title-md text-light-on-surface">Căn hộ 1 Phòng ngủ (30m²)</span>
+          <span class="font-label text-label-sm text-light-primary">8 căn</span>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span data-i18n="lblNightRate" class="font-label text-label-sm text-light-on-surface-variant">Giá / đêm (VNĐ)</span>
+            <input id="rate-1br-night" type="text" class="w-full px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-i18n="lblMonthRate" class="font-label text-label-sm text-light-on-surface-variant">Giá / tháng (VNĐ)</span>
+            <input id="rate-1br-month" type="text" class="w-full px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          </label>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-lg bg-light-surface-container-low flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <span data-i18n="r2Title" class="font-title text-title-md text-light-on-surface">Căn hộ 2 Phòng ngủ (50m²)</span>
+          <span class="font-label text-label-sm text-light-primary">4 căn</span>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span data-i18n="lblNightRate" class="font-label text-label-sm text-light-on-surface-variant">Giá / đêm (VNĐ)</span>
+            <input id="rate-2br-night" type="text" class="w-full px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-i18n="lblMonthRate" class="font-label text-label-sm text-light-on-surface-variant">Giá / tháng (VNĐ)</span>
+            <input id="rate-2br-month" type="text" class="w-full px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12 Units Status Table -->
+  <div class="bg-light-surface-container-lowest rounded-lg shadow-sm overflow-x-auto">
+    <div class="px-6 py-4 border-b border-light-outline-variant/60 flex flex-wrap items-center justify-between gap-4">
+      <h2 data-i18n="unitListTitle" class="font-title text-title-lg text-light-on-surface">Trạng thái 12 căn hộ (Tầng 3 – Tầng 6)</h2>
+      <span data-i18n="unitListHint" class="font-label text-label-sm text-light-on-surface-variant">Đổi trạng thái hoặc ghi chú rồi bấm Lưu &amp; Cập nhật web</span>
+    </div>
+
+    <table class="w-full text-left border-collapse whitespace-nowrap">
+      <thead>
+        <tr class="bg-light-surface-container-low/60 border-b border-light-outline-variant/60">
+          <th data-i18n="colRoom" class="px-6 py-3.5 font-label text-label-lg text-light-on-surface">Phòng</th>
+          <th data-i18n="colFloor" class="px-6 py-3.5 font-label text-label-lg text-light-on-surface">Tầng</th>
+          <th data-i18n="colSpec" class="px-6 py-3.5 font-label text-label-lg text-light-on-surface">Loại căn hộ</th>
+          <th data-i18n="colGuest" class="px-6 py-3.5 font-label text-label-lg text-light-on-surface">Khách / Ghi chú</th>
+          <th data-i18n="colStatus" class="px-6 py-3.5 font-label text-label-lg text-light-on-surface">Trạng thái</th>
+        </tr>
+      </thead>
+      <tbody id="units-tbody" class="divide-y divide-light-outline-variant/40"></tbody>
+    </table>
+  </div>
+</section>

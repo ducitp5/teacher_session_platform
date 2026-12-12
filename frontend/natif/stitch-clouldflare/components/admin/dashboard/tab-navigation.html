@@ -1,0 +1,41 @@
+<!-- Tab Navigation & JSON Backup Actions (components/admin/dashboard/tab-navigation.html) -->
+<div class="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant/60 pb-3">
+  <div id="admin-tabs" class="flex flex-wrap items-center gap-2" role="tablist">
+    <button data-tab="rooms" type="button" role="tab" aria-selected="true"
+      class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+      <span data-i18n="tabRooms">Căn hộ &amp; Bảng giá (12 phòng)</span>
+    </button>
+    <button data-tab="info" type="button" role="tab" aria-selected="false"
+      class="px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
+      <span data-i18n="tabInfo">Thông tin &amp; Liên hệ</span>
+    </button>
+    <button data-tab="cafe" type="button" role="tab" aria-selected="false"
+      class="px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
+      <span data-i18n="tabCafe">Thực đơn &amp; NATIF Café</span>
+    </button>
+    <button data-tab="gallery" type="button" role="tab" aria-selected="false"
+      class="px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
+      <span data-i18n="tabGallery">Ảnh &amp; Giao diện nền</span>
+    </button>
+    <button data-tab="inquiries" type="button" role="tab" aria-selected="false"
+      class="px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
+      <span data-i18n="tabInquiries">Yêu cầu đặt phòng</span> (<span id="tab-inq-badge">3</span>)
+    </button>
+    <!-- <button data-tab="database" type="button" role="tab" aria-selected="false" class="px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
+      <span data-i18n="tabDatabase">Cơ sở dữ liệu (Cloud)</span>
+    </button> -->
+  </div>
+
+  <!-- JSON Backup Quick Actions -->
+  <!-- <div class="flex flex-wrap items-center gap-2 shrink-0">
+    <button id="btn-download-json" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-light-primary">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+      <span>site.json</span>
+    </button>
+    <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-light-primary cursor-pointer">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+      <span>Import</span>
+      <input id="input-import-json" type="file" accept="application/json,.json" class="hidden">
+    </label>
+  </div> -->
+</div>

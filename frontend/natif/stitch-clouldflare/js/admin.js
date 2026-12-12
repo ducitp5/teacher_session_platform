@@ -1,0 +1,103 @@
+/**
+ * Admin Dashboard Orchestrator (js/admin.js)
+ *
+ * Mirrors Hibiki's admin.js architecture + snapshot-based Cancel/Revert support:
+ *  - Loads HTML components (`components/admin/header.html`, `components/admin/dashboard.html`)
+ *  - Instant render from IndexedDB cache + background sync from Firebase / Cloudflare KV / `./api/site.json`
+ *  - Keeps `savedSnapshot` so clicking Cancel restores the last saved state immediately
+ */
+(function () {
+  'use strict';
+
+  let siteData = null;
+  let savedSnapshot = null;
+  let activeTab = 'rooms';
+  let headerInitialized = false;
+
+  function cloneData(obj) {
+    if (!obj) return null;
+    if (typeof structuredClone === 'function') {
+      try {
+        return structuredClone(obj);
+      } catch (_) {}
+    }
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  async function render() {
+    if (!siteData) return;
+    const mainEl = document.getElementById('admin-panel-root');
+    if (!mainEl) return;
+
+    window.NatifI18n.applyTranslations();
+    window.NatifAdminHeader.updateKPIs(siteData);
+    window.NatifAdminHeader.updateTabUI(activeTab);
+
+    const panelRenderer = window.NatifAdminPanels?.[activeTab];
+    if (typeof panelRenderer === 'function') {
+      await panelRenderer(mainEl, siteData, () => {
+        window.NatifAdminHeader.updateKPIs(siteData);
+      });
+    }
+  }
+
+  async function revertChanges() {
+    if (!savedSnapshot) return;
+    siteData = cloneData(savedSnapshot);
+    await render();
+    const msg =
+      window.NatifI18n.getLang() === 'en'
+        ? 'Changes discarded — restored previous saved data.'
+        : 'Đã hủy thay đổi — khôi phục về dữ liệu cũ.';
+    window.NatifAdminUtils.showToast(msg, 'ok');
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    if (window.ComponentLoader?.loadAllComponents) {
+      await window.ComponentLoader.loadAllComponents();
+    }
+
+    if (window.NatifAdminAuth?.requireAuth) {
+      await window.NatifAdminAuth.requireAuth();
+    }
+
+    window.NatifAdminUtils.setOnPersist((saved) => {
+      savedSnapshot = cloneData(saved);
+    });
+
+    window.NatifI18n.onChange(() => {
+      if (siteData) {
+        window.NatifAdminHeader.updateKPIs(siteData);
+      }
+    });
+
+    const panelRoot = document.getElementById('admin-panel-root');
+    if (panelRoot && !panelRoot.innerHTML.trim()) {
+      panelRoot.innerHTML =
+        '<div class="bg-light-surface-container-lowest rounded-lg p-8 shadow-sm flex items-center justify-center gap-3 text-body-md text-light-on-surface-variant"><span class="material-symbols-outlined animate-spin text-light-primary" aria-hidden="true">progress_activity</span><span>Đang tải dữ liệu mới nhất từ Firebase...</span></div>';
+    }
+
+    await window.SiteStorage.bindCachedData(async (data) => {
+      if (!headerInitialized && window.NatifAdminHeader) {
+        window.NatifAdminHeader.initHeader({
+          getSiteData: () => siteData,
+          setSiteData: (next) => {
+            siteData = next;
+          },
+          getActiveTab: () => activeTab,
+          setActiveTab: (tab) => {
+            activeTab = tab;
+          },
+          onRevert: revertChanges,
+          onRender: render
+        });
+        window.NatifAdminAuth?.initChangePasswordModal?.(() => siteData);
+        headerInitialized = true;
+      }
+
+      siteData = data;
+      savedSnapshot = cloneData(data);
+      await render();
+    });
+  });
+})();

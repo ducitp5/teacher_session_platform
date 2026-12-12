@@ -1,0 +1,125 @@
+<!-- Admin Panel: Cloud Database (components/admin/panels/database.html) -->
+<section class="flex flex-col gap-6">
+  <div class="bg-light-surface-container-lowest rounded-lg p-6 shadow-sm flex flex-col gap-6">
+    <div class="flex flex-col gap-1">
+      <h2 class="font-title text-title-lg text-light-on-surface">Kết nối Cơ sở dữ liệu Cloud (Firebase / Cloudflare KV)</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant">Khi lưu cấu hình tại đây, mọi thay đổi từ Admin sẽ đồng bộ thời gian thực lên website chạy trên Cloudflare Workers Static Assets.</p>
+    </div>
+
+    <form id="form-db-config" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-lg text-light-on-surface">Firebase Realtime Database URL</span>
+        <input id="db-firebase-url" name="firebaseDatabaseUrl" type="url" placeholder="https://natif-hangbun-default-rtdb.asia-southeast1.firebasedatabase.app" class="w-full px-4 py-3 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:outline-none">
+      </label>
+
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-lg text-light-on-surface">Cloudflare KV Worker URL (tùy chọn)</span>
+        <input id="db-cloudflare-url" name="cloudflareWorkerApiUrl" type="url" placeholder="https://natif-api.your-subdomain.workers.dev" class="w-full px-4 py-3 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:outline-none">
+      </label>
+
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-lg text-light-on-surface">API Secret / Auth Token (tùy chọn)</span>
+        <input id="db-api-secret" name="apiSecret" type="password" placeholder="••••••••" class="w-full px-4 py-3 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:outline-none">
+      </label>
+
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-lg text-light-on-surface">Nguồn dữ liệu đang dùng</span>
+        <select id="db-data-source" class="w-full px-4 py-3 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+          <option value="firebase">Cloud / Browser Cache (Mặc định)</option>
+          <option value="local">Local ./api/site.json (Bỏ qua Cloud)</option>
+        </select>
+      </label>
+
+      <div class="md:col-span-2 flex flex-wrap items-center gap-3 pt-2">
+        <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">cloud_done</span>
+          <span>Lưu &amp; Đồng bộ ngay</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- External Free Image Host (Cloudinary / ImgBB) + 1-Click Migration -->
+  <div class="bg-light-surface-container-lowest rounded-lg p-6 shadow-sm flex flex-col gap-5">
+    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 class="font-title text-title-lg text-light-on-surface">Host Lưu Ảnh Miễn Phí (Cloudinary / ImgBB)</h2>
+          <span id="img-host-status-badge" class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-mono text-label-sm tabular-nums">Đang kiểm tra...</span>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant">Đẩy toàn bộ ảnh sang CDN miễn phí để kéo dung lượng Firebase xuống chỉ còn <strong>~35 KB</strong> — tăng gấp <strong>300–1.000 lần</strong> số lượt khách trên gói Free 10 GB/tháng.</p>
+      </div>
+    </div>
+
+    <form id="form-img-host" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <label class="md:col-span-2 flex flex-col gap-1.5">
+        <span class="font-label text-label-lg text-light-on-surface">Nhà cung cấp lưu ảnh</span>
+        <select id="img-host-provider" name="imageHostProvider" class="w-full px-4 py-3 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+          <option value="">Tắt — Lưu Base64 trực tiếp trên Firebase</option>
+          <option value="cloudinary">Cloudinary (Khuyên dùng — Free 25 GB/tháng, tự nén WebP/AVIF, không cần thẻ)</option>
+          <option value="imgbb">ImgBB (Free không giới hạn băng thông — chỉ cần 1 API Key)</option>
+        </select>
+      </label>
+
+      <!-- Cloudinary Fields -->
+      <div id="fields-cloudinary" class="hidden md:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-light-on-surface">Cloud Name</span>
+          <input id="cld-cloud-name" name="cloudinaryCloudName" type="text" placeholder="VD: dxy123abc" class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-light-on-surface">Unsigned Upload Preset</span>
+          <input id="cld-upload-preset" name="cloudinaryUploadPreset" type="text" placeholder="VD: natif_unsigned" class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-light-on-surface">Thư mục (Folder)</span>
+          <input id="cld-folder" name="cloudinaryFolder" type="text" value="natif" placeholder="natif" class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+        <p class="md:col-span-3 font-body text-label-sm text-light-on-surface-variant bg-light-surface-container-low/70 rounded-md px-3.5 py-2.5">
+          Cách lấy nhanh (2 phút, không cần thẻ): Tạo tài khoản tại <strong>cloudinary.com</strong> → copy <strong>Cloud Name</strong> trên Dashboard → vào <strong>Settings → Upload → Upload presets → Add upload preset</strong> → chọn Signing Mode = <strong>Unsigned</strong> → Save rồi dán tên preset vào đây.
+        </p>
+      </div>
+
+      <!-- ImgBB Fields -->
+      <div id="fields-imgbb" class="hidden md:col-span-2 grid grid-cols-1 gap-3">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-light-on-surface">ImgBB API Key</span>
+          <input id="imgbb-api-key" name="imgbbApiKey" type="password" placeholder="Dán API Key từ api.imgbb.com..." class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+        <p class="font-body text-label-sm text-light-on-surface-variant bg-light-surface-container-low/70 rounded-md px-3.5 py-2.5">
+          Cách lấy nhanh (1 phút, không cần thẻ): Đăng nhập <strong>api.imgbb.com</strong> → bấm <strong>Get API key</strong> → copy dán vào ô trên.
+        </p>
+      </div>
+
+      <div class="md:col-span-2 flex flex-wrap items-center gap-3 pt-1">
+        <button type="submit" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+          <span>Lưu cấu hình Host Ảnh</span>
+        </button>
+
+        <button id="btn-migrate-images" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-label text-label-sm hover:opacity-90 transition-opacity disabled:opacity-40">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cloud_upload</span>
+          <span id="btn-migrate-images-label">Chuyển toàn bộ ảnh Base64 lên Cloud</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Live Migration Progress Bar -->
+    <div id="migrate-progress-wrap" class="hidden flex flex-col gap-2 pt-2 border-t border-light-outline-variant/40">
+      <div class="flex items-center justify-between gap-2 font-label text-label-sm text-light-primary">
+        <span id="migrate-progress-text">Đang chuẩn bị...</span>
+        <span id="migrate-progress-pct" class="font-mono tabular-nums">0%</span>
+      </div>
+      <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+        <div id="migrate-progress-bar" class="h-full bg-light-primary transition-all duration-200" style="width: 0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cloudflare KV Worker Reference Snippet -->
+  <div class="bg-light-surface-container-lowest rounded-lg p-6 shadow-sm flex flex-col gap-3">
+    <h3 class="font-title text-title-md text-light-on-surface">Mã nguồn mẫu Cloudflare Worker KV (tùy chọn)</h3>
+    <p class="font-body text-body-md text-light-on-surface-variant">Nếu dùng Cloudflare Workers KV thay vì Firebase, tạo Worker mới gắn KV binding tên <code class="font-mono text-light-primary">NATIF_KV</code> và dán đoạn mã dưới đây:</p>
+    <textarea id="db-kv-snippet" readonly rows="10" class="w-full p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface"></textarea>
+  </div>
+</section>

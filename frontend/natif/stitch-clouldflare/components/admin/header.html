@@ -1,0 +1,64 @@
+<!-- Top Admin Header (components/admin/header.html) -->
+<header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant/60">
+  <div
+    class="max-w-7xl mx-auto px-4 sm:px-page-margin py-3 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+    <div class="flex items-center justify-between gap-3">
+      <a href="./index.html" title="Quay về trang chủ NATIF"
+        class="flex items-center gap-2.5 sm:gap-3 min-w-0 group hover:opacity-85 transition-opacity">
+        <img src="./img/logo.png" alt="NATIF Logo" class="w-9 h-9 sm:w-10 sm:h-10 rounded-md object-cover shrink-0">
+        <div class="flex flex-col min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-title text-title-md text-light-primary group-hover:underline truncate">NATIF Admin</span>
+            <span role="status"
+              class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">
+              <span>Số 3 Hàng Bún</span>
+            </span>
+          </div>
+          <span data-i18n="adminSub" class="font-label text-label-sm text-light-on-surface-variant truncate">Cập nhật
+            thông tin căn hộ, giá thuê &amp; NATIF Café</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="flex items-center justify-between sm:justify-end gap-2 sm:gap-2.5 w-full sm:w-auto">
+      <!-- Bilingual Toggle -->
+      <div class="inline-flex items-center rounded-full bg-light-surface-container-low p-1 shrink-0" role="group"
+        aria-label="Language switcher">
+        <button id="lang-vi" type="button" onclick="setLanguage('vi')"
+          class="px-2.5 sm:px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+          <span>VN</span>
+        </button>
+        <button id="lang-en" type="button" onclick="setLanguage('en')"
+          class="px-2.5 sm:px-3 py-1 rounded-full text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface transition-colors duration-state-change">
+          <span>EN</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-admin-cancel" type="button"
+          class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 sm:py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm sm:text-label-lg hover:bg-light-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">undo</span>
+          <span data-i18n="btnCancel">Hủy</span>
+        </button>
+
+        <button id="btn-admin-publish" type="button"
+          class="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm sm:text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">cloud_upload</span>
+          <span data-i18n="btnPublish">Lưu &amp; Cập nhật web</span>
+        </button>
+
+        <button id="btn-admin-change-pass" type="button" title="Đổi mật khẩu Admin"
+          class="inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary font-label text-label-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">key</span>
+          <span class="hidden lg:inline">Đổi mật khẩu</span>
+        </button>
+
+        <button id="btn-admin-logout" type="button" title="Đăng xuất khỏi Admin"
+          class="inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:border-light-error hover:text-light-error font-label text-label-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span class="hidden md:inline">Đăng xuất</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

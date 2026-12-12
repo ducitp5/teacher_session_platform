@@ -1,0 +1,52 @@
+<!-- Full-Screen Interactive Google Maps Zoom Modal Component (components/web/contact/map-modal.html) -->
+<div
+  id="natif-map-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Bản đồ NATIF Café & Residences"
+  class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center"
+>
+  <div class="w-full max-w-6xl h-[86vh] rounded-xl overflow-hidden bg-light-surface-container-lowest shadow-2xl border border-white/15 flex flex-col">
+    <div class="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 bg-light-surface-container-lowest border-b border-light-outline-variant/60 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="material-symbols-outlined text-light-primary text-title-lg shrink-0" aria-hidden="true">location_on</span>
+        <div class="flex flex-col min-w-0">
+          <span class="font-title text-title-md text-light-on-surface truncate">NATIF Café &amp; Residences — Số 3 Hàng Bún, Hà Nội</span>
+          <span id="map-modal-coords" class="font-mono text-label-sm text-light-on-surface-variant truncate"></span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          id="map-modal-open-link"
+          href="https://www.google.com/maps/search/?api=1&query=3+Hang+Bun,+Ba+Dinh,+Hanoi"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-light-primary hover:bg-light-primary-container text-light-on-primary font-label text-label-sm transition-colors"
+        >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">directions</span>
+          <span class="hidden sm:inline">Mở Google Maps</span>
+        </a>
+        <button
+          id="btn-close-map-modal"
+          type="button"
+          aria-label="Đóng bản đồ"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low hover:bg-light-error hover:text-white text-light-on-surface transition-colors"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="flex-1 bg-light-surface-container min-h-0">
+      <iframe
+        id="map-modal-iframe"
+        title="Bản đồ phóng to NATIF — Số 3 Hàng Bún, Hà Nội"
+        src="about:blank"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"
+        class="w-full h-full border-0"
+      ></iframe>
+    </div>
+  </div>
+</div>

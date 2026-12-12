@@ -1,0 +1,61 @@
+<!-- Transparent Pricing & Building Overview (components/web/pricing.html) -->
+<section id="bang-gia" class="bg-light-surface-container-low/95 py-10 sm:py-12">
+  <div class="max-w-[78rem] mx-auto px-4 sm:px-8 xl:px-12 flex flex-col gap-6">
+    <div class="flex flex-col gap-2">
+      <span data-i18n="priceEyebrow" class="font-label text-label-lg text-light-primary">Thông tin minh bạch</span>
+      <h2 data-i18n="priceHeading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Bảng giá tham khảo &amp; Quy mô tòa nhà</h2>
+    </div>
+
+    <div class="bg-light-surface-container-lowest rounded-lg shadow-sm overflow-x-auto natif-scrollbar">
+      <table class="w-full text-left border-collapse whitespace-nowrap">
+        <thead>
+          <tr class="border-b border-light-outline-variant/60 bg-light-surface-container-low/50">
+            <th data-i18n="thType" class="px-6 py-4 font-label text-label-lg text-light-on-surface">Loại hình</th>
+            <th data-i18n="thFloor" class="px-6 py-4 font-label text-label-lg text-light-on-surface">Vị trí / Số lượng</th>
+            <th data-i18n="thArea" class="px-6 py-4 font-label text-label-lg text-light-on-surface">Diện tích</th>
+            <th data-i18n="thNight" class="px-6 py-4 font-label text-label-lg text-light-on-surface">Giá theo đêm</th>
+            <th data-i18n="thMonth" class="px-6 py-4 font-label text-label-lg text-light-on-surface">Giá theo tháng</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-light-outline-variant/40">
+          <tr data-pricing-product="1br" tabindex="0" role="button" title="Nhấn để xem chi tiết &amp; hình ảnh Căn hộ 1 Phòng ngủ" class="cursor-pointer hover:bg-light-surface-variant/45 transition-colors group">
+            <td class="px-6 py-4 font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">
+              <span class="inline-flex items-center gap-2">
+                <span data-i18n="tr1Name">Căn hộ 1 Phòng ngủ</span>
+                <span class="material-symbols-outlined text-[18px] text-light-primary/70 opacity-70 group-hover:opacity-100" aria-hidden="true">open_in_full</span>
+              </span>
+            </td>
+            <td data-i18n="tr1Loc" class="px-6 py-4 font-body text-body-md text-light-on-surface-variant">Tầng 3–6 • 8 căn</td>
+            <td class="px-6 py-4 font-mono text-mono-md text-light-primary tabular-nums">30m²</td>
+            <td id="table-1br-night" class="px-6 py-4 font-mono text-mono-md text-light-on-surface tabular-nums">1.450.000đ</td>
+            <td id="table-1br-month" class="px-6 py-4 font-mono text-mono-md text-light-on-surface tabular-nums">17.000.000đ</td>
+          </tr>
+          <tr data-pricing-product="2br" tabindex="0" role="button" title="Nhấn để xem chi tiết &amp; hình ảnh Căn hộ 2 Phòng ngủ" class="cursor-pointer hover:bg-light-surface-variant/45 transition-colors group">
+            <td class="px-6 py-4 font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">
+              <span class="inline-flex items-center gap-2">
+                <span data-i18n="tr2Name">Căn hộ 2 Phòng ngủ</span>
+                <span class="material-symbols-outlined text-[18px] text-light-primary/70 opacity-70 group-hover:opacity-100" aria-hidden="true">open_in_full</span>
+              </span>
+            </td>
+            <td data-i18n="tr2Loc" class="px-6 py-4 font-body text-body-md text-light-on-surface-variant">Tầng 3–6 • 4 căn</td>
+            <td class="px-6 py-4 font-mono text-mono-md text-light-primary tabular-nums">50m²</td>
+            <td id="table-2br-night" class="px-6 py-4 font-mono text-mono-md text-light-on-surface tabular-nums">2.250.000đ</td>
+            <td id="table-2br-month" class="px-6 py-4 font-mono text-mono-md text-light-on-surface tabular-nums">21.000.000đ</td>
+          </tr>
+          <tr data-pricing-product="cafe" tabindex="0" role="button" title="Nhấn để xem chi tiết &amp; hình ảnh NATIF Café" class="cursor-pointer hover:bg-light-surface-variant/45 transition-colors group">
+            <td class="px-6 py-4 font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">
+              <span class="inline-flex items-center gap-2">
+                <span data-i18n="tr3Name">NATIF Café</span>
+                <span class="material-symbols-outlined text-[18px] text-light-primary/70 opacity-70 group-hover:opacity-100" aria-hidden="true">open_in_full</span>
+              </span>
+            </td>
+            <td data-i18n="tr3Loc" class="px-6 py-4 font-body text-body-md text-light-on-surface-variant">Tầng 1 + Tầng lửng</td>
+            <td class="px-6 py-4 font-mono text-mono-md text-light-primary tabular-nums">145m²</td>
+            <td id="table-cafe-hours" class="px-6 py-4 font-body text-body-md text-light-on-surface-variant">07:00 – 22:30 hàng ngày</td>
+            <td id="table-cafe-discount" class="px-6 py-4 font-body text-body-md text-light-primary">Giảm 15% cho cư dân</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

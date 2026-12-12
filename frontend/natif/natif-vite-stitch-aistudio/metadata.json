@@ -1,0 +1,6 @@
+{
+  "name": "NATIF Café & Residences — Số 3 Hàng Bún, Hà Nội",
+  "description": "Luxury serviced apartments and specialty café at No. 3 Hang Bun, Hanoi Old Quarter, with bilingual EN/VN showcase, apartment details, and building admin portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,51 @@
+<!-- 5. Media Detail & Zoom Modal (components/admin/panels/gallery/media-detail-modal.html) -->
+<div id="media-detail-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-[60] bg-black/92 backdrop-blur-sm flex flex-col justify-between select-none">
+  <!-- Top Bar: Title, Counter, Zoom Controls, Close -->
+  <div class="px-4 sm:px-6 py-3 border-b border-white/15 bg-black/50 flex flex-wrap items-center justify-between gap-3 text-white shrink-0">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <span id="md-album" class="px-2.5 py-0.5 rounded-full bg-light-primary text-white font-label text-label-sm shrink-0">Album</span>
+      <h3 id="md-name" class="font-title text-title-md text-white truncate">Tên ảnh</h3>
+      <span id="md-counter" class="px-2 py-0.5 rounded-full bg-white/15 font-mono text-label-sm text-white/90 tabular-nums shrink-0">1 / 1</span>
+    </div>
+
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="md-zoom-out" type="button" title="Thu nhỏ (-)" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">zoom_out</span>
+      </button>
+      <button id="md-zoom-reset" type="button" title="Đặt về 100% (0)" class="px-2.5 h-9 rounded-full bg-white/10 hover:bg-white/20 font-mono text-label-sm text-white tabular-nums transition-colors">100%</button>
+      <button id="md-zoom-in" type="button" title="Phóng to (+)" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">zoom_in</span>
+      </button>
+      <button id="md-close" type="button" title="Đóng (Esc)" class="ml-2 inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/15 hover:bg-light-error text-white transition-colors">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Center Zoomable & Pannable Stage -->
+  <div id="md-stage" class="relative flex-1 min-h-0 overflow-hidden flex items-center justify-center p-4 sm:p-10">
+    <button id="md-prev" type="button" aria-label="Ảnh trước" class="fixed left-3 sm:left-5 top-1/2 -translate-y-1/2 z-10 inline-flex items-center justify-center w-11 h-11 rounded-full bg-black/60 hover:bg-light-primary text-white border border-white/15 transition-colors">
+      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chevron_left</span>
+    </button>
+
+    <img id="md-img" src="" alt="" draggable="false" class="max-h-full max-w-full object-contain rounded-lg shadow-2xl transition-transform duration-150 cursor-zoom-in origin-center select-none">
+
+    <button id="md-next" type="button" aria-label="Ảnh sau" class="fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-10 inline-flex items-center justify-center w-11 h-11 rounded-full bg-black/60 hover:bg-light-primary text-white border border-white/15 transition-colors">
+      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chevron_right</span>
+    </button>
+  </div>
+
+  <!-- Bottom Metadata Details Bar -->
+  <div class="px-4 sm:px-6 py-3 border-t border-white/15 bg-black/60 text-white/85 flex flex-wrap items-center justify-between gap-3 shrink-0">
+    <div class="flex flex-wrap items-center gap-4 font-mono text-label-sm">
+      <span id="md-dims" class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-white/60" aria-hidden="true">aspect_ratio</span><span>—</span></span>
+      <span id="md-size" class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-white/60" aria-hidden="true">database</span><span>—</span></span>
+      <span id="md-format" class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-white/60" aria-hidden="true">image</span><span>—</span></span>
+      <span id="md-date" class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-white/60" aria-hidden="true">schedule</span><span>—</span></span>
+    </div>
+    <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 cursor-pointer font-label text-label-sm text-white">
+      <input id="md-select-chk" type="checkbox" class="rounded border-white/40 text-light-primary focus:ring-light-primary cursor-pointer">
+      <span>Chọn ảnh này</span>
+    </label>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+<!-- 1. Background Color / Image Customizer (components/admin/panels/gallery/background-customizer.html) -->
+<div class="bg-light-surface-container-lowest rounded-lg p-6 shadow-sm flex flex-col gap-6">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="flex flex-col gap-1">
+      <h2 data-i18n="bgTitle" class="font-title text-title-lg text-light-on-surface">Tùy chỉnh Màu nền &amp; Ảnh nền Website</h2>
+      <p data-i18n="bgSub" class="font-body text-body-md text-light-on-surface-variant">Chọn màu nền đơn sắc hoặc ảnh nền toàn trang cho trang chủ giới thiệu NATIF.</p>
+    </div>
+    <div class="inline-flex items-center gap-2 bg-light-surface-container-low p-1 rounded-lg self-start" role="group" aria-label="Background mode">
+      <button id="bg-mode-color" type="button" class="px-3.5 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">Màu nền</button>
+      <button id="bg-mode-image" type="button" class="px-3.5 py-1.5 rounded-md text-light-on-surface-variant font-label text-label-sm hover:text-light-on-surface transition-colors duration-state-change">Ảnh nền</button>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div class="lg:col-span-7 flex flex-col gap-5">
+      <!-- Color Picker Controls -->
+      <div id="bg-color-controls" class="flex flex-col gap-3">
+        <span class="font-label text-label-lg text-light-on-surface">Chọn màu nền nhanh hoặc tự chọn</span>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" data-bg-preset="#F8FAF8" data-bg-label="Giấy dó (Mặc định)" class="px-3.5 py-2 rounded-md bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:border-light-primary">Giấy dó</button>
+          <button type="button" data-bg-preset="#F3F4F2" data-bg-label="Xám ấm nhẹ" class="px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:border-light-primary">Xám ấm</button>
+          <button type="button" data-bg-preset="#DBE4E2" data-bg-label="Ngọc bích nhạt" class="px-3.5 py-2 rounded-md bg-light-surface-variant border border-light-outline-variant font-label text-label-sm text-light-primary hover:border-light-primary">Ngọc bích nhạt</button>
+          <button type="button" data-bg-preset="#111413" data-bg-label="Tối sang trọng" class="px-3.5 py-2 rounded-md bg-dark-surface border border-light-outline-variant font-label text-label-sm text-dark-on-surface hover:border-light-primary">Nền tối</button>
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant cursor-pointer">
+            <input id="custom-bg-color" type="color" value="#F8FAF8" class="w-6 h-6 rounded-sm border-0 bg-transparent cursor-pointer">
+            <span id="custom-bg-hex" class="font-mono text-mono-md text-light-on-surface tabular-nums">#F8FAF8</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Image Picker Controls -->
+      <div id="bg-image-controls" class="hidden flex flex-col gap-3">
+        <span class="font-label text-label-lg text-light-on-surface">Chọn ảnh nền từ Kho Ảnh Firebase hoặc tải từ máy</span>
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="btn-pick-bg-from-store" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-light-surface-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-high">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_library</span>
+            <span>Chọn từ Kho Ảnh</span>
+          </button>
+          <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm cursor-pointer hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload</span>
+            <span>Tải ảnh nền mới</span>
+            <input id="input-bg-upload" type="file" accept="image/*" class="hidden">
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Preview Box -->
+    <div class="lg:col-span-5">
+      <div id="bg-preview-box" class="rounded-lg border border-light-outline-variant bg-light-surface p-5 h-36 flex flex-col justify-between bg-cover bg-center">
+        <span class="inline-flex self-start px-2.5 py-1 rounded-full bg-light-surface-container-lowest/90 text-light-primary font-label text-label-sm">Xem trước nền trang</span>
+        <span id="bg-preview-label" class="inline-flex self-start px-3 py-1 rounded-md bg-light-surface-container-lowest/90 text-light-on-surface font-title text-title-md">Màu nền: Giấy dó (#F8FAF8)</span>
+      </div>
+    </div>
+  </div>
+</div>

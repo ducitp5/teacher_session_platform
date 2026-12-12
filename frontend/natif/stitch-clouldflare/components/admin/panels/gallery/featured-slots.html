@@ -1,0 +1,89 @@
+<!-- 2. 4 Featured Cover Slots (components/admin/panels/gallery/featured-slots.html) -->
+<div class="bg-light-surface-container-lowest rounded-lg p-6 shadow-sm flex flex-col gap-5">
+  <div class="flex flex-col gap-1">
+    <h2 data-i18n="galTitle" class="font-title text-title-lg text-light-on-surface">Ảnh đại diện chính (Trang chủ &amp; Chi tiết)</h2>
+    <p data-i18n="galSub" class="font-body text-body-md text-light-on-surface-variant">Chọn ảnh từ Kho Ảnh Firebase hoặc tải ảnh mới lên cho từng khu vực chính.</p>
+  </div>
+
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 items-stretch">
+    <article class="h-full bg-light-surface-container-low/50 rounded-lg overflow-hidden border border-light-outline-variant/50 hover:border-light-primary/60 flex flex-col justify-between transition-colors">
+      <div data-pick-slot="facade" class="cursor-pointer group" title="Nhấn để chọn danh sách ảnh slide &amp; ảnh bìa">
+        <div class="relative overflow-hidden bg-light-surface-container">
+          <img id="img-facade" src="./img/hero_hang_bun.jpg" alt="Ảnh mặt tiền tòa nhà" class="w-full h-40 object-cover group-hover:scale-[1.03] transition-transform duration-300">
+          <span id="slot-badge-facade" class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/65 text-white font-mono text-[11px] backdrop-blur-sm">Mặc định</span>
+        </div>
+        <div class="p-4 flex flex-col gap-0.5">
+          <span class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">Mặt tiền Hàng Bún</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Ảnh bìa Hero</span>
+        </div>
+      </div>
+      <footer class="px-4 py-3 bg-light-surface-container-lowest border-t border-light-outline-variant/40 flex items-center justify-between gap-2">
+        <button type="button" data-pick-slot="facade" class="px-2.5 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container">Chọn slide</button>
+        <label class="px-2.5 py-1.5 rounded-md bg-light-surface-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-high cursor-pointer">
+          <span>Tải mới</span>
+          <input type="file" accept="image/*" class="hidden" data-photo-target="facade">
+        </label>
+      </footer>
+    </article>
+
+    <article class="h-full bg-light-surface-container-low/50 rounded-lg overflow-hidden border border-light-outline-variant/50 hover:border-light-primary/60 flex flex-col justify-between transition-colors">
+      <div data-pick-slot="1br" class="cursor-pointer group" title="Nhấn để chọn danh sách ảnh slide &amp; ảnh bìa">
+        <div class="relative overflow-hidden bg-light-surface-container">
+          <img id="img-1br" src="./img/apt_1br_30m2.jpg" alt="Ảnh căn hộ 1 phòng ngủ 30m2" class="w-full h-40 object-cover group-hover:scale-[1.03] transition-transform duration-300">
+          <span id="slot-badge-1br" class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/65 text-white font-mono text-[11px] backdrop-blur-sm">Mặc định</span>
+        </div>
+        <div class="p-4 flex flex-col gap-0.5">
+          <span class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">Căn hộ 1PN — 30m²</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">8 căn (Tầng 3–6)</span>
+        </div>
+      </div>
+      <footer class="px-4 py-3 bg-light-surface-container-lowest border-t border-light-outline-variant/40 flex items-center justify-between gap-2">
+        <button type="button" data-pick-slot="1br" class="px-2.5 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container">Chọn slide</button>
+        <label class="px-2.5 py-1.5 rounded-md bg-light-surface-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-high cursor-pointer">
+          <span>Tải mới</span>
+          <input type="file" accept="image/*" class="hidden" data-photo-target="1br">
+        </label>
+      </footer>
+    </article>
+
+    <article class="h-full bg-light-surface-container-low/50 rounded-lg overflow-hidden border border-light-outline-variant/50 hover:border-light-primary/60 flex flex-col justify-between transition-colors">
+      <div data-pick-slot="2br" class="cursor-pointer group" title="Nhấn để chọn danh sách ảnh slide &amp; ảnh bìa">
+        <div class="relative overflow-hidden bg-light-surface-container">
+          <img id="img-2br" src="./img/apt_2br_50m2.jpg" alt="Ảnh căn hộ 2 phòng ngủ 50m2" class="w-full h-40 object-cover group-hover:scale-[1.03] transition-transform duration-300">
+          <span id="slot-badge-2br" class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/65 text-white font-mono text-[11px] backdrop-blur-sm">Mặc định</span>
+        </div>
+        <div class="p-4 flex flex-col gap-0.5">
+          <span class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">Căn hộ 2PN — 50m²</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">4 căn (Tầng 3–6)</span>
+        </div>
+      </div>
+      <footer class="px-4 py-3 bg-light-surface-container-lowest border-t border-light-outline-variant/40 flex items-center justify-between gap-2">
+        <button type="button" data-pick-slot="2br" class="px-2.5 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container">Chọn slide</button>
+        <label class="px-2.5 py-1.5 rounded-md bg-light-surface-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-high cursor-pointer">
+          <span>Tải mới</span>
+          <input type="file" accept="image/*" class="hidden" data-photo-target="2br">
+        </label>
+      </footer>
+    </article>
+
+    <article class="h-full bg-light-surface-container-low/50 rounded-lg overflow-hidden border border-light-outline-variant/50 hover:border-light-primary/60 flex flex-col justify-between transition-colors">
+      <div data-pick-slot="cafe" class="cursor-pointer group" title="Nhấn để chọn danh sách ảnh slide &amp; ảnh bìa">
+        <div class="relative overflow-hidden bg-light-surface-container">
+          <img id="img-cafe" src="./img/natif_cafe_mezzanine.jpg" alt="Ảnh NATIF Café" class="w-full h-40 object-cover group-hover:scale-[1.03] transition-transform duration-300">
+          <span id="slot-badge-cafe" class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/65 text-white font-mono text-[11px] backdrop-blur-sm">Mặc định</span>
+        </div>
+        <div class="p-4 flex flex-col gap-0.5">
+          <span class="font-title text-title-md text-light-on-surface group-hover:text-light-primary transition-colors">NATIF Café</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Tầng 1 &amp; Tầng lửng</span>
+        </div>
+      </div>
+      <footer class="px-4 py-3 bg-light-surface-container-lowest border-t border-light-outline-variant/40 flex items-center justify-between gap-2">
+        <button type="button" data-pick-slot="cafe" class="px-2.5 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container">Chọn slide</button>
+        <label class="px-2.5 py-1.5 rounded-md bg-light-surface-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-high cursor-pointer">
+          <span>Tải mới</span>
+          <input type="file" accept="image/*" class="hidden" data-photo-target="cafe">
+        </label>
+      </footer>
+    </article>
+  </div>
+</div>

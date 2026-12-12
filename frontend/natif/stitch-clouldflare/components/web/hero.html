@@ -1,0 +1,97 @@
+<!-- Hero Section: Split Editorial + Quick Booking Bar (components/web/hero.html) -->
+<section class="max-w-[78rem] mx-auto px-4 sm:px-8 xl:px-12 pt-5 pb-10 sm:pt-7 sm:pb-12">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+    <div class="lg:col-span-6 flex flex-col gap-4 sm:gap-5">
+      <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-light-surface-variant text-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
+        <span data-i18n="heroBadge" class="font-label text-label-sm">Số 3 Hàng Bún, Phố Cổ, Hà Nội • 145m²</span>
+      </div>
+
+      <h1 data-i18n="heroTitle" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">Căn hộ dịch vụ cao cấp trên tầng cà phê NATIF</h1>
+
+      <p id="hero-desc" data-i18n="heroDesc" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">Tòa nhà 6 tầng giữa lòng Phố Cổ: Tầng 1 và tầng lửng là không gian cà phê NATIF ấm cúng, tầng 3 đến tầng 6 gồm 12 căn hộ đầy đủ tiện nghi cao cấp.</p>
+
+      <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
+        <!-- Hidden Online Check CTA (uncomment to re-enable):
+        <a href="#lien-he" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span data-i18n="heroCtaPrimary">Kiểm tra phòng trống</span>
+        </a>
+        -->
+
+        <a id="hero-phone-link" href="tel:0933051007" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+          <span id="hero-phone-text" class="font-mono tabular-nums">093 305 1007</span>
+        </a>
+
+        <a id="hero-zalo-link" href="https://zalo.me/0933051007" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change hover:opacity-90">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+          <span data-i18n="heroCtaZalo">Nhắn Zalo / WhatsApp</span>
+        </a>
+      </div>
+
+      <!-- Key Building Stats -->
+      <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-5 sm:pt-6 border-t border-light-outline-variant/60">
+        <div class="flex flex-col gap-1">
+          <span id="stat-total-units" class="font-mono text-mono-md text-light-primary tabular-nums">12</span>
+          <span data-i18n="statUnits" class="font-label text-label-sm text-light-on-surface-variant">Căn hộ tầng 3–6</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <span class="font-mono text-mono-md text-light-primary tabular-nums">30m² &amp; 50m²</span>
+          <span data-i18n="statTypes" class="font-label text-label-sm text-light-on-surface-variant">1 PN &amp; 2 PN cao cấp</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <span class="font-mono text-mono-md text-light-primary tabular-nums">T1 + Lửng</span>
+          <span data-i18n="statCafe" class="font-label text-label-sm text-light-on-surface-variant">Cà phê NATIF</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-6">
+      <div id="hero-slider-box" class="relative rounded-xl overflow-hidden shadow-md bg-light-surface-container-low group">
+        <img id="hero-photo" src="./img/hero_hang_bun.jpg" alt="Tòa nhà NATIF Café &amp; Residences tại số 3 Hàng Bún, Hà Nội" class="w-full h-[16rem] sm:h-[20rem] lg:h-[24rem] object-cover cursor-zoom-in transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+
+        <button id="hero-slide-prev" type="button" aria-label="Previous cover photo" class="hidden absolute left-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 rounded-full bg-black/50 hover:bg-light-primary text-white backdrop-blur-sm transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+        </button>
+        <button id="hero-slide-next" type="button" aria-label="Next cover photo" class="hidden absolute right-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 rounded-full bg-black/50 hover:bg-light-primary text-white backdrop-blur-sm transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+        </button>
+
+        <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+          <span id="hero-slide-counter" class="hidden px-3 py-1 rounded-full bg-black/60 text-white font-mono text-label-sm tabular-nums backdrop-blur-sm">1 / 1</span>
+          <button id="btn-hero-lightbox" type="button" class="ml-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 hover:bg-light-primary text-white font-label text-label-sm backdrop-blur-sm transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">fullscreen</span>
+            <span data-i18n="btnZoomGallery">Phóng to</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Quick Availability Bar (uncomment to re-enable):
+  <form id="quick-search-form" class="mt-7 sm:mt-10 bg-light-surface-container-lowest rounded-lg p-4 sm:p-5 shadow-md grid grid-cols-1 md:grid-cols-4 gap-3.5 sm:gap-4 items-end">
+    <label class="flex flex-col gap-1.5">
+      <span data-i18n="searchCheckin" class="font-label text-label-sm text-light-on-surface-variant">Ngày nhận phòng</span>
+      <input id="quick-checkin" type="date" value="2026-12-10" class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+    </label>
+    <label class="flex flex-col gap-1.5">
+      <span data-i18n="searchStay" class="font-label text-label-sm text-light-on-surface-variant">Hình thức lưu trú</span>
+      <select id="quick-duration" class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+        <option value="night" data-i18n="optNight">Thuê ngắn ngày (theo đêm)</option>
+        <option value="month" data-i18n="optMonth">Thuê dài hạn (theo tháng)</option>
+      </select>
+    </label>
+    <label class="flex flex-col gap-1.5">
+      <span data-i18n="searchRoom" class="font-label text-label-sm text-light-on-surface-variant">Loại căn hộ</span>
+      <select id="quick-room" class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+        <option value="1br" data-i18n="opt1br">1 Phòng ngủ — 30m² (8 căn)</option>
+        <option value="2br" data-i18n="opt2br">2 Phòng ngủ — 50m² (4 căn)</option>
+      </select>
+    </label>
+    <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+      <span data-i18n="searchBtn">Tìm phòng trống</span>
+    </button>
+  </form>
+  -->
+</section>

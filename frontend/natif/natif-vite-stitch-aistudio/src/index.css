@@ -1,0 +1,181 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Brand & Semantic Colors */
+  --color-accent: #C67D30;
+  --color-success: #1B6B46;
+
+  --color-light-primary: #003633;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #164E4A;
+  --color-light-on-primary-container: #89BEB8;
+
+  --color-light-secondary: #8C4F00;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FFAC5B;
+  --color-light-on-secondary-container: #744000;
+
+  --color-light-tertiary: #4C2513;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #673B27;
+  --color-light-on-tertiary-container: #E4A68C;
+
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+
+  --color-light-background: #F8FAF8;
+  --color-light-on-background: #191C1C;
+  --color-light-surface: #F8FAF8;
+  --color-light-surface-dim: #D9DAD9;
+  --color-light-surface-bright: #F8FAF8;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F3F4F2;
+  --color-light-surface-container: #EDEEED;
+  --color-light-surface-container-high: #E7E8E7;
+  --color-light-surface-container-highest: #E1E3E1;
+  --color-light-on-surface: #191C1C;
+  --color-light-surface-variant: #DBE4E2;
+  --color-light-on-surface-variant: #404847;
+  --color-light-outline: #707977;
+  --color-light-outline-variant: #BFC8C6;
+  --color-light-inverse-surface: #2E3130;
+  --color-light-inverse-on-surface: #F0F1F0;
+  --color-light-inverse-primary: #9BD1CB;
+
+  --color-dark-primary: #9BD1CB;
+  --color-dark-on-primary: #003734;
+  --color-dark-primary-container: #164E4A;
+  --color-dark-on-primary-container: #89BEB8;
+  --color-dark-secondary: #FFB875;
+  --color-dark-on-secondary: #4B2800;
+  --color-dark-background: #111413;
+  --color-dark-on-background: #E1E3E1;
+  --color-dark-surface: #111413;
+  --color-dark-surface-container-lowest: #0C0F0E;
+  --color-dark-surface-container-low: #191C1C;
+  --color-dark-surface-container: #1D2020;
+  --color-dark-surface-container-high: #282A2A;
+  --color-dark-on-surface: #E1E3E1;
+  --color-dark-surface-variant: #404847;
+  --color-dark-on-surface-variant: #BFC8C6;
+  --color-dark-outline-variant: #404847;
+
+  /* Typography */
+  --font-display: "Lora", Georgia, serif;
+  --font-headline: "Lora", Georgia, serif;
+  --font-title: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-label: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Spacing */
+  --spacing-page-margin: 24px;
+  --spacing-section: 64px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.text-display-lg {
+  font-size: 52px;
+  line-height: 60px;
+  letter-spacing: -0.5px;
+  font-weight: 600;
+}
+.text-display-lg-mobile {
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: -0.25px;
+  font-weight: 600;
+}
+.text-headline-lg {
+  font-size: 36px;
+  line-height: 44px;
+  letter-spacing: -0.25px;
+  font-weight: 600;
+}
+.text-headline-lg-mobile {
+  font-size: 28px;
+  line-height: 36px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+.text-headline-md {
+  font-size: 28px;
+  line-height: 36px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+.text-title-lg {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+.text-title-md {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+.text-body-lg {
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+.text-body-md {
+  font-size: 15px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+.text-label-lg {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+.text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 500;
+}
+.text-mono-md {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}

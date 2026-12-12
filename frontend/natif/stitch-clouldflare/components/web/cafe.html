@@ -1,0 +1,124 @@
+<!-- NATIF Café Spotlight + Full-Width Interactive Menu (components/web/cafe.html) -->
+<section id="cafe" class="max-w-[78rem] mx-auto px-4 sm:px-8 xl:px-12 py-10 sm:py-12 flex flex-col gap-8 sm:gap-10">
+  <!-- Row 1: Balanced 2-Column Editorial Spotlight -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+    <!-- Left: Interactive Café Photo Slider -->
+    <div class="lg:col-span-6 flex flex-col gap-3">
+      <div class="relative rounded-xl overflow-hidden shadow-md bg-light-surface-container-low group">
+        <img id="cafe-photo" src="./img/natif_cafe_mezzanine.jpg" alt="Không gian cà phê NATIF tại tầng 1 và tầng lửng" class="w-full h-[16rem] sm:h-[20rem] lg:h-[22rem] object-cover cursor-zoom-in">
+
+        <button id="cafe-slide-prev" type="button" aria-label="Previous café photo" class="absolute left-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 rounded-full bg-black/50 hover:bg-light-primary text-white backdrop-blur-sm transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+        </button>
+        <button id="cafe-slide-next" type="button" aria-label="Next café photo" class="absolute right-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-10 h-10 rounded-full bg-black/50 hover:bg-light-primary text-white backdrop-blur-sm transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+        </button>
+
+        <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+          <span id="cafe-slide-counter" class="px-3 py-1 rounded-full bg-black/60 text-white font-mono text-label-sm tabular-nums backdrop-blur-sm">1 / 20</span>
+          <button id="btn-cafe-lightbox" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 hover:bg-light-primary text-white font-label text-label-sm backdrop-blur-sm transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">fullscreen</span>
+            <span data-i18n="btnZoomGallery">Phóng to</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Café Thumbnail Strip -->
+      <div id="cafe-thumbs" class="flex items-center gap-2 overflow-x-auto natif-scrollbar pb-1"></div>
+    </div>
+
+    <!-- Right: Balanced Café Story & Highlights -->
+    <div class="lg:col-span-6 flex flex-col gap-5 sm:gap-6">
+      <span id="cafe-eyebrow" class="font-label text-label-lg text-light-secondary">Tầng 1 &amp; Tầng lửng • Mở cửa 07:00 – 22:30</span>
+      <h2 data-i18n="cafeHeading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">NATIF Café — Hương vị cà phê giữa lòng Hàng Bún</h2>
+      <p id="cafe-desc" class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">Ngay tầng 1 và tầng lửng tòa nhà là không gian NATIF Café sang trọng, tinh tế — cực kỳ thuận tiện để cư dân tiếp khách, gặp gỡ đối tác hay thư giãn thưởng thức cà phê đặc sản.</p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-4 rounded-lg bg-light-surface-container-low flex items-start gap-3">
+          <span class="material-symbols-outlined text-light-secondary text-title-lg shrink-0" aria-hidden="true">coffee</span>
+          <div class="flex flex-col gap-0.5">
+            <span data-i18n="cafeItem1Title" class="font-title text-title-md text-light-on-surface">Cà phê đặc sản &amp; Cold Brew</span>
+            <span data-i18n="cafeItem1Sub" class="font-label text-label-sm text-light-on-surface-variant">Hạt Arabica Cầu Đất rang mộc</span>
+          </div>
+        </div>
+        <div class="p-4 rounded-lg bg-light-surface-container-low flex items-start gap-3">
+          <span class="material-symbols-outlined text-light-secondary text-title-lg shrink-0" aria-hidden="true">work</span>
+          <div class="flex flex-col gap-0.5">
+            <span data-i18n="cafeItem2Title" class="font-title text-title-md text-light-on-surface">Không gian tiếp khách sang trọng</span>
+            <span data-i18n="cafeItem2Sub" class="font-label text-label-sm text-light-on-surface-variant">Tầng 1 &amp; tầng lửng lịch sự, riêng tư</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <span id="cafe-discount-pill" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">
+          Giảm 15% toàn bộ thực đơn cho cư dân
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 2: Full-Width Split Menu (Left: Drink List + Info | Right: Live Drink Photo Preview) -->
+  <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/50 p-5 sm:p-7 shadow-sm flex flex-col gap-5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-light-outline-variant/40 pb-4">
+      <div class="flex flex-col gap-0.5">
+        <h3 data-i18n="cafeMenuTitle" class="font-headline text-title-lg sm:text-headline-md text-light-on-surface">Thực đơn NATIF Café</h3>
+        <span class="font-body text-label-sm sm:text-body-md text-light-on-surface-variant">Chọn món bên trái để xem ảnh, thông tin chi tiết và giá ưu đãi cư dân (-15%)</span>
+      </div>
+      <button id="btn-open-menu-photos" type="button" class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-label text-label-sm sm:text-label-lg hover:opacity-90 transition-opacity shrink-0">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant_menu</span>
+        <span id="btn-open-menu-photos-label">Xem ảnh Menu (5)</span>
+      </button>
+    </div>
+
+    <!-- Clean Category Filter Pills -->
+    <div id="cafe-menu-tabs" class="flex sm:flex-wrap items-center gap-2 overflow-x-auto sm:overflow-visible natif-scrollbar whitespace-nowrap pb-1 sm:pb-0"></div>
+
+    <!-- 2-Column Split Pane: Drink List (Left) + Selected Drink Photo Preview (Right) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left: Scrollable Drink List with Info -->
+      <div class="lg:col-span-7 order-2 lg:order-1">
+        <ul id="cafe-menu-list" class="flex flex-col gap-2 max-h-[38rem] overflow-y-auto natif-scrollbar pr-1.5"></ul>
+      </div>
+
+      <!-- Right: Live Drink Photo & Detail Card -->
+      <aside id="drink-preview-card" class="lg:col-span-5 order-1 lg:order-2 lg:sticky lg:top-20 rounded-xl overflow-hidden border border-light-outline-variant/60 bg-light-surface-container-low/50 shadow-sm flex flex-col">
+        <div class="relative aspect-square w-full bg-[#efe7dd]/60 overflow-hidden group">
+          <img id="drink-preview-img" src="./img/natif_cafe_mezzanine.jpg" alt="NATIF Drink" class="w-full h-full object-contain cursor-zoom-in transition-transform duration-500 group-hover:scale-[1.02]">
+          <span id="drink-preview-cat" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shadow">Signature</span>
+          <button id="btn-drink-zoom" type="button" aria-label="Phóng to ảnh món" class="absolute bottom-3 right-3 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-black/60 hover:bg-light-primary text-white font-label text-label-sm backdrop-blur-sm transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">fullscreen</span>
+            <span data-i18n="btnZoomGallery">Phóng to</span>
+          </button>
+        </div>
+
+        <div class="p-5 flex flex-col gap-3 bg-light-surface-container-lowest">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <h4 id="drink-preview-name" class="font-headline text-title-lg sm:text-headline-md text-light-on-surface leading-tight">Cafe Chuối Caramel</h4>
+              <span id="drink-preview-sub" class="font-body text-body-md text-light-on-surface-variant">Caramel Banana Coffee</span>
+            </div>
+            <div class="flex flex-col items-end shrink-0">
+              <span id="drink-preview-price" class="font-mono text-title-lg text-light-primary font-semibold tabular-nums">65.000đ</span>
+              <span id="drink-preview-resident" class="font-label text-label-sm text-light-secondary tabular-nums">Cư dân -15%: 55.000đ</span>
+            </div>
+          </div>
+
+          <p id="drink-preview-desc" class="font-body text-body-md text-light-on-surface-variant leading-relaxed"></p>
+
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-light-outline-variant/40">
+            <button id="drink-preview-prev" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-light-surface-container-low hover:bg-light-surface-variant text-light-on-surface font-label text-label-sm transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+              <span>Món trước</span>
+            </button>
+            <span id="drink-preview-counter" class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">1 / 42</span>
+            <button id="drink-preview-next" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-light-surface-container-low hover:bg-light-surface-variant text-light-on-surface font-label text-label-sm transition-colors">
+              <span>Món sau</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

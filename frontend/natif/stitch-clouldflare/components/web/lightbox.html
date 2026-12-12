@@ -1,0 +1,134 @@
+<!-- Reusable Full-Screen Photo Lightbox Slider Modal (components/web/lightbox.html) -->
+<div
+  id="natif-lightbox"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Photo Gallery"
+  class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex flex-col justify-between select-none"
+>
+  <!-- Top Bar -->
+  <div class="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 text-white bg-black/60 border-b border-white/15 shrink-0">
+    <div class="flex items-center gap-3 min-w-0">
+      <span id="lb-title" class="font-title text-title-md text-white truncate">Thư viện ảnh NATIF</span>
+      <span id="lb-counter" class="px-2.5 py-0.5 rounded-full bg-white/15 font-mono text-label-sm text-white/90 tabular-nums shrink-0">1 / 1</span>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button
+        id="lb-zoom-out"
+        type="button"
+        title="Thu nhỏ (-)"
+        aria-label="Zoom out"
+        class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+      >
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">zoom_out</span>
+      </button>
+      <button
+        id="lb-zoom-reset"
+        type="button"
+        title="Đặt về 100% (0)"
+        class="px-2.5 h-9 rounded-full bg-white/10 hover:bg-white/20 font-mono text-label-sm text-white tabular-nums transition-colors"
+      >100%</button>
+      <button
+        id="lb-zoom-in"
+        type="button"
+        title="Phóng to (+)"
+        aria-label="Zoom in"
+        class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+      >
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">zoom_in</span>
+      </button>
+      <button
+        id="lb-close"
+        type="button"
+        title="Đóng (Esc)"
+        aria-label="Close"
+        class="ml-1.5 inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/15 hover:bg-light-error text-white transition-colors"
+      >
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Middle Body: Optional Side Menu List + Main Image Stage + Optional Detail Panel -->
+  <div class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
+    <!-- Optional Drink / Item List Sidebar (shown when lightbox opened with sidebar: true) -->
+    <aside id="lb-sidebar" class="hidden flex-col w-80 xl:w-96 shrink-0 border-r border-white/15 bg-black/60 backdrop-blur-md min-h-0">
+      <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-2">
+        <span id="lb-sidebar-title" class="font-title text-label-lg text-white/90">Danh sách món</span>
+        <span class="px-2 py-0.5 rounded bg-white/10 font-mono text-label-sm text-white/75">↑ / ↓</span>
+      </div>
+      <ul id="lb-sidebar-list" class="flex-1 overflow-y-auto natif-scrollbar p-2.5 flex flex-col gap-1.5"></ul>
+    </aside>
+
+    <!-- Main Zoomable & Pannable Image Stage -->
+    <div id="lb-stage" class="relative flex-1 flex items-center justify-center px-4 sm:px-14 py-4 min-h-0 overflow-hidden">
+      <button
+        id="lb-prev"
+        type="button"
+        aria-label="Previous photo"
+        class="absolute left-3 sm:left-5 z-10 inline-flex items-center justify-center w-11 h-11 rounded-full bg-black/55 hover:bg-light-primary text-white border border-white/15 transition-colors"
+      >
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chevron_left</span>
+      </button>
+
+      <img
+        id="lb-img"
+        src=""
+        alt="NATIF Photo"
+        draggable="false"
+        class="max-h-full max-w-full object-contain rounded-lg shadow-2xl transition-transform duration-150 cursor-zoom-in origin-center select-none"
+      />
+
+      <button
+        id="lb-next"
+        type="button"
+        aria-label="Next photo"
+        class="absolute right-3 sm:right-5 z-10 inline-flex items-center justify-center w-11 h-11 rounded-full bg-black/55 hover:bg-light-primary text-white border border-white/15 transition-colors"
+      >
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chevron_right</span>
+      </button>
+    </div>
+
+    <!-- Optional Right/Bottom Item Detail Panel (shown when slide includes detail metadata) -->
+    <aside
+      id="lb-detail-panel"
+      class="hidden flex-col justify-between gap-4 w-full lg:w-72 xl:w-80 shrink-0 border-t lg:border-t-0 lg:border-l border-white/15 bg-black/65 backdrop-blur-md p-4 sm:p-5 text-white overflow-y-auto max-h-[30vh] lg:max-h-none"
+    >
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <span id="lb-detail-cat" class="px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm"></span>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <h3 id="lb-detail-name" class="font-headline text-title-lg sm:text-headline-md text-white leading-tight"></h3>
+          <span id="lb-detail-sub" class="font-body text-body-md text-white/70"></span>
+        </div>
+
+        <div class="flex flex-wrap items-baseline justify-between gap-2 py-2.5 border-y border-white/15">
+          <span id="lb-detail-price" class="font-mono text-title-lg text-light-secondary-container font-semibold tabular-nums"></span>
+          <span id="lb-detail-resident" class="font-label text-label-sm text-emerald-300 tabular-nums"></span>
+        </div>
+
+        <p id="lb-detail-desc" class="font-body text-body-md text-white/85 leading-relaxed"></p>
+
+        <a
+          id="lb-detail-action"
+          href="#"
+          class="hidden mt-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-light-primary hover:bg-light-primary-container text-light-on-primary font-label text-label-lg transition-colors"
+        >
+          <span id="lb-detail-action-label">Xem chi tiết</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <p class="hidden lg:block font-label text-label-sm text-white/45 pt-3 border-t border-white/10">
+        Cuộn chuột hoặc nhấn ảnh để phóng to (50%–300%) • Kéo thả để di chuyển
+      </p>
+    </aside>
+  </div>
+
+  <!-- Bottom Thumbnail Filmstrip -->
+  <div id="lb-thumbs-bar" class="px-4 py-3 border-t border-white/10 bg-black/50">
+    <div id="lb-thumbs" class="flex items-center gap-2 overflow-x-auto natif-scrollbar pb-1 max-w-6xl mx-auto"></div>
+  </div>
+</div>

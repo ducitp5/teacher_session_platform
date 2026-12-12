@@ -1,0 +1,68 @@
+<!-- Visit Us Google Maps Card Component (components/web/contact/map-card.html) -->
+<div class="lg:col-span-7 bg-light-surface-container-lowest rounded-lg p-5 sm:p-6 shadow-sm flex flex-col gap-4 h-full">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div class="flex flex-col gap-0.5 min-w-0">
+      <span data-i18n="visitEyebrow" class="font-label text-label-sm uppercase tracking-[0.16em] text-light-secondary leading-none">Ghé thăm NATIF</span>
+      <h2 id="visit-street" data-i18n="visitHeading" class="font-headline text-title-lg text-light-on-surface leading-snug">Ghé xem căn hộ &amp; thưởng thức cà phê</h2>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 shrink-0">
+      <a
+        id="visit-map-link"
+        href="https://www.google.com/maps/search/?api=1&query=3+Hang+Bun,+Ba+Dinh,+Hanoi"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors duration-state-change whitespace-nowrap"
+      >
+        <span class="material-symbols-outlined text-[17px]" aria-hidden="true">directions</span>
+        <span data-i18n="visitDirections">Chỉ đường</span>
+      </a>
+
+      <a
+        id="visit-phone-link"
+        href="tel:0933051007"
+        class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-label-sm tabular-nums hover:border-light-primary hover:text-light-primary transition-colors duration-state-change whitespace-nowrap"
+      >
+        <span class="material-symbols-outlined text-[17px]" aria-hidden="true">call</span>
+        <span id="visit-phone-text">093 305 1007</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Embedded Google Maps Frame (Click anywhere to open interactive Zoom Modal) -->
+  <div class="relative w-full flex-1 min-h-[16rem] sm:min-h-[18rem] rounded-lg overflow-hidden border border-light-outline-variant/60 bg-light-surface-container group">
+    <iframe
+      id="visit-map-iframe"
+      title="Bản đồ vị trí NATIF — Số 3 Hàng Bún, Hà Nội"
+      src="https://maps.google.com/maps?q=3+Hang+Bun,+Ba+Dinh,+Hanoi&z=17&output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      class="w-full h-full border-0 pointer-events-none"
+    ></iframe>
+
+    <button
+      id="btn-visit-map-zoom"
+      type="button"
+      aria-label="Phóng to bản đồ Google Maps"
+      class="absolute inset-0 w-full h-full cursor-zoom-in bg-black/0 hover:bg-black/10 transition-colors flex items-end justify-end p-3 focus:outline-none"
+    >
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-black/75 group-hover:bg-light-primary text-white font-label text-label-sm shadow-lg backdrop-blur-sm transition-colors">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_full</span>
+        <span>Phóng to bản đồ</span>
+      </span>
+    </button>
+  </div>
+
+  <div class="flex flex-wrap items-center justify-between gap-2 text-label-sm text-light-on-surface-variant">
+    <span id="visit-coords-label" class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">Số 3 Hàng Bún • Phố Cổ, Hà Nội</span>
+    <a
+      id="visit-zalo-inline"
+      href="https://zalo.me/0933051007"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="font-label text-label-sm text-light-secondary underline underline-offset-4 hover:text-light-primary transition-colors"
+    >
+      zalo.me/0933051007
+    </a>
+  </div>
+</div>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chi tiết căn hộ — NATIF Số 3 Hàng Bún, Hà Nội</title>
+    <link rel="icon" href="./img/logo.png" type="image/png" />
+    <link rel="preconnect" href="https://natif-firebase-default-rtdb.asia-southeast1.firebasedatabase.app" crossorigin />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="./js/config/tailwind-config.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <!-- @extends('./components/web/layout.html') -->
+    <div data-extends="./components/web/layout.html">
+      <a data-component href="./components/web/detail/content.html" hidden></a>
+    </div>
+
+    <!-- Shared Client Core (loads core.js, utils.js, lightbox.js, header.js, footer.js) -->
+    <script src="./js/web/client-core.js"></script>
+
+    <!-- Detail Page Controller -->
+    <script src="./js/web/detail.js"></script>
+    <script src="./js/detail.js"></script>
+  </body>
+</html>

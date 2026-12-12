@@ -1,0 +1,116 @@
+/* NATIF Café & Residences — Hanoi Jade Design System (css/style.css) */
+:root {
+  --natif-primary: #003633;
+  --natif-primary-container: #164e4a;
+  --natif-secondary: #8c4f00;
+  --natif-accent: #c67d30;
+  --natif-success: #1b6b46;
+  --natif-surface: #f8faf8;
+  --natif-surface-low: #f3f4f2;
+  --natif-on-surface: #191c1c;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 14.5px;
+}
+
+/* Desktop viewport proportion: keeps airy wide margins & compact layout at 100% zoom
+   while preserving crisp, easy-to-read 14px–15px body typography */
+@media (min-width: 1024px) {
+  html {
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 1680px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Live theme background support (configured via Admin -> Photos & Background) */
+body.natif-has-bg-image {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Floating Toast Notification (used in Admin CMS) */
+.natif-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0, 54, 51, 0.18);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.natif-toast.ok {
+  background-color: #003633;
+  color: #ffffff;
+}
+
+.natif-toast.err {
+  background-color: #ba1a1a;
+  color: #ffffff;
+}
+
+.natif-toast.hidden {
+  display: none;
+}
+
+/* Subtle horizontal scrollbar for slider & lightbox thumbnail strips */
+.natif-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 54, 51, 0.35) transparent;
+}
+
+.natif-scrollbar::-webkit-scrollbar {
+  height: 6px;
+}
+
+.natif-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 54, 51, 0.35);
+  border-radius: 9999px;
+}
+
+/* Mobile ergonomics: prevent horizontal overflow & iOS input auto-zoom */
+body {
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 767px) {
+  input[type="text"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="url"],
+  input[type="password"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
