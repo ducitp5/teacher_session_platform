@@ -48,5 +48,33 @@ def resolve_polynomial_map_XI():
     print(f"Surjective : {is_surjective}")
     print(f"Bijective  : {is_bijective}")
 
+    x = sp.Symbol('x')
+
+    # Ma trận A của ánh xạ f từ P_2[x] -> P_3[x]
+    A = sp.Matrix([
+        [0, -1,  0],
+        [1,  0, -2],
+        [0,  1,  0],
+        [0,  0,  1]
+    ])
+
+    # Đa thức đầu vào p(x) = 2 - 3x + 4x^2 -> véc-tơ tọa độ [2, -3, 4]^T
+    p_poly = 2 - 3*x + 4*x**2
+    p_coords = sp.Matrix([2, -3, 4])
+
+    # Tính tọa độ đầu ra qua ma trận A
+    fp_coords = A * p_coords
+
+    # Khôi phục đa thức đầu ra trong cơ sở {1, x, x^2, x^3}
+    basis_P3 = [1, x, x**2, x**3]
+    fp_from_matrix = sum(c * b for c, b in zip(fp_coords, basis_P3))
+
+    # Tính trực tiếp bằng công thức f(p) = x*p(x) - p'(x)
+    fp_direct = sp.expand(x * p_poly - sp.diff(p_poly, x))
+
+    print("Tọa độ đầu ra [f(p)]_B' :", list(fp_coords))
+    print("Đa thức qua ma trận A   :", fp_from_matrix)
+    print("Đa thức tính trực tiếp  :", fp_direct)
+
 if __name__ == "__main__":
     resolve_polynomial_map_XI()
