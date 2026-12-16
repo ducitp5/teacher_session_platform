@@ -1,0 +1,32 @@
+<!-- Admin Login Gate (components/admin/login.html) -->
+<div id="admin-login-gate" class="min-h-screen flex items-center justify-center p-4 bg-light-surface-container-low">
+  <div class="w-full max-w-md bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 shadow-lg p-6 sm:p-8">
+    <div class="flex items-center gap-3 mb-6">
+      <img src="./img/logo.jpg" alt="B-Tiger" class="w-11 h-11 rounded-full object-cover border border-light-outline-variant" />
+      <div>
+        <h1 class="font-display font-bold text-title-lg text-light-primary">B-TIGER ADMIN CMS</h1>
+        <p class="text-label-sm text-light-on-surface-variant">1228 Đường Láng, Hà Nội</p>
+      </div>
+    </div>
+
+    <form id="admin-login-form" class="space-y-4">
+      <div>
+        <label for="login-username" class="block text-label-sm font-label text-light-on-surface-variant mb-1">Tài khoản</label>
+        <input id="login-username" type="text" value="admin" required class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-md focus:border-light-primary focus:ring-light-primary" />
+      </div>
+      <div>
+        <label for="login-password" class="block text-label-sm font-label text-light-on-surface-variant mb-1">Mật khẩu</label>
+        <input id="login-password" type="password" placeholder="••••••••" required class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-md focus:border-light-primary focus:ring-light-primary" />
+      </div>
+      <div id="login-error" class="hidden text-label-sm text-light-error bg-light-error-container/60 px-3 py-2 rounded-lg">
+        Sai tài khoản hoặc mật khẩu (mặc định: admin / admin).
+      </div>
+      <button type="submit" class="w-full py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+        Đăng nhập quản trị
+      </button>
+      <div class="text-center pt-2">
+        <a href="./index.html" class="text-label-sm text-light-on-surface-variant hover:text-light-primary">← Quay lại trang chủ</a>
+      </div>
+    </form>
+  </div>
+</div>

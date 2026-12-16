@@ -1,0 +1,62 @@
+<!-- Pricing & Hours Section (components/web/pricing.html) -->
+<section id="bang-gia" class="py-10 sm:py-14">
+  <div class="max-w-[78rem] mx-auto px-4 sm:px-page-margin">
+    <div class="max-w-3xl mb-8">
+      <p data-i18n="pricing_eyebrow" class="font-label text-label-sm uppercase tracking-wider text-light-primary mb-2">
+        BẢNG GIÁ VÉ MINH BẠCH
+      </p>
+      <h2 data-i18n="pricing_title" class="font-display text-headline-lg-mobile sm:text-headline-lg text-light-on-surface mb-2">
+        Giá Vé Buffet &amp; Khung Giờ Phục Vụ
+      </h2>
+      <p data-i18n="pricing_sub" class="text-body-md text-light-on-surface-variant">
+        Giá vé tham khảo áp dụng tại cơ sở 1228 Đường Láng.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Pricing Table -->
+      <div class="lg:col-span-8 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 shadow-sm overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-light-surface-container-low border-b border-light-outline-variant/60 text-label-sm font-label text-light-on-surface-variant">
+              <th data-i18n="pricing_col_tier" class="py-3.5 px-4">Gói vé Buffet</th>
+              <th data-i18n="pricing_col_time" class="py-3.5 px-4">Khung giờ áp dụng</th>
+              <th data-i18n="pricing_col_price" class="py-3.5 px-4 text-right">Giá vé</th>
+            </tr>
+          </thead>
+          <tbody id="pricing-tbody" class="divide-y divide-light-outline-variant/40 text-body-md"></tbody>
+        </table>
+      </div>
+
+      <!-- Hours & Promo Card -->
+      <div class="lg:col-span-4 flex flex-col gap-4">
+        <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-5 shadow-sm">
+          <div class="flex items-center gap-2 text-light-primary font-label text-label-lg mb-3">
+            <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+            <span data-i18n="pricing_hours_title">Giờ mở cửa hàng ngày</span>
+          </div>
+          <div class="space-y-2.5 text-body-md">
+            <div class="flex items-center justify-between py-2 border-b border-light-outline-variant/40">
+              <span data-i18n="pricing_lunch_lbl" class="text-light-on-surface-variant">Ca Trưa</span>
+              <span id="pricing-hours-lunch" class="font-mono font-semibold text-light-on-surface">11:30 – 14:00</span>
+            </div>
+            <div class="flex items-center justify-between py-2">
+              <span data-i18n="pricing_dinner_lbl" class="text-light-on-surface-variant">Ca Tối</span>
+              <span id="pricing-hours-dinner" class="font-mono font-semibold text-light-on-surface">18:00 – 22:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-light-primary text-light-on-primary rounded-xl p-5 shadow-sm">
+          <div class="flex items-center gap-2 font-label text-label-lg mb-2">
+            <span class="material-symbols-outlined text-accent" aria-hidden="true">celebration</span>
+            <span id="pricing-promo-title" data-i18n="pricing_promo_title">Ưu đãi &amp; Minigame tại quán</span>
+          </div>
+          <p id="pricing-promo-desc" data-i18n="pricing_promo_desc" class="text-body-md text-light-on-primary/90 leading-relaxed">
+            Thường xuyên có chương trình "Quay vận may, trúng quà lớn" và ưu đãi dành cho nhóm bạn, sinh nhật, liên hoan tại 1228 Đường Láng.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

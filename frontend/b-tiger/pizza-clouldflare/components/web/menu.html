@@ -1,0 +1,67 @@
+<!-- Interactive Split Buffet Menu Section (components/web/menu.html) -->
+<section id="thuc-don" class="py-10 sm:py-14">
+  <div class="max-w-[78rem] mx-auto px-4 sm:px-page-margin">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div class="max-w-2xl">
+        <p data-i18n="menu_eyebrow" class="font-label text-label-sm uppercase tracking-wider text-light-primary mb-2">
+          THỰC ĐƠN BUFFET B-TIGER
+        </p>
+        <h2 data-i18n="menu_title" class="font-display text-headline-lg-mobile sm:text-headline-lg text-light-on-surface mb-2">
+          Khám phá món ngon trong suất Buffet
+        </h2>
+        <p data-i18n="menu_sub" class="text-body-md text-light-on-surface-variant">
+          Chọn từng nhóm món để xem hình ảnh thực tế và mô tả hương vị.
+        </p>
+      </div>
+      <div class="text-label-sm text-light-on-surface-variant inline-flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[1.1rem]" aria-hidden="true">keyboard</span>
+        <span data-i18n="menu_hint_keys">Dùng phím ↑ ↓ để lướt nhanh từng món</span>
+      </div>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div id="menu-category-tabs" class="flex items-center gap-2 overflow-x-auto whitespace-nowrap btiger-scrollbar pb-2 mb-5"></div>
+
+    <!-- 2-Column Split Interactive Menu (mirrors NATIF Café Split Menu) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left Scrollable Dish List -->
+      <div class="lg:col-span-7 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 shadow-sm overflow-hidden">
+        <div id="menu-item-list" class="divide-y divide-light-outline-variant/40 max-h-[34rem] overflow-y-auto btiger-scrollbar"></div>
+      </div>
+
+      <!-- Right Sticky Live Preview Card -->
+      <div class="lg:col-span-5 lg:sticky lg:top-24">
+        <div id="menu-preview-card" class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 shadow-sm overflow-hidden">
+          <div class="relative aspect-[4/3] bg-light-surface-container overflow-hidden group">
+            <img
+              id="menu-preview-img"
+              src="./img/pizza_four_cheese.jpg"
+              alt="Dish preview"
+              class="w-full h-full object-cover cursor-zoom-in transition-transform duration-300 group-hover:scale-105"
+            />
+            <button
+              id="menu-preview-zoom"
+              type="button"
+              class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/65 text-white text-label-sm font-label hover:bg-black/85 transition-colors"
+            >
+              <span class="material-symbols-outlined text-[1rem]" aria-hidden="true">zoom_in</span>
+              <span data-i18n="menu_zoom_photo">Phóng to ảnh món</span>
+            </button>
+          </div>
+          <div class="p-5 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span id="menu-preview-cat" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container/70 text-light-on-secondary-container text-label-sm font-label">
+                Pizza
+              </span>
+              <span id="menu-preview-badge" class="px-2.5 py-0.5 rounded-full bg-success/15 text-success text-label-sm font-label">
+                Bao gồm trong Buffet
+              </span>
+            </div>
+            <h3 id="menu-preview-name" class="font-display font-bold text-title-lg text-light-on-surface"></h3>
+            <p id="menu-preview-desc" class="text-body-md text-light-on-surface-variant leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

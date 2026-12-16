@@ -1,0 +1,358 @@
+{
+  "updatedAt": "2026-12-16T08:45:00.000Z",
+  "info": {
+    "brandName": "B-TIGER BUFFET PIZZA",
+    "legalName": "Công ty TNHH B-Tiger (B-Tiger Moe Pizzeria)",
+    "logo": "./img/logo.jpg",
+    "phone": "0981 828 821",
+    "zaloUrl": "https://zalo.me/0981828821",
+    "facebookUrl": "https://www.facebook.com/BTigerBuffetPizza/",
+    "instagramUrl": "https://www.instagram.com/p/DZ5e-GyzBro/",
+    "addressVi": "Tầng 1 & Tầng 2, Số 1228 Đường Láng, Phường Láng Thượng, Quận Đống Đa, Hà Nội",
+    "addressEn": "Floors 1 & 2, 1228 Duong Lang, Lang Thuong Ward, Dong Da District, Hanoi",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=1228+Duong+Lang+Dong+Da+Hanoi",
+    "hoursLunch": "11:30 – 14:00",
+    "hoursDinner": "18:00 – 22:00",
+    "heroPhoto": "./img/hero_pizza_buffet.jpg",
+    "heroPhotoIds": ["hero-main", "pizza-4cheese", "dessert-main"],
+    "heroDescVi": "Thưởng thức đại tiệc Buffet Pizza nướng lò nóng hổi, quầy Teppanyaki & ẩm thực Nhật Bản cùng quầy tráng miệng không giới hạn trong không gian 2 tầng trẻ trung tại 1228 Đường Láng, Hà Nội.",
+    "heroDescEn": "Indulge in unlimited freshly-baked wood-fired pizza, live Japanese Teppanyaki, and an abundant dessert bar across two energetic floors at 1228 Duong Lang, Hanoi.",
+    "promoTitleVi": "Quay vận may — Trúng quà lớn & Ưu đãi nhóm",
+    "promoTitleEn": "Spin & Win Minigame & Group Promos",
+    "promoDescVi": "Thường xuyên tổ chức minigame quay thưởng tại quán cùng ưu đãi cho sinh nhật, liên hoan bạn bè và gia đình. Nhắn Fanpage hoặc gọi Hotline để cập nhật khuyến mại mới nhất!",
+    "promoDescEn": "Join our in-house Spin & Win minigame and enjoy group perks for birthdays and gatherings. Message our Facebook page or call our hotline for current promos!"
+  },
+  "theme": {
+    "bgMode": "color",
+    "bgColor": "#FFFBF7",
+    "bgLabel": "Warm Oven Cream",
+    "bgImage": ""
+  },
+  "stations": [
+    {
+      "id": "pizza",
+      "nameVi": "Quầy Pizza Nướng Lò",
+      "nameEn": "Wood-Fired Pizza Station",
+      "tagVi": "20+ Hương Vị",
+      "tagEn": "20+ Flavors",
+      "descVi": "Đế bánh mềm xốp viền giòn, phô mai Mozzarella béo ngậy được nướng mới liên tục ngay tại lò với đủ vị Hải sản, Pepperoni, 4 Loại Phô Mai, Bò nướng BBQ...",
+      "descEn": "Airy blistered crusts loaded with bubbling mozzarella, baked continuously in our open oven: Seafood, Pepperoni, Four Cheese Honey, BBQ Beef, and more.",
+      "photo": "./img/pizza_four_cheese.jpg",
+      "albumId": "pizza"
+    },
+    {
+      "id": "teppanyaki",
+      "nameVi": "Quầy Teppanyaki & Món Nhật",
+      "nameEn": "Teppanyaki & Japanese Station",
+      "tagVi": "Nướng Bàn Sắt",
+      "tagEn": "Live Griddle",
+      "descVi": "Điểm nhấn khác biệt tại B-Tiger: các món nướng Teppanyaki nóng xèo xèo, đồ Nhật, Mỳ Ý sốt kem/bò băm cùng loạt khai vị chiên giòn hấp dẫn.",
+      "descEn": "B-Tiger's signature twist: sizzling iron-griddle Teppanyaki, Japanese specialties, creamy & Bolognese pastas, and crispy appetizers.",
+      "photo": "./img/hero_pizza_buffet.jpg",
+      "albumId": "teppanyaki"
+    },
+    {
+      "id": "dessert",
+      "nameVi": "Quầy Tráng Miệng & Đồ Uống",
+      "nameEn": "Dessert & Beverage Bar",
+      "tagVi": "Ăn Thỏa Thích",
+      "tagEn": "Unlimited Sweets",
+      "descVi": "Kết thúc bữa tiệc trọn vẹn với quầy kem mát lạnh, Tiramisu, Panna Cotta, bánh mousse Matcha, hoa quả tươi theo mùa và quầy nước giải khát.",
+      "descEn": "Finish strong with artisan gelato scoops, Tiramisu cups, berry Panna Cotta, Matcha mousse cakes, seasonal fruits, and refreshing drinks.",
+      "photo": "./img/dessert_bar.jpg",
+      "albumId": "dessert"
+    }
+  ],
+  "tickets": [
+    {
+      "id": "t-lunch",
+      "nameVi": "Buffet Trưa (Thứ 2 – Thứ 6)",
+      "nameEn": "Weekday Lunch Buffet (Mon – Fri)",
+      "timeVi": "11:30 – 14:00",
+      "timeEn": "11:30 – 14:00",
+      "price": "199.000",
+      "noteVi": "Trọn gói quầy Pizza, Teppanyaki, Mỳ Ý & Tráng miệng",
+      "noteEn": "Full access to Pizza, Teppanyaki, Pasta & Dessert stations",
+      "badge": "Best Value",
+      "status": "active"
+    },
+    {
+      "id": "t-dinner",
+      "nameVi": "Buffet Tối & Cuối Tuần / Lễ",
+      "nameEn": "Dinner, Weekend & Holiday Buffet",
+      "timeVi": "18:00 – 22:00 (T7–CN cả trưa & tối)",
+      "timeEn": "18:00 – 22:00 (Sat–Sun all day)",
+      "price": "249.000",
+      "noteVi": "Full thực đơn đặc biệt + Teppanyaki nâng cấp + Hải sản",
+      "noteEn": "Full signature menu + upgraded Teppanyaki & Seafood",
+      "badge": "Popular",
+      "status": "active"
+    },
+    {
+      "id": "t-kids",
+      "nameVi": "Vé Trẻ Em (1m – 1m3)",
+      "nameEn": "Kids Buffet (1.0m – 1.3m)",
+      "timeVi": "Áp dụng tất cả khung giờ",
+      "timeEn": "Valid all sessions",
+      "price": "129.000",
+      "noteVi": "Miễn phí cho bé dưới 1m đi kèm người lớn",
+      "noteEn": "Free for kids under 1.0m accompanied by an adult",
+      "badge": "Family",
+      "status": "active"
+    },
+    {
+      "id": "t-drinks",
+      "nameVi": "Gói Nước Ngọt / Trà Free-Flow",
+      "nameEn": "Unlimited Soft Drinks & Tea",
+      "timeVi": "Gọi thêm theo suất",
+      "timeEn": "Optional add-on per guest",
+      "price": "39.000",
+      "noteVi": "Refill không giới hạn Coca, Sprite, Trà đào, Nước lọc",
+      "noteEn": "Unlimited refills of soft drinks, peach tea & water",
+      "badge": "Add-on",
+      "status": "active"
+    }
+  ],
+  "menu": [
+    {
+      "id": "m-1",
+      "name": "Pizza 4 Loại Phô Mai Mật Ong",
+      "nameEn": "Quattro Formaggi & Honey Pizza",
+      "category": "Pizza",
+      "price": "Buffet",
+      "descVi": "Phô mai Mozzarella, Gorgonzola, Parmesan & Cheddar tan chảy kết hợp mật ong rừng thơm ngọt.",
+      "descEn": "Melted Mozzarella, Gorgonzola, Parmesan & Cheddar finished with golden honey drizzle.",
+      "status": "active",
+      "photo": "./img/pizza_four_cheese.jpg"
+    },
+    {
+      "id": "m-2",
+      "name": "Pizza Pepperoni Phô Mai Kéo Sợi",
+      "nameEn": "Classic Pepperoni Cheese Pull",
+      "category": "Pizza",
+      "price": "Buffet",
+      "descVi": "Xúc xích Pepperoni cay nhẹ nướng xém cạnh cùng sốt cà chua Ý và phô mai ngập tràn.",
+      "descEn": "Crisped spicy pepperoni over San Marzano tomato sauce and generous bubbling mozzarella.",
+      "status": "active",
+      "photo": "./img/hero_pizza_buffet.jpg"
+    },
+    {
+      "id": "m-3",
+      "name": "Pizza Hải Sản Sốt Pesto",
+      "nameEn": "Pesto Seafood Pizza",
+      "category": "Pizza",
+      "price": "Buffet",
+      "descVi": "Tôm tươi, mực giòn, thanh cua kết hợp sốt húng quế Pesto thơm lừng và phô mai.",
+      "descEn": "Fresh prawns, tender calamari, and crab sticks over aromatic basil pesto and mozzarella.",
+      "status": "active",
+      "photo": "./img/hero_pizza_buffet.jpg"
+    },
+    {
+      "id": "m-4",
+      "name": "Pizza Bò Nướng BBQ Kiểu Mỹ",
+      "nameEn": "Smoky BBQ Beef Pizza",
+      "category": "Pizza",
+      "price": "Buffet",
+      "descVi": "Thịt bò băm ướp sốt BBQ hun khói, hành tây tím, ớt chuông và phô mai nướng vàng.",
+      "descEn": "Smoky BBQ seasoned beef, red onions, bell peppers, and golden baked mozzarella.",
+      "status": "active",
+      "photo": "./img/pizza_four_cheese.jpg"
+    },
+    {
+      "id": "m-5",
+      "name": "Pizza Margherita Truyền Thống",
+      "nameEn": "Traditional Margherita Pizza",
+      "category": "Pizza",
+      "price": "Buffet",
+      "descVi": "Hương vị Ý nguyên bản với sốt cà chua tươi, phô mai Mozzarella và lá húng quế xanh.",
+      "descEn": "Authentic Italian classic with fresh tomato sauce, mozzarella, and sweet basil leaves.",
+      "status": "active",
+      "photo": "./img/hero_pizza_buffet.jpg"
+    },
+    {
+      "id": "m-6",
+      "name": "Pizza Gà Teriyaki Nhật Bản",
+      "nameEn": "Japanese Teriyaki Chicken Pizza",
+      "category": "Pizza",
+      "price": "Buffet",
+      "descVi": "Thịt gà nướng sốt Teriyaki đậm đà, rong biển khô, sốt mayonnaise Nhật béo ngậy.",
+      "descEn": "Glazed Teriyaki chicken topped with shredded nori and creamy Japanese mayo.",
+      "status": "active",
+      "photo": "./img/pizza_four_cheese.jpg"
+    },
+    {
+      "id": "m-7",
+      "name": "Bò Lúc Lắc Nướng Teppanyaki",
+      "nameEn": "Sizzling Teppanyaki Beef Cubes",
+      "category": "Teppanyaki & Nhật Bản",
+      "price": "Buffet",
+      "descVi": "Thịt bò mềm áp chảo bơ tỏi trên bàn sắt nóng rực cùng tiêu đen và rau củ giòn ngọt.",
+      "descEn": "Tender garlic-butter beef cubes seared on the hot iron griddle with cracked black pepper.",
+      "status": "active",
+      "photo": "./img/hero_pizza_buffet.jpg"
+    },
+    {
+      "id": "m-8",
+      "name": "Tôm Sú Nướng Bơ Tỏi Teppanyaki",
+      "nameEn": "Garlic Butter Teppanyaki Prawns",
+      "category": "Teppanyaki & Nhật Bản",
+      "price": "Buffet",
+      "descVi": "Tôm tươi nướng bơ tỏi thơm nức, giữ trọn độ ngọt giòn tự nhiên.",
+      "descEn": "Juicy prawns seared in fragrant garlic butter directly on the Teppanyaki grill.",
+      "status": "active",
+      "photo": "./img/hero_pizza_buffet.jpg"
+    },
+    {
+      "id": "m-9",
+      "name": "Bánh Xèo Nhật Okonomiyaki",
+      "nameEn": "Japanese Okonomiyaki",
+      "category": "Teppanyaki & Nhật Bản",
+      "price": "Buffet",
+      "descVi": "Bánh xèo bắp cải hải sản phủ sốt Okonomi, cá bào Katsuobushi và rong biển.",
+      "descEn": "Savory cabbage & seafood pancake with Okonomi sauce, dancing bonito flakes, and nori.",
+      "status": "active",
+      "photo": "./img/pizza_four_cheese.jpg"
+    },
+    {
+      "id": "m-10",
+      "name": "Mỳ Ý Sốt Kem Nấm Thịt Xông Khói",
+      "nameEn": "Creamy Carbonara Pasta",
+      "category": "Mỳ Ý & Khai vị",
+      "price": "Buffet",
+      "descVi": "Sợi mỳ Ý al dente quyện sốt kem tươi béo mịn, nấm hương và ba chỉ xông khói.",
+      "descEn": "Al dente spaghetti tossed in velvety cream sauce with mushrooms and smoky bacon.",
+      "status": "active",
+      "photo": "./img/pizza_four_cheese.jpg"
+    },
+    {
+      "id": "m-11",
+      "name": "Mỳ Ý Bò Bằm Bolognese",
+      "nameEn": "Spaghetti Bolognese",
+      "category": "Mỳ Ý & Khai vị",
+      "price": "Buffet",
+      "descVi": "Sốt cà chua hầm thịt bò băm thảo mộc đậm đà, rắc phô mai Parmesan bào.",
+      "descEn": "Slow-simmered herbed beef tomato ragu topped with freshly grated Parmesan.",
+      "status": "active",
+      "photo": "./img/hero_pizza_buffet.jpg"
+    },
+    {
+      "id": "m-12",
+      "name": "Cánh Gà Chiên Sốt Mật Ong Bơ Tỏi",
+      "nameEn": "Honey Garlic Crispy Wings",
+      "category": "Mỳ Ý & Khai vị",
+      "price": "Buffet",
+      "descVi": "Cánh gà chiên giòn rụm áo lớp sốt mật ong bơ tỏi óng ánh cực bắt miệng.",
+      "descEn": "Golden crispy chicken wings glazed in glossy honey garlic butter sauce.",
+      "status": "active",
+      "photo": "./img/hero_pizza_buffet.jpg"
+    },
+    {
+      "id": "m-13",
+      "name": "Salad Caesar Trứng Chần & Phô Mai",
+      "nameEn": "Classic Caesar Salad",
+      "category": "Mỳ Ý & Khai vị",
+      "price": "Buffet",
+      "descVi": "Xà lách Romaine giòn mát, bánh mì nướng bơ tỏi, sốt Caesar béo nhẹ.",
+      "descEn": "Crisp Romaine lettuce, garlic croutons, Parmesan shavings, and Caesar dressing.",
+      "status": "active",
+      "photo": "./img/dessert_bar.jpg"
+    },
+    {
+      "id": "m-14",
+      "name": "Tiramisu Cà Phê Ý",
+      "nameEn": "Italian Espresso Tiramisu",
+      "category": "Tráng miệng",
+      "price": "Buffet",
+      "descVi": "Lớp kem Mascarpone mềm mượt quyện bánh sampa thấm cà phê Espresso và bột cacao.",
+      "descEn": "Silky mascarpone cream layered with espresso-soaked ladyfingers and cocoa dust.",
+      "status": "active",
+      "photo": "./img/dessert_bar.jpg"
+    },
+    {
+      "id": "m-15",
+      "name": "Panna Cotta Dâu Rừng & Chanh Leo",
+      "nameEn": "Berry & Passionfruit Panna Cotta",
+      "category": "Tráng miệng",
+      "price": "Buffet",
+      "descVi": "Panna Cotta sữa tươi núng nính ăn kèm sốt trái cây chua ngọt thanh mát.",
+      "descEn": "Delicate vanilla cream panna cotta topped with tangy berry & passionfruit coulis.",
+      "status": "active",
+      "photo": "./img/dessert_bar.jpg"
+    },
+    {
+      "id": "m-16",
+      "name": "Quầy Kem Gelato & Bánh Mousse Matcha",
+      "nameEn": "Artisan Gelato & Matcha Mousse",
+      "category": "Tráng miệng",
+      "price": "Buffet",
+      "descVi": "Nhiều vị kem mát lạnh (Vani, Socola, Dâu, Matcha) cùng bánh ngọt và hoa quả tươi.",
+      "descEn": "Assorted gelato scoops (Vanilla, Chocolate, Strawberry, Matcha) with mousse cakes & fresh fruit.",
+      "status": "active",
+      "photo": "./img/dessert_bar.jpg"
+    }
+  ],
+  "mediaAlbums": [
+    { "id": "pizza", "nameVi": "Pizza Nướng Lò", "nameEn": "Wood-Fired Pizza", "system": true },
+    { "id": "teppanyaki", "nameVi": "Teppanyaki & Món Nhật", "nameEn": "Teppanyaki & Japanese", "system": true },
+    { "id": "dessert", "nameVi": "Tráng miệng & Kem", "nameEn": "Desserts & Gelato", "system": true },
+    { "id": "space", "nameVi": "Không gian 2 Tầng", "nameEn": "2-Floor Space", "system": true },
+    { "id": "general", "nameVi": "Bìa & Chung", "nameEn": "General", "system": true }
+  ],
+  "mediaStore": [
+    {
+      "id": "hero-main",
+      "name": "Đại tiệc Buffet Pizza B-Tiger",
+      "category": "general",
+      "dataUrl": "./img/hero_pizza_buffet.jpg",
+      "createdAt": "2026-12-16T08:45:00.000Z"
+    },
+    {
+      "id": "pizza-4cheese",
+      "name": "Pizza 4 Loại Phô Mai Mật Ong",
+      "category": "pizza",
+      "dataUrl": "./img/pizza_four_cheese.jpg",
+      "createdAt": "2026-12-16T08:45:00.000Z"
+    },
+    {
+      "id": "pizza-buffet-spread",
+      "name": "Quầy Pizza Nướng Lò Liên Tục",
+      "category": "pizza",
+      "dataUrl": "./img/hero_pizza_buffet.jpg",
+      "createdAt": "2026-12-16T08:45:00.000Z"
+    },
+    {
+      "id": "teppanyaki-main",
+      "name": "Teppanyaki & Món Nóng B-Tiger",
+      "category": "teppanyaki",
+      "dataUrl": "./img/hero_pizza_buffet.jpg",
+      "createdAt": "2026-12-16T08:45:00.000Z"
+    },
+    {
+      "id": "dessert-main",
+      "name": "Quầy Tráng Miệng Tiramisu, Panna Cotta & Kem",
+      "category": "dessert",
+      "dataUrl": "./img/dessert_bar.jpg",
+      "createdAt": "2026-12-16T08:45:00.000Z"
+    },
+    {
+      "id": "space-main",
+      "name": "Không gian 1228 Đường Láng",
+      "category": "space",
+      "dataUrl": "./img/hero_pizza_buffet.jpg",
+      "createdAt": "2026-12-16T08:45:00.000Z"
+    }
+  ],
+  "reservations": [
+    {
+      "id": "res-demo-1",
+      "name": "Nguyễn Minh Anh",
+      "phone": "0912 345 678",
+      "date": "2026-12-20",
+      "slot": "18:00 – 22:00",
+      "guests": 6,
+      "note": "Sinh nhật nhóm bạn, ưu tiên bàn tầng 2",
+      "status": "new",
+      "createdAt": "2026-12-16T08:30:00.000Z"
+    }
+  ]
+}

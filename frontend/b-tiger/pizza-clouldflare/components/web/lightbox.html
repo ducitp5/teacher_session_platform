@@ -1,0 +1,38 @@
+<!-- Full-Screen Zoom/Pan Lightbox with Optional Menu Sidebar (components/web/lightbox.html) -->
+<div id="btiger-lightbox" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex flex-col">
+  <!-- Top Bar -->
+  <div class="flex items-center justify-between gap-3 px-4 py-3 bg-black/60 text-white shrink-0">
+    <div class="min-w-0">
+      <div id="lb-caption" class="font-label text-label-lg truncate"></div>
+      <div id="lb-counter" class="text-label-sm text-white/70 font-mono">1 / 1</div>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <button id="lb-zoom-out" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center" aria-label="Zoom out">
+        <span class="material-symbols-outlined text-[1.2rem]">zoom_out</span>
+      </button>
+      <button id="lb-zoom-reset" type="button" class="px-2.5 h-9 rounded-full bg-white/10 hover:bg-white/20 font-mono text-label-sm">100%</button>
+      <button id="lb-zoom-in" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center" aria-label="Zoom in">
+        <span class="material-symbols-outlined text-[1.2rem]">zoom_in</span>
+      </button>
+      <button id="lb-close" type="button" class="w-9 h-9 rounded-full bg-white/15 hover:bg-light-primary flex items-center justify-center ml-1" aria-label="Close">
+        <span class="material-symbols-outlined text-[1.2rem]">close</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="flex-1 min-h-0 flex overflow-hidden">
+    <div id="lb-stage" class="relative flex-1 min-w-0 flex items-center justify-center overflow-hidden select-none">
+      <button id="lb-prev" type="button" class="absolute left-3 z-10 w-11 h-11 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center" aria-label="Previous">
+        <span class="material-symbols-outlined">chevron_left</span>
+      </button>
+      <img id="lb-img" src="" alt="" draggable="false" class="max-w-[92%] max-h-[86vh] object-contain transition-transform duration-150" />
+      <button id="lb-next" type="button" class="absolute right-3 z-10 w-11 h-11 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center" aria-label="Next">
+        <span class="material-symbols-outlined">chevron_right</span>
+      </button>
+    </div>
+
+    <!-- Optional Synchronized Menu Sidebar -->
+    <aside id="lb-sidebar" class="hidden w-72 bg-black/75 border-l border-white/10 overflow-y-auto btiger-scrollbar p-3 space-y-1.5 text-white shrink-0"></aside>
+  </div>
+</div>
