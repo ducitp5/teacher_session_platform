@@ -103,6 +103,7 @@
       unit.checkIn = '';
       unit.checkOut = '';
       unit.rentType = '';
+      unit.deposit = 0;
       unit.inquiryId = '';
       unit.note = '';
     }

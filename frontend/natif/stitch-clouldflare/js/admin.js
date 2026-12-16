@@ -9,7 +9,7 @@
 (function () {
   'use strict';
 
-  const VALID_TABS = new Set(['rooms', 'cafe', 'gallery', 'inquiries', 'info', 'database']);
+  const VALID_TABS = new Set(['rooms', 'cafe', 'gallery', 'inquiries', 'revenue', 'info', 'database']);
 
   function readTabFromUrl() {
     const hashTab = String(window.location.hash || '')

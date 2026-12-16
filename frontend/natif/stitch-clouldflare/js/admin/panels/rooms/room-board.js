@@ -14,6 +14,7 @@
       this.units = Array.isArray(siteData.units) ? siteData.units : [];
       this.onUpdate = callbacks.onUpdate;
       this.onEditUnit = callbacks.onEditUnit;
+      this.onOpenCheckout = callbacks.onOpenCheckout;
 
       this.state = {
         viewMode: this.getSavedViewMode(),
@@ -431,7 +432,9 @@
 
       container.querySelectorAll('[data-unit-checkout]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          this.checkoutUnit(Number(btn.getAttribute('data-unit-checkout')));
+          const idx = Number(btn.getAttribute('data-unit-checkout'));
+          if (typeof this.onOpenCheckout === 'function') this.onOpenCheckout(idx);
+          else this.checkoutUnit(idx);
         });
       });
     }

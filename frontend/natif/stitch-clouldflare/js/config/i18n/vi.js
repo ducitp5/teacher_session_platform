@@ -138,6 +138,7 @@
     tabCafe: 'Thực đơn & NATIF Café',
     tabGallery: 'Ảnh & Giao diện nền',
     tabInquiries: 'Yêu cầu đặt phòng',
+    tabRevenue: 'Doanh thu & Lịch sử',
     tabDatabase: 'Cơ sở dữ liệu (Cloud)',
     btnCopyTabLink: 'Copy link tab',
     rateTitle: 'Chỉnh sửa bảng giá niêm yết',

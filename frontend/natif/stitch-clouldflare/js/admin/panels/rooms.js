@@ -2,10 +2,11 @@
  * Admin Panel Orchestrator: Rooms, Pricing & Booking Management (js/admin/panels/rooms.js)
  * Template: components/admin/panels/rooms.html
  *
- * Composes 3 OOP sub-controllers under `js/admin/panels/rooms/`:
+ * Composes 4 OOP sub-controllers under `js/admin/panels/rooms/`:
  *  1. RoomRateEditor    (rate-editor.js)
  *  2. RoomBookingModal  (room-booking-modal.js)
- *  3. RoomBoardManager  (room-board.js)
+ *  3. RoomCheckoutModal (checkout-modal.js)
+ *  4. RoomBoardManager  (room-board.js)
  */
 (function () {
   'use strict';
@@ -17,9 +18,10 @@
     siteData.apartments = siteData.apartments || {};
     siteData.units = Array.isArray(siteData.units) ? siteData.units : [];
 
-    const { RoomRateEditor, RoomBookingModal, RoomBoardManager } = window.NatifRoomsAdminModules;
+    const { RoomRateEditor, RoomBookingModal, RoomCheckoutModal, RoomBoardManager } = window.NatifRoomsAdminModules;
 
     let roomBoard = null;
+    let checkoutModal = null;
 
     const rateEditor = new RoomRateEditor(siteData.apartments);
     const bookingModal = new RoomBookingModal(siteData, {
@@ -27,16 +29,26 @@
         if (typeof onUpdate === 'function') onUpdate();
         roomBoard?.render();
       },
-      onCheckout: (idx) => roomBoard?.checkoutUnit(idx)
+      onCheckout: (idx) => checkoutModal?.open(idx)
+    });
+
+    checkoutModal = new RoomCheckoutModal(siteData, {
+      onCompleted: () => {
+        if (typeof onUpdate === 'function') onUpdate();
+        roomBoard?.render();
+      },
+      onQuickReset: (idx) => roomBoard?.checkoutUnit(idx)
     });
 
     roomBoard = new RoomBoardManager(mainEl, siteData, {
       onUpdate,
-      onEditUnit: (idx) => bookingModal.open(idx)
+      onEditUnit: (idx) => bookingModal.open(idx),
+      onOpenCheckout: (idx) => checkoutModal.open(idx)
     });
 
     rateEditor.init();
     bookingModal.init();
+    checkoutModal.init();
     roomBoard.init();
   }
 

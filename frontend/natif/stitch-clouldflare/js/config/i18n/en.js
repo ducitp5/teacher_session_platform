@@ -138,6 +138,7 @@
     tabCafe: 'Menu & NATIF Café',
     tabGallery: 'Photos & Background',
     tabInquiries: 'Booking Inquiries',
+    tabRevenue: 'Revenue & History',
     tabDatabase: 'Database (Cloud)',
     btnCopyTabLink: 'Copy tab link',
     rateTitle: 'Edit Published Rates',

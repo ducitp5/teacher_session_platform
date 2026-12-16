@@ -285,3 +285,130 @@
     </form>
   </div>
 </div>
+
+<!-- Room Check-out, Billing & Print Invoice Modal -->
+<div id="room-checkout-modal" role="dialog" aria-modal="true" aria-label="Check-out, tính tiền và in hóa đơn" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs p-4 flex items-center justify-center">
+  <div class="w-full max-w-xl rounded-xl bg-light-surface-container-lowest shadow-2xl border border-light-outline-variant/60 overflow-hidden flex flex-col max-h-[92vh]">
+    <div class="px-5 py-4 bg-light-primary text-light-on-primary flex items-center justify-between gap-3">
+      <div class="flex flex-col gap-0.5 min-w-0">
+        <h3 id="rcm-title" class="font-title text-title-lg truncate">Check-out &amp; Tính tiền phòng P.301</h3>
+        <span id="rcm-subtitle" class="font-label text-label-sm opacity-85">Tầng 3 • 1 Phòng ngủ • 30m²</span>
+      </div>
+      <button id="rcm-close" type="button" aria-label="Đóng" class="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-white/15 text-white">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <form id="room-checkout-form" class="p-5 overflow-y-auto flex flex-col gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Khách hàng</span>
+          <input id="rcm-guest-name" type="text" placeholder="Tên khách" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Số điện thoại / Zalo</span>
+          <input id="rcm-guest-phone" type="tel" placeholder="SĐT khách" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Ngày nhận (Check-in)</span>
+          <input id="rcm-checkin" type="date" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Ngày trả (Check-out)</span>
+          <input id="rcm-checkout" type="date" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Hình thức thuê</span>
+          <select id="rcm-rent-type" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
+            <option value="night">Theo đêm</option>
+            <option value="month">Theo tháng</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <label class="flex flex-col gap-1">
+          <span id="rcm-qty-label" class="font-label text-label-sm text-light-on-surface">Số đêm</span>
+          <input id="rcm-quantity" type="number" min="0.5" step="0.5" value="1" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Đơn giá (VNĐ)</span>
+          <input id="rcm-unit-price" type="number" min="0" step="10000" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Thanh toán</span>
+          <select id="rcm-payment-method" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
+            <option value="Chuyển khoản">Chuyển khoản</option>
+            <option value="Tiền mặt">Tiền mặt</option>
+            <option value="Thẻ / POS">Thẻ / POS</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Phụ phí / Dịch vụ (VNĐ)</span>
+          <input id="rcm-extra-fee" type="number" min="0" step="10000" value="0" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Giảm giá (VNĐ)</span>
+          <input id="rcm-discount" type="number" min="0" step="10000" value="0" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Đã đặt cọc (VNĐ)</span>
+          <input id="rcm-deposit" type="number" min="0" step="10000" value="0" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Chi tiết phụ phí (Café, giặt là...)</span>
+          <input id="rcm-extra-note" type="text" placeholder="VD: 2 ly Cold Brew, giặt ủi..." class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Ghi chú hóa đơn</span>
+          <input id="rcm-note" type="text" placeholder="Ghi chú thêm..." class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+      </div>
+
+      <!-- Live Bill Calculation Summary -->
+      <div class="rounded-lg bg-emerald-50 border border-emerald-200 p-4 flex flex-col gap-1.5 text-body-md">
+        <div class="flex items-center justify-between text-light-on-surface-variant text-label-sm">
+          <span>Tiền phòng:</span>
+          <span id="rcm-sum-room" class="font-mono tabular-nums">0đ</span>
+        </div>
+        <div class="flex items-center justify-between text-light-on-surface-variant text-label-sm">
+          <span>Phụ phí / Giảm giá:</span>
+          <span id="rcm-sum-adj" class="font-mono tabular-nums">0đ</span>
+        </div>
+        <div class="flex items-center justify-between pt-2 mt-1 border-t border-emerald-200 font-title text-title-md text-light-primary">
+          <span>Tổng hóa đơn (Doanh thu):</span>
+          <span id="rcm-sum-total" class="font-mono tabular-nums">0đ</span>
+        </div>
+        <div class="flex items-center justify-between font-title text-label-lg text-amber-800">
+          <span>Còn phải thu (sau trừ cọc):</span>
+          <span id="rcm-sum-remaining" class="font-mono tabular-nums">0đ</span>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-light-outline-variant/50 flex flex-wrap items-center justify-between gap-2">
+        <button id="rcm-quick-reset" type="button" class="text-label-sm text-light-error hover:underline">
+          Chỉ reset trống (không lưu bill)
+        </button>
+        <div class="flex flex-wrap items-center gap-2 ml-auto">
+          <button id="rcm-print-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-light-surface-variant text-light-primary hover:bg-light-surface-container-high font-label text-label-sm transition-colors">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">print</span>
+            <span>In Bill</span>
+          </button>
+          <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-sm transition-colors">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">receipt_long</span>
+            <span>Check-out &amp; Lưu Doanh thu</span>
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
