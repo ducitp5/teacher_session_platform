@@ -12,6 +12,7 @@
   'use strict';
 
   const SESSION_KEY = 'natif_admin_auth_session';
+  const SESSION_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours across browser tabs
   const HASH_CACHE_KEY = 'natif_admin_pass_hash';
   const DEFAULT_USER = 'admin';
   const DEFAULT_PASS = 'admin';
@@ -38,18 +39,45 @@
 
   function isAuthenticated() {
     try {
-      return sessionStorage.getItem(SESSION_KEY) === '1';
-    } catch (_) {
-      return false;
-    }
+      const raw = localStorage.getItem(SESSION_KEY);
+      if (raw) {
+        if (raw === '1') return true;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.expiresAt === 'number' && parsed.expiresAt > Date.now()) {
+          return true;
+        }
+        localStorage.removeItem(SESSION_KEY);
+      }
+      // Migrate legacy per-tab sessionStorage login to shared localStorage
+      if (sessionStorage.getItem(SESSION_KEY) === '1') {
+        setAuthenticated(true);
+        return true;
+      }
+    } catch (_) {}
+    return false;
   }
 
   function setAuthenticated(val) {
     try {
-      if (val) sessionStorage.setItem(SESSION_KEY, '1');
-      else sessionStorage.removeItem(SESSION_KEY);
+      if (val) {
+        localStorage.setItem(SESSION_KEY, JSON.stringify({ expiresAt: Date.now() + SESSION_TTL_MS }));
+        sessionStorage.setItem(SESSION_KEY, '1');
+      } else {
+        localStorage.removeItem(SESSION_KEY);
+        sessionStorage.removeItem(SESSION_KEY);
+      }
     } catch (_) {}
   }
+
+  // Sync logout across all open Admin tabs in the same browser
+  window.addEventListener('storage', (e) => {
+    if (e.key === SESSION_KEY && !e.newValue) {
+      try {
+        sessionStorage.removeItem(SESSION_KEY);
+      } catch (_) {}
+      window.location.reload();
+    }
+  });
 
   function getCachedLocalHash() {
     try {
