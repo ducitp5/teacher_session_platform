@@ -1,20 +1,150 @@
-<!-- Admin Panel: Booking Inquiries (components/admin/panels/inquiries.html) -->
-<section class="bg-light-surface-container-lowest rounded-lg shadow-sm overflow-x-auto">
-  <div class="px-6 py-4 border-b border-light-outline-variant/60 flex items-center justify-between gap-4">
-    <h2 data-i18n="inqTitle" class="font-title text-title-lg text-light-on-surface">Yêu cầu đặt phòng &amp; hẹn xem căn hộ</h2>
-    <span class="font-label text-label-sm text-light-on-surface-variant">Tự động nhận đơn từ Trang chủ &amp; Trang chi tiết</span>
+<!-- Admin Panel: Booking Inquiries & Phone/Zalo Reservations (components/admin/panels/inquiries.html) -->
+<section class="bg-light-surface-container-lowest rounded-lg shadow-sm overflow-hidden">
+  <!-- Header & Create Booking CTA -->
+  <div class="px-5 sm:px-6 py-4 border-b border-light-outline-variant/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div class="flex flex-col gap-0.5">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <h2 data-i18n="inqTitle" class="font-title text-title-lg text-light-on-surface">Yêu cầu đặt phòng &amp; hẹn xem căn hộ</h2>
+        <span id="inq-count-badge" class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-mono text-label-sm tabular-nums">0 đơn</span>
+      </div>
+      <span class="font-label text-label-sm text-light-on-surface-variant">Nhân viên nhập đơn từ Điện thoại / Zalo / WhatsApp và đồng bộ trực tiếp sang tab Căn hộ (#rooms)</span>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 shrink-0">
+      <a href="#rooms" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors">
+        <span class="material-symbols-outlined text-[17px]" aria-hidden="true">meeting_room</span>
+        <span>Xem sơ đồ phòng</span>
+      </a>
+      <button id="btn-add-inquiry" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_call</span>
+        <span>Tạo đơn đặt phòng</span>
+      </button>
+    </div>
   </div>
-  <table class="w-full text-left border-collapse whitespace-nowrap">
-    <thead>
-      <tr class="bg-light-surface-container-low/60 border-b border-light-outline-variant/60">
-        <th class="px-6 py-3.5 font-label text-label-lg text-light-on-surface">Khách hàng</th>
-        <th class="px-6 py-3.5 font-label text-label-lg text-light-on-surface">Zalo / SĐT</th>
-        <th class="px-6 py-3.5 font-label text-label-lg text-light-on-surface">Loại căn</th>
-        <th class="px-6 py-3.5 font-label text-label-lg text-light-on-surface">Ngày nhận</th>
-        <th class="px-6 py-3.5 font-label text-label-lg text-light-on-surface">Ghi chú</th>
-        <th class="px-6 py-3.5 font-label text-label-lg text-light-on-surface">Xử lý</th>
-      </tr>
-    </thead>
-    <tbody id="inquiries-tbody" class="divide-y divide-light-outline-variant/40"></tbody>
-  </table>
+
+  <!-- Filter Pills & Search -->
+  <div class="px-5 sm:px-6 py-3 bg-light-surface-container-low/40 border-b border-light-outline-variant/50 flex flex-wrap items-center justify-between gap-3">
+    <div id="inq-status-pills" class="flex flex-wrap items-center gap-2"></div>
+    <input id="inq-search-input" type="search" placeholder="Tìm tên khách, SĐT, mã phòng, ghi chú..." class="w-full sm:w-72 px-3 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
+  </div>
+
+  <!-- Responsive Table -->
+  <div class="overflow-x-auto">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="bg-light-surface-container-low/70 border-b border-light-outline-variant/60 whitespace-nowrap">
+          <th class="px-4 py-3 font-label text-label-sm text-light-on-surface">Khách hàng &amp; Kênh</th>
+          <th class="px-4 py-3 font-label text-label-sm text-light-on-surface">Zalo / SĐT</th>
+          <th class="px-4 py-3 font-label text-label-sm text-light-on-surface">Phòng &amp; Loại căn</th>
+          <th class="px-4 py-3 font-label text-label-sm text-light-on-surface">Nhận / Trả phòng</th>
+          <th class="px-4 py-3 font-label text-label-sm text-light-on-surface">Ghi chú</th>
+          <th class="px-4 py-3 font-label text-label-sm text-light-on-surface">Trạng thái &amp; Xử lý</th>
+        </tr>
+      </thead>
+      <tbody id="inquiries-tbody" class="divide-y divide-light-outline-variant/40"></tbody>
+    </table>
+  </div>
 </section>
+
+<!-- Create / Edit Phone Booking Modal -->
+<div id="inq-booking-modal" role="dialog" aria-modal="true" aria-label="Tạo hoặc cập nhật đơn đặt phòng" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs p-4 flex items-center justify-center">
+  <div class="w-full max-w-xl rounded-xl bg-light-surface-container-lowest shadow-2xl border border-light-outline-variant/60 overflow-hidden flex flex-col max-h-[92vh]">
+    <div class="px-5 py-4 border-b border-light-outline-variant/50 flex items-center justify-between gap-3">
+      <div class="flex flex-col gap-0.5 min-w-0">
+        <h3 id="ibm-title" class="font-title text-title-lg text-light-primary truncate">Tạo đơn đặt phòng mới</h3>
+        <span class="font-label text-label-sm text-light-on-surface-variant">Khi chọn phòng &amp; xác nhận, trạng thái sẽ tự động đồng bộ sang tab Căn hộ (#rooms)</span>
+      </div>
+      <button id="ibm-close" type="button" aria-label="Đóng" class="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-light-surface-container-high text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <form id="inq-booking-form" class="p-5 overflow-y-auto flex flex-col gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Tên khách hàng <span class="text-light-error">*</span></span>
+          <input id="ibm-name" type="text" required placeholder="VD: Anh Minh / David Miller" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Số điện thoại / Zalo <span class="text-light-error">*</span></span>
+          <input id="ibm-phone" type="tel" required placeholder="VD: 0912 345 678" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Kênh đặt</span>
+          <select id="ibm-channel" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
+            <option value="Điện thoại">Điện thoại</option>
+            <option value="Zalo">Zalo</option>
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="Trực tiếp">Trực tiếp</option>
+            <option value="Web">Web</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Loại căn hộ</span>
+          <select id="ibm-room-type" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
+            <option value="1br">1 Phòng ngủ (30m²)</option>
+            <option value="2br">2 Phòng ngủ (50m²)</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Hình thức thuê</span>
+          <select id="ibm-rent-type" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
+            <option value="night">Thuê theo đêm</option>
+            <option value="month">Thuê theo tháng</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Gán phòng cụ thể (Đồng bộ #rooms)</span>
+          <select id="ibm-unit-code" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
+            <option value="">-- Chưa chọn phòng --</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Trạng thái xử lý</span>
+          <select id="ibm-status" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
+            <option value="new">Chờ xử lý (Chưa khóa phòng)</option>
+            <option value="confirmed">Đã giữ phòng / Đặt cọc (→ #rooms: Đã đặt cọc)</option>
+            <option value="checked_in">Đã nhận phòng (→ #rooms: Đang ở)</option>
+            <option value="completed">Đã trả phòng (→ #rooms: Còn trống)</option>
+            <option value="cancelled">Đã hủy đơn (→ #rooms: Còn trống)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Ngày nhận phòng (Check-in)</span>
+          <input id="ibm-checkin" type="date" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Ngày trả phòng (Check-out)</span>
+          <input id="ibm-checkout" type="date" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+      </div>
+
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface">Ghi chú đặt phòng</span>
+        <textarea id="ibm-note" rows="3" placeholder="VD: Khách gọi điện giữ phòng từ 14h, đã cọc 1 triệu..." class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"></textarea>
+      </label>
+
+      <div class="pt-3 border-t border-light-outline-variant/50 flex items-center justify-end gap-2">
+        <button id="ibm-cancel" type="button" class="px-4 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-high">Hủy</button>
+        <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors">
+          <span class="material-symbols-outlined text-[17px]" aria-hidden="true">sync</span>
+          <span>Lưu &amp; Đồng bộ phòng</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
