@@ -1,0 +1,116 @@
+<!-- Contact & Table Reservation Section (components/web/contact.html) -->
+<section id="lien-he" class="py-10 sm:py-14 bg-light-surface-container-low/70 border-t border-light-outline-variant/50">
+  <div class="max-w-[78rem] mx-auto px-4 sm:px-page-margin">
+    <div class="max-w-3xl mb-8">
+      <p data-i18n="contact_eyebrow" class="font-label text-label-sm uppercase tracking-wider text-light-primary mb-2">
+        LIÊN HỆ &amp; ĐẶT BÀN
+      </p>
+      <h2 data-i18n="contact_title" class="font-display text-headline-lg-mobile sm:text-headline-lg text-light-on-surface mb-2">
+        Ghé thăm B-Tiger Buffet Pizza
+      </h2>
+      <p data-i18n="contact_sub" class="text-body-md text-light-on-surface-variant">
+        Đặt bàn trước qua Hotline, Zalo, Facebook hoặc gửi yêu cầu nhanh bên cạnh để giữ chỗ đẹp nhất cho nhóm của bạn.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left Contact & Social Channels -->
+      <div class="lg:col-span-5 flex flex-col gap-4">
+        <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-5 shadow-sm space-y-4">
+          <div class="flex items-start gap-3">
+            <span class="w-10 h-10 rounded-full bg-light-primary/10 text-light-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">call</span>
+            </span>
+            <div>
+              <div data-i18n="contact_hotline" class="text-label-sm font-label text-light-on-surface-variant">Hotline / Zalo đặt bàn</div>
+              <a id="contact-phone-link" href="tel:0981828821" class="font-mono font-bold text-title-lg text-light-primary hover:underline">
+                0981 828 821
+              </a>
+              <div class="flex flex-wrap gap-2 mt-2">
+                <a id="contact-zalo-btn" href="https://zalo.me/0981828821" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container text-label-sm font-label text-light-on-surface hover:bg-light-surface-container-high transition-colors">
+                  <span class="material-symbols-outlined text-[1rem] text-light-primary" aria-hidden="true">chat</span>
+                  Zalo
+                </a>
+                <a id="contact-fb-btn" href="https://www.facebook.com/BTigerBuffetPizza/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container text-label-sm font-label text-light-on-surface hover:bg-light-surface-container-high transition-colors">
+                  <span class="material-symbols-outlined text-[1rem] text-light-primary" aria-hidden="true">public</span>
+                  Facebook
+                </a>
+                <a id="contact-ig-btn" href="https://www.instagram.com/p/DZ5e-GyzBro/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container text-label-sm font-label text-light-on-surface hover:bg-light-surface-container-high transition-colors">
+                  <span class="material-symbols-outlined text-[1rem] text-light-secondary" aria-hidden="true">photo_camera</span>
+                  Instagram
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-light-outline-variant/40 pt-4 flex items-start gap-3">
+            <span class="w-10 h-10 rounded-full bg-light-secondary/10 text-light-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+            </span>
+            <div>
+              <div data-i18n="contact_address" class="text-label-sm font-label text-light-on-surface-variant">Địa chỉ nhà hàng</div>
+              <p id="contact-address-text" class="text-body-md font-medium text-light-on-surface mt-0.5">
+                Tầng 1 &amp; Tầng 2, Số 1228 Đường Láng, Phường Láng Thượng, Quận Đống Đa, Hà Nội
+              </p>
+              <a
+                id="contact-maps-btn"
+                href="https://www.google.com/maps/search/?api=1&query=1228+Duong+Lang+Dong+Da+Hanoi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 mt-2.5 text-label-sm font-label text-light-primary hover:underline"
+              >
+                <span class="material-symbols-outlined text-[1rem]" aria-hidden="true">directions</span>
+                <span data-i18n="contact_open_map">Mở chỉ đường Google Maps</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Quick Table Reservation Form -->
+      <div class="lg:col-span-7 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-5 sm:p-6 shadow-sm">
+        <h3 data-i18n="form_title" class="font-display font-bold text-title-lg text-light-on-surface mb-4">
+          Gửi yêu cầu đặt bàn nhanh
+        </h3>
+        <form id="reservation-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="res-name" data-i18n="form_name" class="block text-label-sm font-label text-light-on-surface-variant mb-1">Họ và tên</label>
+            <input id="res-name" type="text" required class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-md focus:border-light-primary focus:ring-light-primary" />
+          </div>
+          <div>
+            <label for="res-phone" data-i18n="form_phone" class="block text-label-sm font-label text-light-on-surface-variant mb-1">Số điện thoại</label>
+            <input id="res-phone" type="tel" required class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-md focus:border-light-primary focus:ring-light-primary" />
+          </div>
+          <div>
+            <label for="res-date" data-i18n="form_date" class="block text-label-sm font-label text-light-on-surface-variant mb-1">Ngày dùng bữa</label>
+            <input id="res-date" type="date" required class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-md focus:border-light-primary focus:ring-light-primary" />
+          </div>
+          <div>
+            <label for="res-slot" data-i18n="form_slot" class="block text-label-sm font-label text-light-on-surface-variant mb-1">Khung giờ</label>
+            <select id="res-slot" class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-md focus:border-light-primary focus:ring-light-primary">
+              <option value="11:30 – 14:00">11:30 – 14:00 (Trưa / Lunch)</option>
+              <option value="18:00 – 22:00" selected>18:00 – 22:00 (Tối / Dinner)</option>
+            </select>
+          </div>
+          <div>
+            <label for="res-guests" data-i18n="form_guests" class="block text-label-sm font-label text-light-on-surface-variant mb-1">Số lượng khách</label>
+            <input id="res-guests" type="number" min="1" max="50" value="4" required class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-md focus:border-light-primary focus:ring-light-primary" />
+          </div>
+          <div>
+            <label for="res-note" data-i18n="form_note" class="block text-label-sm font-label text-light-on-surface-variant mb-1">Ghi chú</label>
+            <input id="res-note" type="text" class="w-full rounded-lg border-light-outline-variant bg-light-surface text-body-md focus:border-light-primary focus:ring-light-primary" />
+          </div>
+          <div class="sm:col-span-2 pt-1">
+            <button
+              type="submit"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors shadow-sm"
+            >
+              <span class="material-symbols-outlined text-[1.2rem]" aria-hidden="true">event_available</span>
+              <span data-i18n="form_submit">Xác nhận đặt bàn</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

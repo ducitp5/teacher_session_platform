@@ -1,0 +1,93 @@
+<!-- Hero Section (components/web/hero.html) -->
+<section id="hero" class="py-8 sm:py-12 lg:py-16">
+  <div class="max-w-[78rem] mx-auto px-4 sm:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+    <!-- Left Editorial Copy -->
+    <div class="lg:col-span-6 flex flex-col gap-5">
+      <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-light-secondary-container/70 text-light-on-secondary-container font-label text-label-sm">
+        <span class="material-symbols-outlined text-[1.1rem]" aria-hidden="true">local_fire_department</span>
+        <span data-i18n="hero_badge">1228 Đường Láng, Đống Đa, Hà Nội</span>
+      </div>
+
+      <h1 data-i18n="hero_title" class="font-display text-display-lg-mobile sm:text-display-lg text-light-on-surface">
+        Buffet Pizza Nướng Lò &amp; Teppanyaki Không Giới Hạn
+      </h1>
+
+      <p id="hero-desc" class="text-body-lg text-light-on-surface-variant leading-relaxed">
+        Thưởng thức đại tiệc Buffet Pizza nướng lò nóng hổi, quầy Teppanyaki &amp; ẩm thực Nhật Bản cùng quầy tráng miệng không giới hạn trong không gian 2 tầng trẻ trung tại 1228 Đường Láng, Hà Nội.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <a
+          href="#thuc-don"
+          data-section-link="#thuc-don"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors shadow-sm"
+        >
+          <span class="material-symbols-outlined text-[1.2rem]" aria-hidden="true">local_pizza</span>
+          <span data-i18n="hero_cta_menu">Khám phá thực đơn</span>
+        </a>
+        <a
+          href="#lien-he"
+          data-section-link="#lien-he"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container transition-colors"
+        >
+          <span class="material-symbols-outlined text-[1.2rem] text-light-primary" aria-hidden="true">call</span>
+          <span id="hero-phone-label">0981 828 821</span>
+        </a>
+      </div>
+
+      <!-- Highlights -->
+      <div class="grid grid-cols-3 gap-3 pt-4 border-t border-light-outline-variant/60">
+        <div class="bg-light-surface-container-low rounded-lg p-3">
+          <div data-i18n="hero_stat_1_val" class="font-display font-bold text-headline-md text-light-primary">20+</div>
+          <div data-i18n="hero_stat_1_lbl" class="text-label-sm text-light-on-surface-variant">Vị Pizza nướng mới</div>
+        </div>
+        <div class="bg-light-surface-container-low rounded-lg p-3">
+          <div data-i18n="hero_stat_2_val" class="font-display font-bold text-headline-md text-light-secondary">2 Tầng</div>
+          <div data-i18n="hero_stat_2_lbl" class="text-label-sm text-light-on-surface-variant">Trong nhà &amp; Ngoài trời</div>
+        </div>
+        <div class="bg-light-surface-container-low rounded-lg p-3">
+          <div data-i18n="hero_stat_3_val" class="font-display font-bold text-headline-md text-success">100%</div>
+          <div data-i18n="hero_stat_3_lbl" class="text-label-sm text-light-on-surface-variant">Ăn thỏa thích</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Interactive Cover Slider -->
+    <div class="lg:col-span-6">
+      <div class="relative rounded-xl overflow-hidden shadow-lg border border-light-outline-variant/60 bg-light-surface-container group">
+        <button id="hero-zoom-btn" type="button" class="block w-full aspect-[16/11] overflow-hidden text-left cursor-zoom-in">
+          <img
+            id="hero-slide-img"
+            src="./img/space/buffet_wide.jpg"
+            alt="B-Tiger Buffet Pizza"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </button>
+
+        <button
+          id="hero-prev"
+          type="button"
+          aria-label="Previous slide"
+          class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 text-white hover:bg-black/75 flex items-center justify-center transition-colors"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+        </button>
+        <button
+          id="hero-next"
+          type="button"
+          aria-label="Next slide"
+          class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 text-white hover:bg-black/75 flex items-center justify-center transition-colors"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+        </button>
+
+        <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+          <span id="hero-hours-pill" class="px-3 py-1 rounded-full bg-black/65 backdrop-blur text-white text-label-sm font-label">
+            11:30 – 14:00 · 18:00 – 22:00
+          </span>
+          <div id="hero-dots" class="flex items-center gap-1.5 pointer-events-auto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

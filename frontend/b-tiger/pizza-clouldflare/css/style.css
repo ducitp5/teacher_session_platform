@@ -1,0 +1,129 @@
+/* B-Tiger Buffet Pizza — Ember Crimson & Tiger Gold Design System (css/style.css) */
+:root {
+  --btiger-primary: #9e1b1b;
+  --btiger-primary-container: #7a1212;
+  --btiger-secondary: #c85a00;
+  --btiger-accent: #e88a1a;
+  --btiger-success: #1b6b46;
+  --btiger-surface: #fffbf7;
+  --btiger-surface-low: #f9f3ec;
+  --btiger-on-surface: #1e1916;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 14.5px;
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 1680px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+/* Clear sticky header on both desktop and two-row mobile nav */
+section[id],
+div[id].scroll-target {
+  scroll-margin-top: 7.5rem;
+}
+
+@media (min-width: 821px) {
+  section[id],
+  div[id].scroll-target {
+    scroll-margin-top: 5.25rem;
+  }
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Live theme background support (configured via Admin -> Gallery & Theme) */
+body.btiger-has-bg-image {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Floating Toast Notification (used in Admin CMS & Public Reservation) */
+.btiger-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(158, 27, 27, 0.22);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.btiger-toast.ok {
+  background-color: #9e1b1b;
+  color: #ffffff;
+}
+
+.btiger-toast.err {
+  background-color: #ba1a1a;
+  color: #ffffff;
+}
+
+.btiger-toast.hidden {
+  display: none;
+}
+
+/* Subtle horizontal scrollbar for slider, nav & lightbox thumbnail strips */
+.btiger-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(158, 27, 27, 0.35) transparent;
+}
+
+.btiger-scrollbar::-webkit-scrollbar {
+  height: 6px;
+}
+
+.btiger-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(158, 27, 27, 0.35);
+  border-radius: 9999px;
+}
+
+/* Mobile ergonomics: prevent horizontal overflow & iOS input auto-zoom */
+body {
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 767px) {
+  input[type="text"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="time"],
+  input[type="number"],
+  input[type="url"],
+  input[type="password"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}

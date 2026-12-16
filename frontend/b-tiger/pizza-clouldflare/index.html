@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>B-TIGER BUFFET PIZZA — Buffet Pizza Nướng Lò &amp; Teppanyaki tại 1228 Đường Láng, Hà Nội</title>
+    <meta
+      name="description"
+      content="B-Tiger Buffet Pizza (1228 Đường Láng, Đống Đa, Hà Nội): Đại tiệc Buffet Pizza nướng lò không giới hạn, Teppanyaki &amp; món Nhật, cùng quầy tráng miệng phong phú trong không gian 2 tầng."
+    />
+    <link rel="icon" href="./img/logo.jpg" type="image/jpeg" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="./js/config/tailwind-config.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <!-- @extends('./components/web/layout.html') -->
+    <div data-extends="./components/web/layout.html">
+      <a data-component href="./components/web/hero.html" hidden></a>
+      <a data-component href="./components/web/buffet.html" hidden></a>
+      <a data-component href="./components/web/menu.html" hidden></a>
+      <a data-component href="./components/web/gallery.html" hidden></a>
+      <a data-component href="./components/web/pricing.html" hidden></a>
+      <a data-component href="./components/web/contact.html" hidden></a>
+    </div>
+
+    <!-- Shared Client Core (loads core.js, utils.js, lightbox.js, header.js, footer.js) -->
+    <script src="./js/web/client-core.js"></script>
+
+    <!-- Homepage Section Controllers -->
+    <script src="./js/web/hero.js"></script>
+    <script src="./js/web/buffet.js"></script>
+    <script src="./js/web/menu.js"></script>
+    <script src="./js/web/gallery.js"></script>
+    <script src="./js/web/pricing.js"></script>
+    <script src="./js/web/contact.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>

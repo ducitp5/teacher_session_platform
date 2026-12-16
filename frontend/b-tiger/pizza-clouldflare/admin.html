@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>B-TIGER Admin — Quản trị Buffet Pizza 1228 Đường Láng</title>
+    <link rel="icon" href="./img/logo.jpg" type="image/jpeg" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="./js/config/tailwind-config.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+    <!-- Admin Login Gate -->
+    <a data-component href="./components/admin/login.html" hidden></a>
+
+    <!-- Main Admin Dashboard Shell -->
+    <div id="admin-app-shell" class="hidden min-h-screen flex flex-col bg-light-surface-container-low text-light-on-surface">
+      <a data-component href="./components/admin/header.html" hidden></a>
+
+      <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-page-margin py-5 sm:py-8 flex flex-col gap-5 sm:gap-6">
+        <a data-component href="./components/admin/dashboard.html" hidden></a>
+        <div id="admin-panel-root"></div>
+      </main>
+
+      <div id="admin-toast" class="btiger-toast ok hidden"></div>
+    </div>
+
+    <!-- Core Config, i18n, Storage & Component Loader -->
+    <script src="./js/config/core.js"></script>
+
+    <!-- Admin Core -->
+    <script src="./js/admin/auth.js"></script>
+    <script src="./js/admin/utils.js"></script>
+    <script src="./js/admin/header.js"></script>
+
+    <!-- Admin Panel Controllers -->
+    <script src="./js/admin/panels/tickets.js"></script>
+    <script src="./js/admin/panels/info.js"></script>
+    <script src="./js/admin/panels/menu.js"></script>
+    <script src="./js/admin/panels/gallery.js"></script>
+    <script src="./js/admin/panels/reservations.js"></script>
+    <script src="./js/admin/panels/database.js"></script>
+
+    <!-- Admin Orchestrator -->
+    <script src="./js/admin.js"></script>
+  </body>
+</html>

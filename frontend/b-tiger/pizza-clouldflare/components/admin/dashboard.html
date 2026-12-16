@@ -1,0 +1,46 @@
+<!-- Admin Dashboard KPIs & Tab Navigation (components/admin/dashboard.html) -->
+<section class="flex flex-col gap-4">
+  <!-- 4 Live KPI Cards -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-4 shadow-sm">
+      <div class="text-label-sm text-light-on-surface-variant">Gói vé Buffet</div>
+      <div id="kpi-tickets" class="font-display font-bold text-headline-md text-light-primary mt-1">0</div>
+    </div>
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-4 shadow-sm">
+      <div class="text-label-sm text-light-on-surface-variant">Món đang phục vụ</div>
+      <div id="kpi-menu" class="font-display font-bold text-headline-md text-light-secondary mt-1">0</div>
+    </div>
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-4 shadow-sm">
+      <div class="text-label-sm text-light-on-surface-variant">Ảnh trong thư viện</div>
+      <div id="kpi-media" class="font-display font-bold text-headline-md text-light-on-surface mt-1">0</div>
+    </div>
+    <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-4 shadow-sm">
+      <div class="text-label-sm text-light-on-surface-variant">Đặt bàn mới</div>
+      <div id="kpi-reservations" class="font-display font-bold text-headline-md text-success mt-1">0</div>
+    </div>
+  </div>
+
+  <!-- 6-Tab Navigation + JSON Export/Import -->
+  <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-2.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
+    <div id="admin-tab-bar" class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap btiger-scrollbar">
+      <button type="button" data-admin-tab="tickets" data-i18n="admin_tab_tickets" class="px-3.5 py-2 rounded-lg text-label-sm font-label transition-colors">Vé &amp; Quầy Buffet</button>
+      <button type="button" data-admin-tab="info" data-i18n="admin_tab_info" class="px-3.5 py-2 rounded-lg text-label-sm font-label transition-colors">Thông tin quán</button>
+      <button type="button" data-admin-tab="menu" data-i18n="admin_tab_menu" class="px-3.5 py-2 rounded-lg text-label-sm font-label transition-colors">Thực đơn món ăn</button>
+      <button type="button" data-admin-tab="gallery" data-i18n="admin_tab_gallery" class="px-3.5 py-2 rounded-lg text-label-sm font-label transition-colors">Thư viện &amp; Giao diện</button>
+      <button type="button" data-admin-tab="reservations" data-i18n="admin_tab_reservations" class="px-3.5 py-2 rounded-lg text-label-sm font-label transition-colors">Đặt bàn</button>
+      <button type="button" data-admin-tab="database" data-i18n="admin_tab_database" class="px-3.5 py-2 rounded-lg text-label-sm font-label transition-colors">Cơ sở dữ liệu</button>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="btn-export-json" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-light-surface-container text-label-sm font-label hover:bg-light-surface-container-high">
+        <span class="material-symbols-outlined text-[1rem]">download</span>
+        Export
+      </button>
+      <label class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-light-surface-container text-label-sm font-label hover:bg-light-surface-container-high cursor-pointer">
+        <span class="material-symbols-outlined text-[1rem]">upload</span>
+        Import
+        <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+      </label>
+    </div>
+  </div>
+</section>
