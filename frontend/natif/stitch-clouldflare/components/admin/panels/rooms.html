@@ -1,57 +1,87 @@
 <!-- Admin Panel: Rooms, Pricing & Booking Management (components/admin/panels/rooms.html) -->
 <section class="flex flex-col gap-6">
-  <!-- Rate Editor Card -->
+  <!-- Rate Editor Card (Read-only Summary + Modal Edit) -->
   <div class="bg-light-surface-container-lowest rounded-lg p-6 shadow-sm flex flex-col gap-5">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-      <h2 data-i18n="rateTitle" class="font-title text-title-lg text-light-on-surface">Chỉnh sửa bảng giá niêm yết</h2>
-      <span data-i18n="rateHint" class="font-label text-label-sm text-light-on-surface-variant">Áp dụng trực tiếp cho
-        bảng giá trên trang chủ &amp; trang chi tiết</span>
+      <h2 data-i18n="rateTitle" class="font-title text-title-lg text-light-on-surface">Bảng giá niêm yết</h2>
+      <span data-i18n="rateHint" class="font-label text-label-sm text-light-on-surface-variant">Áp dụng trực tiếp cho bảng giá trên trang chủ &amp; trang chi tiết</span>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="p-4 rounded-lg bg-light-surface-container-low flex flex-col gap-4">
-        <div class="flex items-center justify-between">
-          <span data-i18n="r1Title" class="font-title text-title-md text-light-on-surface">Căn hộ 1 Phòng ngủ
-            (30m²)</span>
-          <span class="font-label text-label-sm text-light-primary">8 căn</span>
+      <div class="p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span data-i18n="r1Title" class="font-title text-title-md text-light-on-surface block">Căn hộ 1 Phòng ngủ (30m²)</span>
+            <span class="font-label text-label-sm text-light-primary">8 căn</span>
+          </div>
+          <button type="button" data-edit-rate="1br" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-sm transition-colors">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+            <span>Sửa giá</span>
+          </button>
         </div>
         <div class="grid grid-cols-2 gap-3">
-          <label class="flex flex-col gap-1">
-            <span data-i18n="lblNightRate" class="font-label text-label-sm text-light-on-surface-variant">Giá / đêm
-              (VNĐ)</span>
-            <input id="rate-1br-night" type="text"
-              class="w-full px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-          </label>
-          <label class="flex flex-col gap-1">
-            <span data-i18n="lblMonthRate" class="font-label text-label-sm text-light-on-surface-variant">Giá / tháng
-              (VNĐ)</span>
-            <input id="rate-1br-month" type="text"
-              class="w-full px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-          </label>
+          <div class="p-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant/50">
+            <span data-i18n="lblNightRate" class="font-label text-[11px] text-light-on-surface-variant block">Giá / đêm (VNĐ)</span>
+            <span id="view-rate-1br-night" class="font-mono text-title-md text-light-primary font-semibold tabular-nums">—</span>
+          </div>
+          <div class="p-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant/50">
+            <span data-i18n="lblMonthRate" class="font-label text-[11px] text-light-on-surface-variant block">Giá / tháng (VNĐ)</span>
+            <span id="view-rate-1br-month" class="font-mono text-title-md text-light-primary font-semibold tabular-nums">—</span>
+          </div>
         </div>
       </div>
 
-      <div class="p-4 rounded-lg bg-light-surface-container-low flex flex-col gap-4">
-        <div class="flex items-center justify-between">
-          <span data-i18n="r2Title" class="font-title text-title-md text-light-on-surface">Căn hộ 2 Phòng ngủ
-            (50m²)</span>
-          <span class="font-label text-label-sm text-light-primary">4 căn</span>
+      <div class="p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span data-i18n="r2Title" class="font-title text-title-md text-light-on-surface block">Căn hộ 2 Phòng ngủ (50m²)</span>
+            <span class="font-label text-label-sm text-light-primary">4 căn</span>
+          </div>
+          <button type="button" data-edit-rate="2br" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-sm transition-colors">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+            <span>Sửa giá</span>
+          </button>
         </div>
         <div class="grid grid-cols-2 gap-3">
-          <label class="flex flex-col gap-1">
-            <span data-i18n="lblNightRate" class="font-label text-label-sm text-light-on-surface-variant">Giá / đêm
-              (VNĐ)</span>
-            <input id="rate-2br-night" type="text"
-              class="w-full px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-          </label>
-          <label class="flex flex-col gap-1">
-            <span data-i18n="lblMonthRate" class="font-label text-label-sm text-light-on-surface-variant">Giá / tháng
-              (VNĐ)</span>
-            <input id="rate-2br-month" type="text"
-              class="w-full px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-          </label>
+          <div class="p-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant/50">
+            <span data-i18n="lblNightRate" class="font-label text-[11px] text-light-on-surface-variant block">Giá / đêm (VNĐ)</span>
+            <span id="view-rate-2br-night" class="font-mono text-title-md text-light-primary font-semibold tabular-nums">—</span>
+          </div>
+          <div class="p-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant/50">
+            <span data-i18n="lblMonthRate" class="font-label text-[11px] text-light-on-surface-variant block">Giá / tháng (VNĐ)</span>
+            <span id="view-rate-2br-month" class="font-mono text-title-md text-light-primary font-semibold tabular-nums">—</span>
+          </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Rate Edit Modal -->
+  <div id="rate-edit-modal" role="dialog" aria-modal="true" aria-label="Chỉnh sửa bảng giá căn hộ" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs p-4 flex items-center justify-center">
+    <div class="w-full max-w-md rounded-xl bg-light-surface-container-lowest shadow-2xl border border-light-outline-variant/60 overflow-hidden">
+      <div class="px-5 py-4 border-b border-light-outline-variant/50 flex items-center justify-between gap-3">
+        <h3 id="rem-title" class="font-title text-title-lg text-light-primary">Chỉnh sửa bảng giá</h3>
+        <button id="rem-close" type="button" aria-label="Đóng" class="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-light-surface-container-high text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form id="rate-edit-form" class="p-5 flex flex-col gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span data-i18n="lblNightRate" class="font-label text-label-sm text-light-on-surface">Giá / đêm (VNĐ)</span>
+          <input id="rem-night" type="text" required placeholder="VD: 1.450.000" class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span data-i18n="lblMonthRate" class="font-label text-label-sm text-light-on-surface">Giá / tháng (VNĐ)</span>
+          <input id="rem-month" type="text" required placeholder="VD: 17.000.000" class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+        <div class="pt-3 border-t border-light-outline-variant/50 flex items-center justify-end gap-2">
+          <button id="rem-cancel" type="button" class="px-4 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-high">Hủy</button>
+          <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-sm transition-colors">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">cloud_upload</span>
+            <span>Lưu lên Firebase</span>
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 

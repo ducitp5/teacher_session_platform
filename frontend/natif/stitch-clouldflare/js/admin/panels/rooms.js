@@ -23,7 +23,7 @@
     let roomBoard = null;
     let checkoutModal = null;
 
-    const rateEditor = new RoomRateEditor(siteData.apartments);
+    const rateEditor = new RoomRateEditor(siteData);
     const bookingModal = new RoomBookingModal(siteData, {
       onChange: () => {
         if (typeof onUpdate === 'function') onUpdate();
