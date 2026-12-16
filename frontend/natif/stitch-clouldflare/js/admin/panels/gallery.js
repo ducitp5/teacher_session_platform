@@ -54,18 +54,37 @@
       });
     }
 
-    const getDataUrlBytes = (dataUrl) => {
-      if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) return 0;
-      return dataUrl.length;
+    const CLOUD_SIZE_CACHE_KEY = 'natif_cloudinary_size_cache';
+    let cloudSizeCache = {};
+    try {
+      cloudSizeCache = JSON.parse(localStorage.getItem(CLOUD_SIZE_CACHE_KEY) || '{}') || {};
+    } catch (_) {
+      cloudSizeCache = {};
+    }
+    const saveCloudSizeCache = () => {
+      try {
+        localStorage.setItem(CLOUD_SIZE_CACHE_KEY, JSON.stringify(cloudSizeCache));
+      } catch (_) {}
     };
 
-    const getTotalStoreBytes = () => store.reduce((sum, item) => sum + getDataUrlBytes(item?.dataUrl), 0);
-
-    const formatBytes = (bytes) => {
-      if (!bytes) return 'Cloud CDN';
-      if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
-      return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+    const getDataUrlBytes = (dataUrl, itemOpt = null) => {
+      if (itemOpt && typeof itemOpt.bytes === 'number' && itemOpt.bytes > 0) return itemOpt.bytes;
+      if (typeof dataUrl !== 'string') return 0;
+      if (dataUrl.startsWith('data:image/')) return Math.round((dataUrl.length * 3) / 4);
+      if (cloudSizeCache[dataUrl]) return cloudSizeCache[dataUrl];
+      return 0;
     };
+
+    const getTotalStoreBytes = () => store.reduce((sum, item) => sum + getDataUrlBytes(item?.dataUrl, item), 0);
+
+    const formatBytes = (bytes, isCloud = false) => {
+      if (!bytes) return isCloud ? 'Cloud CDN' : '0 KB';
+      const sizeStr =
+        bytes >= 1024 * 1024 ? (bytes / (1024 * 1024)).toFixed(2) + ' MB' : Math.max(1, Math.round(bytes / 1024)) + ' KB';
+      return isCloud ? `CDN • ${sizeStr}` : sizeStr;
+    };
+
+    const isCloudUrl = (url) => typeof url === 'string' && /^https?:\/\//i.test(url);
 
     const updateStorageMeter = () => {
       const totalBytes = getTotalStoreBytes();
@@ -73,7 +92,7 @@
       const sizeBadge = document.getElementById('store-size-badge');
       const sizeBar = document.getElementById('store-size-bar');
 
-      if (sizeBadge) sizeBadge.textContent = `${(totalBytes / (1024 * 1024)).toFixed(2)} MB / ${MAX_STORE_MB} MB`;
+      if (sizeBadge) sizeBadge.textContent = `${(totalBytes / (1024 * 1024)).toFixed(2)} MB / ${MAX_STORE_MB} MB Cloudinary`;
       if (sizeBar) {
         sizeBar.style.width = `${pct.toFixed(1)}%`;
         sizeBar.className =
@@ -83,6 +102,43 @@
               ? 'h-full bg-light-secondary transition-all duration-300'
               : 'h-full bg-light-primary transition-all duration-300';
       }
+    };
+
+    const probeCloudinarySizes = async () => {
+      const missing = store.filter(
+        (item) =>
+          item &&
+          typeof item.dataUrl === 'string' &&
+          /^https?:\/\//i.test(item.dataUrl) &&
+          !getDataUrlBytes(item.dataUrl, item)
+      );
+      if (missing.length === 0) {
+        updateStorageMeter();
+        return;
+      }
+
+      const BATCH = 8;
+      for (let i = 0; i < missing.length; i += BATCH) {
+        const chunk = missing.slice(i, i + BATCH);
+        await Promise.all(
+          chunk.map(async (item) => {
+            try {
+              const res = await fetch(item.dataUrl, { method: 'HEAD' });
+              if (!res.ok) return;
+              const len = Number(res.headers.get('content-length') || 0);
+              if (len > 0) {
+                cloudSizeCache[item.dataUrl] = len;
+                item.bytes = len;
+                const badge = document.querySelector(`[data-size-badge="${CSS.escape(item.id)}"]`);
+                if (badge) badge.textContent = formatBytes(len, isCloudUrl(item.dataUrl));
+              }
+            } catch (_) {}
+          })
+        );
+        updateStorageMeter();
+      }
+      saveCloudSizeCache();
+      updateStorageMeter();
     };
 
     const checkQuotaOrToast = (addedBytes, replacedBytes = 0) => {
@@ -101,7 +157,13 @@
       const localDataUrl = keepOrigCheckbox?.checked
         ? await readFileAsDataUrl(file)
         : await compressImageFile(file, maxDim, quality);
-      return await uploadImageToCloud(localDataUrl, file?.name || 'natif-photo');
+      const approxBytes = Math.round((localDataUrl.length * 3) / 4);
+      const url = await uploadImageToCloud(localDataUrl, file?.name || 'natif-photo');
+      if (typeof url === 'string' && /^https?:\/\//i.test(url) && approxBytes > 0) {
+        cloudSizeCache[url] = approxBytes;
+        saveCloudSizeCache();
+      }
+      return url;
     };
 
     const getAlbumLabel = (albumId) => {
@@ -133,6 +195,7 @@
       showToast,
       getDataUrlBytes,
       formatBytes,
+      isCloudUrl,
       updateStorageMeter,
       checkQuotaOrToast,
       processUploadFile,
@@ -168,6 +231,7 @@
     mediaStoreManager.init();
     mediaPickerModal.init();
     mediaDetailModal.init();
+    probeCloudinarySizes();
   }
 
   window.NatifAdminPanels = window.NatifAdminPanels || {};
