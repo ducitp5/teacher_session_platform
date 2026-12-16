@@ -40,6 +40,8 @@
       const fullVi = (siteData.info.addressVi || '').split(',')[0].trim();
       if (shortVi || fullVi) headerAddrEl.textContent = shortVi || fullVi;
     }
+
+    window.NatifTheme?.syncButtons?.();
   }
 
   function updateTabUI(activeTab) {

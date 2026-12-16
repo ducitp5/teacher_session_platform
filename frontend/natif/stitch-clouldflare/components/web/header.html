@@ -25,6 +25,17 @@
 
     <!-- Right Controls -->
     <div class="order-2 md:order-3 flex items-center gap-2 sm:gap-3 shrink-0">
+      <button
+        type="button"
+        data-theme-toggle
+        onclick="window.toggleNatifTheme && window.toggleNatifTheme()"
+        title="Chuyển sang nền tối"
+        aria-label="Chuyển chế độ Sáng / Tối"
+        class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low border border-light-outline-variant/60 text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors shrink-0"
+      >
+        <span data-theme-icon class="material-symbols-outlined text-[19px]" aria-hidden="true">dark_mode</span>
+      </button>
+
       <div class="inline-flex items-center rounded-full bg-light-surface-container-low p-1" role="group" aria-label="Language switcher">
         <button id="lang-vi" type="button" onclick="setLanguage('vi')" class="px-2.5 sm:px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
           <span>VN</span>

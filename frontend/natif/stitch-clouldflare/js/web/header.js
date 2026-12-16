@@ -55,6 +55,7 @@
           window.history.pushState(null, '', url.toString());
         } catch (_) {}
         highlightActiveNavLink();
+    window.NatifTheme?.syncButtons?.();
       });
 
       document.querySelectorAll('#primary-nav [data-section-link]').forEach((a) => {
@@ -74,6 +75,7 @@
           }
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
           highlightActiveNavLink();
+    window.NatifTheme?.syncButtons?.();
         });
       });
 
@@ -82,6 +84,7 @@
     }
 
     highlightActiveNavLink();
+    window.NatifTheme?.syncButtons?.();
 
     const bookCta = document.getElementById('nav-book-cta');
     if (bookCta) {
