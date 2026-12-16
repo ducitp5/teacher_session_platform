@@ -9,7 +9,7 @@
 (function () {
   'use strict';
 
-  const VALID_TABS = new Set(['rooms', 'cafe', 'gallery', 'inquiries', 'revenue', 'info', 'database']);
+  const VALID_TABS = new Set(['hero', 'rooms', 'cafe', 'inquiries', 'revenue', 'info', 'gallery', 'guide', 'database']);
 
   function readTabFromUrl() {
     const hashTab = String(window.location.hash || '')
@@ -23,7 +23,7 @@
         .toLowerCase();
       if (VALID_TABS.has(paramTab)) return paramTab;
     } catch (_) {}
-    return 'rooms';
+    return 'hero';
   }
 
   function syncTabToUrl(tab, push = false) {

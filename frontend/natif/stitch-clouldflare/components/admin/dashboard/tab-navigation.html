@@ -1,17 +1,17 @@
 <!-- Tab Navigation & JSON Backup Actions (components/admin/dashboard/tab-navigation.html) -->
 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant/60 pb-3">
   <div id="admin-tabs" class="flex flex-wrap items-center gap-2" role="tablist">
-    <a href="#rooms" data-tab="rooms" role="tab" aria-selected="true"
+    <a href="#hero" data-tab="hero" role="tab" aria-selected="true"
       class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+      <span data-i18n="tabHero">Đầu trang (Hero)</span>
+    </a>
+    <a href="#rooms" data-tab="rooms" role="tab" aria-selected="false"
+      class="px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
       <span data-i18n="tabRooms">Căn hộ &amp; Bảng giá (12 phòng)</span>
     </a>
     <a href="#cafe" data-tab="cafe" role="tab" aria-selected="false"
       class="px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
       <span data-i18n="tabCafe">Thực đơn &amp; NATIF Café</span>
-    </a>
-    <a href="#gallery" data-tab="gallery" role="tab" aria-selected="false"
-      class="px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
-      <span data-i18n="tabGallery">Ảnh &amp; Giao diện nền</span>
     </a>
     <!-- Temporarily hidden:
     <a href="#inquiries" data-tab="inquiries" role="tab" aria-selected="false"
@@ -26,6 +26,14 @@
     <a href="#info" data-tab="info" role="tab" aria-selected="false"
       class="px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
       <span data-i18n="tabInfo">Thông tin &amp; Liên hệ</span>
+    </a>
+    <a href="#gallery" data-tab="gallery" role="tab" aria-selected="false"
+      class="px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
+      <span data-i18n="tabGallery">Ảnh &amp; Giao diện nền</span>
+    </a>
+    <a href="#guide" data-tab="guide" role="tab" aria-selected="false"
+      class="px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
+      <span data-i18n="tabGuide">Hướng dẫn</span>
     </a>
     <!-- <a href="#database" data-tab="database" role="tab" aria-selected="false" class="px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
       <span data-i18n="tabDatabase">Cơ sở dữ liệu (Cloud)</span>
