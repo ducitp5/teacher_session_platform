@@ -15,7 +15,8 @@
     './js/models/apartment.js',
     './js/web/lightbox.js',
     './js/web/header.js',
-    './js/web/footer.js'
+    './js/web/footer.js',
+    './js/web/analytics.js'
   ];
 
   SHARED_CLIENT_SCRIPTS.forEach((src) => {

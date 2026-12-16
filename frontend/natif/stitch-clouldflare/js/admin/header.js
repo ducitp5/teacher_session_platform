@@ -49,10 +49,12 @@
       'px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change';
     const inactiveCls =
       'px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change';
+    const isSuper = Boolean(window.NatifAdminAuth?.isSuperAdmin?.());
 
     document.querySelectorAll('#admin-tabs [data-tab]').forEach((btn) => {
+      const isSuperOnly = btn.hasAttribute('data-superadmin-only');
       const isCurrent = btn.getAttribute('data-tab') === activeTab;
-      btn.className = isCurrent ? activeCls : inactiveCls;
+      btn.className = `${isSuperOnly && !isSuper ? 'hidden ' : ''}${isCurrent ? activeCls : inactiveCls}`;
       btn.setAttribute('aria-selected', String(isCurrent));
     });
   }

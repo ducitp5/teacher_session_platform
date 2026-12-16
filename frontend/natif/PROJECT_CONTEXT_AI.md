@@ -125,7 +125,7 @@ frontend/natif/
         │   │   └── drink-menu.js         <-- `class CafeDrinkMenu` (Row 2: 2-col split menu, -15% calc, Up/Down keys, Lightbox sidebar)
         │   └── header.js, hero.js, apartments.js, gallery.js, pricing.js, contact.js, footer.js, detail.js
         └── admin/
-            ├── auth.js                   <-- Admin SHA-256 auth (24h cross-tab `localStorage` session + cross-tab logout sync)
+            ├── auth.js                   <-- Admin SHA-256 auth (6-month / 180-day cross-tab `localStorage` session + cross-tab logout sync)
             ├── utils.js                  <-- `loadPanelTemplate` (resolves nested `[data-component]`), `compressImageFile`, `uploadImageToCloud`, `persist`, `showToast`
             ├── booking-service.js        <-- Shared OOP `BookingSyncService` (4-state room colors, date format, 2-way `units` <-> `inquiries` sync, clear-on-avail)
             ├── bookings-store.js         <-- Shared OOP `BookingsStore` (Firebase `/bookings/{YYYY-MM}/{HD-...}.json` + `localStorage` mirror)

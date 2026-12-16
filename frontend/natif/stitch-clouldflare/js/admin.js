@@ -9,19 +9,26 @@
 (function () {
   'use strict';
 
-  const VALID_TABS = new Set(['hero', 'rooms', 'cafe', 'inquiries', 'revenue', 'info', 'gallery', 'guide', 'database']);
+  const VALID_TABS = new Set(['hero', 'rooms', 'cafe', 'inquiries', 'revenue', 'info', 'gallery', 'guide', 'analytics', 'database']);
+  const SUPERADMIN_TABS = new Set(['analytics', 'inquiries', 'revenue', 'database']);
+
+  function isTabAllowed(tab) {
+    if (!VALID_TABS.has(tab)) return false;
+    if (SUPERADMIN_TABS.has(tab) && !window.NatifAdminAuth?.isSuperAdmin?.()) return false;
+    return true;
+  }
 
   function readTabFromUrl() {
     const hashTab = String(window.location.hash || '')
       .replace(/^#/, '')
       .trim()
       .toLowerCase();
-    if (VALID_TABS.has(hashTab)) return hashTab;
+    if (isTabAllowed(hashTab)) return hashTab;
     try {
       const paramTab = String(new URLSearchParams(window.location.search).get('tab') || '')
         .trim()
         .toLowerCase();
-      if (VALID_TABS.has(paramTab)) return paramTab;
+      if (isTabAllowed(paramTab)) return paramTab;
     } catch (_) {}
     return 'hero';
   }
@@ -91,6 +98,8 @@
     if (window.NatifAdminAuth?.requireAuth) {
       await window.NatifAdminAuth.requireAuth();
     }
+    window.NatifAdminAuth?.applyRoleUI?.();
+    activeTab = readTabFromUrl();
 
     window.NatifAdminUtils.setOnPersist((saved) => {
       savedSnapshot = cloneData(saved);
@@ -118,7 +127,7 @@
           },
           getActiveTab: () => activeTab,
           setActiveTab: (tab) => {
-            if (!VALID_TABS.has(tab)) return;
+            if (!isTabAllowed(tab)) return;
             activeTab = tab;
             syncTabToUrl(tab, true);
           },

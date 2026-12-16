@@ -141,6 +141,7 @@
     tabGallery: 'Photos & Background',
     tabInquiries: 'Booking Inquiries',
     tabRevenue: 'Revenue & History',
+    tabAnalytics: 'Visitor Analytics',
     tabDatabase: 'Database (Cloud)',
     btnCopyTabLink: 'Copy tab link',
     rateTitle: 'Edit Published Rates',
