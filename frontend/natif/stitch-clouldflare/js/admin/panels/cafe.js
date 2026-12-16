@@ -21,7 +21,7 @@
 
     let menuTable = null;
 
-    const cafeInfoForm = new CafeInfoForm(siteData, onUpdate);
+    const cafeInfoForm = new CafeInfoForm(siteData, onUpdate, mainEl);
     const drinkModal = new CafeDrinkModal(siteData, {
       onSaved: () => menuTable?.redraw()
     });

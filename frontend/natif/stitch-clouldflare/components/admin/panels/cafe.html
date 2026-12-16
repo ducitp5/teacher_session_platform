@@ -13,22 +13,48 @@
       </button>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <div class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50">
-        <span class="font-label text-[11px] text-light-on-surface-variant block">Giờ mở cửa (VN)</span>
-        <span id="view-cafe-hours-vi" class="font-title text-title-md text-light-on-surface">—</span>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- NATIF Café Cover & Slide Card -->
+      <div class="lg:col-span-5 rounded-xl overflow-hidden bg-light-surface-container-low border border-light-outline-variant/60 shadow-xs flex flex-col">
+        <div id="view-cafe-photo-box" class="relative h-72 sm:h-80 bg-light-surface-container flex items-center justify-center cursor-pointer" title="Nhấn để chọn ảnh bìa &amp; slide NATIF Café">
+          <img id="view-cafe-photo" src="./img/natif_cafe_mezzanine.jpg" alt="Ảnh bìa NATIF Café" class="w-full h-full object-cover">
+          <span id="view-cafe-slide-count" class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/70 text-white font-mono text-[12px] backdrop-blur-sm">Mặc định</span>
+        </div>
+        <div class="p-3.5 flex flex-col gap-3">
+          <div>
+            <span class="font-title text-title-md text-light-on-surface block">NATIF Café</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Tầng 1 &amp; Tầng lửng</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-light-outline-variant/50">
+            <button id="btn-cafe-open-slides" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-sm transition-colors">
+              <span>Chọn slide</span>
+            </button>
+            <label class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-light-surface-variant text-light-primary hover:bg-light-surface-container-high font-label text-label-sm cursor-pointer transition-colors">
+              <span>Tải mới</span>
+              <input id="input-cafe-photo-upload" type="file" accept="image/*" class="hidden">
+            </label>
+          </div>
+        </div>
       </div>
-      <div class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50">
-        <span class="font-label text-[11px] text-light-on-surface-variant block">Ưu đãi cư dân căn hộ (VN)</span>
-        <span id="view-cafe-discount-vi" class="font-title text-title-md text-light-primary">—</span>
-      </div>
-      <div class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50">
-        <span class="font-label text-[11px] text-light-on-surface-variant block mb-1">Mô tả ngắn (VN)</span>
-        <p id="view-cafe-desc-vi" class="font-body text-body-md text-light-on-surface-variant whitespace-pre-line">—</p>
-      </div>
-      <div class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50">
-        <span class="font-label text-[11px] text-light-on-surface-variant block mb-1">Short Description (EN)</span>
-        <p id="view-cafe-desc-en" class="font-body text-body-md text-light-on-surface-variant whitespace-pre-line">—</p>
+
+      <!-- Café Info Summary Grid -->
+      <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50">
+          <span class="font-label text-[11px] text-light-on-surface-variant block">Giờ mở cửa (VN)</span>
+          <span id="view-cafe-hours-vi" class="font-title text-title-md text-light-on-surface">—</span>
+        </div>
+        <div class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50">
+          <span class="font-label text-[11px] text-light-on-surface-variant block">Ưu đãi cư dân căn hộ (VN)</span>
+          <span id="view-cafe-discount-vi" class="font-title text-title-md text-light-primary">—</span>
+        </div>
+        <div class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50">
+          <span class="font-label text-[11px] text-light-on-surface-variant block mb-1">Mô tả ngắn (VN)</span>
+          <p id="view-cafe-desc-vi" class="font-body text-body-md text-light-on-surface-variant whitespace-pre-line">—</p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50">
+          <span class="font-label text-[11px] text-light-on-surface-variant block mb-1">Short Description (EN)</span>
+          <p id="view-cafe-desc-en" class="font-body text-body-md text-light-on-surface-variant whitespace-pre-line">—</p>
+        </div>
       </div>
     </div>
   </div>
@@ -111,31 +137,31 @@
 
 <!-- Modal 1: Edit NATIF Café Info -->
 <div id="cafe-info-modal" role="dialog" aria-modal="true" aria-label="Chỉnh sửa thông tin NATIF Café" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs p-4 flex items-center justify-center">
-  <div class="w-full max-w-xl rounded-xl bg-light-surface-container-lowest shadow-2xl border border-light-outline-variant/60 overflow-hidden flex flex-col max-h-[90vh]">
-    <div class="px-5 py-4 border-b border-light-outline-variant/50 flex items-center justify-between gap-3">
+  <div class="w-full max-w-3xl rounded-xl bg-light-surface-container-lowest shadow-2xl border border-light-outline-variant/60 overflow-hidden flex flex-col max-h-[92vh]">
+    <div class="px-6 py-4 border-b border-light-outline-variant/50 flex items-center justify-between gap-3">
       <h3 class="font-title text-title-lg text-light-primary">Chỉnh sửa thông tin NATIF Café</h3>
       <button id="cim-close" type="button" aria-label="Đóng" class="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-light-surface-container-high text-light-on-surface-variant">
         <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
       </button>
     </div>
-    <form id="cafe-info-form" class="p-5 overflow-y-auto flex flex-col gap-4">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+    <form id="cafe-info-form" class="p-6 overflow-y-auto flex flex-col gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm text-light-on-surface">Giờ mở cửa (VN)</span>
-          <input id="cafe-hours-vi" type="text" class="w-full px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+          <input id="cafe-hours-vi" type="text" class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
         </label>
         <label class="flex flex-col gap-1">
           <span class="font-label text-label-sm text-light-on-surface">Ưu đãi cư dân căn hộ (VN)</span>
-          <input id="cafe-discount-vi" type="text" class="w-full px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+          <input id="cafe-discount-vi" type="text" class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
         </label>
       </div>
       <label class="flex flex-col gap-1">
         <span class="font-label text-label-sm text-light-on-surface">Mô tả ngắn hiển thị trên web (VN)</span>
-        <textarea id="cafe-desc-vi" rows="3" class="w-full px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"></textarea>
+        <textarea id="cafe-desc-vi" rows="5" class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"></textarea>
       </label>
       <label class="flex flex-col gap-1">
         <span class="font-label text-label-sm text-light-on-surface">Short description (EN)</span>
-        <textarea id="cafe-desc-en" rows="3" class="w-full px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"></textarea>
+        <textarea id="cafe-desc-en" rows="5" class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"></textarea>
       </label>
       <div class="pt-3 border-t border-light-outline-variant/50 flex items-center justify-end gap-2">
         <button id="cim-cancel" type="button" class="px-4 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-high">Hủy</button>
@@ -150,7 +176,7 @@
 
 <!-- Modal 2: Create / Edit Drink Item (Strictly 1 Photo per Drink) -->
 <div id="cafe-drink-modal" role="dialog" aria-modal="true" aria-label="Thêm hoặc sửa đồ uống" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs p-4 flex items-center justify-center">
-  <div class="w-full max-w-xl rounded-xl bg-light-surface-container-lowest shadow-2xl border border-light-outline-variant/60 overflow-hidden flex flex-col max-h-[92vh]">
+  <div class="w-full max-w-3xl rounded-xl bg-light-surface-container-lowest shadow-2xl border border-light-outline-variant/60 overflow-hidden flex flex-col max-h-[92vh]">
     <div class="px-5 py-4 border-b border-light-outline-variant/50 flex items-center justify-between gap-3">
       <h3 id="cdm-title" class="font-title text-title-lg text-light-primary">Thêm món mới</h3>
       <button id="cdm-close" type="button" aria-label="Đóng" class="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-light-surface-container-high text-light-on-surface-variant">
@@ -230,3 +256,7 @@
     </form>
   </div>
 </div>
+
+<!-- Shared Gallery Slide & Cover Picker + Detail Zoom Modals (reused from #gallery) -->
+<a data-component href="./gallery/media-picker-modal.html" hidden></a>
+<a data-component href="./gallery/media-detail-modal.html" hidden></a>

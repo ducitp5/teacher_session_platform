@@ -18,12 +18,14 @@
     siteData.apartments = siteData.apartments || {};
     siteData.units = Array.isArray(siteData.units) ? siteData.units : [];
 
-    const { RoomRateEditor, RoomBookingModal, RoomCheckoutModal, RoomBoardManager } = window.NatifRoomsAdminModules;
+    const { RoomRateEditor, RoomAptCopyEditor, RoomBookingModal, RoomCheckoutModal, RoomBoardManager } =
+      window.NatifRoomsAdminModules;
 
     let roomBoard = null;
     let checkoutModal = null;
 
     const rateEditor = new RoomRateEditor(siteData);
+    const aptCopyEditor = new RoomAptCopyEditor(siteData, mainEl);
     const bookingModal = new RoomBookingModal(siteData, {
       onChange: () => {
         if (typeof onUpdate === 'function') onUpdate();
@@ -47,6 +49,7 @@
     });
 
     rateEditor.init();
+    aptCopyEditor.init();
     bookingModal.init();
     checkoutModal.init();
     roomBoard.init();

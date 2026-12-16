@@ -1,5 +1,5 @@
 /**
- * Admin Panel Controller: Contact Info, Address & Content Copy — Modal CRUD
+ * Admin Panel Controller: Hero Intro, Hero Cover/Slides, Contact Info & Address — Modal CRUD
  * (js/admin/panels/info.js)
  * Template: components/admin/panels/info.html
  */
@@ -32,7 +32,17 @@
   let activeKeyHandler = null;
 
   async function panelRenderer(mainEl, siteData, onUpdate) {
-    const { loadPanelTemplate, persist, showToast } = window.NatifAdminUtils;
+    const {
+      escapeHtml,
+      loadPanelTemplate,
+      compressImageFile,
+      uploadImageToCloud,
+      ensureMediaAlbums,
+      ensureMediaStore,
+      persist,
+      showToast
+    } = window.NatifAdminUtils;
+
     await loadPanelTemplate(mainEl, './components/admin/panels/info.html');
 
     if (activeKeyHandler) {
@@ -41,15 +51,8 @@
     }
 
     siteData.info = siteData.info || {};
-    siteData.apartments = siteData.apartments || {};
-    siteData.apartments['1br'] = siteData.apartments['1br'] || { vi: {}, en: {} };
-    siteData.apartments['2br'] = siteData.apartments['2br'] || { vi: {}, en: {} };
-    siteData.apartments['1br'].vi = siteData.apartments['1br'].vi || {};
-    siteData.apartments['1br'].en = siteData.apartments['1br'].en || {};
-    siteData.apartments['2br'].vi = siteData.apartments['2br'].vi || {};
-    siteData.apartments['2br'].en = siteData.apartments['2br'].en || {};
-
-    let editingAptKey = '';
+    const albums = ensureMediaAlbums(siteData);
+    const store = ensureMediaStore(siteData);
 
     const setText = (id, val) => {
       const el = document.getElementById(id);
@@ -63,8 +66,24 @@
       iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=17&output=embed`;
     };
 
+    const renderHeroCard = () => {
+      const info = siteData.info;
+      const imgEl = document.getElementById('view-info-hero-photo');
+      const countEl = document.getElementById('view-info-hero-count');
+      const ids = Array.isArray(info.heroPhotoIds) ? info.heroPhotoIds : [];
+      if (imgEl) {
+        const firstById = ids.length > 0 ? store.find((m) => m.id === ids[0])?.dataUrl : '';
+        imgEl.src = info.heroPhoto || firstById || './img/hero_hang_bun.jpg';
+      }
+      if (countEl) {
+        countEl.textContent = `${ids.length || (info.heroPhoto ? 1 : 0)} ảnh slide`;
+      }
+    };
+
     const renderSummary = () => {
       const info = siteData.info;
+      renderHeroCard();
+
       setText('view-info-phone', info.phone);
       setText('view-info-coords', info.mapCoords || DEFAULT_COORDS);
       setText('view-info-zalo', info.zaloUrl);
@@ -78,14 +97,6 @@
       setText('view-aptsub-vi', info.aptSubVi || window.NatifI18n.t('aptSub', 'vi'));
       setText('view-aptsub-en', info.aptSubEn || window.NatifI18n.t('aptSub', 'en'));
 
-      setText('view-apt1-meta-vi', siteData.apartments['1br'].vi.meta);
-      setText('view-apt1-desc-vi', siteData.apartments['1br'].vi.desc);
-      setText('view-apt1-desc-en', siteData.apartments['1br'].en.desc);
-
-      setText('view-apt2-meta-vi', siteData.apartments['2br'].vi.meta);
-      setText('view-apt2-desc-vi', siteData.apartments['2br'].vi.desc);
-      setText('view-apt2-desc-en', siteData.apartments['2br'].en.desc);
-
       const headerAddr = document.getElementById('admin-header-address');
       if (headerAddr) {
         const shortVi = (info.shortAddressVi || '').split('•')[0].trim();
@@ -95,7 +106,7 @@
     };
 
     const closeModal = (id) => document.getElementById(id)?.classList.add('hidden');
-    const modalIds = ['info-contact-modal', 'info-intro-modal', 'info-apt-modal'];
+    const modalIds = ['info-contact-modal', 'info-intro-modal'];
 
     document.querySelectorAll('[data-close-info-modal]').forEach((btn) => {
       btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-info-modal')));
@@ -112,7 +123,117 @@
     };
     document.addEventListener('keydown', activeKeyHandler);
 
-    // 1. Contact, Address & Map Modal
+    // 1. Hero Cover Direct Upload (Tải mới)
+    document.getElementById('input-info-hero-upload')?.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        showToast('Đang tải ảnh bìa Hero lên Cloudinary...', 'ok');
+        const processed = await compressImageFile(file, 1600, 0.85);
+        const url = await uploadImageToCloud(processed, file.name);
+        const newId = 'media-' + Date.now();
+        store.unshift({
+          id: newId,
+          name: file.name.replace(/\.[^.]+$/, ''),
+          category: 'general',
+          dataUrl: url,
+          createdAt: new Date().toISOString()
+        });
+        siteData.info.heroPhoto = url;
+        const curIds = Array.isArray(siteData.info.heroPhotoIds) ? siteData.info.heroPhotoIds : [];
+        siteData.info.heroPhotoIds = [newId, ...curIds.filter((id) => id !== newId)];
+        renderHeroCard();
+        await persist(siteData, 'Đã tải ảnh bìa Hero mới lên Cloudinary & Firebase!');
+      } catch (err) {
+        showToast(err.message || 'Lỗi tải ảnh bìa Hero.', 'err');
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    // 2. Reuse Gallery's MediaPickerModal & MediaDetailModal for Hero Cover & Slides
+    const getAlbumLabel = (albumId) => {
+      const found = albums.find((a) => a.id === albumId);
+      return found ? found.nameVi : 'Bìa & Chung';
+    };
+    const isCloudUrl = (url) => typeof url === 'string' && /^https?:\/\//i.test(url);
+    const getDataUrlBytes = (dataUrl, itemOpt = null) => {
+      if (itemOpt && typeof itemOpt.bytes === 'number' && itemOpt.bytes > 0) return itemOpt.bytes;
+      if (typeof dataUrl === 'string' && dataUrl.startsWith('data:image/')) return Math.round((dataUrl.length * 3) / 4);
+      return 0;
+    };
+    const formatBytes = (bytes, isCloud = false) => {
+      if (!bytes) return isCloud ? 'Cloud CDN' : '0 KB';
+      const s = bytes >= 1024 * 1024 ? (bytes / (1024 * 1024)).toFixed(2) + ' MB' : Math.max(1, Math.round(bytes / 1024)) + ' KB';
+      return isCloud ? `CDN • ${s}` : s;
+    };
+
+    let mediaPickerModal = null;
+    let mediaDetailModal = null;
+    const pickerCtx = {
+      mainEl,
+      siteData,
+      albums,
+      store,
+      escapeHtml,
+      persist,
+      showToast,
+      getDataUrlBytes,
+      formatBytes,
+      isCloudUrl,
+      getAlbumLabel,
+      getFilteredStore: () => store,
+      isMediaSelected: () => false,
+      setMediaSelected: () => {},
+      renderStore: () => renderHeroCard(),
+      syncSlideBadges: () => renderHeroCard(),
+      openMediaDetail: (id, customList) => mediaDetailModal?.open(id, customList)
+    };
+
+    if (window.NatifGalleryModules?.MediaPickerModal) {
+      mediaPickerModal = new window.NatifGalleryModules.MediaPickerModal(pickerCtx);
+      mediaDetailModal = new window.NatifGalleryModules.MediaDetailModal(pickerCtx);
+      mediaPickerModal.init();
+      mediaDetailModal.init();
+    }
+
+    const openHeroSlidePicker = () => {
+      if (!mediaPickerModal) return;
+      const curIds = Array.isArray(siteData.info.heroPhotoIds) ? siteData.info.heroPhotoIds : [];
+      const curCoverItem = store.find((x) => x.dataUrl === (siteData.info.heroPhoto || ''));
+
+      mediaPickerModal.open(
+        'Quản lý Slide & Ảnh Bìa — Mặt tiền (Hero)',
+        async (result) => {
+          const ids = Array.isArray(result?.ids) ? result.ids : [];
+          const coverId = result?.coverId || null;
+          siteData.info.heroPhotoIds = ids;
+          if (ids.length > 0) {
+            const chosenCover =
+              (coverId && ids.includes(coverId) ? store.find((x) => x.id === coverId) : null) ||
+              store.find((x) => x.id === ids[0]);
+            if (chosenCover) siteData.info.heroPhoto = chosenCover.dataUrl;
+          }
+          renderHeroCard();
+          await persist(
+            siteData,
+            ids.length > 0
+              ? `Đã lưu ${ids.length} ảnh slide cho "Mặt tiền (Hero)"!`
+              : 'Đã đưa slide "Mặt tiền (Hero)" về mặc định!'
+          );
+        },
+        'all',
+        {
+          initialIds: curIds,
+          initialCoverId: curCoverItem?.id || null
+        }
+      );
+    };
+
+    document.getElementById('btn-info-hero-slides')?.addEventListener('click', openHeroSlidePicker);
+    document.getElementById('view-info-hero-photo')?.addEventListener('click', openHeroSlidePicker);
+
+    // 3. Contact, Address & Map Modal
     const mapInput = document.getElementById('info-map-coords');
     mapInput?.addEventListener('change', () => {
       const cleaned = extractCoords(mapInput.value);
@@ -170,7 +291,7 @@
       await persist(siteData, 'Đã lưu thông tin liên hệ, địa chỉ & tọa độ lên Firebase!');
     });
 
-    // 2. Hero & Intro Copy Modal
+    // 4. Hero & Intro Copy Modal
     document.getElementById('btn-edit-info-intro')?.addEventListener('click', () => {
       const info = siteData.info;
       const setVal = (id, val) => {
@@ -195,47 +316,6 @@
       closeModal('info-intro-modal');
       renderSummary();
       await persist(siteData, 'Đã lưu nội dung giới thiệu trang chủ lên Firebase!');
-    });
-
-    // 3. Apartment 1BR / 2BR Copy Modal
-    document.querySelectorAll('[data-edit-apt-copy]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        editingAptKey = btn.getAttribute('data-edit-apt-copy') || '1br';
-        const apt = siteData.apartments[editingAptKey];
-        const titleEl = document.getElementById('iam-title');
-        if (titleEl) {
-          titleEl.textContent =
-            editingAptKey === '2br' ? 'Sửa mô tả Căn hộ 2 Phòng ngủ (50m²)' : 'Sửa mô tả Căn hộ 1 Phòng ngủ (30m²)';
-        }
-        const setVal = (id, val) => {
-          const el = document.getElementById(id);
-          if (el) el.value = val || '';
-        };
-        setVal('iam-meta-vi', apt.vi.meta);
-        setVal('iam-meta-en', apt.en.meta);
-        setVal('iam-desc-vi', apt.vi.desc);
-        setVal('iam-desc-en', apt.en.desc);
-        setVal('iam-detail-vi', apt.vi.detailDesc);
-        setVal('iam-detail-en', apt.en.detailDesc);
-        document.getElementById('info-apt-modal')?.classList.remove('hidden');
-      });
-    });
-
-    document.getElementById('info-apt-form')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!editingAptKey || !siteData.apartments[editingAptKey]) return;
-      const apt = siteData.apartments[editingAptKey];
-      const getVal = (id) => (document.getElementById(id)?.value || '').trim();
-      apt.vi.meta = getVal('iam-meta-vi');
-      apt.en.meta = getVal('iam-meta-en');
-      apt.vi.desc = getVal('iam-desc-vi');
-      apt.en.desc = getVal('iam-desc-en');
-      apt.vi.detailDesc = getVal('iam-detail-vi');
-      apt.en.detailDesc = getVal('iam-detail-en');
-
-      closeModal('info-apt-modal');
-      renderSummary();
-      await persist(siteData, 'Đã lưu mô tả căn hộ lên Firebase!');
     });
 
     renderSummary();
