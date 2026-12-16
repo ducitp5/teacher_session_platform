@@ -1,29 +1,38 @@
 <!-- Tab Navigation & JSON Backup Actions (components/admin/dashboard/tab-navigation.html) -->
 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant/60 pb-3">
   <div id="admin-tabs" class="flex flex-wrap items-center gap-2" role="tablist">
-    <button data-tab="rooms" type="button" role="tab" aria-selected="true"
+    <a href="#rooms" data-tab="rooms" role="tab" aria-selected="true"
       class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
       <span data-i18n="tabRooms">Căn hộ &amp; Bảng giá (12 phòng)</span>
-    </button>
-    <button data-tab="cafe" type="button" role="tab" aria-selected="false"
+    </a>
+    <a href="#cafe" data-tab="cafe" role="tab" aria-selected="false"
       class="px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
       <span data-i18n="tabCafe">Thực đơn &amp; NATIF Café</span>
-    </button>
-    <button data-tab="gallery" type="button" role="tab" aria-selected="false"
+    </a>
+    <a href="#gallery" data-tab="gallery" role="tab" aria-selected="false"
       class="px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
       <span data-i18n="tabGallery">Ảnh &amp; Giao diện nền</span>
-    </button>
-    <button data-tab="inquiries" type="button" role="tab" aria-selected="false"
+    </a>
+    <a href="#inquiries" data-tab="inquiries" role="tab" aria-selected="false"
       class="px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
       <span data-i18n="tabInquiries">Yêu cầu đặt phòng</span> (<span id="tab-inq-badge">3</span>)
-    </button>
-    <button data-tab="info" type="button" role="tab" aria-selected="false"
+    </a>
+    <a href="#info" data-tab="info" role="tab" aria-selected="false"
       class="px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
       <span data-i18n="tabInfo">Thông tin &amp; Liên hệ</span>
-    </button>
-    <!-- <button data-tab="database" type="button" role="tab" aria-selected="false" class="px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
+    </a>
+    <!-- <a href="#database" data-tab="database" role="tab" aria-selected="false" class="px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change">
       <span data-i18n="tabDatabase">Cơ sở dữ liệu (Cloud)</span>
-    </button> -->
+    </a> -->
+  </div>
+
+  <!-- Copy Direct Link for Current Tab -->
+  <div class="flex items-center gap-2 shrink-0">
+    <button id="btn-copy-tab-link" type="button" title="Sao chép đường dẫn trực tiếp tới tab đang mở"
+      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary hover:text-light-primary font-label text-label-sm transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link</span>
+      <span data-i18n="btnCopyTabLink">Copy link tab</span>
+    </button>
   </div>
 
   <!-- JSON Backup Quick Actions -->

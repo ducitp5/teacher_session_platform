@@ -139,6 +139,7 @@
     tabGallery: 'Photos & Background',
     tabInquiries: 'Booking Inquiries',
     tabDatabase: 'Database (Cloud)',
+    btnCopyTabLink: 'Copy tab link',
     rateTitle: 'Edit Published Rates',
     rateHint: 'Syncs directly to Homepage & Detail pages',
     r1Title: '1-Bedroom Apartment (30m²)',

@@ -68,10 +68,39 @@
     });
 
     document.querySelectorAll('#admin-tabs [data-tab]').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+        e.preventDefault();
         ctx.setActiveTab(btn.getAttribute('data-tab'));
         ctx.onRender();
       });
+    });
+
+    document.getElementById('btn-copy-tab-link')?.addEventListener('click', async () => {
+      const tab = ctx.getActiveTab?.() || 'rooms';
+      const url = new URL(window.location.href);
+      url.searchParams.delete('tab');
+      url.hash = `#${tab}`;
+      const shareUrl = url.toString();
+
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(shareUrl);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = shareUrl;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        const isEn = window.NatifI18n?.getLang() === 'en';
+        showToast(isEn ? `Copied link: ${shareUrl}` : `Đã sao chép link tab: #${tab}`, 'ok');
+      } catch (_) {
+        showToast(shareUrl, 'ok');
+      }
     });
 
     document.getElementById('btn-download-json')?.addEventListener('click', () => {

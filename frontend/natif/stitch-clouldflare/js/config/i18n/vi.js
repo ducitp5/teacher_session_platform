@@ -139,6 +139,7 @@
     tabGallery: 'Ảnh & Giao diện nền',
     tabInquiries: 'Yêu cầu đặt phòng',
     tabDatabase: 'Cơ sở dữ liệu (Cloud)',
+    btnCopyTabLink: 'Copy link tab',
     rateTitle: 'Chỉnh sửa bảng giá niêm yết',
     rateHint: 'Áp dụng trực tiếp cho bảng giá trên trang chủ & trang chi tiết',
     r1Title: 'Căn hộ 1 Phòng ngủ (30m²)',

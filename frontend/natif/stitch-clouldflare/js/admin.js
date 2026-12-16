@@ -9,9 +9,40 @@
 (function () {
   'use strict';
 
+  const VALID_TABS = new Set(['rooms', 'cafe', 'gallery', 'inquiries', 'info', 'database']);
+
+  function readTabFromUrl() {
+    const hashTab = String(window.location.hash || '')
+      .replace(/^#/, '')
+      .trim()
+      .toLowerCase();
+    if (VALID_TABS.has(hashTab)) return hashTab;
+    try {
+      const paramTab = String(new URLSearchParams(window.location.search).get('tab') || '')
+        .trim()
+        .toLowerCase();
+      if (VALID_TABS.has(paramTab)) return paramTab;
+    } catch (_) {}
+    return 'rooms';
+  }
+
+  function syncTabToUrl(tab, push = false) {
+    const nextHash = `#${tab}`;
+    if (window.location.hash === nextHash) return;
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('tab');
+      url.hash = nextHash;
+      if (push) window.history.pushState({ tab }, '', url.toString());
+      else window.history.replaceState({ tab }, '', url.toString());
+    } catch (_) {
+      window.location.hash = nextHash;
+    }
+  }
+
   let siteData = null;
   let savedSnapshot = null;
-  let activeTab = 'rooms';
+  let activeTab = readTabFromUrl();
   let headerInitialized = false;
 
   function cloneData(obj) {
@@ -79,6 +110,7 @@
 
     await window.SiteStorage.bindCachedData(async (data) => {
       if (!headerInitialized && window.NatifAdminHeader) {
+        syncTabToUrl(activeTab, false);
         window.NatifAdminHeader.initHeader({
           getSiteData: () => siteData,
           setSiteData: (next) => {
@@ -86,13 +118,25 @@
           },
           getActiveTab: () => activeTab,
           setActiveTab: (tab) => {
+            if (!VALID_TABS.has(tab)) return;
             activeTab = tab;
+            syncTabToUrl(tab, true);
           },
           onRevert: revertChanges,
           onRender: render
         });
         window.NatifAdminAuth?.initChangePasswordModal?.(() => siteData);
         headerInitialized = true;
+
+        const onUrlTabChange = () => {
+          const urlTab = readTabFromUrl();
+          if (urlTab !== activeTab) {
+            activeTab = urlTab;
+            render();
+          }
+        };
+        window.addEventListener('hashchange', onUrlTabChange);
+        window.addEventListener('popstate', onUrlTabChange);
       }
 
       siteData = data;
