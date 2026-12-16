@@ -135,13 +135,26 @@
       document.getElementById('unit-tab-1br')?.addEventListener('click', () => {
         currentUnit = '1br';
         slideIdx = 0;
+        syncUnitToUrl('1br', true);
         renderDetail(latestData);
       });
       document.getElementById('unit-tab-2br')?.addEventListener('click', () => {
         currentUnit = '2br';
         slideIdx = 0;
+        syncUnitToUrl('2br', true);
         renderDetail(latestData);
       });
+
+      const onUrlUnitChange = () => {
+        const nextUnit = readUnitFromUrl();
+        if (nextUnit !== currentUnit) {
+          currentUnit = nextUnit;
+          slideIdx = 0;
+          if (latestData) renderDetail(latestData);
+        }
+      };
+      window.addEventListener('hashchange', onUrlUnitChange);
+      window.addEventListener('popstate', onUrlUnitChange);
 
       document.getElementById('detail-slide-prev')?.addEventListener('click', () => {
         if (slidePhotos.length === 0) return;
@@ -198,10 +211,38 @@
     }
   }
 
+  function readUnitFromUrl() {
+    const hashUnit = String(window.location.hash || '')
+      .replace(/^#/, '')
+      .trim()
+      .toLowerCase();
+    if (hashUnit === '1br' || hashUnit === '2br') return hashUnit;
+    try {
+      const paramUnit = String(new URLSearchParams(window.location.search).get('unit') || '')
+        .trim()
+        .toLowerCase();
+      if (paramUnit === '1br' || paramUnit === '2br') return paramUnit;
+    } catch (_) {}
+    return '1br';
+  }
+
+  function syncUnitToUrl(unit, push = false) {
+    const nextHash = `#${unit}`;
+    if (window.location.hash === nextHash && !window.location.search.includes('unit=')) return;
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('unit');
+      url.hash = nextHash;
+      if (push) window.history.pushState({ unit }, '', url.toString());
+      else window.history.replaceState({ unit }, '', url.toString());
+    } catch (_) {
+      window.location.hash = nextHash;
+    }
+  }
+
   function initUnitFromUrl() {
-    const params = new URLSearchParams(window.location.search);
-    const u = params.get('unit');
-    if (u === '2br' || u === '1br') currentUnit = u;
+    currentUnit = readUnitFromUrl();
+    syncUnitToUrl(currentUnit, false);
   }
 
   initUnitFromUrl();

@@ -145,7 +145,7 @@
           const bookingDate = document.getElementById('booking-date-input');
           if (bookingSelect) bookingSelect.value = room;
           if (bookingDate && date) bookingDate.value = date;
-          document.getElementById('lien-he')?.scrollIntoView({ behavior: 'smooth' });
+          document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
         });
       }
       bound = true;

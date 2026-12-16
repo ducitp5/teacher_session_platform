@@ -14,6 +14,28 @@
   let latestData = null;
   let bound = false;
 
+  function readGalleryCatFromHash() {
+    const raw = String(window.location.hash || '').replace(/^#/, '');
+    const prefix = raw.startsWith('gallery/') ? 'gallery/' : raw.startsWith('thu-vien/') ? 'thu-vien/' : '';
+    if (!prefix) return null;
+    try {
+      return decodeURIComponent(raw.slice(prefix.length)).trim() || 'all';
+    } catch (_) {
+      return raw.slice(prefix.length).trim() || 'all';
+    }
+  }
+
+  function syncGalleryHash(cat) {
+    const nextHash = cat && cat !== 'all' ? `#gallery/${encodeURIComponent(cat)}` : '#gallery';
+    try {
+      const url = new URL(window.location.href);
+      url.hash = nextHash;
+      window.history.replaceState(null, '', url.toString());
+    } catch (_) {
+      window.location.hash = nextHash;
+    }
+  }
+
   function getPublicAlbums(data) {
     const { getMediaAlbums, getGalleryPhotos } = window.NatifWebUtils;
     return getMediaAlbums(data).filter((a) => {
@@ -75,6 +97,7 @@
       btn.addEventListener('click', () => {
         activeCategory = btn.getAttribute('data-gallery-tab') || 'all';
         expanded = false;
+        syncGalleryHash(activeCategory);
         drawGrid();
       });
     });
@@ -148,7 +171,21 @@
         expanded = !expanded;
         drawGrid();
       });
+      window.addEventListener('hashchange', () => {
+        const hashCat = readGalleryCatFromHash();
+        if (hashCat && hashCat !== activeCategory) {
+          activeCategory = hashCat;
+          expanded = false;
+          drawGrid();
+        }
+      });
       bound = true;
+    }
+
+    const initialHashCat = readGalleryCatFromHash();
+    if (initialHashCat) {
+      const validIds = new Set(['all', ...getPublicAlbums(data).map((a) => a.id)]);
+      if (validIds.has(initialHashCat)) activeCategory = initialHashCat;
     }
 
     drawGrid();

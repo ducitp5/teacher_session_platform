@@ -22,8 +22,30 @@
     document.write(`<script src="${src}"><\/script>`);
   });
 
+  const LEGACY_SECTION_ALIASES = {
+    'can-ho': 'apartments',
+    'thu-vien': 'gallery',
+    'bang-gia': 'pricing',
+    'lien-he': 'contact'
+  };
+
   function boot(renderPage) {
     let currentData = null;
+    let initialHashScrolled = false;
+
+    function scrollToCurrentHash(behavior = 'smooth') {
+      const rawHash = String(window.location.hash || '').replace(/^#/, '').trim();
+      if (!rawHash) return;
+      const baseId = rawHash.split('/')[0];
+      const sectionId = LEGACY_SECTION_ALIASES[baseId] || baseId;
+      if (!sectionId) return;
+      const target = document.getElementById(sectionId);
+      if (target) {
+        requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior, block: 'start' });
+        });
+      }
+    }
 
     function renderAll(data) {
       if (!data || !data.info) return;
@@ -35,11 +57,20 @@
       if (s.renderHeader) s.renderHeader(data);
       if (typeof renderPage === 'function') renderPage(data, s);
       if (s.renderFooter) s.renderFooter(data);
+
+      if (!initialHashScrolled && window.location.hash) {
+        initialHashScrolled = true;
+        scrollToCurrentHash('smooth');
+      }
     }
 
     document.addEventListener('DOMContentLoaded', async () => {
       window.NatifI18n.onChange(() => {
         if (currentData) renderAll(currentData);
+      });
+
+      window.addEventListener('hashchange', () => {
+        scrollToCurrentHash('smooth');
       });
 
       await window.SiteStorage.bindCachedData((data) => {
