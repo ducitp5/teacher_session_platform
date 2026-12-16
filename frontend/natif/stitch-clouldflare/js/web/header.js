@@ -15,6 +15,11 @@
     const brandEl = document.getElementById('nav-brand');
     if (brandEl && info.brandName) brandEl.textContent = info.brandName;
 
+    const lang = window.NatifI18n?.getLang() || 'vi';
+    const brandSubEl = document.getElementById('nav-brand-sub');
+    const shortAddr = lang === 'en' ? info.shortAddressEn || info.addressEn : info.shortAddressVi || info.addressVi;
+    if (brandSubEl && shortAddr) brandSubEl.textContent = shortAddr;
+
     const isHome = Boolean(document.getElementById('can-ho'));
     const brandLink = document.getElementById('nav-brand-link');
     if (brandLink) brandLink.setAttribute('href', isHome ? '#top' : './index.html');

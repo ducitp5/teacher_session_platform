@@ -78,8 +78,8 @@
 
       const desc =
         lang === 'en'
-          ? item.descEn || item.descVi || 'Handcrafted daily at NATIF Café, No. 3 Hang Bun.'
-          : item.descVi || 'Pha chế tươi mỗi ngày tại NATIF Café, Số 3 Hàng Bún.';
+          ? item.descEn || item.descVi || 'Handcrafted daily at NATIF Café, No. 3 Ngo Hang Bun.'
+          : item.descVi || 'Pha chế tươi mỗi ngày tại NATIF Café, Số 3 Ngõ Hàng Bún.';
       setTxt('drink-preview-desc', desc);
       setTxt('drink-preview-counter', `${this.selectedIdx + 1} / ${this.filteredMenuItems.length}`);
 
@@ -121,8 +121,8 @@
           : '';
         const description =
           lang === 'en'
-            ? m.descEn || m.descVi || 'Handcrafted daily at NATIF Café, No. 3 Hang Bun.'
-            : m.descVi || 'Pha chế tươi mỗi ngày tại NATIF Café, Số 3 Hàng Bún.';
+            ? m.descEn || m.descVi || 'Handcrafted daily at NATIF Café, No. 3 Ngo Hang Bun.'
+            : m.descVi || 'Pha chế tươi mỗi ngày tại NATIF Café, Số 3 Ngõ Hàng Bún.';
         return {
           src: this.getDrinkPhoto(m, idx),
           caption: `${m.name}${m.nameEn ? ' — ' + m.nameEn : ''} • ${priceText}`,

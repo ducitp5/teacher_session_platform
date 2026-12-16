@@ -6,7 +6,7 @@
 
   window.NatifI18nDicts = window.NatifI18nDicts || {};
   window.NatifI18nDicts.vi = {
-    brandSub: 'Số 3 Hàng Bún • Hà Nội',
+    brandSub: 'Số 3 Ngõ Hàng Bún • Hà Nội',
     navApartments: 'Căn hộ',
     navCafe: 'NATIF Café',
     navGallery: 'Thư viện ảnh',
@@ -14,7 +14,7 @@
     navContact: 'Liên hệ',
     navBook: 'Đặt phòng',
     backHome: 'Quay lại Trang chủ',
-    heroBadge: 'Số 3 Hàng Bún, Phố Cổ, Hà Nội • 145m²',
+    heroBadge: 'Số 3 Ngõ Hàng Bún, Phố Cổ, Hà Nội • 145m²',
     heroTitle: 'Căn hộ dịch vụ cao cấp trên tầng cà phê NATIF',
     heroDesc:
       'Tòa nhà 6 tầng giữa lòng Phố Cổ: Tầng 1 và tầng lửng là không gian cà phê NATIF sang trọng tiện tiếp khách, tầng 3–6 gồm 12 căn hộ nội thất cao cấp view đẹp — dành riêng cho chuyên gia công tác, khách VIP & thượng lưu.',
@@ -55,7 +55,7 @@
     cafeItem2Title: 'Không gian tiếp khách sang trọng',
     cafeItem2Sub: 'Tầng 1 & tầng lửng lịch sự, riêng tư cho gặp gỡ đối tác',
     cafeMenuTitle: 'Thực đơn nổi bật hôm nay',
-    galleryEyebrow: 'Hình ảnh thực tế tại Số 3 Hàng Bún',
+    galleryEyebrow: 'Hình ảnh thực tế tại Số 3 Ngõ Hàng Bún',
     galleryHeading: 'Khám phá không gian Căn hộ & NATIF Café',
     galTabAll: 'Tất cả',
     galTabApt: 'Căn hộ',
@@ -79,12 +79,12 @@
     formHeading: 'Đặt phòng hoặc hẹn lịch xem căn hộ',
     visitEyebrow: 'Ghé thăm NATIF',
     visitHeading: 'Ghé xem căn hộ & thưởng thức cà phê',
-    visitStreet: 'Số 3 Hàng Bún',
+    visitStreet: 'Số 3 Ngõ Hàng Bún',
     visitDistrict: 'Phố Cổ, Hà Nội',
     visitDirections: 'Chỉ đường',
     visitNote:
       'Đón tiếp trực tiếp hàng ngày từ 07:00 – 22:30 tại NATIF Café tầng 1. Gọi điện hoặc nhắn Zalo trước để quản lý dẫn xem căn hộ 30m² & 50m² thực tế.',
-    formSub: 'Để lại thông tin, quản lý tòa nhà tại Số 3 Hàng Bún sẽ phản hồi trực tiếp trong 15 phút.',
+    formSub: 'Để lại thông tin, quản lý tòa nhà tại Số 3 Ngõ Hàng Bún sẽ phản hồi trực tiếp trong 15 phút.',
     lblName: 'Họ và tên',
     lblPhone: 'Số điện thoại / Zalo',
     lblRoomType: 'Loại căn hộ quan tâm',
@@ -97,11 +97,11 @@
     chWaSub: 'Hỗ trợ song ngữ Việt - Anh',
     addrTitle: 'Địa chỉ tòa nhà',
     addrText:
-      'Số 3 Hàng Bún, Phố Cổ, Hà Nội. Cách hồ Trúc Bạch 3 phút đi bộ, thuận tiện di chuyển ra phố cổ và khu vực trung tâm.',
-    footerAddr: 'Số 3 Hàng Bún, Phố Cổ, Hà Nội • 145m² • Tầng 1+Lửng Café • Tầng 3–6 Căn hộ cao cấp',
+      'Số 3 Ngõ Hàng Bún, Phố Cổ, Hà Nội. Cách hồ Trúc Bạch 3 phút đi bộ, thuận tiện di chuyển ra phố cổ và khu vực trung tâm.',
+    footerAddr: 'Số 3 Ngõ Hàng Bún, Phố Cổ, Hà Nội • 145m² • Tầng 1+Lửng Café • Tầng 3–6 Căn hộ cao cấp',
     footerAdmin: 'Quản trị Admin',
     // Detail page
-    detailEyebrow: 'Tầng 3, 4, 5, 6 • Số 3 Hàng Bún',
+    detailEyebrow: 'Tầng 3, 4, 5, 6 • Số 3 Ngõ Hàng Bún',
     tab1br: '1 Phòng ngủ • 30m² (8 căn)',
     tab2br: '2 Phòng ngủ • 50m² (4 căn)',
     specAreaLbl: 'Diện tích',

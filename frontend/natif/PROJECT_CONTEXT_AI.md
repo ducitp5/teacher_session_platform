@@ -1,12 +1,12 @@
 # NATIF Café & Residences — AI Context, System Design & Handoff Guide
 
-> **Single Source of Truth for AI Assistants**: Read this document completely before modifying any code inside `/frontend/natif/`. It summarizes the business domain, system architecture, live cloud configuration, data schema, UX workflows, and strict constraints of the **NATIF Café & Residences (Số 3 Hàng Bún, Hà Nội)** web platform.
+> **Single Source of Truth for AI Assistants**: Read this document completely before modifying any code inside `/frontend/natif/`. It summarizes the business domain, system architecture, live cloud configuration, data schema, UX workflows, and strict constraints of the **NATIF Café & Residences (Số 3 Ngõ Hàng Bún, Hà Nội)** web platform.
 
 ---
 
 ## 1. Business Overview & Domain Rules
 
-- **Property**: **NATIF Café & Residences** — Số 3 Hàng Bún, Phố Cổ, Ba Đình, Hà Nội (`145m²` footprint).
+- **Property**: **NATIF Café & Residences** — Số 3 Ngõ Hàng Bún, Phố Cổ, Ba Đình, Hà Nội (`145m²` footprint).
   - **Floor 1 + Mezzanine**: **NATIF Café** — specialty coffee, cold brew, fruit tea, matcha, juice, milk tea, and quiet workspace/guest reception (`07:00 – 22:30`, **15% discount** for apartment residents).
   - **Floors 3–6**: **12 fully furnished luxury serviced apartments** for nightly & monthly stays:
     - **8× 1-Bedroom (`30m²`)** — units `P.301, P.302, P.401, P.402, P.501, P.502, P.601, P.602` (`1.450.000đ/đêm`, `17.000.000đ/tháng`).

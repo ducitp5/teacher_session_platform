@@ -33,6 +33,13 @@
     if (cafeHoursEl && siteData?.cafe?.hours) {
       cafeHoursEl.textContent = siteData.cafe.hours.replace(/\s+/g, '');
     }
+
+    const headerAddrEl = document.getElementById('admin-header-address');
+    if (headerAddrEl && siteData?.info) {
+      const shortVi = (siteData.info.shortAddressVi || '').split('•')[0].trim();
+      const fullVi = (siteData.info.addressVi || '').split(',')[0].trim();
+      if (shortVi || fullVi) headerAddrEl.textContent = shortVi || fullVi;
+    }
   }
 
   function updateTabUI(activeTab) {

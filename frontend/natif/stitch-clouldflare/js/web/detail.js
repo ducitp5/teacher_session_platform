@@ -97,6 +97,17 @@
     };
 
     setText('apt-title', copy.title);
+    const detailEyebrow = document.getElementById('detail-eyebrow');
+    if (detailEyebrow && data.info) {
+      const rawAddr =
+        lang === 'en'
+          ? data.info.shortAddressEn || data.info.addressEn
+          : data.info.shortAddressVi || data.info.addressVi;
+      if (rawAddr) {
+        const street = String(rawAddr).split(/[•,]/)[0].trim();
+        detailEyebrow.textContent = lang === 'en' ? `Floors 3, 4, 5, 6 • ${street}` : `Tầng 3, 4, 5, 6 • ${street}`;
+      }
+    }
     setText('spec-area', apt.area);
     setText('spec-count', copy.count);
     setText('spec-floors', apt.getFloors(lang));
@@ -177,8 +188,8 @@
             fb.classList.remove('hidden');
             fb.textContent =
               window.NatifI18n.getLang() === 'en'
-                ? 'Reservation request received! Our host at 3 Hang Bun will contact you within 15 minutes.'
-                : 'Đã ghi nhận yêu cầu giữ căn! Quản lý tại Số 3 Hàng Bún sẽ liên hệ bạn trong 15 phút.';
+                ? 'Reservation request received! Our host at 3 Ngo Hang Bun will contact you within 15 minutes.'
+                : 'Đã ghi nhận yêu cầu giữ căn! Quản lý tại Số 3 Ngõ Hàng Bún sẽ liên hệ bạn trong 15 phút.';
           }
           form.reset();
         });

@@ -23,9 +23,16 @@
     });
   }
 
+  function getStreetAddress(info, lang) {
+    const raw = lang === 'en' ? info?.shortAddressEn || info?.addressEn : info?.shortAddressVi || info?.addressVi;
+    if (!raw) return lang === 'en' ? 'No. 3 Ngo Hang Bun' : 'Số 3 Ngõ Hàng Bún';
+    return String(raw).split(/[•,]/)[0].trim();
+  }
+
   function getCategoryTitle(cat, lang) {
     if (cat === 'all') {
-      return lang === 'en' ? 'NATIF Photo Gallery — 3 Hang Bun' : 'Thư viện ảnh NATIF — Số 3 Hàng Bún';
+      const street = getStreetAddress(latestData?.info, lang);
+      return lang === 'en' ? `NATIF Photo Gallery — ${street}` : `Thư viện ảnh NATIF — ${street}`;
     }
     const albums = window.NatifWebUtils.getMediaAlbums(latestData);
     const found = albums.find((a) => a.id === cat);
@@ -128,6 +135,13 @@
 
   function renderGallery(data) {
     latestData = data;
+
+    const eyebrowEl = document.getElementById('gallery-eyebrow');
+    if (eyebrowEl && data?.info) {
+      const lang = window.NatifI18n.getLang();
+      const street = getStreetAddress(data.info, lang);
+      eyebrowEl.textContent = lang === 'en' ? `Real Photos at ${street}` : `Hình ảnh thực tế tại ${street}`;
+    }
 
     if (!bound) {
       document.getElementById('btn-gallery-toggle')?.addEventListener('click', () => {

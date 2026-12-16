@@ -6,7 +6,7 @@
 
   window.NatifI18nDicts = window.NatifI18nDicts || {};
   window.NatifI18nDicts.en = {
-    brandSub: '3 Hang Bun • Hanoi Old Quarter',
+    brandSub: '3 Ngo Hang Bun • Hanoi Old Quarter',
     navApartments: 'Apartments',
     navCafe: 'NATIF Café',
     navGallery: 'Gallery',
@@ -14,7 +14,7 @@
     navContact: 'Contact',
     navBook: 'Book Now',
     backHome: 'Back to Homepage',
-    heroBadge: 'No. 3 Hang Bun, Old Quarter, Hanoi • 145m²',
+    heroBadge: 'No. 3 Ngo Hang Bun, Old Quarter, Hanoi • 145m²',
     heroTitle: 'Luxury serviced apartments above NATIF Café',
     heroDesc:
       "A 6-story boutique residence in Hanoi's Old Quarter: NATIF Café on the ground and mezzanine floors offers an elegant lounge for hosting guests, with 12 luxury designer apartments above for executives, VIPs, and discerning travelers.",
@@ -55,7 +55,7 @@
     cafeItem2Title: 'Refined Lounge for Hosting Guests',
     cafeItem2Sub: 'Elegant ground & mezzanine space for client meetings',
     cafeMenuTitle: 'Featured Menu Today',
-    galleryEyebrow: 'Real Photos at No. 3 Hang Bun',
+    galleryEyebrow: 'Real Photos at No. 3 Ngo Hang Bun',
     galleryHeading: 'Explore the Apartments & NATIF Café',
     galTabAll: 'All',
     galTabApt: 'Apartments',
@@ -79,12 +79,12 @@
     formHeading: 'Book a stay or schedule a viewing',
     visitEyebrow: 'Visit Us',
     visitHeading: 'Stop by for a coffee & private viewing',
-    visitStreet: 'No. 3 Hang Bun Street',
+    visitStreet: 'No. 3 Ngo Hang Bun',
     visitDistrict: 'Old Quarter, Hanoi',
     visitDirections: 'Get directions',
     visitNote:
       'Walk-ins welcome daily from 07:00 – 22:30 at NATIF Café on the ground floor. Call or message us on Zalo/WhatsApp to arrange a private 30m² or 50m² apartment tour.',
-    formSub: 'Leave your details and our on-site host at 3 Hang Bun will reply within 15 minutes.',
+    formSub: 'Leave your details and our on-site host at 3 Ngo Hang Bun will reply within 15 minutes.',
     lblName: 'Full name',
     lblPhone: 'Phone / Zalo / WhatsApp',
     lblRoomType: 'Preferred apartment',
@@ -97,11 +97,11 @@
     chWaSub: 'English & Vietnamese support',
     addrTitle: 'Building Location',
     addrText:
-      'No. 3 Hang Bun, Old Quarter, Hanoi. A 3-minute walk to Truc Bach Lake with effortless access to the Old Quarter and central business districts.',
-    footerAddr: 'No. 3 Hang Bun, Old Quarter, Hanoi • 145m² • Floor 1+Mezzanine Café • Floors 3–6 Residences',
+      'No. 3 Ngo Hang Bun, Old Quarter, Hanoi. A 3-minute walk to Truc Bach Lake with effortless access to the Old Quarter and central business districts.',
+    footerAddr: 'No. 3 Ngo Hang Bun, Old Quarter, Hanoi • 145m² • Floor 1+Mezzanine Café • Floors 3–6 Residences',
     footerAdmin: 'Admin CMS',
     // Detail page
-    detailEyebrow: 'Floors 3, 4, 5, 6 • No. 3 Hang Bun',
+    detailEyebrow: 'Floors 3, 4, 5, 6 • No. 3 Ngo Hang Bun',
     tab1br: '1-Bedroom • 30m² (8 units)',
     tab2br: '2-Bedroom • 50m² (4 units)',
     specAreaLbl: 'Area',

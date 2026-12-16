@@ -38,10 +38,25 @@
       });
     };
 
-    // 1. Contact Info
+    // 1. Contact Info & Address
     bind('info-phone', siteData.info, 'phone');
     bind('info-zalo', siteData.info, 'zaloUrl');
     bind('info-wa', siteData.info, 'whatsappUrl');
+    bind('info-address-vi', siteData.info, 'addressVi', 'Số 3 Ngõ Hàng Bún, Phố Cổ, Hà Nội');
+    bind('info-address-en', siteData.info, 'addressEn', 'No. 3 Ngo Hang Bun, Old Quarter, Hanoi');
+    bind('info-short-address-vi', siteData.info, 'shortAddressVi', 'Số 3 Ngõ Hàng Bún • Hà Nội');
+    bind('info-short-address-en', siteData.info, 'shortAddressEn', '3 Ngo Hang Bun • Hanoi Old Quarter');
+
+    const syncAdminHeaderAddr = () => {
+      const badge = document.getElementById('admin-header-address');
+      if (!badge) return;
+      const shortVi = (siteData.info.shortAddressVi || '').split('•')[0].trim();
+      const fullVi = (siteData.info.addressVi || '').split(',')[0].trim();
+      badge.textContent = shortVi || fullVi || 'Số 3 Ngõ Hàng Bún';
+    };
+    document.getElementById('info-address-vi')?.addEventListener('input', syncAdminHeaderAddr);
+    document.getElementById('info-short-address-vi')?.addEventListener('input', syncAdminHeaderAddr);
+    syncAdminHeaderAddr();
 
     // Google Maps Coordinates (auto-extracts lat, lng if a full Google Maps URL is pasted)
     const mapCoordsInput = document.getElementById('info-map-coords');
@@ -57,12 +72,12 @@
     };
     const updateAdminMapPreview = (val) => {
       if (!mapPreviewIframe) return;
-      const q = (val || '').trim() || '3 Hang Bun, Ba Dinh, Hanoi';
+      const q = (val || '').trim() || '21.04190556050422,105.84521633022892';
       mapPreviewIframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=17&output=embed`;
     };
     if (mapCoordsInput) {
-      mapCoordsInput.value = siteData.info.mapCoords || '';
-      updateAdminMapPreview(siteData.info.mapCoords);
+      mapCoordsInput.value = siteData.info.mapCoords || '21.04190556050422, 105.84521633022892';
+      updateAdminMapPreview(mapCoordsInput.value);
       mapCoordsInput.addEventListener('change', () => {
         const cleaned = extractCoords(mapCoordsInput.value);
         mapCoordsInput.value = cleaned;
