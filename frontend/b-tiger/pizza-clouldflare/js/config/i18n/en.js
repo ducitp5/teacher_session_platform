@@ -15,16 +15,16 @@
     nav_reserve: 'Book a Table',
 
     // Hero
-    hero_badge: '1228 Duong Lang, Dong Da, Hanoi',
-    hero_title: 'Unlimited Freshly-Baked Pizza & Teppanyaki Buffet',
-    hero_cta_menu: 'Explore Buffet Menu',
+    hero_badge: '1228 Duong Lang · Spacious Car & Bike Parking',
+    hero_title: 'B-Tiger Arrives — A New Pizza Buffet Feast!',
+    hero_cta_menu: 'Explore 47+ Dishes',
     hero_cta_book: 'Book a Table',
-    hero_stat_1_val: '20+',
-    hero_stat_1_lbl: 'Fresh Pizza Flavors',
-    hero_stat_2_val: '2 Floors',
-    hero_stat_2_lbl: 'Indoor & Outdoor Seating',
-    hero_stat_3_val: '100%',
-    hero_stat_3_lbl: 'All-You-Can-Eat',
+    hero_stat_1_val: '47+',
+    hero_stat_1_lbl: 'Asian & Western Dishes',
+    hero_stat_2_val: '9 Flavors',
+    hero_stat_2_lbl: '24h Hand-Stretched Pizza',
+    hero_stat_3_val: '4 for 3',
+    hero_stat_3_lbl: 'Group Buffet Deal',
 
     // Buffet Stations
     buffet_eyebrow: 'ALL-YOU-CAN-EAT EXPERIENCE',
@@ -40,7 +40,7 @@
     menu_included: 'Included in Buffet',
     menu_addon: 'Add-on',
     menu_soldout: 'Sold out today',
-    menu_hint_keys: 'Use ↑ ↓ keys to browse dishes',
+    menu_hint_keys: 'Use ↑ ↓ to switch dishes · ← → to slide dish photos',
     menu_zoom_photo: 'Zoom dish photo',
 
     // Gallery
@@ -53,7 +53,7 @@
     // Pricing
     pricing_eyebrow: 'TRANSPARENT TICKET PRICING',
     pricing_title: 'Buffet Tickets & Service Hours',
-    pricing_sub: 'Reference pricing at 1228 Duong Lang, Hanoi. Call our hotline or message Facebook for group promos and seasonal deals.',
+    pricing_sub: 'Official ticket pricing at B-Tiger Buffet Pizza (1228 Duong Lang, Hanoi). Includes unlimited desserts, soft drinks, milk tea & fruit tea.',
     pricing_col_tier: 'Buffet Ticket',
     pricing_col_time: 'Service Hours',
     pricing_col_price: 'Price',

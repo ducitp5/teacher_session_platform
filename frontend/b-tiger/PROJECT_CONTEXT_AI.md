@@ -6,19 +6,22 @@
 
 ## 1. Business Overview & Official Channels
 
-- **Brand**: **B-Tiger Buffet Pizza** (*Công ty TNHH B-Tiger / B-Tiger Moe Pizzeria*)
-- **Address**: Tầng 1 & Tầng 2, Số 1228 Đường Láng, Phường Láng Thượng, Quận Đống Đa, Hà Nội
+- **Brand**: **B-Tiger Buffet Pizza** (*B-Tiger Moe Pizzeria*, `@btigerbuffetpizza`)
+- **Tagline**: *"B-Tiger Tới, Đại Tiệc Pizza Mới!"* / *"Món nào ra món nấy – Chất lượng như gọi món lẻ"*
+- **Address**: 1228 Đường Láng, Láng Thượng, Đống Đa, Hà Nội (`21.02834, 105.8005`, spacious car & motorbike parking)
 - **Hotline / Zalo**: `0981 828 821` (`https://zalo.me/0981828821`)
 - **Official Social Links**:
   - Facebook: `https://www.facebook.com/BTigerBuffetPizza/`
-  - Instagram: `https://www.instagram.com/p/DZ5e-GyzBro/`
-- **Opening Hours**:
-  - Lunch: `11:30 – 14:00`
-  - Dinner: `18:00 – 22:00`
-- **Buffet Concept**:
-  1. **Wood-Fired Pizza Station** (`20+` flavors baked continuously)
-  2. **Teppanyaki & Japanese Station** (live griddle beef/prawns, Okonomiyaki, pastas, crispy appetizers)
-  3. **Dessert & Beverage Bar** (Tiramisu, Panna Cotta, Matcha mousse, gelato, seasonal fruit)
+  - Instagram: `https://www.instagram.com/btigerbuffetpizza/` (Launch post: `https://www.instagram.com/p/DZ5e-GyzBro/`)
+- **Standard Buffet Pricing**:
+  - Weekday Lunch (Mon–Fri): `259.000đ / guest` (promotional `199K` / `139K` lunch deals)
+  - Dinner, Weekend & Holidays: `289.000đ / guest`
+  - Group Deal: **Đi 4 Tính Tiền 3** (all dinners + Sat–Sun lunch & dinner, includes 1 Secret Special Dish)
+  - Student Discount: `-50K` (`209K` / `239K`)
+- **Buffet Concept (47+ Asian & Western dishes)**:
+  1. **24h Hand-Stretched Fresh Pizza** (9 flavors: Signature Fresh Durian Anchor Cheese, Seafood, Meat Lovers, Japanese Teriyaki Beef, Pepperoni, Hawaii, Crispy Chicken, Fruit, Chocolate Oreo; Half-Half / 2–4 mix, 9" & 12")
+  2. **Live Teppanyaki, Hot Dishes, Sushi & Noodles** (sizzling beef, pork belly mushroom rolls, Korean chicken skewers, Gyoza, Teriyaki beef rice, wooden-boat Sushi, glazed fried chicken, Bolognese & cream pasta, Thai hotpot noodles, cold noodles)
+  3. **Dessert Fountain & Beverage Bar** (Chocolate Fountain, DIY Waffles, 6-flavor ice cream, Vietnamese sweet soups, seasonal fruits, unlimited soft drinks, milk tea & fruit tea)
 - **Production Static Root**: `/frontend/b-tiger/pizza-clouldflare/` *(keep exact folder spelling — do not rename)*.
 
 ---
@@ -63,5 +66,5 @@ frontend/b-tiger/
 1. **Never place** `wrangler.jsonc`, `wrangler.toml`, or `_worker.js` inside `pizza-clouldflare/`.
 2. **Preserve exact folder spelling**: `frontend/b-tiger/pizza-clouldflare/`.
 3. **Single-tag responsive `<nav>`**: Never duplicate navigation DOM for mobile vs desktop.
-4. **Menu photo discipline**: Keep strictly 1 photo per menu dish (`item.photo`) and support `active | pending | deleted`.
+4. **Menu photo slides**: Each menu dish supports multiple photos (`item.photos[]` rendered as a slider in the preview card & Lightbox, with `item.photo` kept synced to `photos[0]`) and uses `active | pending | deleted`.
 5. **Syntax verification**: Check plain JS with `node --check <file>` and ES modules with `node --input-type=module --check`.

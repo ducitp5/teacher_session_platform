@@ -20,7 +20,7 @@ You are the dedicated AI agent for **B-Tiger Buffet Pizza** (*Công ty TNHH B-Ti
   - Data loads with fallback chain: Firebase Realtime DB → Cloudflare Workers KV → IndexedDB (`btiger_cache_idb`) → `./api/site.json`.
   - Route all new image uploads through `window.BTigerAdminUtils.uploadImageToCloud()` (Cloudinary / ImgBB). Never store large uncompressed Base64 images in cloud DB.
   - Keep `info.heroPhotoIds` as `mediaStore` IDs (no duplicated URLs).
-  - Buffet menu items allow **strictly 1 photo per dish** (`item.photo`) and use the 3-state lifecycle (`active | pending | deleted`).
+  - Buffet menu items support **multiple photos per dish** (`item.photos[]` rendered as slides, with `item.photo` kept synced to `photos[0]`) and use the 3-state lifecycle (`active | pending | deleted`).
 - **Bilingual i18n**: Keep Vietnamese (`js/config/i18n/vi.js`) and English (`js/config/i18n/en.js`) dictionaries synchronized for every new UI label.
 
 ## 3. Cloudflare Static Assets & Navigation Rules

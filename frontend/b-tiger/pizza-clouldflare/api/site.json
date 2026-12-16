@@ -1,26 +1,33 @@
 {
-  "updatedAt": "2026-12-16T08:45:00.000Z",
+  "updatedAt": "2026-12-16T17:18:16.278Z",
   "info": {
     "brandName": "B-TIGER BUFFET PIZZA",
-    "legalName": "Công ty TNHH B-Tiger (B-Tiger Moe Pizzeria)",
+    "legalName": "B-Tiger Buffet Pizza (B-Tiger Moe Pizzeria)",
     "logo": "./img/logo.jpg",
     "phone": "0981 828 821",
     "zaloUrl": "https://zalo.me/0981828821",
     "facebookUrl": "https://www.facebook.com/BTigerBuffetPizza/",
-    "instagramUrl": "https://www.instagram.com/p/DZ5e-GyzBro/",
-    "addressVi": "Tầng 1 & Tầng 2, Số 1228 Đường Láng, Phường Láng Thượng, Quận Đống Đa, Hà Nội",
-    "addressEn": "Floors 1 & 2, 1228 Duong Lang, Lang Thuong Ward, Dong Da District, Hanoi",
-    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=1228+Duong+Lang+Dong+Da+Hanoi",
+    "instagramUrl": "https://www.instagram.com/btigerbuffetpizza/",
+    "addressVi": "1228 Đường Láng, Láng Thượng, Đống Đa, Hà Nội (Có bãi đỗ xe rộng rãi cho cả ô tô & xe máy)",
+    "addressEn": "1228 Duong Lang, Lang Thuong, Dong Da, Hanoi (Spacious car & motorbike parking)",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=21.02834,105.8005",
     "hoursLunch": "11:30 – 14:00",
     "hoursDinner": "18:00 – 22:00",
-    "heroPhoto": "./img/hero_pizza_buffet.jpg",
-    "heroPhotoIds": ["hero-main", "pizza-4cheese", "dessert-main"],
-    "heroDescVi": "Thưởng thức đại tiệc Buffet Pizza nướng lò nóng hổi, quầy Teppanyaki & ẩm thực Nhật Bản cùng quầy tráng miệng không giới hạn trong không gian 2 tầng trẻ trung tại 1228 Đường Láng, Hà Nội.",
-    "heroDescEn": "Indulge in unlimited freshly-baked wood-fired pizza, live Japanese Teppanyaki, and an abundant dessert bar across two energetic floors at 1228 Duong Lang, Hanoi.",
-    "promoTitleVi": "Quay vận may — Trúng quà lớn & Ưu đãi nhóm",
-    "promoTitleEn": "Spin & Win Minigame & Group Promos",
-    "promoDescVi": "Thường xuyên tổ chức minigame quay thưởng tại quán cùng ưu đãi cho sinh nhật, liên hoan bạn bè và gia đình. Nhắn Fanpage hoặc gọi Hotline để cập nhật khuyến mại mới nhất!",
-    "promoDescEn": "Join our in-house Spin & Win minigame and enjoy group perks for birthdays and gatherings. Message our Facebook page or call our hotline for current promos!"
+    "heroPhoto": "./img/space/buffet_wide.jpg",
+    "heroPhotoIds": [
+      "space-buffet-wide",
+      "food-sau-rieng",
+      "food-hai-san",
+      "food-teppan",
+      "food-dessert",
+      "space-interior-1"
+    ],
+    "heroDescVi": "B-Tiger Tới, Đại Tiệc Pizza Mới! Trải nghiệm Casual Dining “Món nào ra món nấy – Chất lượng như gọi món lẻ” với 100% bột tươi cán tay ủ lạnh 24h, quầy Live Teppanyaki nóng hổi và đại tiệc 47+ món Á – Âu tại 1228 Đường Láng, Hà Nội.",
+    "heroDescEn": "New Pizza Feast in Hanoi! Enjoy true Casual Dining Buffet quality: 100% hand-stretched 24h cold-fermented fresh pizza dough, live sizzling Teppanyaki, and 47+ Asian-Western dishes at 1228 Duong Lang, Hanoi.",
+    "promoTitleVi": "Đi 4 Tính Tiền 3 & Quà Tặng Review Google Maps",
+    "promoTitleEn": "Group of 4 Pays for 3 & Google Maps Review Voucher",
+    "promoDescVi": "Nhóm 4 người chỉ tính tiền 3 người (áp dụng tất cả buổi tối + T7, CN cả trưa & tối, kèm 01 suất Món bí mật). Like + Comment giảm ngay 5%, Review Google Maps nhận Voucher giảm 15% lần sau!",
+    "promoDescEn": "Groups of 4 pay for 3 (all weekday dinners + Sat–Sun lunch & dinner, plus 1 Secret Dish). Like & Comment for 5% off, or leave a Google Maps review for a 15% next-visit voucher!"
   },
   "theme": {
     "bgMode": "color",
@@ -31,315 +38,1046 @@
   "stations": [
     {
       "id": "pizza",
-      "nameVi": "Quầy Pizza Nướng Lò",
-      "nameEn": "Wood-Fired Pizza Station",
-      "tagVi": "20+ Hương Vị",
-      "tagEn": "20+ Flavors",
-      "descVi": "Đế bánh mềm xốp viền giòn, phô mai Mozzarella béo ngậy được nướng mới liên tục ngay tại lò với đủ vị Hải sản, Pepperoni, 4 Loại Phô Mai, Bò nướng BBQ...",
-      "descEn": "Airy blistered crusts loaded with bubbling mozzarella, baked continuously in our open oven: Seafood, Pepperoni, Four Cheese Honey, BBQ Beef, and more.",
-      "photo": "./img/pizza_four_cheese.jpg",
+      "nameVi": "Pizza Bột Tươi Cán Tay 24h",
+      "nameEn": "24h Hand-Stretched Fresh Pizza",
+      "tagVi": "9 Vị · Mix Half-Half",
+      "tagEn": "9 Flavors · Half-Half",
+      "descVi": "100% bột tươi ủ lạnh 24h, chỉ cán mộc khi khách gọi món (nói không với đế công nghiệp). Nổi bật Pizza Sầu Riêng phô mai Anchor kéo sợi, hỗ trợ ghép 2, 3, 4 vị (Size 9\" & 12\").",
+      "descEn": "100% fresh dough cold-fermented 24h and hand-stretched to order. Famous for Fresh Durian Anchor Cheese Pizza, with Half-Half or 2–4 flavor mix (9\" & 12\").",
+      "photo": "./img/food/pizza_sau_rieng.jpg",
       "albumId": "pizza"
     },
     {
       "id": "teppanyaki",
-      "nameVi": "Quầy Teppanyaki & Món Nhật",
-      "nameEn": "Teppanyaki & Japanese Station",
-      "tagVi": "Nướng Bàn Sắt",
-      "tagEn": "Live Griddle",
-      "descVi": "Điểm nhấn khác biệt tại B-Tiger: các món nướng Teppanyaki nóng xèo xèo, đồ Nhật, Mỳ Ý sốt kem/bò băm cùng loạt khai vị chiên giòn hấp dẫn.",
-      "descEn": "B-Tiger's signature twist: sizzling iron-griddle Teppanyaki, Japanese specialties, creamy & Bolognese pastas, and crispy appetizers.",
-      "photo": "./img/hero_pizza_buffet.jpg",
+      "nameVi": "Quầy Live Teppanyaki, Món Nóng & Mỳ",
+      "nameEn": "Live Teppanyaki, Hot Dishes & Pasta",
+      "tagVi": "Chế Biến Tại Quầy",
+      "tagEn": "Cooked Live",
+      "descVi": "Thưởng thức Bò nướng, Ba chỉ cuộn nấm, Xiên gà nướng Hàn Quốc, Há cảo Gyoza, Cơm ba chỉ bò Teriyaki, Mực xào Hàn Quốc, Sushi thuyền gỗ, Gà rán đẫm sốt cùng Mỳ Ý & Mỳ Lẩu Thái.",
+      "descEn": "Sizzling beef, pork belly mushroom rolls, Korean chicken skewers, Gyoza, Teriyaki beef rice, wooden-boat Sushi, glazed fried chicken, Italian pastas & Thai noodles.",
+      "photo": "./img/food/teppan_noodles.jpg",
       "albumId": "teppanyaki"
     },
     {
       "id": "dessert",
-      "nameVi": "Quầy Tráng Miệng & Đồ Uống",
-      "nameEn": "Dessert & Beverage Bar",
-      "tagVi": "Ăn Thỏa Thích",
-      "tagEn": "Unlimited Sweets",
-      "descVi": "Kết thúc bữa tiệc trọn vẹn với quầy kem mát lạnh, Tiramisu, Panna Cotta, bánh mousse Matcha, hoa quả tươi theo mùa và quầy nước giải khát.",
-      "descEn": "Finish strong with artisan gelato scoops, Tiramisu cups, berry Panna Cotta, Matcha mousse cakes, seasonal fruits, and refreshing drinks.",
-      "photo": "./img/dessert_bar.jpg",
+      "nameVi": "Quầy Tráng Miệng & Nước Uống",
+      "nameEn": "Dessert Fountain & Beverage Bar",
+      "tagVi": "Tháp Socola · Kem 6 Vị",
+      "tagEn": "Chocolate Fountain · Gelato",
+      "descVi": "Tháp đài phun Chocolate ngọt ngào, bánh Waffle tự làm tại chỗ, Kem 6 vị, Chè thập cẩm, Trái cây theo mùa cùng Nước ngọt (Coca, Fanta, Sprite), Trà sữa & Trà hoa quả không giới hạn.",
+      "descEn": "Flowing Chocolate Fountain, DIY fresh Waffles, 6-flavor ice cream, Vietnamese sweet soups, seasonal fruits, plus unlimited soft drinks, milk tea & fruit tea.",
+      "photo": "./img/food/dessert_drinks.jpg",
       "albumId": "dessert"
     }
   ],
   "tickets": [
     {
       "id": "t-lunch",
-      "nameVi": "Buffet Trưa (Thứ 2 – Thứ 6)",
-      "nameEn": "Weekday Lunch Buffet (Mon – Fri)",
-      "timeVi": "11:30 – 14:00",
-      "timeEn": "11:30 – 14:00",
-      "price": "199.000",
-      "noteVi": "Trọn gói quầy Pizza, Teppanyaki, Mỳ Ý & Tráng miệng",
-      "noteEn": "Full access to Pizza, Teppanyaki, Pasta & Dessert stations",
-      "badge": "Best Value",
+      "nameVi": "Buffet Trưa Tiêu Chuẩn (Thứ 2 – Thứ 6)",
+      "nameEn": "Standard Weekday Lunch Buffet (Mon – Fri)",
+      "timeVi": "Trưa Thứ 2 – Thứ 6",
+      "timeEn": "Mon – Fri Lunch",
+      "price": "259.000",
+      "noteVi": "Trọn gói 47+ món Á–Âu, 9 vị Pizza cán tay, Teppanyaki, Tráng miệng & Nước ngọt. (Có CTKM Buffet Trưa 199K / 139K theo đợt)",
+      "noteEn": "Full 47+ dishes, 9 hand-stretched pizzas, Teppanyaki, Desserts & Soft Drinks. (Seasonal 199K / 139K lunch promos available)",
+      "badge": "Trưa T2–T6",
       "status": "active"
     },
     {
       "id": "t-dinner",
-      "nameVi": "Buffet Tối & Cuối Tuần / Lễ",
+      "nameVi": "Buffet Tối, Cuối Tuần & Ngày Lễ",
       "nameEn": "Dinner, Weekend & Holiday Buffet",
-      "timeVi": "18:00 – 22:00 (T7–CN cả trưa & tối)",
-      "timeEn": "18:00 – 22:00 (Sat–Sun all day)",
-      "price": "249.000",
-      "noteVi": "Full thực đơn đặc biệt + Teppanyaki nâng cấp + Hải sản",
-      "noteEn": "Full signature menu + upgraded Teppanyaki & Seafood",
-      "badge": "Popular",
+      "timeVi": "Tối T2–T6 & Cả ngày T7–CN, Lễ",
+      "timeEn": "Mon–Fri Dinner & Sat–Sun / Holidays",
+      "price": "289.000",
+      "noteVi": "Full đại tiệc 47+ món + Quầy Live Teppanyaki đặc biệt + Đồ uống thả ga",
+      "noteEn": "Full 47+ dish feast + Live Teppanyaki showcase + Unlimited beverages",
+      "badge": "Phổ biến",
       "status": "active"
     },
     {
-      "id": "t-kids",
-      "nameVi": "Vé Trẻ Em (1m – 1m3)",
-      "nameEn": "Kids Buffet (1.0m – 1.3m)",
-      "timeVi": "Áp dụng tất cả khung giờ",
-      "timeEn": "Valid all sessions",
-      "price": "129.000",
-      "noteVi": "Miễn phí cho bé dưới 1m đi kèm người lớn",
-      "noteEn": "Free for kids under 1.0m accompanied by an adult",
-      "badge": "Family",
+      "id": "t-group4",
+      "nameVi": "Ưu Đãi Nhóm: Đi 4 Tính Tiền 3",
+      "nameEn": "Group Deal: 4 Guests Pay for 3",
+      "timeVi": "Mọi buổi tối + Trưa & Tối T7–CN",
+      "timeEn": "All Dinners + Sat–Sun Lunch & Dinner",
+      "price": "~217.000",
+      "noteVi": "Chỉ hơn 200K/người khi đi nhóm 4! Tặng kèm 01 suất Món bí mật đặc biệt của B-Tiger",
+      "noteEn": "Just ~217K/guest in groups of 4! Includes 1 complimentary Secret Special Dish",
+      "badge": "Đang chạy",
       "status": "active"
     },
     {
-      "id": "t-drinks",
-      "nameVi": "Gói Nước Ngọt / Trà Free-Flow",
-      "nameEn": "Unlimited Soft Drinks & Tea",
-      "timeVi": "Gọi thêm theo suất",
-      "timeEn": "Optional add-on per guest",
-      "price": "39.000",
-      "noteVi": "Refill không giới hạn Coca, Sprite, Trà đào, Nước lọc",
-      "noteEn": "Unlimited refills of soft drinks, peach tea & water",
-      "badge": "Add-on",
+      "id": "t-student",
+      "nameVi": "Ưu Đãi Học Sinh – Sinh Viên (Giảm 50K)",
+      "nameEn": "Student Discount (-50K/guest)",
+      "timeVi": "Trưa T2–T6: 209K · Tối & Cuối tuần: 239K",
+      "timeEn": "Lunch: 209K · Dinner & Weekend: 239K",
+      "price": "209.000",
+      "noteVi": "Xuất trình thẻ HSSV hợp lệ (áp dụng theo chương trình khuyến mại tại quán)",
+      "noteEn": "Present valid student ID (subject to active in-house promotion period)",
+      "badge": "HSSV",
       "status": "active"
     }
   ],
   "menu": [
     {
       "id": "m-1",
-      "name": "Pizza 4 Loại Phô Mai Mật Ong",
-      "nameEn": "Quattro Formaggi & Honey Pizza",
-      "category": "Pizza",
+      "name": "Pizza Sầu Riêng Phô Mai Anchor (Signature)",
+      "nameEn": "Signature Fresh Durian & Anchor Cheese Pizza",
+      "category": "Pizza (9 vị)",
       "price": "Buffet",
-      "descVi": "Phô mai Mozzarella, Gorgonzola, Parmesan & Cheddar tan chảy kết hợp mật ong rừng thơm ngọt.",
-      "descEn": "Melted Mozzarella, Gorgonzola, Parmesan & Cheddar finished with golden honey drizzle.",
+      "descVi": "Best-seller số 1 tại B-Tiger: 100% bột tươi ủ lạnh 24h cán tay, sầu riêng tươi béo ngậy kết hợp phô mai Anchor kéo sợi dẻo quánh.",
+      "descEn": "B-Tiger #1 signature: 24h hand-stretched fresh dough topped with creamy fresh durian and stretchy Anchor mozzarella.",
       "status": "active",
-      "photo": "./img/pizza_four_cheese.jpg"
+      "photo": "./img/food/pizza_sau_rieng.jpg",
+      "photos": [
+        "./img/food/pizza_sau_rieng.jpg",
+        "./img/space/buffet_line.jpg",
+        "./img/menu/flyer_pizza.jpg"
+      ]
     },
     {
       "id": "m-2",
-      "name": "Pizza Pepperoni Phô Mai Kéo Sợi",
-      "nameEn": "Classic Pepperoni Cheese Pull",
-      "category": "Pizza",
+      "name": "Pizza Hải Sản",
+      "nameEn": "Seafood Pizza",
+      "category": "Pizza (9 vị)",
       "price": "Buffet",
-      "descVi": "Xúc xích Pepperoni cay nhẹ nướng xém cạnh cùng sốt cà chua Ý và phô mai ngập tràn.",
-      "descEn": "Crisped spicy pepperoni over San Marzano tomato sauce and generous bubbling mozzarella.",
+      "descVi": "Tôm tươi, mực giòn, thanh cua phủ phô mai nướng vàng trên đế bột tươi giòn xốp (hỗ trợ ghép Half-Half).",
+      "descEn": "Fresh prawns, tender calamari, and crab sticks baked over golden cheese and airy hand-stretched crust.",
       "status": "active",
-      "photo": "./img/hero_pizza_buffet.jpg"
+      "photo": "./img/food/pizza_hai_san.jpg",
+      "photos": [
+        "./img/food/pizza_hai_san.jpg",
+        "./img/space/buffet_line.jpg",
+        "./img/menu/flyer_pizza.jpg"
+      ]
     },
     {
       "id": "m-3",
-      "name": "Pizza Hải Sản Sốt Pesto",
-      "nameEn": "Pesto Seafood Pizza",
-      "category": "Pizza",
+      "name": "Pizza Meat Lovers",
+      "nameEn": "Meat Lovers Pizza",
+      "category": "Pizza (9 vị)",
       "price": "Buffet",
-      "descVi": "Tôm tươi, mực giòn, thanh cua kết hợp sốt húng quế Pesto thơm lừng và phô mai.",
-      "descEn": "Fresh prawns, tender calamari, and crab sticks over aromatic basil pesto and mozzarella.",
+      "descVi": "Ngập tràn các loại thịt nguội, xúc xích, thịt bò băm đậm vị kết hợp sốt cà chua Ý và phô mai nóng hổi.",
+      "descEn": "Loaded with savory cured meats, sausage, seasoned beef, tomato sauce, and bubbling mozzarella.",
       "status": "active",
-      "photo": "./img/hero_pizza_buffet.jpg"
+      "photo": "./img/menu/flyer_pizza.jpg",
+      "photos": [
+        "./img/menu/flyer_pizza.jpg",
+        "./img/space/buffet_line.jpg",
+        "./img/menu/flyer_prices.jpg"
+      ]
     },
     {
       "id": "m-4",
-      "name": "Pizza Bò Nướng BBQ Kiểu Mỹ",
-      "nameEn": "Smoky BBQ Beef Pizza",
-      "category": "Pizza",
+      "name": "Pizza Japanese Teriyaki Beef",
+      "nameEn": "Japanese Teriyaki Beef Pizza",
+      "category": "Pizza (9 vị)",
       "price": "Buffet",
-      "descVi": "Thịt bò băm ướp sốt BBQ hun khói, hành tây tím, ớt chuông và phô mai nướng vàng.",
-      "descEn": "Smoky BBQ seasoned beef, red onions, bell peppers, and golden baked mozzarella.",
+      "descVi": "Thịt bò nướng sốt Teriyaki Nhật Bản ngọt mặn hài hòa, rắc rong biển khô và sốt mayonnaise Nhật béo nhẹ.",
+      "descEn": "Glazed Japanese Teriyaki beef finished with shredded nori and creamy Japanese mayo.",
       "status": "active",
-      "photo": "./img/pizza_four_cheese.jpg"
+      "photo": "./img/menu/flyer_pizza.jpg",
+      "photos": [
+        "./img/menu/flyer_pizza.jpg",
+        "./img/space/buffet_wide.jpg",
+        "./img/menu/flyer_prices.jpg"
+      ]
     },
     {
       "id": "m-5",
-      "name": "Pizza Margherita Truyền Thống",
-      "nameEn": "Traditional Margherita Pizza",
-      "category": "Pizza",
+      "name": "Pizza Pepperoni",
+      "nameEn": "Classic Pepperoni Pizza",
+      "category": "Pizza (9 vị)",
       "price": "Buffet",
-      "descVi": "Hương vị Ý nguyên bản với sốt cà chua tươi, phô mai Mozzarella và lá húng quế xanh.",
-      "descEn": "Authentic Italian classic with fresh tomato sauce, mozzarella, and sweet basil leaves.",
+      "descVi": "Xúc xích Pepperoni cay nhẹ nướng xém cạnh, sốt cà chua tươi và phô mai kéo sợi béo ngậy.",
+      "descEn": "Crisped spicy pepperoni slices over tangy tomato sauce and generous melted mozzarella.",
       "status": "active",
-      "photo": "./img/hero_pizza_buffet.jpg"
+      "photo": "./img/menu/flyer_pizza.jpg",
+      "photos": [
+        "./img/menu/flyer_pizza.jpg",
+        "./img/space/buffet_line.jpg",
+        "./img/menu/flyer_lunch_199k.jpg"
+      ]
     },
     {
       "id": "m-6",
-      "name": "Pizza Gà Teriyaki Nhật Bản",
-      "nameEn": "Japanese Teriyaki Chicken Pizza",
-      "category": "Pizza",
+      "name": "Pizza Hawaii",
+      "nameEn": "Hawaiian Pizza",
+      "category": "Pizza (9 vị)",
       "price": "Buffet",
-      "descVi": "Thịt gà nướng sốt Teriyaki đậm đà, rong biển khô, sốt mayonnaise Nhật béo ngậy.",
-      "descEn": "Glazed Teriyaki chicken topped with shredded nori and creamy Japanese mayo.",
+      "descVi": "Thịt nguội mằn mặn hòa quyện dứa tươi chua ngọt thanh mát trên đế bột tươi ủ lạnh 24h.",
+      "descEn": "Savory ham paired with sweet caramelized pineapple over our 24h cold-fermented crust.",
       "status": "active",
-      "photo": "./img/pizza_four_cheese.jpg"
+      "photo": "./img/menu/flyer_pizza.jpg",
+      "photos": [
+        "./img/menu/flyer_pizza.jpg",
+        "./img/space/buffet_line.jpg"
+      ]
     },
     {
       "id": "m-7",
-      "name": "Bò Lúc Lắc Nướng Teppanyaki",
-      "nameEn": "Sizzling Teppanyaki Beef Cubes",
-      "category": "Teppanyaki & Nhật Bản",
+      "name": "Pizza Gà Giòn",
+      "nameEn": "Crispy Chicken Pizza",
+      "category": "Pizza (9 vị)",
       "price": "Buffet",
-      "descVi": "Thịt bò mềm áp chảo bơ tỏi trên bàn sắt nóng rực cùng tiêu đen và rau củ giòn ngọt.",
-      "descEn": "Tender garlic-butter beef cubes seared on the hot iron griddle with cracked black pepper.",
+      "descVi": "Thịt gà chiên giòn rụm phủ sốt béo thơm và phô mai Mozzarella nướng vàng ruộm.",
+      "descEn": "Golden crispy chicken bites topped with creamy drizzle and bubbling mozzarella.",
       "status": "active",
-      "photo": "./img/hero_pizza_buffet.jpg"
+      "photo": "./img/menu/flyer_pizza.jpg",
+      "photos": [
+        "./img/menu/flyer_pizza.jpg",
+        "./img/space/buffet_wide.jpg"
+      ]
     },
     {
       "id": "m-8",
-      "name": "Tôm Sú Nướng Bơ Tỏi Teppanyaki",
-      "nameEn": "Garlic Butter Teppanyaki Prawns",
-      "category": "Teppanyaki & Nhật Bản",
+      "name": "Pizza Hoa Quả",
+      "nameEn": "Tropical Fruit Pizza",
+      "category": "Pizza (9 vị)",
       "price": "Buffet",
-      "descVi": "Tôm tươi nướng bơ tỏi thơm nức, giữ trọn độ ngọt giòn tự nhiên.",
-      "descEn": "Juicy prawns seared in fragrant garlic butter directly on the Teppanyaki grill.",
+      "descVi": "Vị ngọt dịu tươi mát từ trái cây nhiệt đới kết hợp lớp phô mai nướng thơm béo, rất hợp cho các bé.",
+      "descEn": "Sweet and refreshing tropical fruit toppings baked over creamy melted cheese—a family favorite.",
       "status": "active",
-      "photo": "./img/hero_pizza_buffet.jpg"
+      "photo": "./img/menu/flyer_pizza.jpg",
+      "photos": [
+        "./img/menu/flyer_pizza.jpg",
+        "./img/menu/flyer_lunch_199k.jpg"
+      ]
     },
     {
       "id": "m-9",
-      "name": "Bánh Xèo Nhật Okonomiyaki",
-      "nameEn": "Japanese Okonomiyaki",
-      "category": "Teppanyaki & Nhật Bản",
+      "name": "Pizza Chocolate Oreo Marshmallow",
+      "nameEn": "Chocolate Oreo Dessert Pizza",
+      "category": "Pizza (9 vị)",
       "price": "Buffet",
-      "descVi": "Bánh xèo bắp cải hải sản phủ sốt Okonomi, cá bào Katsuobushi và rong biển.",
-      "descEn": "Savory cabbage & seafood pancake with Okonomi sauce, dancing bonito flakes, and nori.",
+      "descVi": "Pizza ngọt độc đáo với vụn bánh Oreo giòn, sốt Chocolate đậm đà và kẹo Marshmallow nướng mềm tan.",
+      "descEn": "Sweet dessert pizza loaded with crushed Oreo cookies, chocolate drizzle, and toasted marshmallows.",
       "status": "active",
-      "photo": "./img/pizza_four_cheese.jpg"
+      "photo": "./img/food/pizza_oreo.jpg",
+      "photos": [
+        "./img/food/pizza_oreo.jpg",
+        "./img/menu/flyer_pizza.jpg"
+      ]
     },
     {
       "id": "m-10",
-      "name": "Mỳ Ý Sốt Kem Nấm Thịt Xông Khói",
-      "nameEn": "Creamy Carbonara Pasta",
-      "category": "Mỳ Ý & Khai vị",
+      "name": "Bò Nướng / Bò Xào Teppanyaki",
+      "nameEn": "Live Teppanyaki Sizzling Beef",
+      "category": "Teppanyaki & Nướng",
       "price": "Buffet",
-      "descVi": "Sợi mỳ Ý al dente quyện sốt kem tươi béo mịn, nấm hương và ba chỉ xông khói.",
-      "descEn": "Al dente spaghetti tossed in velvety cream sauce with mushrooms and smoky bacon.",
+      "descVi": "Thịt bò mềm áp chảo trực tiếp trên bàn sắt Teppanyaki nóng rực, thơm mùi bơ tỏi và tiêu đen.",
+      "descEn": "Tender beef seared live on the hot Teppanyaki iron griddle with garlic butter and black pepper.",
       "status": "active",
-      "photo": "./img/pizza_four_cheese.jpg"
+      "photo": "./img/food/teppan_noodles.jpg",
+      "photos": [
+        "./img/food/teppan_noodles.jpg",
+        "./img/menu/flyer_teppanyaki.jpg"
+      ]
     },
     {
       "id": "m-11",
-      "name": "Mỳ Ý Bò Bằm Bolognese",
-      "nameEn": "Spaghetti Bolognese",
-      "category": "Mỳ Ý & Khai vị",
+      "name": "Ba Chỉ Heo Nướng Kiểu Trung Quốc",
+      "nameEn": "Chinese-Style Grilled Pork Belly",
+      "category": "Teppanyaki & Nướng",
       "price": "Buffet",
-      "descVi": "Sốt cà chua hầm thịt bò băm thảo mộc đậm đà, rắc phô mai Parmesan bào.",
-      "descEn": "Slow-simmered herbed beef tomato ragu topped with freshly grated Parmesan.",
+      "descVi": "Ba chỉ heo xào hành tây, ớt chuông và gia vị nướng đậm đà kiểu Trung Quốc nóng xèo xèo tại quầy.",
+      "descEn": "Sizzling pork belly stir-grilled with onions, bell peppers, and aromatic Chinese spices.",
       "status": "active",
-      "photo": "./img/hero_pizza_buffet.jpg"
+      "photo": "./img/food/teppan_noodles.jpg",
+      "photos": [
+        "./img/food/teppan_noodles.jpg",
+        "./img/menu/flyer_teppanyaki.jpg"
+      ]
     },
     {
       "id": "m-12",
-      "name": "Cánh Gà Chiên Sốt Mật Ong Bơ Tỏi",
-      "nameEn": "Honey Garlic Crispy Wings",
-      "category": "Mỳ Ý & Khai vị",
+      "name": "Ba Chỉ Cuộn Nấm Nướng",
+      "nameEn": "Pork Belly Mushroom Rolls",
+      "category": "Teppanyaki & Nướng",
       "price": "Buffet",
-      "descVi": "Cánh gà chiên giòn rụm áo lớp sốt mật ong bơ tỏi óng ánh cực bắt miệng.",
-      "descEn": "Golden crispy chicken wings glazed in glossy honey garlic butter sauce.",
+      "descVi": "Ba chỉ heo mềm béo cuộn nấm kim châm giòn ngọt, nướng sốt teriyaki thơm nức trên bàn sắt.",
+      "descEn": "Juicy pork belly wrapped around crisp enoki mushrooms, glazed on the live griddle.",
       "status": "active",
-      "photo": "./img/hero_pizza_buffet.jpg"
+      "photo": "./img/food/teppan_noodles.jpg",
+      "photos": [
+        "./img/food/teppan_noodles.jpg",
+        "./img/menu/flyer_teppanyaki.jpg"
+      ]
     },
     {
       "id": "m-13",
-      "name": "Salad Caesar Trứng Chần & Phô Mai",
-      "nameEn": "Classic Caesar Salad",
-      "category": "Mỳ Ý & Khai vị",
+      "name": "Xiên Gà Nướng Hàn Quốc (Yakitori)",
+      "nameEn": "Korean Grilled Chicken Skewers (Yakitori)",
+      "category": "Teppanyaki & Nướng",
       "price": "Buffet",
-      "descVi": "Xà lách Romaine giòn mát, bánh mì nướng bơ tỏi, sốt Caesar béo nhẹ.",
-      "descEn": "Crisp Romaine lettuce, garlic croutons, Parmesan shavings, and Caesar dressing.",
+      "descVi": "Thịt đùi gà xiên que nướng vàng óng, áo lớp sốt cay ngọt kiểu Hàn / Yakitori cực bắt miệng.",
+      "descEn": "Char-grilled chicken skewers brushed with sweet-savory Korean & Yakitori glaze.",
       "status": "active",
-      "photo": "./img/dessert_bar.jpg"
+      "photo": "./img/food/teppan_noodles.jpg",
+      "photos": [
+        "./img/food/teppan_noodles.jpg",
+        "./img/menu/flyer_teppanyaki.jpg"
+      ]
     },
     {
       "id": "m-14",
-      "name": "Tiramisu Cà Phê Ý",
-      "nameEn": "Italian Espresso Tiramisu",
-      "category": "Tráng miệng",
+      "name": "Nấm Xiên Nướng Bơ Tỏi",
+      "nameEn": "Garlic Butter Grilled Mushroom Skewers",
+      "category": "Teppanyaki & Nướng",
       "price": "Buffet",
-      "descVi": "Lớp kem Mascarpone mềm mượt quyện bánh sampa thấm cà phê Espresso và bột cacao.",
-      "descEn": "Silky mascarpone cream layered with espresso-soaked ladyfingers and cocoa dust.",
+      "descVi": "Nấm tươi xiên que nướng bơ tỏi giữ trọn độ giòn ngọt tự nhiên.",
+      "descEn": "Fresh skewered mushrooms seared in garlic butter for a tender, juicy bite.",
       "status": "active",
-      "photo": "./img/dessert_bar.jpg"
+      "photo": "./img/food/teppan_noodles.jpg",
+      "photos": [
+        "./img/food/teppan_noodles.jpg",
+        "./img/menu/flyer_teppanyaki.jpg"
+      ]
     },
     {
       "id": "m-15",
-      "name": "Panna Cotta Dâu Rừng & Chanh Leo",
-      "nameEn": "Berry & Passionfruit Panna Cotta",
-      "category": "Tráng miệng",
+      "name": "Há Cảo Áp Chảo (Gyoza)",
+      "nameEn": "Pan-Seared Japanese Gyoza",
+      "category": "Teppanyaki & Nướng",
       "price": "Buffet",
-      "descVi": "Panna Cotta sữa tươi núng nính ăn kèm sốt trái cây chua ngọt thanh mát.",
-      "descEn": "Delicate vanilla cream panna cotta topped with tangy berry & passionfruit coulis.",
+      "descVi": "Há cảo Nhật áp chảo giòn rụm phần đáy, nhân thịt rau củ mềm mọng nóng hổi.",
+      "descEn": "Crispy-bottomed pan-seared Japanese dumplings filled with savory minced pork and vegetables.",
       "status": "active",
-      "photo": "./img/dessert_bar.jpg"
+      "photo": "./img/food/teppan_noodles.jpg",
+      "photos": [
+        "./img/food/teppan_noodles.jpg",
+        "./img/menu/flyer_teppanyaki.jpg"
+      ]
     },
     {
       "id": "m-16",
-      "name": "Quầy Kem Gelato & Bánh Mousse Matcha",
-      "nameEn": "Artisan Gelato & Matcha Mousse",
-      "category": "Tráng miệng",
+      "name": "Cơm Ba Chỉ Bò Teriyaki (Gyudon)",
+      "nameEn": "Teriyaki Beef Rice Bowl (Gyudon)",
+      "category": "Teppanyaki & Nướng",
       "price": "Buffet",
-      "descVi": "Nhiều vị kem mát lạnh (Vani, Socola, Dâu, Matcha) cùng bánh ngọt và hoa quả tươi.",
-      "descEn": "Assorted gelato scoops (Vanilla, Chocolate, Strawberry, Matcha) with mousse cakes & fresh fruit.",
+      "descVi": "Cơm dẻo ăn kèm ba chỉ bò xào hành tây sốt Teriyaki đậm đà chế biến nóng ngay tại quầy.",
+      "descEn": "Steaming rice topped with savory Teriyaki beef belly and caramelized onions cooked to order.",
       "status": "active",
-      "photo": "./img/dessert_bar.jpg"
+      "photo": "./img/food/teppan_noodles.jpg",
+      "photos": [
+        "./img/food/teppan_noodles.jpg",
+        "./img/space/buffet_wide.jpg"
+      ]
+    },
+    {
+      "id": "m-17",
+      "name": "Mực Xào Cay Kiểu Hàn Quốc",
+      "nameEn": "Korean Spicy Stir-Fried Squid",
+      "category": "Teppanyaki & Nướng",
+      "price": "Buffet",
+      "descVi": "Mực tươi giòn sần sật xào sốt Gochujang cay nhẹ bốc khói nghi ngút trên quầy Live Teppanyaki.",
+      "descEn": "Crisp fresh squid stir-fried in smoky-sweet Korean chili glaze live at the Teppanyaki counter.",
+      "status": "active",
+      "photo": "./img/food/teppan_noodles.jpg",
+      "photos": [
+        "./img/food/teppan_noodles.jpg",
+        "./img/space/buffet_wide.jpg"
+      ]
+    },
+    {
+      "id": "m-18",
+      "name": "Xúc Xích CP Nướng",
+      "nameEn": "Grilled CP Sausages",
+      "category": "Teppanyaki & Nướng",
+      "price": "Buffet",
+      "descVi": "Xúc xích CP nướng xém vỏ giòn sần sật, thơm lừng ăn kèm tương ớt hoặc sốt mayonnaise.",
+      "descEn": "Snap-skin grilled CP sausages served hot off the griddle.",
+      "status": "active",
+      "photo": "./img/menu/flyer_teppanyaki.jpg",
+      "photos": [
+        "./img/menu/flyer_teppanyaki.jpg",
+        "./img/food/teppan_noodles.jpg"
+      ]
+    },
+    {
+      "id": "m-19",
+      "name": "Lạp Xưởng Đông Phương",
+      "nameEn": "Grilled Oriental Sausage",
+      "category": "Teppanyaki & Nướng",
+      "price": "Buffet",
+      "descVi": "Lạp xưởng nướng nóng giòn, vị ngọt mặn hài hòa thơm mùi gia vị đặc trưng.",
+      "descEn": "Sweet-savory grilled Oriental sausages seared until caramelized.",
+      "status": "active",
+      "photo": "./img/menu/flyer_teppanyaki.jpg",
+      "photos": [
+        "./img/menu/flyer_teppanyaki.jpg",
+        "./img/food/teppan_noodles.jpg"
+      ]
+    },
+    {
+      "id": "m-20",
+      "name": "Sườn Hầm Ớt Thái Lan",
+      "nameEn": "Thai Chili Braised Pork Ribs",
+      "category": "Món Nóng",
+      "price": "Buffet",
+      "descVi": "Sườn heo hầm mềm rục thấm đẫm nước sốt ớt chanh kiểu Thái chua cay kích thích vị giác.",
+      "descEn": "Fall-off-the-bone pork ribs simmered in a zesty, aromatic Thai chili-lime broth.",
+      "status": "active",
+      "photo": "./img/food/hot_fried.jpg",
+      "photos": [
+        "./img/food/hot_fried.jpg",
+        "./img/menu/flyer_hot_dishes.jpg"
+      ]
+    },
+    {
+      "id": "m-21",
+      "name": "Gà Nướng New Orleans",
+      "nameEn": "New Orleans Roast Chicken",
+      "category": "Món Nóng",
+      "price": "Buffet",
+      "descVi": "Thịt gà tẩm ướp gia vị New Orleans cay nhẹ, nướng vàng bóng da, thịt bên trong mềm mọng.",
+      "descEn": "Juicy oven-roasted chicken marinated in smoky-sweet New Orleans spice rub.",
+      "status": "active",
+      "photo": "./img/food/hot_fried.jpg",
+      "photos": [
+        "./img/food/hot_fried.jpg",
+        "./img/menu/flyer_hot_dishes.jpg"
+      ]
+    },
+    {
+      "id": "m-22",
+      "name": "Cà Ri Gà Kiểu Nhật",
+      "nameEn": "Japanese Chicken Curry",
+      "category": "Món Nóng",
+      "price": "Buffet",
+      "descVi": "Sốt cà ri Nhật sánh mịn thơm dịu hầm cùng thịt gà mềm, khoai tây và cà rốt ngọt bùi.",
+      "descEn": "Rich, mildly spiced Japanese golden curry simmered with tender chicken, potatoes, and carrots.",
+      "status": "active",
+      "photo": "./img/menu/flyer_hot_dishes.jpg",
+      "photos": [
+        "./img/menu/flyer_hot_dishes.jpg",
+        "./img/food/hot_fried.jpg"
+      ]
+    },
+    {
+      "id": "m-23",
+      "name": "Ngô Bỏ Lò Phô Mai",
+      "nameEn": "Oven-Baked Cheesy Corn",
+      "category": "Món Nóng",
+      "price": "Buffet",
+      "descVi": "Ngô Mỹ ngọt giòn trộn bơ sữa và lớp phô mai nướng tan chảy béo ngậy cực hợp ăn kèm pizza.",
+      "descEn": "Sweet golden corn baked under a bubbling blanket of melted butter and mozzarella.",
+      "status": "active",
+      "photo": "./img/food/hot_fried.jpg",
+      "photos": [
+        "./img/food/hot_fried.jpg",
+        "./img/menu/flyer_hot_dishes.jpg"
+      ]
+    },
+    {
+      "id": "m-24",
+      "name": "Rau Xào Theo Mùa",
+      "nameEn": "Seasonal Stir-Fried Greens",
+      "category": "Món Nóng",
+      "price": "Buffet",
+      "descVi": "Rau xanh tươi theo mùa xào tỏi lửa lớn giữ độ giòn ngọt, cân bằng bữa tiệc buffet.",
+      "descEn": "Crisp seasonal vegetables wok-tossed with garlic to balance your buffet feast.",
+      "status": "active",
+      "photo": "./img/menu/flyer_hot_dishes.jpg",
+      "photos": [
+        "./img/menu/flyer_hot_dishes.jpg",
+        "./img/space/buffet_wide.jpg"
+      ]
+    },
+    {
+      "id": "m-25",
+      "name": "Mỳ Ý Sốt Bò Bằm (Bolognese)",
+      "nameEn": "Spaghetti Bolognese",
+      "category": "Mỳ Ý & Mỳ Á – Âu",
+      "price": "Buffet",
+      "descVi": "Sợi mỳ Ý al dente quyện sốt cà chua hầm thịt bò băm thảo mộc đậm đà chuẩn vị Ý.",
+      "descEn": "Al dente spaghetti tossed in slow-simmered herbed beef and tomato ragu.",
+      "status": "active",
+      "photo": "./img/food/teppan_noodles.jpg",
+      "photos": [
+        "./img/food/teppan_noodles.jpg",
+        "./img/menu/flyer_noodles.jpg"
+      ]
+    },
+    {
+      "id": "m-26",
+      "name": "Mỳ Ý Sốt Kem (Carbonara)",
+      "nameEn": "Creamy Carbonara Pasta",
+      "category": "Mỳ Ý & Mỳ Á – Âu",
+      "price": "Buffet",
+      "descVi": "Sốt kem tươi béo mịn quyện thịt xông khói và nấm thơm lừng, rắc tiêu đen và phô mai.",
+      "descEn": "Velvety cream sauce pasta with smoky bacon, mushrooms, and cracked black pepper.",
+      "status": "active",
+      "photo": "./img/food/teppan_noodles.jpg",
+      "photos": [
+        "./img/food/teppan_noodles.jpg",
+        "./img/menu/flyer_noodles.jpg"
+      ]
+    },
+    {
+      "id": "m-27",
+      "name": "Mỳ Lẩu Thái",
+      "nameEn": "Thai Tom Yum Hotpot Noodles",
+      "category": "Mỳ Ý & Mỳ Á – Âu",
+      "price": "Buffet",
+      "descVi": "Nước dùng lẩu Thái chua cay đậm đà ăn kèm sợi mỳ dai ngon và topping hải sản.",
+      "descEn": "Tangy, spicy Thai Tom Yum noodles served steaming hot.",
+      "status": "active",
+      "photo": "./img/food/teppan_noodles.jpg",
+      "photos": [
+        "./img/food/teppan_noodles.jpg",
+        "./img/menu/flyer_noodles.jpg"
+      ]
+    },
+    {
+      "id": "m-28",
+      "name": "Mỳ Lạnh",
+      "nameEn": "Chilled Cold Noodles",
+      "category": "Mỳ Ý & Mỳ Á – Âu",
+      "price": "Buffet",
+      "descVi": "Mỳ lạnh thanh mát, sợi mỳ dai mượt cùng nước sốt chua ngọt giải ngấy cực đỉnh.",
+      "descEn": "Refreshing chilled noodles with a light sweet-tangy dressing to cleanse the palate.",
+      "status": "active",
+      "photo": "./img/food/teppan_noodles.jpg",
+      "photos": [
+        "./img/food/teppan_noodles.jpg",
+        "./img/menu/flyer_noodles.jpg"
+      ]
+    },
+    {
+      "id": "m-29",
+      "name": "Mỳ Xào Thập Cẩm",
+      "nameEn": "Wok-Fried Noodles",
+      "category": "Mỳ Ý & Mỳ Á – Âu",
+      "price": "Buffet",
+      "descVi": "Sợi mỳ xào săn thơm mùi chảo gang cùng rau củ tươi và sốt đậm đà.",
+      "descEn": "Savory wok-tossed noodles with crisp vegetables and house soy glaze.",
+      "status": "active",
+      "photo": "./img/menu/flyer_noodles.jpg",
+      "photos": [
+        "./img/menu/flyer_noodles.jpg",
+        "./img/food/teppan_noodles.jpg"
+      ]
+    },
+    {
+      "id": "m-30",
+      "name": "Sushi Cá Hồi",
+      "nameEn": "Salmon Sushi",
+      "category": "Sushi & Kimbap",
+      "price": "Buffet",
+      "descVi": "Cơm trộn giấm Nhật mềm dẻo kết hợp lát cá hồi tươi béo trên thuyền gỗ đầy đặn.",
+      "descEn": "Seasoned Japanese sushi rice topped with fresh salmon slices served on wooden sushi boats.",
+      "status": "active",
+      "photo": "./img/space/buffet_wide.jpg",
+      "photos": [
+        "./img/space/buffet_wide.jpg",
+        "./img/menu/flyer_lunch_199k.jpg"
+      ]
+    },
+    {
+      "id": "m-31",
+      "name": "Sushi Trứng Tôm (Tobiko)",
+      "nameEn": "Tobiko Fish Roe Sushi",
+      "category": "Sushi & Kimbap",
+      "price": "Buffet",
+      "descVi": "Trứng tôm giòn nổ lách tách trong miệng, cuộn rong biển thơm dịu.",
+      "descEn": "Crunchy popping tobiko roe wrapped in crisp nori and seasoned rice.",
+      "status": "active",
+      "photo": "./img/space/buffet_wide.jpg",
+      "photos": [
+        "./img/space/buffet_wide.jpg",
+        "./img/menu/flyer_lunch_199k.jpg"
+      ]
+    },
+    {
+      "id": "m-32",
+      "name": "Sushi Rong Biển",
+      "nameEn": "Seasoned Seaweed Sushi",
+      "category": "Sushi & Kimbap",
+      "price": "Buffet",
+      "descVi": "Rong biển trộn mè giòn sần sật chua ngọt thanh mát trên nền cơm sushi dẻo.",
+      "descEn": "Chilled sesame-marinated wakame seaweed over vinegared sushi rice.",
+      "status": "active",
+      "photo": "./img/space/buffet_wide.jpg",
+      "photos": [
+        "./img/space/buffet_wide.jpg",
+        "./img/menu/flyer_lunch_199k.jpg"
+      ]
+    },
+    {
+      "id": "m-33",
+      "name": "Sushi Ngô Ngọt",
+      "nameEn": "Sweet Corn Mayo Sushi",
+      "category": "Sushi & Kimbap",
+      "price": "Buffet",
+      "descVi": "Ngô ngọt trộn sốt mayonnaise béo nhẹ—món sushi được các bạn nhỏ đặc biệt yêu thích.",
+      "descEn": "Sweet corn kernels tossed in creamy Japanese mayo—a hit with kids.",
+      "status": "active",
+      "photo": "./img/space/buffet_wide.jpg",
+      "photos": [
+        "./img/space/buffet_wide.jpg",
+        "./img/menu/flyer_lunch_199k.jpg"
+      ]
+    },
+    {
+      "id": "m-34",
+      "name": "Kimbap Thanh Cua",
+      "nameEn": "Crab Stick Kimbap",
+      "category": "Sushi & Kimbap",
+      "price": "Buffet",
+      "descVi": "Cơm cuộn rong biển Hàn Quốc nhân thanh cua, trứng rán, dưa chuột và củ cải vàng giòn.",
+      "descEn": "Korean seaweed rice rolls filled with crab stick, egg omelette, cucumber, and pickled radish.",
+      "status": "active",
+      "photo": "./img/space/buffet_wide.jpg",
+      "photos": [
+        "./img/space/buffet_wide.jpg",
+        "./img/menu/flyer_lunch_199k.jpg"
+      ]
+    },
+    {
+      "id": "m-35",
+      "name": "Kimbap Gà",
+      "nameEn": "Chicken Kimbap",
+      "category": "Sushi & Kimbap",
+      "price": "Buffet",
+      "descVi": "Cơm cuộn rong biển nhân gà đậm vị, rau củ tươi giòn và mè rang thơm bùi.",
+      "descEn": "Savory seasoned chicken and fresh vegetable Korean rice rolls.",
+      "status": "active",
+      "photo": "./img/space/buffet_wide.jpg",
+      "photos": [
+        "./img/space/buffet_wide.jpg",
+        "./img/menu/flyer_lunch_199k.jpg"
+      ]
+    },
+    {
+      "id": "m-36",
+      "name": "Gà Rán Đẫm Sốt",
+      "nameEn": "Glazed Crispy Fried Chicken",
+      "category": "Món Chiên Giòn",
+      "price": "Buffet",
+      "descVi": "Gà rán vỏ giòn rụm bên ngoài, thịt mọng bên trong, dùng kèm nhiều loại sốt chấm đặc sắc.",
+      "descEn": "Extra-crispy fried chicken pieces paired with house dipping sauces.",
+      "status": "active",
+      "photo": "./img/food/hot_fried.jpg",
+      "photos": [
+        "./img/food/hot_fried.jpg",
+        "./img/menu/flyer_fried.jpg"
+      ]
+    },
+    {
+      "id": "m-37",
+      "name": "Khoai Tây Chiên",
+      "nameEn": "Golden French Fries",
+      "category": "Món Chiên Giòn",
+      "price": "Buffet",
+      "descVi": "Khoai tây chiên vàng giòn rụm nóng hổi, rắc muối nhẹ ăn cực cuốn.",
+      "descEn": "Crisp golden French fries lightly salted and served hot.",
+      "status": "active",
+      "photo": "./img/food/hot_fried.jpg",
+      "photos": [
+        "./img/food/hot_fried.jpg",
+        "./img/menu/flyer_fried.jpg"
+      ]
+    },
+    {
+      "id": "m-38",
+      "name": "Khoai Môn Lệ Phố",
+      "nameEn": "Crispy Taro Balls",
+      "category": "Món Chiên Giòn",
+      "price": "Buffet",
+      "descVi": "Vỏ chiên xù giòn tan, nhân khoai môn dẻo bùi ngọt dịu nóng hổi.",
+      "descEn": "Crunchy panko-crusted taro croquettes with a soft, fragrant sweet taro center.",
+      "status": "active",
+      "photo": "./img/menu/flyer_fried.jpg",
+      "photos": [
+        "./img/menu/flyer_fried.jpg",
+        "./img/food/hot_fried.jpg"
+      ]
+    },
+    {
+      "id": "m-39",
+      "name": "Nem Chua Rán",
+      "nameEn": "Hanoi Crispy Fried Nem Chua",
+      "category": "Món Chiên Giòn",
+      "price": "Buffet",
+      "descVi": "Đặc sản ăn vặt Hà Nội chiên vàng giòn thơm lừng, chấm tương ớt cực hợp.",
+      "descEn": "Hanoi street-food classic fried golden and crisp, served with chili sauce.",
+      "status": "active",
+      "photo": "./img/menu/flyer_fried.jpg",
+      "photos": [
+        "./img/menu/flyer_fried.jpg",
+        "./img/food/hot_fried.jpg"
+      ]
+    },
+    {
+      "id": "m-40",
+      "name": "Xúc Xích Chiên",
+      "nameEn": "Crispy Fried Sausages",
+      "category": "Món Chiên Giòn",
+      "price": "Buffet",
+      "descVi": "Xúc xích khứa hoa chiên vàng giòn nóng hổi cho bữa tiệc thêm vui.",
+      "descEn": "Golden scored fried sausages served hot at the snack station.",
+      "status": "active",
+      "photo": "./img/menu/flyer_fried.jpg",
+      "photos": [
+        "./img/menu/flyer_fried.jpg",
+        "./img/food/hot_fried.jpg"
+      ]
+    },
+    {
+      "id": "m-41",
+      "name": "Nấm Chiên Giòn",
+      "nameEn": "Crispy Fried Mushrooms",
+      "category": "Món Chiên Giòn",
+      "price": "Buffet",
+      "descVi": "Nấm tẩm bột chiên giòn rụm, bên trong vẫn giữ trọn vị ngọt thanh.",
+      "descEn": "Lightly battered mushrooms fried to a crisp golden crunch.",
+      "status": "active",
+      "photo": "./img/menu/flyer_fried.jpg",
+      "photos": [
+        "./img/menu/flyer_fried.jpg",
+        "./img/food/hot_fried.jpg"
+      ]
+    },
+    {
+      "id": "m-42",
+      "name": "Viên Hải Sản & Viên Phô Mai",
+      "nameEn": "Seafood & Cheese Balls",
+      "category": "Món Chiên Giòn",
+      "price": "Buffet",
+      "descVi": "Viên hải sản dai giòn và viên phô mai tan chảy chiên vàng thơm béo.",
+      "descEn": "Bouncy seafood balls and melty cheese bites fried golden brown.",
+      "status": "active",
+      "photo": "./img/menu/flyer_fried.jpg",
+      "photos": [
+        "./img/menu/flyer_fried.jpg",
+        "./img/food/hot_fried.jpg"
+      ]
+    },
+    {
+      "id": "m-43",
+      "name": "Cá Chiên Giòn",
+      "nameEn": "Crispy Fried Fish Bites",
+      "category": "Món Chiên Giòn",
+      "price": "Buffet",
+      "descVi": "Phi lê cá tẩm bột chiên giòn tan, thịt cá trắng mềm thơm ngọt.",
+      "descEn": "Flaky white fish fillets coated in crispy golden batter.",
+      "status": "active",
+      "photo": "./img/food/hot_fried.jpg",
+      "photos": [
+        "./img/food/hot_fried.jpg",
+        "./img/menu/flyer_fried.jpg"
+      ]
+    },
+    {
+      "id": "m-44",
+      "name": "Bánh Tart Trứng",
+      "nameEn": "Flaky Portuguese Egg Tarts",
+      "category": "Món Chiên Giòn",
+      "price": "Buffet",
+      "descVi": "Vỏ bánh ngàn lớp giòn rụm ôm trọn nhân kem trứng nướng thơm lừng béo mịn.",
+      "descEn": "Buttery puff pastry shells filled with caramelized silky egg custard.",
+      "status": "active",
+      "photo": "./img/menu/flyer_fried.jpg",
+      "photos": [
+        "./img/menu/flyer_fried.jpg",
+        "./img/food/dessert_drinks.jpg"
+      ]
+    },
+    {
+      "id": "m-45",
+      "name": "Salad Rau Củ & Salad Hoa Quả",
+      "nameEn": "Fresh Garden & Fruit Salads",
+      "category": "Tráng Miệng & Đồ Uống",
+      "price": "Buffet",
+      "descVi": "Quầy salad tươi mát với rau củ giòn ngọt và hoa quả trộn sốt béo nhẹ giúp cân bằng vị giác.",
+      "descEn": "Crisp garden greens and chilled fruit salads with light dressings.",
+      "status": "active",
+      "photo": "./img/space/buffet_wide.jpg",
+      "photos": [
+        "./img/space/buffet_wide.jpg",
+        "./img/menu/flyer_lunch_199k.jpg"
+      ]
+    },
+    {
+      "id": "m-46",
+      "name": "Tháp Đài Phun Chocolate",
+      "nameEn": "Flowing Chocolate Fountain",
+      "category": "Tráng Miệng & Đồ Uống",
+      "price": "Buffet",
+      "descVi": "Tháp đài phun Chocolate ngọt ngào chảy liên tục để nhúng trái cây tươi, bánh quế và kẹo Marshmallow.",
+      "descEn": "Cascading warm chocolate fountain for dipping fresh fruits, wafers, and marshmallows.",
+      "status": "active",
+      "photo": "./img/food/dessert_drinks.jpg",
+      "photos": [
+        "./img/food/dessert_drinks.jpg",
+        "./img/space/buffet_wide.jpg"
+      ]
+    },
+    {
+      "id": "m-47",
+      "name": "Bánh Waffle Tự Làm Tại Chỗ",
+      "nameEn": "DIY Fresh Baked Waffles",
+      "category": "Tráng Miệng & Đồ Uống",
+      "price": "Buffet",
+      "descVi": "Tự tay đổ và nướng bánh Waffle nóng hổi thơm mùi bơ vani, ăn kèm kem tươi và sốt Chocolate.",
+      "descEn": "Pour and bake your own warm vanilla waffles right at the counter, topped with ice cream & chocolate.",
+      "status": "active",
+      "photo": "./img/food/dessert_drinks.jpg",
+      "photos": [
+        "./img/food/dessert_drinks.jpg",
+        "./img/menu/flyer_lunch_199k.jpg"
+      ]
+    },
+    {
+      "id": "m-48",
+      "name": "Kem 6 Vị Tự Chọn",
+      "nameEn": "6-Flavor Self-Serve Ice Cream",
+      "category": "Tráng Miệng & Đồ Uống",
+      "price": "Buffet",
+      "descVi": "6 hương vị kem mát lạnh tự chọn múc thoải mái, thêm topping cốm màu và sốt socola.",
+      "descEn": "Six rotating ice cream flavors to scoop freely with sprinkles and chocolate sauce.",
+      "status": "active",
+      "photo": "./img/food/dessert_drinks.jpg",
+      "photos": [
+        "./img/food/dessert_drinks.jpg",
+        "./img/menu/flyer_lunch_199k.jpg"
+      ]
+    },
+    {
+      "id": "m-49",
+      "name": "Chè Thập Cẩm Truyền Thống",
+      "nameEn": "Traditional Vietnamese Sweet Soup (Chè)",
+      "category": "Tráng Miệng & Đồ Uống",
+      "price": "Buffet",
+      "descVi": "Quầy chè thập cẩm tự mix đầy đủ thạch, trân châu, đậu và nước cốt dừa béo mát.",
+      "descEn": "Build-your-own Vietnamese sweet soup bar with jellies, pearls, beans, and chilled coconut milk.",
+      "status": "active",
+      "photo": "./img/food/dessert_drinks.jpg",
+      "photos": [
+        "./img/food/dessert_drinks.jpg",
+        "./img/menu/flyer_lunch_199k.jpg"
+      ]
+    },
+    {
+      "id": "m-50",
+      "name": "Sữa Chua & Trái Cây Theo Mùa",
+      "nameEn": "Yogurt & Fresh Seasonal Fruits",
+      "category": "Tráng Miệng & Đồ Uống",
+      "price": "Buffet",
+      "descVi": "Sữa chua mát lạnh cùng trái cây Việt Nam tươi ngon cắt sẵn theo mùa.",
+      "descEn": "Chilled yogurt paired with freshly cut seasonal Vietnamese fruits.",
+      "status": "active",
+      "photo": "./img/food/dessert_drinks.jpg",
+      "photos": [
+        "./img/food/dessert_drinks.jpg",
+        "./img/space/buffet_wide.jpg"
+      ]
+    },
+    {
+      "id": "m-51",
+      "name": "Nước Ngọt Không Giới Hạn (Coca, Fanta, Sprite)",
+      "nameEn": "Unlimited Soft Drinks (Coca-Cola, Fanta, Sprite)",
+      "category": "Tráng Miệng & Đồ Uống",
+      "price": "Buffet",
+      "descVi": "Refill không giới hạn Coca-Cola, Fanta, Sprite ướp lạnh đã bao gồm trong suất buffet.",
+      "descEn": "Unlimited chilled Coca-Cola, Fanta, and Sprite refills included with your buffet.",
+      "status": "active",
+      "photo": "./img/food/dessert_drinks.jpg",
+      "photos": [
+        "./img/food/dessert_drinks.jpg",
+        "./img/menu/flyer_lunch_199k.jpg"
+      ]
+    },
+    {
+      "id": "m-52",
+      "name": "Trà Sữa & Trà Hoa Quả",
+      "nameEn": "Milk Tea & Fresh Fruit Tea",
+      "category": "Tráng Miệng & Đồ Uống",
+      "price": "Buffet",
+      "descVi": "Trà sữa thơm béo và trà hoa quả giải nhiệt thanh mát sẵn sàng tại quầy đồ uống.",
+      "descEn": "Creamy milk tea and refreshing iced fruit teas available at the beverage station.",
+      "status": "active",
+      "photo": "./img/food/dessert_drinks.jpg",
+      "photos": [
+        "./img/food/dessert_drinks.jpg",
+        "./img/menu/flyer_lunch_199k.jpg"
+      ]
     }
   ],
   "mediaAlbums": [
-    { "id": "pizza", "nameVi": "Pizza Nướng Lò", "nameEn": "Wood-Fired Pizza", "system": true },
-    { "id": "teppanyaki", "nameVi": "Teppanyaki & Món Nhật", "nameEn": "Teppanyaki & Japanese", "system": true },
-    { "id": "dessert", "nameVi": "Tráng miệng & Kem", "nameEn": "Desserts & Gelato", "system": true },
-    { "id": "space", "nameVi": "Không gian 2 Tầng", "nameEn": "2-Floor Space", "system": true },
-    { "id": "general", "nameVi": "Bìa & Chung", "nameEn": "General", "system": true }
+    {
+      "id": "pizza",
+      "nameVi": "Pizza Cán Tay",
+      "nameEn": "Hand-Stretched Pizza",
+      "system": true
+    },
+    {
+      "id": "teppanyaki",
+      "nameVi": "Teppanyaki & Món Nóng",
+      "nameEn": "Teppanyaki & Hot Dishes",
+      "system": true
+    },
+    {
+      "id": "dessert",
+      "nameVi": "Tráng Miệng & Nước",
+      "nameEn": "Desserts & Drinks",
+      "system": true
+    },
+    {
+      "id": "space",
+      "nameVi": "Không Gian Quán",
+      "nameEn": "Dining Space",
+      "system": true
+    },
+    {
+      "id": "flyers",
+      "nameVi": "Thực Đơn & Bảng Giá",
+      "nameEn": "Official Menu Flyers",
+      "system": true
+    },
+    {
+      "id": "general",
+      "nameVi": "Bìa & Chung",
+      "nameEn": "General",
+      "system": true
+    }
   ],
   "mediaStore": [
     {
-      "id": "hero-main",
-      "name": "Đại tiệc Buffet Pizza B-Tiger",
-      "category": "general",
-      "dataUrl": "./img/hero_pizza_buffet.jpg",
-      "createdAt": "2026-12-16T08:45:00.000Z"
-    },
-    {
-      "id": "pizza-4cheese",
-      "name": "Pizza 4 Loại Phô Mai Mật Ong",
-      "category": "pizza",
-      "dataUrl": "./img/pizza_four_cheese.jpg",
-      "createdAt": "2026-12-16T08:45:00.000Z"
-    },
-    {
-      "id": "pizza-buffet-spread",
-      "name": "Quầy Pizza Nướng Lò Liên Tục",
-      "category": "pizza",
-      "dataUrl": "./img/hero_pizza_buffet.jpg",
-      "createdAt": "2026-12-16T08:45:00.000Z"
-    },
-    {
-      "id": "teppanyaki-main",
-      "name": "Teppanyaki & Món Nóng B-Tiger",
-      "category": "teppanyaki",
-      "dataUrl": "./img/hero_pizza_buffet.jpg",
-      "createdAt": "2026-12-16T08:45:00.000Z"
-    },
-    {
-      "id": "dessert-main",
-      "name": "Quầy Tráng Miệng Tiramisu, Panna Cotta & Kem",
-      "category": "dessert",
-      "dataUrl": "./img/dessert_bar.jpg",
-      "createdAt": "2026-12-16T08:45:00.000Z"
-    },
-    {
-      "id": "space-main",
-      "name": "Không gian 1228 Đường Láng",
+      "id": "space-buffet-wide",
+      "name": "Quầy Buffet Pizza & Món Nóng — Ăn thả ga tại B-Tiger",
       "category": "space",
-      "dataUrl": "./img/hero_pizza_buffet.jpg",
-      "createdAt": "2026-12-16T08:45:00.000Z"
+      "dataUrl": "./img/space/buffet_wide.jpg",
+      "createdAt": "2026-12-16T17:15:00.000Z"
+    },
+    {
+      "id": "food-sau-rieng",
+      "name": "Signature Pizza Sầu Riêng Phô Mai Anchor",
+      "category": "pizza",
+      "dataUrl": "./img/food/pizza_sau_rieng.jpg",
+      "createdAt": "2026-12-16T17:15:00.000Z"
+    },
+    {
+      "id": "food-hai-san",
+      "name": "Pizza Hải Sản Nướng Lò",
+      "category": "pizza",
+      "dataUrl": "./img/food/pizza_hai_san.jpg",
+      "createdAt": "2026-12-16T17:15:00.000Z"
+    },
+    {
+      "id": "food-oreo",
+      "name": "Pizza Chocolate Oreo Marshmallow",
+      "category": "pizza",
+      "dataUrl": "./img/food/pizza_oreo.jpg",
+      "createdAt": "2026-12-16T17:15:00.000Z"
+    },
+    {
+      "id": "food-teppan",
+      "name": "Quầy Live Teppanyaki & Mỳ Á – Âu",
+      "category": "teppanyaki",
+      "dataUrl": "./img/food/teppan_noodles.jpg",
+      "createdAt": "2026-12-16T17:15:00.000Z"
+    },
+    {
+      "id": "food-hot-fried",
+      "name": "Món Nóng & Quầy Chiên Giòn",
+      "category": "teppanyaki",
+      "dataUrl": "./img/food/hot_fried.jpg",
+      "createdAt": "2026-12-16T17:15:00.000Z"
+    },
+    {
+      "id": "food-dessert",
+      "name": "Tháp Socola, Bánh Waffle, Kem 6 Vị & Nước Ngọt",
+      "category": "dessert",
+      "dataUrl": "./img/food/dessert_drinks.jpg",
+      "createdAt": "2026-12-16T17:15:00.000Z"
+    },
+    {
+      "id": "space-interior-1",
+      "name": "Không gian hiện đại tông cam gỗ ấm cúng",
+      "category": "space",
+      "dataUrl": "./img/space/interior_1.jpg",
+      "createdAt": "2026-12-16T17:15:00.000Z"
+    },
+    {
+      "id": "space-interior-2",
+      "name": "Góc check-in ghế nhung cam bên cửa kính lớn",
+      "category": "space",
+      "dataUrl": "./img/space/interior_2.jpg",
+      "createdAt": "2026-12-16T17:15:00.000Z"
+    },
+    {
+      "id": "space-buffet-line",
+      "name": "Quầy line Pizza nóng hổi dưới đèn giữ nhiệt",
+      "category": "space",
+      "dataUrl": "./img/space/buffet_line.jpg",
+      "createdAt": "2026-12-16T17:15:00.000Z"
+    },
+    {
+      "id": "space-hall-collage",
+      "name": "B-Tiger Moe Pizzeria — Bữa ngon bắt đầu từ không gian đúng gu",
+      "category": "space",
+      "dataUrl": "./img/space/hall_collage.jpg",
+      "createdAt": "2026-12-16T17:15:00.000Z"
+    },
+    {
+      "id": "flyer-prices",
+      "name": "Bảng giá Buffet chính thức (259K / 289K) & 9 vị Pizza",
+      "category": "flyers",
+      "dataUrl": "./img/menu/flyer_prices.jpg",
+      "createdAt": "2026-12-16T17:15:00.000Z"
+    },
+    {
+      "id": "flyer-lunch-199k",
+      "name": "Menu Buffet Pizza Trưa 199K (Half-Half 9\" & 12\")",
+      "category": "flyers",
+      "dataUrl": "./img/menu/flyer_lunch_199k.jpg",
+      "createdAt": "2026-12-16T17:15:00.000Z"
+    },
+    {
+      "id": "flyer-pizza",
+      "name": "Menu 9 Vị Pizza Bột Tươi Cán Tay",
+      "category": "flyers",
+      "dataUrl": "./img/menu/flyer_pizza.jpg",
+      "createdAt": "2026-12-16T17:15:00.000Z"
+    },
+    {
+      "id": "flyer-teppanyaki",
+      "name": "Menu Quầy Live Teppanyaki",
+      "category": "flyers",
+      "dataUrl": "./img/menu/flyer_teppanyaki.jpg",
+      "createdAt": "2026-12-16T17:15:00.000Z"
+    },
+    {
+      "id": "flyer-hot-dishes",
+      "name": "Menu Món Nóng Đặc Sắc",
+      "category": "flyers",
+      "dataUrl": "./img/menu/flyer_hot_dishes.jpg",
+      "createdAt": "2026-12-16T17:15:00.000Z"
+    },
+    {
+      "id": "flyer-fried",
+      "name": "Menu Quầy Món Chiên Giòn",
+      "category": "flyers",
+      "dataUrl": "./img/menu/flyer_fried.jpg",
+      "createdAt": "2026-12-16T17:15:00.000Z"
+    },
+    {
+      "id": "flyer-noodles",
+      "name": "Menu Mỳ Ý & Mỳ Á – Âu",
+      "category": "flyers",
+      "dataUrl": "./img/menu/flyer_noodles.jpg",
+      "createdAt": "2026-12-16T17:15:00.000Z"
+    },
+    {
+      "id": "cover-banner",
+      "name": "Ảnh bìa chính thức B-Tiger Buffet Pizza",
+      "category": "general",
+      "dataUrl": "./img/cover.png",
+      "createdAt": "2026-12-16T17:15:00.000Z"
     }
   ],
   "reservations": [
@@ -349,10 +1087,10 @@
       "phone": "0912 345 678",
       "date": "2026-12-20",
       "slot": "18:00 – 22:00",
-      "guests": 6,
-      "note": "Sinh nhật nhóm bạn, ưu tiên bàn tầng 2",
+      "guests": 4,
+      "note": "Nhóm 4 người (Đi 4 tính tiền 3), ưu tiên bàn gần cửa kính",
       "status": "new",
-      "createdAt": "2026-12-16T08:30:00.000Z"
+      "createdAt": "2026-12-16T17:00:00.000Z"
     }
   ]
 }

@@ -22,7 +22,7 @@
         return `
           <article class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 shadow-sm overflow-hidden flex flex-col group">
             <div class="relative aspect-[4/3] overflow-hidden bg-light-surface-container">
-              <img src="${esc(st.photo || './img/hero_pizza_buffet.jpg')}" alt="${esc(title)}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <img src="${esc(st.photo || './img/space/buffet_wide.jpg')}" alt="${esc(title)}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
               <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-light-primary text-light-on-primary text-label-sm font-label shadow-sm">
                 ${esc(tag || '')}
               </span>
@@ -54,7 +54,7 @@
         const list =
           albumPhotos.length > 0
             ? albumPhotos.map((p) => ({ src: p.dataUrl, caption: p.name || st.nameVi }))
-            : [{ src: st.photo || './img/hero_pizza_buffet.jpg', caption: st.nameVi }];
+            : [{ src: st.photo || './img/space/buffet_wide.jpg', caption: st.nameVi }];
         window.BTigerLightbox?.open(list, 0);
       });
     });

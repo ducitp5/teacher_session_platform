@@ -15,30 +15,57 @@
       </div>
       <div class="text-label-sm text-light-on-surface-variant inline-flex items-center gap-1.5">
         <span class="material-symbols-outlined text-[1.1rem]" aria-hidden="true">keyboard</span>
-        <span data-i18n="menu_hint_keys">Dùng phím ↑ ↓ để lướt nhanh từng món</span>
+        <span data-i18n="menu_hint_keys">Dùng phím ↑ ↓ chọn món · ← → lướt ảnh món</span>
       </div>
     </div>
 
     <!-- Category Filter Pills -->
     <div id="menu-category-tabs" class="flex items-center gap-2 overflow-x-auto whitespace-nowrap btiger-scrollbar pb-2 mb-5"></div>
 
-    <!-- 2-Column Split Interactive Menu (mirrors NATIF Café Split Menu) -->
+    <!-- 2-Column Split Interactive Menu -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <!-- Left Scrollable Dish List -->
       <div class="lg:col-span-7 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 shadow-sm overflow-hidden">
-        <div id="menu-item-list" class="divide-y divide-light-outline-variant/40 max-h-[34rem] overflow-y-auto btiger-scrollbar"></div>
+        <div id="menu-item-list" class="divide-y divide-light-outline-variant/40 max-h-[38rem] overflow-y-auto btiger-scrollbar"></div>
       </div>
 
-      <!-- Right Sticky Live Preview Card -->
+      <!-- Right Sticky Live Preview Card with Per-Dish Photo Slider -->
       <div class="lg:col-span-5 lg:sticky lg:top-24">
         <div id="menu-preview-card" class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 shadow-sm overflow-hidden">
           <div class="relative aspect-[4/3] bg-light-surface-container overflow-hidden group">
             <img
               id="menu-preview-img"
-              src="./img/pizza_four_cheese.jpg"
+              src="./img/food/pizza_sau_rieng.jpg"
               alt="Dish preview"
               class="w-full h-full object-cover cursor-zoom-in transition-transform duration-300 group-hover:scale-105"
             />
+
+            <!-- Prev / Next Slide Arrows (auto-shown when dish has > 1 photo) -->
+            <button
+              id="menu-slide-prev"
+              type="button"
+              aria-label="Previous dish photo"
+              class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/55 text-white hover:bg-black/80 items-center justify-center transition-colors"
+            >
+              <span class="material-symbols-outlined text-[1.25rem]" aria-hidden="true">chevron_left</span>
+            </button>
+            <button
+              id="menu-slide-next"
+              type="button"
+              aria-label="Next dish photo"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/55 text-white hover:bg-black/80 items-center justify-center transition-colors"
+            >
+              <span class="material-symbols-outlined text-[1.25rem]" aria-hidden="true">chevron_right</span>
+            </button>
+
+            <!-- Slide Counter Pill -->
+            <span
+              id="menu-slide-counter"
+              class="hidden absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-black/65 text-white font-mono text-[0.78rem]"
+            >
+              1 / 1
+            </span>
+
             <button
               id="menu-preview-zoom"
               type="button"
@@ -48,6 +75,13 @@
               <span data-i18n="menu_zoom_photo">Phóng to ảnh món</span>
             </button>
           </div>
+
+          <!-- Per-Dish Thumbnail Strip (auto-shown when dish has > 1 photo) -->
+          <div
+            id="menu-slide-thumbs"
+            class="hidden px-4 pt-3 flex items-center gap-2 overflow-x-auto btiger-scrollbar"
+          ></div>
+
           <div class="p-5 flex flex-col gap-2.5">
             <div class="flex items-center justify-between gap-2">
               <span id="menu-preview-cat" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container/70 text-light-on-secondary-container text-label-sm font-label">

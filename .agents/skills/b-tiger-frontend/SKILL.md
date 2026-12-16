@@ -22,7 +22,7 @@ Before making edits:
   - Normalize homepage nav links from `./index.html#<id>` to `#<id>` on `index.html` so Cloudflare's `/index.html` → `/` redirect never triggers a reload.
   - Scroll to `window.location.hash` after async `ComponentLoader` injection and initial render so direct `/#<section>` links work on Cloudflare.
 - **Mobile navigation**: Keep the single-tag `#primary-nav` visible on mobile (no `display: none`, no duplicated mobile/desktop DOM) and ensure `scroll-margin-top` clears the two-row mobile sticky header.
-- **Media & i18n**: Upload images via `window.BTigerAdminUtils.uploadImageToCloud()` (Cloudinary/ImgBB), keep strictly 1 photo per menu dish (`item.photo`), and update both `js/config/i18n/vi.js` and `js/config/i18n/en.js`.
+- **Media & i18n**: Upload images via `window.BTigerAdminUtils.uploadImageToCloud()` (Cloudinary/ImgBB), support multi-photo slides per menu dish (`item.photos[]` with `item.photo` synced to `photos[0]`), and update both `js/config/i18n/vi.js` and `js/config/i18n/en.js`.
 
 ## Verification
 - Plain JS: `node --check <file>`

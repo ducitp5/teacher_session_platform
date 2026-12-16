@@ -2,16 +2,34 @@
  * Web Section Controller: Interactive Split Buffet Menu (js/web/menu.js)
  * Component: components/web/menu.html
  *
- * Mirrors NATIF Café's 2-column split menu with category tabs, Up/Down keyboard nav,
- * sticky live photo preview, and synchronized Lightbox sidebar.
+ * Supports:
+ *  - Individual dish browsing with category filter tabs
+ *  - Per-dish multi-photo slider (`item.photos[]`, fallback `item.photo`) with arrows,
+ *    thumbnail strip, counter badge, and `← / →` keyboard slide navigation
+ *  - `↑ / ↓` keyboard navigation across dishes + full-screen zoom/pan Lightbox
  */
 (function () {
   'use strict';
 
+  const FALLBACK_IMG = './img/food/pizza_sau_rieng.jpg';
+
   let activeCategory = 'ALL';
   let selectedId = null;
+  let activePhotoIdx = 0;
   let visibleItems = [];
   let keyBound = false;
+
+  function getDishPhotos(item) {
+    if (!item) return [FALLBACK_IMG];
+    const arr = Array.isArray(item.photos) ? item.photos.filter(Boolean) : [];
+    if (arr.length > 0) return arr;
+    if (item.photo) return [item.photo];
+    return [FALLBACK_IMG];
+  }
+
+  function getSelectedItem() {
+    return visibleItems.find((i) => i.id === selectedId) || visibleItems[0] || null;
+  }
 
   function getVisibleItems(data) {
     const raw = Array.isArray(data?.menu) ? data.menu : [];
@@ -20,19 +38,85 @@
     return activeOnly.filter((item) => item.category === activeCategory);
   }
 
-  function renderPreview(item) {
+  function renderDishSlide(item) {
     if (!item) return;
     const lang = window.BTigerI18n.getLang();
+    const esc = window.BTigerWebUtils.escapeHtml;
+    const photos = getDishPhotos(item);
+    if (activePhotoIdx >= photos.length) activePhotoIdx = 0;
+    if (activePhotoIdx < 0) activePhotoIdx = photos.length - 1;
+
     const imgEl = document.getElementById('menu-preview-img');
+    const prevBtn = document.getElementById('menu-slide-prev');
+    const nextBtn = document.getElementById('menu-slide-next');
+    const counterEl = document.getElementById('menu-slide-counter');
+    const thumbsEl = document.getElementById('menu-slide-thumbs');
+
+    const title = lang === 'en' ? item.nameEn || item.name : item.name;
+    if (imgEl) {
+      imgEl.src = photos[activePhotoIdx];
+      imgEl.alt = `${title} (${activePhotoIdx + 1}/${photos.length})`;
+    }
+
+    const multi = photos.length > 1;
+    if (prevBtn) {
+      prevBtn.classList.toggle('hidden', !multi);
+      prevBtn.classList.toggle('flex', multi);
+    }
+    if (nextBtn) {
+      nextBtn.classList.toggle('hidden', !multi);
+      nextBtn.classList.toggle('flex', multi);
+    }
+    if (counterEl) {
+      counterEl.classList.toggle('hidden', !multi);
+      counterEl.textContent = `${activePhotoIdx + 1} / ${photos.length}`;
+    }
+    if (thumbsEl) {
+      if (multi) {
+        thumbsEl.classList.remove('hidden');
+        thumbsEl.innerHTML = photos
+          .map(
+            (src, idx) => `
+              <button
+                type="button"
+                data-dish-thumb="${idx}"
+                aria-label="Photo ${idx + 1}"
+                class="w-14 h-11 rounded-md overflow-hidden shrink-0 border-2 transition-all ${
+                  idx === activePhotoIdx
+                    ? 'border-light-primary ring-2 ring-light-primary/25 opacity-100'
+                    : 'border-transparent opacity-65 hover:opacity-100'
+                }"
+              >
+                <img src="${esc(src)}" alt="" class="w-full h-full object-cover" />
+              </button>
+            `
+          )
+          .join('');
+        thumbsEl.querySelectorAll('[data-dish-thumb]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activePhotoIdx = Number(btn.dataset.dishThumb);
+            renderDishSlide(item);
+          });
+        });
+      } else {
+        thumbsEl.classList.add('hidden');
+        thumbsEl.innerHTML = '';
+      }
+    }
+  }
+
+  function renderPreview(item, resetSlide = false) {
+    if (!item) return;
+    if (resetSlide) activePhotoIdx = 0;
+
+    const lang = window.BTigerI18n.getLang();
     const catEl = document.getElementById('menu-preview-cat');
     const badgeEl = document.getElementById('menu-preview-badge');
     const nameEl = document.getElementById('menu-preview-name');
     const descEl = document.getElementById('menu-preview-desc');
 
-    if (imgEl) {
-      imgEl.src = item.photo || './img/hero_pizza_buffet.jpg';
-      imgEl.alt = lang === 'en' ? item.nameEn || item.name : item.name;
-    }
+    renderDishSlide(item);
+
     if (catEl) catEl.textContent = item.category || '';
     if (badgeEl) {
       if (item.status === 'pending') {
@@ -50,6 +134,15 @@
     if (descEl) descEl.textContent = lang === 'en' ? item.descEn || item.descVi || '' : item.descVi || '';
   }
 
+  function stepDishSlide(delta) {
+    const item = getSelectedItem();
+    if (!item) return;
+    const photos = getDishPhotos(item);
+    if (photos.length <= 1) return;
+    activePhotoIdx = (activePhotoIdx + delta + photos.length) % photos.length;
+    renderDishSlide(item);
+  }
+
   function highlightSelectedRow() {
     const listEl = document.getElementById('menu-item-list');
     if (!listEl) return;
@@ -63,11 +156,32 @@
   }
 
   function openMenuLightbox() {
-    if (visibleItems.length === 0) return;
+    const item = getSelectedItem();
+    if (!item) return;
     const lang = window.BTigerI18n.getLang();
+    const title = lang === 'en' ? item.nameEn || item.name : item.name;
+    const dishPhotos = getDishPhotos(item);
+
+    // If the selected dish has multiple photos, open a slide lightbox for this dish's gallery
+    if (dishPhotos.length > 1) {
+      const slides = dishPhotos.map((src, idx) => ({
+        src,
+        caption: `${title} (${idx + 1}/${dishPhotos.length})`
+      }));
+      window.BTigerLightbox?.open(slides, activePhotoIdx, {
+        showSidebar: true,
+        onChange: (nextIdx) => {
+          activePhotoIdx = nextIdx;
+          renderDishSlide(item);
+        }
+      });
+      return;
+    }
+
+    // Single-photo dish: browse across visible dishes in the Lightbox
     const startIdx = Math.max(0, visibleItems.findIndex((i) => i.id === selectedId));
     const photos = visibleItems.map((i) => ({
-      src: i.photo || './img/hero_pizza_buffet.jpg',
+      src: getDishPhotos(i)[0],
       caption: `${lang === 'en' ? i.nameEn || i.name : i.name} · ${i.category}`
     }));
 
@@ -77,7 +191,7 @@
         const nextItem = visibleItems[nextIdx];
         if (nextItem) {
           selectedId = nextItem.id;
-          renderPreview(nextItem);
+          renderPreview(nextItem, true);
           highlightSelectedRow();
         }
       }
@@ -90,9 +204,17 @@
 
     document.getElementById('menu-preview-img')?.addEventListener('click', openMenuLightbox);
     document.getElementById('menu-preview-zoom')?.addEventListener('click', openMenuLightbox);
+    document.getElementById('menu-slide-prev')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      stepDishSlide(-1);
+    });
+    document.getElementById('menu-slide-next')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      stepDishSlide(1);
+    });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      if (!['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
       const lb = document.getElementById('btiger-lightbox');
       if (lb && !lb.classList.contains('hidden')) return;
       const tag = document.activeElement?.tagName;
@@ -102,11 +224,20 @@
       const rect = section.getBoundingClientRect();
       if (rect.bottom < 0 || rect.top > window.innerHeight) return;
 
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        const item = getSelectedItem();
+        if (item && getDishPhotos(item).length > 1) {
+          e.preventDefault();
+          stepDishSlide(e.key === 'ArrowRight' ? 1 : -1);
+        }
+        return;
+      }
+
       e.preventDefault();
       const curIdx = Math.max(0, visibleItems.findIndex((i) => i.id === selectedId));
       const nextIdx = (curIdx + (e.key === 'ArrowDown' ? 1 : -1) + visibleItems.length) % visibleItems.length;
       selectedId = visibleItems[nextIdx].id;
-      renderPreview(visibleItems[nextIdx]);
+      renderPreview(visibleItems[nextIdx], true);
       highlightSelectedRow();
     });
   }
@@ -126,7 +257,8 @@
     tabsEl.innerHTML = categories
       .map((cat) => {
         const isActive = cat === activeCategory;
-        const label = cat === 'ALL' ? window.BTigerI18n.t('menu_all', lang) : cat;
+        const count = cat === 'ALL' ? allActive.length : allActive.filter((i) => i.category === cat).length;
+        const label = cat === 'ALL' ? `${window.BTigerI18n.t('menu_all', lang)} (${count})` : `${cat} (${count})`;
         return `
           <button
             type="button"
@@ -154,14 +286,17 @@
       return;
     }
 
-    if (!visibleItems.some((i) => i.id === selectedId)) {
+    const selectionChanged = !visibleItems.some((i) => i.id === selectedId);
+    if (selectionChanged) {
       selectedId = visibleItems[0].id;
+      activePhotoIdx = 0;
     }
 
     listEl.innerHTML = visibleItems
       .map((item) => {
         const title = lang === 'en' ? item.nameEn || item.name : item.name;
         const desc = lang === 'en' ? item.descEn || item.descVi || '' : item.descVi || '';
+        const photos = getDishPhotos(item);
         const isSoldout = item.status === 'pending';
         const priceBadge = isSoldout
           ? `<span class="text-label-sm font-label text-light-error">${esc(window.BTigerI18n.t('menu_soldout', lang))}</span>`
@@ -169,15 +304,23 @@
           ? `<span class="font-mono text-label-sm font-semibold text-light-secondary">${esc(window.BTigerWebUtils.formatVnd(item.price, lang))}</span>`
           : `<span class="text-label-sm font-label text-success">Buffet</span>`;
 
+        const photoCountBadge =
+          photos.length > 1
+            ? `<span class="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-full bg-black/75 text-white font-mono text-[0.65rem] leading-none">${photos.length}</span>`
+            : '';
+
         return `
           <button
             type="button"
             data-menu-id="${esc(item.id)}"
-            class="w-full text-left px-4 py-3.5 flex items-center gap-3.5 hover:bg-light-surface-container-low transition-colors ${
+            class="w-full text-left px-4 py-3 flex items-center gap-3.5 hover:bg-light-surface-container-low transition-colors ${
               isSoldout ? 'opacity-65' : ''
             }"
           >
-            <img src="${esc(item.photo || './img/hero_pizza_buffet.jpg')}" alt="${esc(title)}" class="w-14 h-14 rounded-lg object-cover shrink-0 border border-light-outline-variant/50" />
+            <div class="relative w-14 h-14 shrink-0">
+              <img src="${esc(photos[0])}" alt="${esc(title)}" class="w-full h-full rounded-lg object-cover border border-light-outline-variant/50" />
+              ${photoCountBadge}
+            </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-label font-semibold text-body-md text-light-on-surface truncate">${esc(title)}</span>
@@ -195,14 +338,14 @@
         selectedId = btn.dataset.menuId;
         const found = visibleItems.find((i) => i.id === selectedId);
         if (found) {
-          renderPreview(found);
+          renderPreview(found, true);
           highlightSelectedRow();
         }
       });
     });
 
-    const cur = visibleItems.find((i) => i.id === selectedId) || visibleItems[0];
-    renderPreview(cur);
+    const cur = getSelectedItem();
+    renderPreview(cur, selectionChanged);
     highlightSelectedRow();
     bindGlobalMenuEvents();
   }

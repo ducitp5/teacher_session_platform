@@ -15,16 +15,16 @@
     nav_reserve: 'Đặt bàn ngay',
 
     // Hero
-    hero_badge: '1228 Đường Láng, Đống Đa, Hà Nội',
-    hero_title: 'Buffet Pizza Nướng Lò & Teppanyaki Không Giới Hạn',
-    hero_cta_menu: 'Khám phá thực đơn',
+    hero_badge: '1228 Đường Láng · Bãi đỗ ô tô & xe máy rộng rãi',
+    hero_title: 'B-Tiger Tới, Đại Tiệc Pizza Mới!',
+    hero_cta_menu: 'Khám phá 47+ món',
     hero_cta_book: 'Đặt bàn ngay',
-    hero_stat_1_val: '20+',
-    hero_stat_1_lbl: 'Vị Pizza nướng mới',
-    hero_stat_2_val: '2 Tầng',
-    hero_stat_2_lbl: 'Trong nhà & Ngoài trời',
-    hero_stat_3_val: '100%',
-    hero_stat_3_lbl: 'Ăn thỏa thích',
+    hero_stat_1_val: '47+',
+    hero_stat_1_lbl: 'Món Á – Âu thả ga',
+    hero_stat_2_val: '9 Vị',
+    hero_stat_2_lbl: 'Pizza bột tươi 24h',
+    hero_stat_3_val: 'Đi 4',
+    hero_stat_3_lbl: 'Chỉ tính tiền 3',
 
     // Buffet Stations
     buffet_eyebrow: 'TRẢI NGHIỆM BUFFET ĐA DẠNG',
@@ -40,7 +40,7 @@
     menu_included: 'Bao gồm trong Buffet',
     menu_addon: 'Gọi thêm',
     menu_soldout: 'Tạm hết hôm nay',
-    menu_hint_keys: 'Dùng phím ↑ ↓ để lướt nhanh từng món',
+    menu_hint_keys: 'Dùng phím ↑ ↓ chọn món · ← → lướt ảnh món',
     menu_zoom_photo: 'Phóng to ảnh món',
 
     // Gallery
@@ -53,7 +53,7 @@
     // Pricing
     pricing_eyebrow: 'BẢNG GIÁ VÉ MINH BẠCH',
     pricing_title: 'Giá Vé Buffet & Khung Giờ Phục Vụ',
-    pricing_sub: 'Giá vé tham khảo áp dụng tại cơ sở 1228 Đường Láng. Liên hệ hotline hoặc fanpage để nhận ưu đãi nhóm và minigame quay số trúng thưởng.',
+    pricing_sub: 'Giá vé chính thức tại B-Tiger Buffet Pizza (1228 Đường Láng, Hà Nội). Đã bao gồm quầy tráng miệng & nước ngọt/trà sữa thả ga.',
     pricing_col_tier: 'Gói vé Buffet',
     pricing_col_time: 'Khung giờ áp dụng',
     pricing_col_price: 'Giá vé',
