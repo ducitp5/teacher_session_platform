@@ -95,6 +95,10 @@
     chZaloSub: 'Xem video phòng thực tế & giữ căn nhanh',
     chWaTitle: 'Chat via WhatsApp',
     chWaSub: 'Hỗ trợ song ngữ Việt - Anh',
+    chFbTitle: 'Facebook',
+    chFbSub: 'Theo dõi hình ảnh thực tế & ưu đãi mới nhất',
+    chYtTitle: 'YouTube',
+    chYtSub: 'Xem video thực tế căn hộ & NATIF Café',
     addrTitle: 'Địa chỉ tòa nhà',
     addrText:
       'Số 3 Ngõ Hàng Bún, Phố Cổ, Hà Nội. Cách hồ Trúc Bạch 3 phút đi bộ, thuận tiện di chuyển ra phố cổ và khu vực trung tâm.',

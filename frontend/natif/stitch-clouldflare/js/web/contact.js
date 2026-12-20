@@ -125,6 +125,12 @@
     const waEl = document.getElementById('contact-wa-link');
     if (waEl && info.whatsappUrl) waEl.href = info.whatsappUrl;
 
+    const fbEl = document.getElementById('contact-fb-link');
+    if (fbEl) fbEl.href = info.facebookUrl || 'https://www.facebook.com';
+
+    const ytEl = document.getElementById('contact-yt-link');
+    if (ytEl) ytEl.href = info.youtubeUrl || 'https://www.youtube.com';
+
     const phoneEl = document.getElementById('contact-phone');
     if (phoneEl && info.phone) phoneEl.textContent = info.phone;
 
@@ -147,14 +153,6 @@
       lang === 'en'
         ? info.addressEn || 'No. 3 Ngo Hang Bun, Old Quarter, Hanoi'
         : info.addressVi || 'Số 3 Ngõ Hàng Bún, Phố Cổ, Hà Nội';
-
-    const contactAddrEl = document.getElementById('contact-address-text');
-    if (contactAddrEl && (info.addressVi || info.addressEn)) {
-      contactAddrEl.textContent =
-        lang === 'en'
-          ? `${fullAddr}. A 3-minute walk to Truc Bach Lake with effortless access to the Old Quarter and central business districts.`
-          : `${fullAddr}. Cách hồ Trúc Bạch 3 phút đi bộ, thuận tiện di chuyển ra phố cổ và khu vực trung tâm.`;
-    }
 
     const modalTitleEl = document.getElementById('map-modal-title');
     if (modalTitleEl) {

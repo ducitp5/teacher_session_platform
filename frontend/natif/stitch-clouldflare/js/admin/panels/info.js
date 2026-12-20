@@ -60,6 +60,8 @@
       setText('view-info-coords', info.mapCoords || DEFAULT_COORDS);
       setText('view-info-zalo', info.zaloUrl);
       setText('view-info-wa', info.whatsappUrl);
+      setText('view-info-fb', info.facebookUrl);
+      setText('view-info-yt', info.youtubeUrl);
       setText('view-info-addr-vi', info.addressVi || 'Số 3 Ngõ Hàng Bún, Phố Cổ, Hà Nội');
       setText('view-info-addr-en', info.addressEn || 'No. 3 Ngo Hang Bun, Old Quarter, Hanoi');
       setMapSrc('view-admin-map-iframe', info.mapCoords || DEFAULT_COORDS);
@@ -117,6 +119,8 @@
       setVal('info-phone', info.phone);
       setVal('info-zalo', info.zaloUrl);
       setVal('info-wa', info.whatsappUrl);
+      setVal('info-fb', info.facebookUrl);
+      setVal('info-yt', info.youtubeUrl);
       setVal('info-address-vi', info.addressVi || 'Số 3 Ngõ Hàng Bún, Phố Cổ, Hà Nội');
       setVal('info-address-en', info.addressEn || 'No. 3 Ngo Hang Bun, Old Quarter, Hanoi');
       setVal('info-short-address-vi', info.shortAddressVi || 'Số 3 Ngõ Hàng Bún • Hà Nội');
@@ -132,6 +136,8 @@
       siteData.info.phone = getVal('info-phone');
       siteData.info.zaloUrl = getVal('info-zalo');
       siteData.info.whatsappUrl = getVal('info-wa');
+      siteData.info.facebookUrl = getVal('info-fb');
+      siteData.info.youtubeUrl = getVal('info-yt');
       siteData.info.addressVi = getVal('info-address-vi');
       siteData.info.addressEn = getVal('info-address-en');
       siteData.info.shortAddressVi = getVal('info-short-address-vi');

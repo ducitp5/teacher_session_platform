@@ -95,6 +95,10 @@
     chZaloSub: 'Instant room video tour & quick hold',
     chWaTitle: 'Chat via WhatsApp',
     chWaSub: 'English & Vietnamese support',
+    chFbTitle: 'Facebook',
+    chFbSub: 'Follow real photos, updates & latest offers',
+    chYtTitle: 'YouTube',
+    chYtSub: 'Watch apartment & NATIF Café video tours',
     addrTitle: 'Building Location',
     addrText:
       'No. 3 Ngo Hang Bun, Old Quarter, Hanoi. A 3-minute walk to Truc Bach Lake with effortless access to the Old Quarter and central business districts.',
