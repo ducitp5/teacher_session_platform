@@ -1,0 +1,215 @@
+<!-- Admin Panel: Revenue & Booking History (components/admin/panels/revenue.html) -->
+<section class="flex flex-col gap-6">
+  <!-- 4 Live Revenue KPI Cards -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-4 sm:p-5 shadow-xs flex flex-col gap-1">
+      <div class="flex items-center justify-between text-emerald-800">
+        <span class="font-label text-label-sm">Tổng doanh thu</span>
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+      </div>
+      <span id="rev-kpi-total" class="font-mono text-headline-md text-emerald-900 font-bold tabular-nums">0đ</span>
+      <span id="rev-kpi-range" class="font-label text-[11px] text-emerald-700">Theo bộ lọc hiện tại</span>
+    </div>
+
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant/50 rounded-lg p-4 sm:p-5 shadow-xs flex flex-col gap-1">
+      <div class="flex items-center justify-between text-light-on-surface-variant">
+        <span class="font-label text-label-sm">Số lượt Check-out</span>
+        <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">receipt_long</span>
+      </div>
+      <span id="rev-kpi-count" class="font-mono text-headline-md text-light-on-surface font-bold tabular-nums">0</span>
+      <span id="rev-kpi-split" class="font-label text-[11px] text-light-on-surface-variant">0×1PN • 0×2PN</span>
+    </div>
+
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant/50 rounded-lg p-4 sm:p-5 shadow-xs flex flex-col gap-1">
+      <div class="flex items-center justify-between text-light-on-surface-variant">
+        <span class="font-label text-label-sm">Tiền phòng / Phụ phí</span>
+        <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">account_balance_wallet</span>
+      </div>
+      <span id="rev-kpi-room" class="font-mono text-title-lg text-light-on-surface font-bold tabular-nums">0đ</span>
+      <span id="rev-kpi-extra" class="font-label text-[11px] text-light-on-surface-variant">Phụ phí: 0đ • Giảm: 0đ</span>
+    </div>
+
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant/50 rounded-lg p-4 sm:p-5 shadow-xs flex flex-col gap-1">
+      <div class="flex items-center justify-between text-light-on-surface-variant">
+        <span class="font-label text-label-sm">Trung bình / hóa đơn</span>
+        <span class="material-symbols-outlined text-title-lg text-sky-700" aria-hidden="true">trending_up</span>
+      </div>
+      <span id="rev-kpi-avg" class="font-mono text-title-lg text-light-on-surface font-bold tabular-nums">0đ</span>
+      <span id="rev-kpi-guests" class="font-label text-[11px] text-light-on-surface-variant">0 khách hàng</span>
+    </div>
+  </div>
+
+  <!-- Filter & History Table Card (Temporarily hidden) -->
+  <div class="hidden bg-light-surface-container-lowest rounded-lg shadow-sm overflow-hidden">
+    <div class="px-5 sm:px-6 py-4 border-b border-light-outline-variant/60 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div class="flex flex-col gap-0.5">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <h2 class="font-title text-title-lg text-light-on-surface">Lịch sử Đặt phòng &amp; Hóa đơn Doanh thu</h2>
+          <span id="rev-filter-count" class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-mono text-label-sm tabular-nums">0 hóa đơn</span>
+        </div>
+        <span class="font-label text-label-sm text-light-on-surface-variant">Lưu trữ riêng trên Firebase <code>/bookings/{YYYY-MM}</code> — lọc theo khoảng ngày, khách hàng, &lt; / &gt; số tiền &amp; in lại bill</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button id="btn-rev-refresh" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors">
+          <span class="material-symbols-outlined text-[17px]" aria-hidden="true">refresh</span>
+          <span>Tải lại</span>
+        </button>
+        <button id="btn-rev-export-csv" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors">
+          <span class="material-symbols-outlined text-[17px]" aria-hidden="true">download</span>
+          <span>Xuất Excel (CSV)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Date Presets -->
+    <div class="px-5 sm:px-6 py-3 bg-light-surface-container-low/40 border-b border-light-outline-variant/50 flex flex-wrap items-center justify-between gap-2.5">
+      <div id="rev-date-presets" class="flex flex-wrap items-center gap-2">
+        <button type="button" data-rev-preset="this_month" class="px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Tháng này</button>
+        <button type="button" data-rev-preset="last_month" class="px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary font-label text-label-sm">Tháng trước</button>
+        <button type="button" data-rev-preset="this_quarter" class="px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary font-label text-label-sm">Quý này</button>
+        <button type="button" data-rev-preset="this_year" class="px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary font-label text-label-sm">Năm nay</button>
+        <button type="button" data-rev-preset="all" class="px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary font-label text-label-sm">Tất cả</button>
+      </div>
+
+      <button id="btn-rev-reset-filters" type="button" class="hidden inline-flex items-center gap-1 px-3 py-1 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-primary hover:border-light-primary">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">filter_alt_off</span>
+        <span>Xóa lọc</span>
+      </button>
+    </div>
+
+    <!-- Advanced NoSQL Query Filter Bar (Date >= <=, Customer, Price < >, Room Type, Payment, Status) -->
+    <div class="px-5 sm:px-6 py-3.5 bg-light-surface-container-low/60 border-b border-light-outline-variant/50 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-8 gap-2.5">
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-[11px] text-light-on-surface-variant">Từ ngày (&gt;=)</span>
+        <input id="rev-filter-from" type="date" class="w-full px-2.5 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-mono text-[12px] text-light-on-surface focus:border-light-primary focus:outline-none">
+      </label>
+
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-[11px] text-light-on-surface-variant">Đến ngày (&lt;=)</span>
+        <input id="rev-filter-to" type="date" class="w-full px-2.5 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-mono text-[12px] text-light-on-surface focus:border-light-primary focus:outline-none">
+      </label>
+
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-[11px] text-light-on-surface-variant">Khách hàng / SĐT / Phòng</span>
+        <input id="rev-filter-guest" type="search" placeholder="Tên, SĐT, P.301, HD-..." class="w-full px-2.5 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-[12px] text-light-on-surface focus:border-light-primary focus:outline-none">
+      </label>
+
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-[11px] text-light-on-surface-variant">Tiền từ (&gt;= VNĐ)</span>
+        <input id="rev-filter-min" type="number" min="0" step="100000" placeholder="VD: 1000000" class="w-full px-2.5 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-mono text-[12px] text-light-on-surface focus:border-light-primary focus:outline-none">
+      </label>
+
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-[11px] text-light-on-surface-variant">Tiền đến (&lt;= VNĐ)</span>
+        <input id="rev-filter-max" type="number" min="0" step="100000" placeholder="VD: 20000000" class="w-full px-2.5 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-mono text-[12px] text-light-on-surface focus:border-light-primary focus:outline-none">
+      </label>
+
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-[11px] text-light-on-surface-variant">Loại phòng</span>
+        <select id="rev-filter-type" class="w-full px-2.5 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-[12px] text-light-on-surface focus:border-light-primary focus:outline-none">
+          <option value="all">Tất cả loại</option>
+          <option value="1br">1PN • 30m²</option>
+          <option value="2br">2PN • 50m²</option>
+        </select>
+      </label>
+
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-[11px] text-light-on-surface-variant">Thanh toán</span>
+        <select id="rev-filter-payment" class="w-full px-2.5 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-[12px] text-light-on-surface focus:border-light-primary focus:outline-none">
+          <option value="all">Tất cả</option>
+          <option value="Chuyển khoản">Chuyển khoản</option>
+          <option value="Tiền mặt">Tiền mặt</option>
+          <option value="Thẻ / POS">Thẻ / POS</option>
+        </select>
+      </label>
+
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-[11px] text-light-on-surface-variant">Trạng thái HĐ</span>
+        <select id="rev-filter-status" class="w-full px-2.5 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-[12px] text-light-on-surface focus:border-light-primary focus:outline-none">
+          <option value="all">Tất cả</option>
+          <option value="paid">Hợp lệ (Đã thu)</option>
+          <option value="cancelled">Đã hủy</option>
+        </select>
+      </label>
+    </div>
+
+    <!-- History Table -->
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse whitespace-nowrap">
+        <thead>
+          <tr class="bg-light-surface-container-low/70 border-b border-light-outline-variant/60 select-none">
+            <th class="px-4 py-3 font-label text-label-sm text-light-on-surface">
+              <button type="button" data-rev-sort="id" class="inline-flex items-center gap-1 hover:text-light-primary">
+                <span>Mã HĐ</span><span data-sort-icon class="opacity-40 text-[13px]">↕</span>
+              </button>
+            </th>
+            <th class="px-4 py-3 font-label text-label-sm text-light-on-surface">
+              <button type="button" data-rev-sort="unitCode" class="inline-flex items-center gap-1 hover:text-light-primary">
+                <span>Phòng</span><span data-sort-icon class="opacity-40 text-[13px]">↕</span>
+              </button>
+            </th>
+            <th class="px-4 py-3 font-label text-label-sm text-light-on-surface">
+              <button type="button" data-rev-sort="guestName" class="inline-flex items-center gap-1 hover:text-light-primary">
+                <span>Khách hàng</span><span data-sort-icon class="opacity-40 text-[13px]">↕</span>
+              </button>
+            </th>
+            <th class="px-4 py-3 font-label text-label-sm text-light-on-surface">
+              <button type="button" data-rev-sort="checkOut" class="inline-flex items-center gap-1 hover:text-light-primary">
+                <span>Nhận → Trả phòng</span><span data-sort-icon class="opacity-40 text-[13px]">↕</span>
+              </button>
+            </th>
+            <th class="px-4 py-3 font-label text-label-sm text-light-on-surface">Chi tiết thu</th>
+            <th class="px-4 py-3 font-label text-label-sm text-light-on-surface">
+              <button type="button" data-rev-sort="totalAmount" class="inline-flex items-center gap-1 hover:text-light-primary">
+                <span>Tổng doanh thu</span><span data-sort-icon class="opacity-40 text-[13px]">↕</span>
+              </button>
+            </th>
+            <th class="px-4 py-3 font-label text-label-sm text-light-on-surface">Thanh toán &amp; Trạng thái</th>
+            <th class="px-4 py-3 font-label text-label-sm text-light-on-surface">Ghi chú bổ sung</th>
+            <th class="px-4 py-3 font-label text-label-sm text-light-on-surface">Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="revenue-tbody" class="divide-y divide-light-outline-variant/40"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Invoice Status (Cancel/Restore) & Additional Note Modal -->
+<div id="rev-invoice-modal" role="dialog" aria-modal="true" aria-label="Cập nhật trạng thái và ghi chú hóa đơn" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs p-4 flex items-center justify-center">
+  <div class="w-full max-w-lg rounded-xl bg-light-surface-container-lowest shadow-2xl border border-light-outline-variant/60 overflow-hidden flex flex-col max-h-[90vh]">
+    <div class="px-5 py-4 border-b border-light-outline-variant/50 flex items-center justify-between gap-3">
+      <div class="flex flex-col gap-0.5 min-w-0">
+        <h3 id="rim-title" class="font-title text-title-lg text-light-primary truncate">Cập nhật hóa đơn</h3>
+        <span id="rim-subtitle" class="font-label text-label-sm text-light-on-surface-variant">Hóa đơn không bị xóa — dữ liệu luôn được lưu trữ để đối soát</span>
+      </div>
+      <button id="rim-close" type="button" aria-label="Đóng" class="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-light-surface-container-high text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <form id="rev-invoice-form" class="p-5 overflow-y-auto flex flex-col gap-4">
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface">Trạng thái hóa đơn</span>
+        <select id="rim-status" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
+          <option value="paid">Hợp lệ (Đã tính vào doanh thu)</option>
+          <option value="cancelled">Đã hủy (Không tính vào doanh thu — vẫn lưu lịch sử)</option>
+        </select>
+      </label>
+
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface">Ghi chú bổ sung / Lý do hủy</span>
+        <textarea id="rim-admin-note" rows="4" placeholder="VD: Khách đổi lịch, nhập nhầm số đêm, đã hoàn tiền chuyển khoản..." class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"></textarea>
+      </label>
+
+      <div class="pt-3 border-t border-light-outline-variant/50 flex items-center justify-end gap-2">
+        <button id="rim-cancel" type="button" class="px-4 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-high">Đóng</button>
+        <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container transition-colors">
+          <span class="material-symbols-outlined text-[17px]" aria-hidden="true">save</span>
+          <span>Lưu cập nhật</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

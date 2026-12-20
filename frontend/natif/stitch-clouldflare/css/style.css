@@ -114,3 +114,195 @@ body {
     font-size: 16px !important;
   }
 }
+
+/* ============================================================================
+   Hanoi Jade High-Contrast Dark Mode (html.dark) — Shared by Client & Admin
+   ============================================================================ */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #0e1211 !important;
+  background-image: none !important;
+  color: #edf2f0 !important;
+}
+
+/* Surfaces & Cards */
+html.dark .bg-light-surface,
+html.dark .bg-light-surface\/95,
+html.dark .bg-light-background {
+  background-color: rgba(14, 18, 17, 0.96) !important;
+}
+
+html.dark .bg-light-surface-container-lowest,
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .bg-white\/90,
+html.dark .bg-white\/85,
+html.dark .bg-white\/75 {
+  background-color: #171d1c !important;
+}
+
+html.dark .bg-light-surface-container-low,
+html.dark .bg-light-surface-container-low\/95,
+html.dark .bg-light-surface-container-low\/80,
+html.dark .bg-light-surface-container-low\/70,
+html.dark .bg-light-surface-container-low\/60,
+html.dark .bg-light-surface-container-low\/55,
+html.dark .bg-light-surface-container-low\/50,
+html.dark .bg-light-surface-container-low\/45,
+html.dark .bg-light-surface-container-low\/40 {
+  background-color: #1c2322 !important;
+}
+
+html.dark .bg-light-surface-container,
+html.dark .bg-light-surface-container-high {
+  background-color: #242d2b !important;
+}
+
+html.dark .bg-light-surface-variant {
+  background-color: #1c3a37 !important;
+}
+
+/* Primary / Accent Buttons & Badges */
+html.dark .bg-light-primary {
+  background-color: #1f6b64 !important;
+  color: #ffffff !important;
+}
+
+html.dark .bg-light-primary:hover,
+html.dark .hover\:bg-light-primary-container:hover {
+  background-color: #27847b !important;
+}
+
+html.dark .bg-light-secondary {
+  background-color: #c67d30 !important;
+  color: #111413 !important;
+}
+
+/* Typography Contrast */
+html.dark .text-light-on-surface {
+  color: #eef3f1 !important;
+}
+
+html.dark .text-light-on-surface-variant {
+  color: #b4c2be !important;
+}
+
+html.dark .text-light-primary {
+  color: #9bd1cb !important;
+}
+
+html.dark .text-light-secondary {
+  color: #ffb875 !important;
+}
+
+html.dark .text-light-on-primary {
+  color: #ffffff !important;
+}
+
+html.dark .text-light-on-primary-container {
+  color: #b9e2dd !important;
+}
+
+html.dark .text-light-error {
+  color: #ff8a80 !important;
+}
+
+/* Borders & Dividers */
+html.dark .border-light-outline-variant,
+html.dark .border-light-outline-variant\/80,
+html.dark .border-light-outline-variant\/60,
+html.dark .border-light-outline-variant\/50,
+html.dark .border-light-outline-variant\/40,
+html.dark .divide-light-outline-variant\/40 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #2f3b39 !important;
+}
+
+/* Form Controls */
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html.dark select,
+html.dark textarea {
+  background-color: #111615 !important;
+  color: #f0f5f3 !important;
+  border-color: #364542 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #7d8f8b !important;
+}
+
+html.dark input:focus,
+html.dark select:focus,
+html.dark textarea:focus {
+  border-color: #9bd1cb !important;
+}
+
+/* Status Tints (Rooms / Revenue / Badges) in Dark Mode */
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-100,
+html.dark .bg-emerald-100\/90 {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+}
+html.dark .text-emerald-700,
+html.dark .text-emerald-800,
+html.dark .text-emerald-900,
+html.dark .text-emerald-950 {
+  color: #6ee7b7 !important;
+}
+
+html.dark .bg-amber-50,
+html.dark .bg-amber-100,
+html.dark .bg-amber-100\/95 {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+  border-color: rgba(251, 191, 36, 0.35) !important;
+}
+html.dark .text-amber-800,
+html.dark .text-amber-900,
+html.dark .text-amber-950 {
+  color: #fcd34d !important;
+}
+
+html.dark .bg-sky-50,
+html.dark .bg-sky-100,
+html.dark .bg-sky-100\/90 {
+  background-color: rgba(14, 165, 233, 0.16) !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
+}
+html.dark .text-sky-700,
+html.dark .text-sky-800,
+html.dark .text-sky-900,
+html.dark .text-sky-950 {
+  color: #7dd3fc !important;
+}
+
+html.dark .bg-rose-50,
+html.dark .bg-rose-50\/80,
+html.dark .bg-rose-100,
+html.dark .bg-rose-100\/90 {
+  background-color: rgba(244, 63, 94, 0.16) !important;
+  border-color: rgba(251, 113, 133, 0.35) !important;
+}
+html.dark .text-rose-700,
+html.dark .text-rose-800,
+html.dark .text-rose-900,
+html.dark .text-rose-950 {
+  color: #fda4af !important;
+}
+
+/* Theme Toggle Button Highlight in Dark Mode */
+html.dark [data-theme-toggle] {
+  background-color: #1f2b29 !important;
+  border-color: #3d524e !important;
+  color: #ffd166 !important;
+}
+
+html.dark .natif-scrollbar {
+  scrollbar-color: rgba(155, 209, 203, 0.4) transparent;
+}
+html.dark .natif-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(155, 209, 203, 0.4);
+}

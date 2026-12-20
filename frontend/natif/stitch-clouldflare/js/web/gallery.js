@@ -14,6 +14,28 @@
   let latestData = null;
   let bound = false;
 
+  function readGalleryCatFromHash() {
+    const raw = String(window.location.hash || '').replace(/^#/, '');
+    const prefix = raw.startsWith('gallery/') ? 'gallery/' : raw.startsWith('thu-vien/') ? 'thu-vien/' : '';
+    if (!prefix) return null;
+    try {
+      return decodeURIComponent(raw.slice(prefix.length)).trim() || 'all';
+    } catch (_) {
+      return raw.slice(prefix.length).trim() || 'all';
+    }
+  }
+
+  function syncGalleryHash(cat) {
+    const nextHash = cat && cat !== 'all' ? `#gallery/${encodeURIComponent(cat)}` : '#gallery';
+    try {
+      const url = new URL(window.location.href);
+      url.hash = nextHash;
+      window.history.replaceState(null, '', url.toString());
+    } catch (_) {
+      window.location.hash = nextHash;
+    }
+  }
+
   function getPublicAlbums(data) {
     const { getMediaAlbums, getGalleryPhotos } = window.NatifWebUtils;
     return getMediaAlbums(data).filter((a) => {
@@ -23,9 +45,16 @@
     });
   }
 
+  function getStreetAddress(info, lang) {
+    const raw = lang === 'en' ? info?.shortAddressEn || info?.addressEn : info?.shortAddressVi || info?.addressVi;
+    if (!raw) return lang === 'en' ? 'No. 3 Ngo Hang Bun' : 'Số 3 Ngõ Hàng Bún';
+    return String(raw).split(/[•,]/)[0].trim();
+  }
+
   function getCategoryTitle(cat, lang) {
     if (cat === 'all') {
-      return lang === 'en' ? 'NATIF Photo Gallery — 3 Hang Bun' : 'Thư viện ảnh NATIF — Số 3 Hàng Bún';
+      const street = getStreetAddress(latestData?.info, lang);
+      return lang === 'en' ? `NATIF Photo Gallery — ${street}` : `Thư viện ảnh NATIF — ${street}`;
     }
     const albums = window.NatifWebUtils.getMediaAlbums(latestData);
     const found = albums.find((a) => a.id === cat);
@@ -68,6 +97,7 @@
       btn.addEventListener('click', () => {
         activeCategory = btn.getAttribute('data-gallery-tab') || 'all';
         expanded = false;
+        syncGalleryHash(activeCategory);
         drawGrid();
       });
     });
@@ -129,12 +159,33 @@
   function renderGallery(data) {
     latestData = data;
 
+    const eyebrowEl = document.getElementById('gallery-eyebrow');
+    if (eyebrowEl && data?.info) {
+      const lang = window.NatifI18n.getLang();
+      const street = getStreetAddress(data.info, lang);
+      eyebrowEl.textContent = lang === 'en' ? `Real Photos at ${street}` : `Hình ảnh thực tế tại ${street}`;
+    }
+
     if (!bound) {
       document.getElementById('btn-gallery-toggle')?.addEventListener('click', () => {
         expanded = !expanded;
         drawGrid();
       });
+      window.addEventListener('hashchange', () => {
+        const hashCat = readGalleryCatFromHash();
+        if (hashCat && hashCat !== activeCategory) {
+          activeCategory = hashCat;
+          expanded = false;
+          drawGrid();
+        }
+      });
       bound = true;
+    }
+
+    const initialHashCat = readGalleryCatFromHash();
+    if (initialHashCat) {
+      const validIds = new Set(['all', ...getPublicAlbums(data).map((a) => a.id)]);
+      if (validIds.has(initialHashCat)) activeCategory = initialHashCat;
     }
 
     drawGrid();

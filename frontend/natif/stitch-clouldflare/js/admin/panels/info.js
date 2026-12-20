@@ -1,9 +1,12 @@
 /**
- * Admin Panel Controller: Contact Info & Content Copy (js/admin/panels/info.js)
+ * Admin Panel Controller: Contact Info, Address & Google Maps — Modal CRUD
+ * (js/admin/panels/info.js)
  * Template: components/admin/panels/info.html
  */
 (function () {
   'use strict';
+
+  const DEFAULT_COORDS = '21.04190556050422, 105.84521633022892';
 
   function buildContactUrls(rawPhone) {
     const digits = String(rawPhone || '').replace(/\D+/g, '');
@@ -16,72 +19,90 @@
     };
   }
 
-  async function panelRenderer(mainEl, siteData) {
+  function extractCoords(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return '';
+    const bang = s.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/);
+    if (bang) return `${bang[1]}, ${bang[2]}`;
+    const pair = s.match(/(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);
+    if (pair) return `${pair[1]}, ${pair[2]}`;
+    return s;
+  }
+
+  let activeKeyHandler = null;
+
+  async function panelRenderer(mainEl, siteData, onUpdate) {
     const { loadPanelTemplate, persist, showToast } = window.NatifAdminUtils;
     await loadPanelTemplate(mainEl, './components/admin/panels/info.html');
 
-    siteData.info = siteData.info || {};
-    siteData.apartments = siteData.apartments || {};
-    siteData.apartments['1br'] = siteData.apartments['1br'] || { vi: {}, en: {} };
-    siteData.apartments['2br'] = siteData.apartments['2br'] || { vi: {}, en: {} };
-    siteData.apartments['1br'].vi = siteData.apartments['1br'].vi || {};
-    siteData.apartments['1br'].en = siteData.apartments['1br'].en || {};
-    siteData.apartments['2br'].vi = siteData.apartments['2br'].vi || {};
-    siteData.apartments['2br'].en = siteData.apartments['2br'].en || {};
-
-    const bind = (id, targetObj, key, fallback = '') => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.value = targetObj[key] || fallback;
-      el.addEventListener('input', () => {
-        targetObj[key] = el.value;
-      });
-    };
-
-    // 1. Contact Info
-    bind('info-phone', siteData.info, 'phone');
-    bind('info-zalo', siteData.info, 'zaloUrl');
-    bind('info-wa', siteData.info, 'whatsappUrl');
-
-    // Google Maps Coordinates (auto-extracts lat, lng if a full Google Maps URL is pasted)
-    const mapCoordsInput = document.getElementById('info-map-coords');
-    const mapPreviewIframe = document.getElementById('admin-map-preview-iframe');
-    const extractCoords = (raw) => {
-      const s = String(raw || '').trim();
-      if (!s) return '';
-      const bang = s.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/);
-      if (bang) return `${bang[1]}, ${bang[2]}`;
-      const pair = s.match(/(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);
-      if (pair) return `${pair[1]}, ${pair[2]}`;
-      return s;
-    };
-    const updateAdminMapPreview = (val) => {
-      if (!mapPreviewIframe) return;
-      const q = (val || '').trim() || '3 Hang Bun, Ba Dinh, Hanoi';
-      mapPreviewIframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=17&output=embed`;
-    };
-    if (mapCoordsInput) {
-      mapCoordsInput.value = siteData.info.mapCoords || '';
-      updateAdminMapPreview(siteData.info.mapCoords);
-      mapCoordsInput.addEventListener('change', () => {
-        const cleaned = extractCoords(mapCoordsInput.value);
-        mapCoordsInput.value = cleaned;
-        siteData.info.mapCoords = cleaned;
-        updateAdminMapPreview(cleaned);
-      });
-      mapCoordsInput.addEventListener('input', () => {
-        siteData.info.mapCoords = mapCoordsInput.value.trim();
-      });
+    if (activeKeyHandler) {
+      document.removeEventListener('keydown', activeKeyHandler);
+      activeKeyHandler = null;
     }
 
+    siteData.info = siteData.info || {};
+
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val || '—';
+    };
+
+    const setMapSrc = (iframeId, coords) => {
+      const iframe = document.getElementById(iframeId);
+      if (!iframe) return;
+      const q = (coords || '').trim() || DEFAULT_COORDS;
+      iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=17&output=embed`;
+    };
+
+    const renderSummary = () => {
+      const info = siteData.info;
+      setText('view-info-phone', info.phone);
+      setText('view-info-coords', info.mapCoords || DEFAULT_COORDS);
+      setText('view-info-zalo', info.zaloUrl);
+      setText('view-info-wa', info.whatsappUrl);
+      setText('view-info-fb', info.facebookUrl);
+      setText('view-info-yt', info.youtubeUrl);
+      setText('view-info-addr-vi', info.addressVi || 'Số 3 Ngõ Hàng Bún, Phố Cổ, Hà Nội');
+      setText('view-info-addr-en', info.addressEn || 'No. 3 Ngo Hang Bun, Old Quarter, Hanoi');
+      setMapSrc('view-admin-map-iframe', info.mapCoords || DEFAULT_COORDS);
+
+      const headerAddr = document.getElementById('admin-header-address');
+      if (headerAddr) {
+        const shortVi = (info.shortAddressVi || '').split('•')[0].trim();
+        const fullVi = (info.addressVi || '').split(',')[0].trim();
+        headerAddr.textContent = shortVi || fullVi || 'Số 3 Ngõ Hàng Bún';
+      }
+    };
+
+    const modalEl = document.getElementById('info-contact-modal');
+    const closeModal = () => modalEl?.classList.add('hidden');
+
+    document.querySelectorAll('[data-close-info-modal]').forEach((btn) => {
+      btn.addEventListener('click', closeModal);
+    });
+    modalEl?.addEventListener('click', (e) => {
+      if (e.target === modalEl) closeModal();
+    });
+
+    activeKeyHandler = (e) => {
+      if (e.key === 'Escape' && modalEl && !modalEl.classList.contains('hidden')) closeModal();
+    };
+    document.addEventListener('keydown', activeKeyHandler);
+
+    const mapInput = document.getElementById('info-map-coords');
+    mapInput?.addEventListener('change', () => {
+      const cleaned = extractCoords(mapInput.value);
+      mapInput.value = cleaned;
+      setMapSrc('admin-map-preview-iframe', cleaned);
+    });
+
     document.getElementById('btn-sync-phone-links')?.addEventListener('click', () => {
-      const urls = buildContactUrls(siteData.info.phone);
+      const phoneVal = document.getElementById('info-phone')?.value || '';
+      const urls = buildContactUrls(phoneVal);
       if (!urls) {
         showToast('Vui lòng nhập số điện thoại trước.', 'err');
         return;
       }
-      siteData.info.zaloUrl = urls.zaloUrl;
-      siteData.info.whatsappUrl = urls.whatsappUrl;
       const zaloEl = document.getElementById('info-zalo');
       const waEl = document.getElementById('info-wa');
       if (zaloEl) zaloEl.value = urls.zaloUrl;
@@ -89,36 +110,47 @@
       showToast('Đã tạo tự động link Zalo & WhatsApp theo SĐT!', 'ok');
     });
 
-    // 2. Hero & Apartments Section Intro (with i18n fallback)
-    bind('info-hero-vi', siteData.info, 'heroDescVi', window.NatifI18n.t('heroDesc', 'vi'));
-    bind('info-hero-en', siteData.info, 'heroDescEn', window.NatifI18n.t('heroDesc', 'en'));
-    bind('info-aptsub-vi', siteData.info, 'aptSubVi', window.NatifI18n.t('aptSub', 'vi'));
-    bind('info-aptsub-en', siteData.info, 'aptSubEn', window.NatifI18n.t('aptSub', 'en'));
-
-    // 3. 1BR & 2BR Descriptions
-    const a1 = siteData.apartments['1br'];
-    bind('apt1-meta-vi', a1.vi, 'meta');
-    bind('apt1-meta-en', a1.en, 'meta');
-    bind('apt1-desc-vi', a1.vi, 'desc');
-    bind('apt1-desc-en', a1.en, 'desc');
-    bind('apt1-detail-vi', a1.vi, 'detailDesc');
-    bind('apt1-detail-en', a1.en, 'detailDesc');
-
-    const a2 = siteData.apartments['2br'];
-    bind('apt2-meta-vi', a2.vi, 'meta');
-    bind('apt2-meta-en', a2.en, 'meta');
-    bind('apt2-desc-vi', a2.vi, 'desc');
-    bind('apt2-desc-en', a2.en, 'desc');
-    bind('apt2-detail-vi', a2.vi, 'detailDesc');
-    bind('apt2-detail-en', a2.en, 'detailDesc');
-
-    document.getElementById('btn-cancel-info-panel')?.addEventListener('click', () => {
-      document.getElementById('btn-admin-cancel')?.click();
+    document.getElementById('btn-edit-info-contact')?.addEventListener('click', () => {
+      const info = siteData.info;
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val || '';
+      };
+      setVal('info-phone', info.phone);
+      setVal('info-zalo', info.zaloUrl);
+      setVal('info-wa', info.whatsappUrl);
+      setVal('info-fb', info.facebookUrl);
+      setVal('info-yt', info.youtubeUrl);
+      setVal('info-address-vi', info.addressVi || 'Số 3 Ngõ Hàng Bún, Phố Cổ, Hà Nội');
+      setVal('info-address-en', info.addressEn || 'No. 3 Ngo Hang Bun, Old Quarter, Hanoi');
+      setVal('info-short-address-vi', info.shortAddressVi || 'Số 3 Ngõ Hàng Bún • Hà Nội');
+      setVal('info-short-address-en', info.shortAddressEn || '3 Ngo Hang Bun • Hanoi Old Quarter');
+      setVal('info-map-coords', info.mapCoords || DEFAULT_COORDS);
+      setMapSrc('admin-map-preview-iframe', info.mapCoords || DEFAULT_COORDS);
+      modalEl?.classList.remove('hidden');
     });
 
-    document.getElementById('btn-save-info-panel')?.addEventListener('click', async () => {
-      await persist(siteData, 'Đã lưu thông tin liên hệ & nội dung giới thiệu!');
+    document.getElementById('info-contact-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const getVal = (id) => (document.getElementById(id)?.value || '').trim();
+      siteData.info.phone = getVal('info-phone');
+      siteData.info.zaloUrl = getVal('info-zalo');
+      siteData.info.whatsappUrl = getVal('info-wa');
+      siteData.info.facebookUrl = getVal('info-fb');
+      siteData.info.youtubeUrl = getVal('info-yt');
+      siteData.info.addressVi = getVal('info-address-vi');
+      siteData.info.addressEn = getVal('info-address-en');
+      siteData.info.shortAddressVi = getVal('info-short-address-vi');
+      siteData.info.shortAddressEn = getVal('info-short-address-en');
+      siteData.info.mapCoords = extractCoords(getVal('info-map-coords'));
+
+      closeModal();
+      renderSummary();
+      if (typeof onUpdate === 'function') onUpdate();
+      await persist(siteData, 'Đã lưu thông tin liên hệ, địa chỉ & tọa độ lên Firebase!');
     });
+
+    renderSummary();
   }
 
   window.NatifAdminPanels = window.NatifAdminPanels || {};

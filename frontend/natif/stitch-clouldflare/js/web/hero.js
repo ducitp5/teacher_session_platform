@@ -6,6 +6,7 @@
   'use strict';
 
   let bound = false;
+  let latestInfo = {};
   let coverPhotos = [];
   let slideIdx = 0;
   let autoTimer = null;
@@ -68,16 +69,28 @@
   function openHeroLightbox() {
     if (coverPhotos.length === 0) return;
     const lang = window.NatifI18n.getLang();
+    const addr =
+      lang === 'en'
+        ? latestInfo.addressEn || 'No. 3 Ngo Hang Bun, Hanoi'
+        : latestInfo.addressVi || 'Số 3 Ngõ Hàng Bún, Hà Nội';
     window.NatifLightbox?.open({
       images: coverPhotos,
       index: slideIdx,
-      title: lang === 'en' ? 'NATIF Building — No. 3 Hang Bun, Hanoi' : 'Tòa nhà NATIF — Số 3 Hàng Bún, Hà Nội'
+      title: lang === 'en' ? `NATIF Building — ${addr}` : `Tòa nhà NATIF — ${addr}`
     });
   }
 
   function renderHero(data) {
     const info = data?.info || {};
+    latestInfo = info;
     const lang = window.NatifI18n.getLang();
+
+    const heroBadgeEl = document.getElementById('hero-badge');
+    const fullAddr = lang === 'en' ? info.addressEn : info.addressVi;
+    if (heroBadgeEl && fullAddr) {
+      const area = info.buildingArea || '145m²';
+      heroBadgeEl.textContent = `${fullAddr} • ${area}`;
+    }
 
     coverPhotos = buildCoverPhotos(data);
     if (slideIdx >= coverPhotos.length) slideIdx = 0;
@@ -132,7 +145,7 @@
           const bookingDate = document.getElementById('booking-date-input');
           if (bookingSelect) bookingSelect.value = room;
           if (bookingDate && date) bookingDate.value = date;
-          document.getElementById('lien-he')?.scrollIntoView({ behavior: 'smooth' });
+          document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
         });
       }
       bound = true;

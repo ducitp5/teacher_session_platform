@@ -1,33 +1,23 @@
 /**
- * Admin Café Sub-Controller: Menu CRUD Table (Sort, Filter, Status, 1-Photo/Drink)
+ * Admin Café Sub-Controller: Read-only Menu Table + Sort, Filter & Modal CRUD Triggers
  * (js/admin/panels/cafe/cafe-menu-table.js)
  */
 (function () {
   'use strict';
 
-  const MENU_CATEGORIES = [
-    'Signature',
-    'Cà phê phin',
-    'Cold Brew',
-    'Cà phê máy',
-    'Đồ nóng',
-    'Trà hoa quả',
-    'Matcha',
-    'Nước ép',
-    'Trà sữa',
-    'Topping'
-  ];
+  const STATUS_META = {
+    active: { label: 'Đang bán', badgeCls: 'bg-emerald-100 text-emerald-800' },
+    pending: { label: 'Tạm ngừng', badgeCls: 'bg-amber-100 text-amber-800' },
+    deleted: { label: 'Đã xóa', badgeCls: 'bg-rose-100 text-rose-800' }
+  };
 
   class CafeMenuTable {
-    constructor(mainEl, menu) {
+    constructor(mainEl, siteData, callbacks = {}) {
       this.mainEl = mainEl;
-      this.menu = menu;
-      this.tbody = null;
-      this.filterNameInput = null;
-      this.filterCatSelect = null;
-      this.filterPriceSelect = null;
-      this.filterStatusSelect = null;
-      this.resetFiltersBtn = null;
+      this.siteData = siteData;
+      this.menu = siteData.cafe.menu;
+      this.onOpenModal = callbacks.onOpenModal;
+
       this.viewState = {
         col: '',
         dir: 'asc',
@@ -60,40 +50,235 @@
       return 'active';
     }
 
-    renderCategoryOptions(selected) {
+    populateDynamicFilters() {
       const { escapeHtml } = window.NatifAdminUtils;
-      const list = MENU_CATEGORIES.includes(selected) || !selected ? MENU_CATEGORIES : [selected, ...MENU_CATEGORIES];
-      return list
-        .map((cat) => `<option value="${escapeHtml(cat)}" ${cat === selected ? 'selected' : ''}>${escapeHtml(cat)}</option>`)
+
+      if (this.filterCatSelect) {
+        const cats = [];
+        this.menu.forEach((m) => {
+          if (m?.category && !cats.includes(m.category)) cats.push(m.category);
+        });
+        const cur = this.viewState.filterCat;
+        this.filterCatSelect.innerHTML =
+          '<option value="all">Tất cả</option>' +
+          cats.map((c) => `<option value="${escapeHtml(c)}" ${c === cur ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('');
+      }
+
+      if (this.filterPriceSelect) {
+        const prices = Array.from(new Set(this.menu.map((m) => this.parsePriceNum(m?.price)).filter((n) => n > 0))).sort(
+          (a, b) => a - b
+        );
+        const cur = this.viewState.filterPrice;
+        this.filterPriceSelect.innerHTML =
+          '<option value="all">Tất cả</option>' +
+          prices
+            .map((p) => `<option value="${p}" ${String(p) === cur ? 'selected' : ''}>${p.toLocaleString('vi-VN')}đ</option>`)
+            .join('');
+      }
+    }
+
+    updateSortIcons() {
+      this.mainEl.querySelectorAll('[data-cafe-sort]').forEach((btn) => {
+        const col = btn.getAttribute('data-cafe-sort');
+        const icon = btn.querySelector('[data-sort-icon]');
+        if (!icon) return;
+        if (this.viewState.col === col) {
+          icon.textContent = this.viewState.dir === 'asc' ? '↑' : '↓';
+          icon.classList.remove('opacity-40');
+          icon.classList.add('text-light-primary', 'opacity-100');
+        } else {
+          icon.textContent = '↕';
+          icon.classList.add('opacity-40');
+          icon.classList.remove('text-light-primary', 'opacity-100');
+        }
+      });
+
+      const hasFilter = Boolean(
+        this.viewState.filterName ||
+          this.viewState.filterCat !== 'all' ||
+          this.viewState.filterPrice !== 'all' ||
+          this.viewState.filterStatus !== 'all' ||
+          this.viewState.col
+      );
+      this.resetFiltersBtn?.classList.toggle('hidden', !hasFilter);
+    }
+
+    getFilteredRows() {
+      const nameQ = this.viewState.filterName.toLowerCase();
+      const rows = this.menu
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => {
+          if (!item) return false;
+          const st = this.normalizeStatus(item.status);
+          if (this.viewState.filterStatus !== 'all' && st !== this.viewState.filterStatus) return false;
+          if (this.viewState.filterCat !== 'all' && (item.category || '') !== this.viewState.filterCat) return false;
+          if (this.viewState.filterPrice !== 'all' && String(this.parsePriceNum(item.price)) !== this.viewState.filterPrice) {
+            return false;
+          }
+          if (nameQ) {
+            const hay = [item.name, item.nameEn, item.descVi, item.descEn].filter(Boolean).join(' ').toLowerCase();
+            if (!hay.includes(nameQ)) return false;
+          }
+          return true;
+        });
+
+      if (this.viewState.col) {
+        const dir = this.viewState.dir === 'desc' ? -1 : 1;
+        rows.sort((a, b) => {
+          let cmp = 0;
+          if (this.viewState.col === 'name') {
+            cmp = String(a.item.name || '').localeCompare(String(b.item.name || ''), 'vi');
+          } else if (this.viewState.col === 'category') {
+            cmp = String(a.item.category || '').localeCompare(String(b.item.category || ''), 'vi');
+          } else if (this.viewState.col === 'price') {
+            cmp = this.parsePriceNum(a.item.price) - this.parsePriceNum(b.item.price);
+          } else if (this.viewState.col === 'status') {
+            cmp = this.normalizeStatus(a.item.status).localeCompare(this.normalizeStatus(b.item.status));
+          }
+          return cmp !== 0 ? cmp * dir : a.idx - b.idx;
+        });
+      }
+
+      return rows;
+    }
+
+    renderRows() {
+      if (!this.tbody) return;
+      const { escapeHtml } = window.NatifAdminUtils;
+      const rows = this.getFilteredRows();
+
+      const countEl = document.getElementById('cafe-filter-count');
+      if (countEl) countEl.textContent = `${rows.length} / ${this.menu.length} món`;
+
+      if (rows.length === 0) {
+        this.tbody.innerHTML =
+          '<tr><td colspan="6" class="px-6 py-10 text-center font-body text-body-md text-light-on-surface-variant">Không tìm thấy món phù hợp bộ lọc.</td></tr>';
+        return;
+      }
+
+      this.tbody.innerHTML = rows
+        .map(({ item, idx }) => {
+          const st = this.normalizeStatus(item.status);
+          const meta = STATUS_META[st] || STATUS_META.active;
+          const thumb = item.photo
+            ? `<img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.name || '')}" loading="lazy" class="w-12 h-12 rounded-lg object-cover border border-light-outline-variant/50">`
+            : '<div class="w-12 h-12 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 flex items-center justify-center text-light-on-surface-variant"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_cafe</span></div>';
+
+          const rowOpacity = st === 'deleted' ? 'opacity-60 bg-rose-50/40' : 'hover:bg-light-surface-container-low/40';
+          const priceStr = item.price ? (String(item.price).includes('đ') ? item.price : `${item.price}đ`) : '—';
+
+          return `
+          <tr class="${rowOpacity} transition-colors">
+            <td class="px-4 py-3">${thumb}</td>
+            <td class="px-4 py-3 whitespace-normal min-w-[220px] max-w-[340px]">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-title text-label-lg text-light-on-surface">${escapeHtml(item.name || 'Chưa đặt tên')}</span>
+                ${item.nameEn ? `<span class="font-label text-[11px] text-light-on-surface-variant">${escapeHtml(item.nameEn)}</span>` : ''}
+                ${item.descVi ? `<p class="font-body text-[12px] text-light-on-surface-variant line-clamp-2">${escapeHtml(item.descVi)}</p>` : ''}
+              </div>
+            </td>
+            <td class="px-4 py-3">
+              <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/50 font-label text-[12px] text-light-on-surface">${escapeHtml(item.category || 'Signature')}</span>
+            </td>
+            <td class="px-4 py-3 font-mono text-mono-md font-semibold text-light-primary tabular-nums">${escapeHtml(priceStr)}</td>
+            <td class="px-4 py-3">
+              <span class="px-2.5 py-0.5 rounded-full font-label text-[11px] ${meta.badgeCls}">${meta.label}</span>
+            </td>
+            <td class="px-4 py-3">
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-drink-edit="${idx}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-light-surface-variant text-light-primary hover:bg-light-primary hover:text-light-on-primary font-label text-[12px] transition-colors">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span>
+                  <span>Sửa</span>
+                </button>
+                ${
+                  st === 'deleted'
+                    ? `<button type="button" data-drink-restore="${idx}" title="Khôi phục món" class="p-1.5 rounded-md bg-emerald-100 text-emerald-800 hover:bg-emerald-600 hover:text-white transition-colors">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">restore</span>
+                      </button>
+                      <button type="button" data-drink-perm-del="${idx}" title="Xóa vĩnh viễn" class="p-1.5 rounded-md bg-rose-100 text-rose-700 hover:bg-rose-600 hover:text-white transition-colors">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_forever</span>
+                      </button>`
+                    : `<button type="button" data-drink-soft-del="${idx}" title="Chuyển vào Đã xóa" class="p-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-error hover:bg-light-error hover:text-white transition-colors">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                      </button>`
+                }
+              </div>
+            </td>
+          </tr>`;
+        })
         .join('');
+
+      this.bindRowActions();
+    }
+
+    bindRowActions() {
+      const { persist } = window.NatifAdminUtils;
+
+      this.tbody.querySelectorAll('[data-drink-edit]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (typeof this.onOpenModal === 'function') this.onOpenModal(Number(btn.getAttribute('data-drink-edit')));
+        });
+      });
+
+      this.tbody.querySelectorAll('[data-drink-soft-del]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const i = Number(btn.getAttribute('data-drink-soft-del'));
+          if (!this.menu[i]) return;
+          this.menu[i].status = 'deleted';
+          this.redraw();
+          await persist(this.siteData, `Đã chuyển món "${this.menu[i].name}" sang Đã xóa.`);
+        });
+      });
+
+      this.tbody.querySelectorAll('[data-drink-restore]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const i = Number(btn.getAttribute('data-drink-restore'));
+          if (!this.menu[i]) return;
+          this.menu[i].status = 'active';
+          this.redraw();
+          await persist(this.siteData, `Đã khôi phục món "${this.menu[i].name}"!`);
+        });
+      });
+
+      this.tbody.querySelectorAll('[data-drink-perm-del]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const i = Number(btn.getAttribute('data-drink-perm-del'));
+          const item = this.menu[i];
+          if (!item || !window.confirm(`Xóa vĩnh viễn món "${item.name}"?`)) return;
+          this.menu.splice(i, 1);
+          this.redraw();
+          await persist(this.siteData, `Đã xóa vĩnh viễn món "${item.name}".`);
+        });
+      });
+    }
+
+    redraw() {
+      this.populateDynamicFilters();
+      this.updateSortIcons();
+      this.renderRows();
     }
 
     bindToolbarEvents() {
       this.filterNameInput?.addEventListener('input', () => {
         this.viewState.filterName = (this.filterNameInput.value || '').trim();
+        this.updateSortIcons();
         this.renderRows();
       });
-
       this.filterCatSelect?.addEventListener('change', () => {
         this.viewState.filterCat = this.filterCatSelect.value || 'all';
         this.redraw();
       });
-
       this.filterPriceSelect?.addEventListener('change', () => {
         this.viewState.filterPrice = this.filterPriceSelect.value || 'all';
         this.redraw();
       });
-
       this.filterStatusSelect?.addEventListener('change', () => {
         this.viewState.filterStatus = this.filterStatusSelect.value || 'all';
         this.redraw();
       });
 
       this.resetFiltersBtn?.addEventListener('click', () => {
-        this.viewState.filterName = '';
-        this.viewState.filterCat = 'all';
-        this.viewState.filterPrice = 'all';
-        this.viewState.filterStatus = 'all';
+        this.viewState = { col: '', dir: 'asc', filterName: '', filterCat: 'all', filterPrice: 'all', filterStatus: 'all' };
         if (this.filterNameInput) this.filterNameInput.value = '';
         if (this.filterStatusSelect) this.filterStatusSelect.value = 'all';
         this.redraw();
@@ -114,284 +299,8 @@
 
       document.getElementById('btn-add-drink')?.addEventListener('click', () => {
         const defaultCat = this.viewState.filterCat !== 'all' ? this.viewState.filterCat : 'Signature';
-        this.menu.unshift({
-          id: 'm-' + Date.now(),
-          name: '',
-          nameEn: '',
-          category: defaultCat,
-          price: '55.000',
-          descVi: '',
-          descEn: '',
-          status: 'active'
-        });
-        this.redraw();
+        if (typeof this.onOpenModal === 'function') this.onOpenModal(-1, defaultCat);
       });
-    }
-
-    syncFilterOptions() {
-      const { escapeHtml } = window.NatifAdminUtils;
-
-      if (this.filterCatSelect) {
-        const cats = [...MENU_CATEGORIES];
-        this.menu.forEach((m) => {
-          if (m.category && !cats.includes(m.category)) cats.push(m.category);
-        });
-        const opts = [
-          `<option value="all">Tất cả (${this.menu.length})</option>`,
-          ...cats.map((c) => {
-            const cnt = this.menu.filter((m) => m.category === c).length;
-            return `<option value="${escapeHtml(c)}">${escapeHtml(c)} (${cnt})</option>`;
-          })
-        ];
-        this.filterCatSelect.innerHTML = opts.join('');
-        this.filterCatSelect.value = this.viewState.filterCat;
-      }
-
-      if (this.filterPriceSelect) {
-        const priceMap = new Map();
-        this.menu.forEach((m) => {
-          const num = this.parsePriceNum(m.price);
-          if (num > 0) priceMap.set(num, (priceMap.get(num) || 0) + 1);
-        });
-        const sortedPrices = Array.from(priceMap.entries()).sort((a, b) => a[0] - b[0]);
-        const opts = [
-          `<option value="all">Tất cả</option>`,
-          ...sortedPrices.map(
-            ([num, cnt]) => `<option value="${num}">${num.toLocaleString('vi-VN')}đ (${cnt})</option>`
-          )
-        ];
-        this.filterPriceSelect.innerHTML = opts.join('');
-        this.filterPriceSelect.value = this.viewState.filterPrice;
-      }
-    }
-
-    syncSortHeaders() {
-      this.mainEl.querySelectorAll('[data-cafe-sort]').forEach((btn) => {
-        const col = btn.getAttribute('data-cafe-sort');
-        const icon = btn.querySelector('[data-sort-icon]');
-        const active = this.viewState.col === col;
-        btn.classList.toggle('text-light-primary', active);
-        if (icon) {
-          icon.textContent = !active ? '↕' : this.viewState.dir === 'asc' ? '↑' : '↓';
-          icon.classList.toggle('opacity-40', !active);
-          icon.classList.toggle('text-light-primary', active);
-        }
-      });
-    }
-
-    getFilteredAndSortedRows() {
-      let rows = this.menu.map((item, origIdx) => ({
-        item,
-        origIdx,
-        normStatus: this.normalizeStatus(item.status)
-      }));
-
-      if (this.viewState.filterName) {
-        const q = this.viewState.filterName.toLowerCase();
-        rows = rows.filter(
-          (r) =>
-            String(r.item.name || '').toLowerCase().includes(q) ||
-            String(r.item.nameEn || '').toLowerCase().includes(q) ||
-            String(r.item.descVi || '').toLowerCase().includes(q)
-        );
-      }
-      if (this.viewState.filterCat && this.viewState.filterCat !== 'all') {
-        rows = rows.filter((r) => (r.item.category || '') === this.viewState.filterCat);
-      }
-      if (this.viewState.filterPrice && this.viewState.filterPrice !== 'all') {
-        const targetPrice = Number(this.viewState.filterPrice);
-        rows = rows.filter((r) => this.parsePriceNum(r.item.price) === targetPrice);
-      }
-      if (this.viewState.filterStatus && this.viewState.filterStatus !== 'all') {
-        rows = rows.filter((r) => r.normStatus === this.viewState.filterStatus);
-      }
-
-      if (this.viewState.col) {
-        const mul = this.viewState.dir === 'asc' ? 1 : -1;
-        const statusOrder = { active: 0, pending: 1, deleted: 2 };
-        rows.sort((a, b) => {
-          if (this.viewState.col === 'price') {
-            return (this.parsePriceNum(a.item.price) - this.parsePriceNum(b.item.price)) * mul;
-          }
-          if (this.viewState.col === 'status') {
-            return (statusOrder[a.normStatus] - statusOrder[b.normStatus]) * mul;
-          }
-          if (this.viewState.col === 'category') {
-            return String(a.item.category || '').localeCompare(String(b.item.category || ''), 'vi') * mul;
-          }
-          return String(a.item.name || '').localeCompare(String(b.item.name || ''), 'vi', { numeric: true }) * mul;
-        });
-      }
-
-      return rows;
-    }
-
-    renderRowHtml({ item, origIdx: idx, normStatus }) {
-      const { escapeHtml } = window.NatifAdminUtils;
-      const rowTone =
-        normStatus === 'deleted'
-          ? 'opacity-60 bg-light-error-container/15'
-          : normStatus === 'pending'
-            ? 'bg-light-secondary-container/10'
-            : '';
-      const statusCls =
-        normStatus === 'deleted'
-          ? 'text-light-error border-light-error/40'
-          : normStatus === 'pending'
-            ? 'text-light-secondary border-light-secondary/40'
-            : 'text-light-primary border-light-outline-variant';
-
-      const preview = item.photo
-        ? `<div class="relative inline-block group">
-             <label class="cursor-pointer block" title="Thay ảnh món (chỉ 1 ảnh/món)">
-               <img src="${escapeHtml(item.photo)}" alt="" class="w-14 h-14 rounded-md object-cover border border-light-outline-variant/60">
-               <input type="file" accept="image/*" class="hidden" data-menu-photo="${idx}">
-             </label>
-             <button type="button" data-clear-menu-photo="${idx}" title="Xóa ảnh món" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-light-error text-white inline-flex items-center justify-center shadow text-[12px] opacity-90 hover:opacity-100">×</button>
-           </div>`
-        : `<label class="cursor-pointer inline-block" title="Chọn 1 ảnh cho món này">
-             <span class="w-14 h-14 rounded-md bg-light-surface-container-low border border-dashed border-light-outline-variant inline-flex items-center justify-center text-light-on-surface-variant hover:border-light-primary hover:text-light-primary transition-colors"><span class="material-symbols-outlined text-title-md" aria-hidden="true">add_a_photo</span></span>
-             <input type="file" accept="image/*" class="hidden" data-menu-photo="${idx}">
-           </label>`;
-
-      const quickActions =
-        normStatus === 'deleted'
-          ? `<div class="inline-flex items-center gap-1">
-               <button type="button" data-set-status="active" data-idx="${idx}" title="Khôi phục (Active)" class="px-2 py-1 rounded-md bg-light-surface-variant text-light-primary hover:bg-light-primary hover:text-white font-label text-[12px] transition-colors">Active</button>
-               <button type="button" data-hard-delete="${idx}" title="Xóa vĩnh viễn khỏi DB" class="p-1.5 rounded-md text-light-error hover:bg-light-error-container/40"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_forever</span></button>
-             </div>`
-          : `<div class="inline-flex items-center gap-1">
-               <button type="button" data-set-status="${normStatus === 'active' ? 'pending' : 'active'}" data-idx="${idx}" title="${normStatus === 'active' ? 'Chuyển sang Pending (tạm ẩn)' : 'Chuyển sang Active (đang bán)'}" class="px-2 py-1 rounded-md border border-light-outline-variant bg-light-surface-container-low hover:border-light-primary font-label text-[12px] text-light-on-surface transition-colors">${normStatus === 'active' ? 'Pending' : 'Active'}</button>
-               <button type="button" data-set-status="deleted" data-idx="${idx}" title="Chuyển vào Deleted (xóa mềm)" class="p-1.5 rounded-md text-light-error hover:bg-light-error-container/40"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
-             </div>`;
-
-      return `
-      <tr class="align-top ${rowTone}">
-        <td class="px-4 py-3">${preview}</td>
-        <td class="px-4 py-3 min-w-[260px]">
-          <div class="flex flex-col gap-1.5">
-            <input type="text" data-menu-field="name" data-idx="${idx}" value="${escapeHtml(item.name)}" placeholder="Tên món (VN)..." class="w-full px-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface ${normStatus === 'deleted' ? 'line-through' : ''} focus:border-light-primary focus:outline-none">
-            <input type="text" data-menu-field="nameEn" data-idx="${idx}" value="${escapeHtml(item.nameEn || '')}" placeholder="Tên tiếng Anh (tùy chọn)..." class="w-full px-3 py-1.5 rounded-md bg-light-surface-container-low/70 border border-light-outline-variant/70 text-label-sm text-light-on-surface-variant focus:border-light-primary focus:outline-none">
-            <input type="text" data-menu-field="descVi" data-idx="${idx}" value="${escapeHtml(item.descVi || '')}" placeholder="Mô tả ngắn khi khách bấm xem món..." class="w-full px-3 py-1.5 rounded-md bg-light-surface-container-low/70 border border-light-outline-variant/70 text-label-sm text-light-on-surface-variant focus:border-light-primary focus:outline-none">
-          </div>
-        </td>
-        <td class="px-4 py-3">
-          <select data-menu-field="category" data-idx="${idx}" class="px-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:outline-none">
-            ${this.renderCategoryOptions(item.category || 'Signature')}
-          </select>
-        </td>
-        <td class="px-4 py-3">
-          <input type="text" data-menu-field="price" data-idx="${idx}" value="${escapeHtml(item.price)}" class="w-28 px-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-primary tabular-nums focus:border-light-primary focus:outline-none">
-        </td>
-        <td class="px-4 py-3">
-          <select data-menu-field="status" data-idx="${idx}" class="px-3 py-1.5 rounded-md bg-light-surface-container-low border font-label text-label-sm focus:outline-none ${statusCls}">
-            <option value="active" ${normStatus === 'active' ? 'selected' : ''}>Active (Đang bán)</option>
-            <option value="pending" ${normStatus === 'pending' ? 'selected' : ''}>Pending (Tạm ẩn)</option>
-            <option value="deleted" ${normStatus === 'deleted' ? 'selected' : ''}>Deleted (Đã xóa)</option>
-          </select>
-        </td>
-        <td class="px-4 py-3">${quickActions}</td>
-      </tr>`;
-    }
-
-    renderRows() {
-      if (!this.tbody) return;
-      const rows = this.getFilteredAndSortedRows();
-
-      const countEl = document.getElementById('cafe-filter-count');
-      if (countEl) countEl.textContent = `${rows.length} / ${this.menu.length} món`;
-
-      if (this.resetFiltersBtn) {
-        const hasFilter = Boolean(
-          this.viewState.filterName ||
-            this.viewState.filterCat !== 'all' ||
-            this.viewState.filterPrice !== 'all' ||
-            this.viewState.filterStatus !== 'all'
-        );
-        this.resetFiltersBtn.classList.toggle('hidden', !hasFilter);
-      }
-
-      if (rows.length === 0) {
-        this.tbody.innerHTML =
-          '<tr><td colspan="6" class="px-6 py-8 text-center text-body-md text-light-on-surface-variant">Không có món nào khớp bộ lọc hiện tại.</td></tr>';
-        return;
-      }
-
-      this.tbody.innerHTML = rows.map((row) => this.renderRowHtml(row)).join('');
-      this.bindRowEvents();
-    }
-
-    bindRowEvents() {
-      const { compressImageFile, uploadImageToCloud, showToast } = window.NatifAdminUtils;
-
-      this.tbody.querySelectorAll('[data-menu-field]').forEach((el) => {
-        const evt = el.tagName === 'SELECT' ? 'change' : 'input';
-        el.addEventListener(evt, () => {
-          const i = Number(el.getAttribute('data-idx'));
-          const field = el.getAttribute('data-menu-field');
-          if (this.menu[i]) {
-            this.menu[i][field] = el.value;
-            if (field === 'status' || field === 'category') this.redraw();
-          }
-        });
-      });
-
-      this.tbody.querySelectorAll('[data-set-status]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const i = Number(btn.getAttribute('data-idx'));
-          const nextStatus = btn.getAttribute('data-set-status');
-          if (!this.menu[i] || !nextStatus) return;
-          this.menu[i].status = nextStatus;
-          this.redraw();
-        });
-      });
-
-      this.tbody.querySelectorAll('[data-hard-delete]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const i = Number(btn.getAttribute('data-hard-delete'));
-          if (!this.menu[i]) return;
-          if (!window.confirm(`Xóa vĩnh viễn món "${this.menu[i].name || 'này'}"?`)) return;
-          this.menu.splice(i, 1);
-          this.redraw();
-        });
-      });
-
-      this.tbody.querySelectorAll('[data-menu-photo]').forEach((input) => {
-        input.addEventListener('change', async (e) => {
-          const file = e.target.files?.[0];
-          if (!file) return;
-          const i = Number(input.getAttribute('data-menu-photo'));
-          if (!this.menu[i]) return;
-          try {
-            // Enforce strictly 1 photo per drink (uploads to Cloud CDN if configured)
-            const compressed = await compressImageFile(file, 900, 0.85);
-            this.menu[i].photo = await uploadImageToCloud(compressed, file.name || `drink-${i + 1}`);
-            delete this.menu[i].photos;
-            this.redraw();
-            showToast('Đã cập nhật 1 ảnh duy nhất cho món! Nhấn "Lưu & Cập nhật web" để đồng bộ Firebase.', 'ok');
-          } catch (err) {
-            showToast(err.message || 'Không thể đọc ảnh.', 'err');
-          } finally {
-            e.target.value = '';
-          }
-        });
-      });
-
-      this.tbody.querySelectorAll('[data-clear-menu-photo]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const i = Number(btn.getAttribute('data-clear-menu-photo'));
-          if (!this.menu[i]) return;
-          this.menu[i].photo = '';
-          delete this.menu[i].photos;
-          this.redraw();
-        });
-      });
-    }
-
-    redraw() {
-      this.syncFilterOptions();
-      this.syncSortHeaders();
-      this.renderRows();
     }
   }
 

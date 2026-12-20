@@ -47,7 +47,7 @@
       const mul = this.sortDir === 'asc' ? 1 : -1;
       return base.sort((a, b) => {
         if (this.sortBy === 'size') {
-          return (this.ctx.getDataUrlBytes(a.dataUrl) - this.ctx.getDataUrlBytes(b.dataUrl)) * mul;
+          return (this.ctx.getDataUrlBytes(a.dataUrl, a) - this.ctx.getDataUrlBytes(b.dataUrl, b)) * mul;
         }
         if (this.sortBy === 'name') {
           return String(a.name || a.id || '').localeCompare(String(b.name || b.id || ''), 'vi', { numeric: true }) * mul;
@@ -127,13 +127,21 @@
             <input type="checkbox" data-select-media="${escapeHtml(item.id)}" ${isSel ? 'checked' : ''} title="Chọn ảnh (giữ Shift để chọn khoảng)" class="w-4 h-4 rounded border-light-outline text-light-primary focus:ring-light-primary cursor-pointer">
             <img src="${escapeHtml(item.dataUrl)}" alt="${escapeHtml(item.name)}" data-preview-media="${escapeHtml(item.id)}" loading="lazy" title="Nhấn để xem chi tiết &amp; phóng to ảnh" class="w-16 h-12 rounded-md object-cover bg-light-surface-container border border-light-outline-variant/40 cursor-zoom-in hover:ring-2 hover:ring-light-primary/60 transition-all">
           </div>
-          <div class="flex-1 min-w-[180px]">
-            <input type="text" data-edit-name="${escapeHtml(item.id)}" value="${escapeHtml(item.name || '')}" placeholder="Tên / Chú thích ảnh..." class="w-full px-2.5 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none" />
+          <div class="flex-1 min-w-[180px] flex items-center gap-1.5">
+            <input type="text" data-edit-name="${escapeHtml(item.id)}" data-orig-name="${escapeHtml(item.name || '')}" value="${escapeHtml(item.name || '')}" placeholder="Tên / Chú thích ảnh..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none" />
+            <div data-name-actions="${escapeHtml(item.id)}" class="hidden items-center gap-1 shrink-0">
+              <button type="button" data-save-name="${escapeHtml(item.id)}" title="Lưu tên ảnh" class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+              </button>
+              <button type="button" data-cancel-name="${escapeHtml(item.id)}" title="Hủy đổi tên" class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-error transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+              </button>
+            </div>
           </div>
           <select data-edit-cat="${escapeHtml(item.id)}" class="w-40 shrink-0 px-2.5 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
             ${this.ctx.renderAlbumSelectOptions(item.category, false)}
           </select>
-          <span class="w-24 text-right font-mono text-label-sm text-light-on-surface-variant tabular-nums shrink-0">${escapeHtml(this.ctx.formatBytes(this.ctx.getDataUrlBytes(item.dataUrl)))}</span>
+          <span data-size-badge="${escapeHtml(item.id)}" class="w-28 text-right font-mono text-label-sm text-light-on-surface-variant tabular-nums shrink-0">${escapeHtml(this.ctx.formatBytes(this.ctx.getDataUrlBytes(item.dataUrl, item), this.ctx.isCloudUrl(item.dataUrl)))}</span>
           <div class="flex items-center justify-end gap-1.5 w-[152px] shrink-0">
             <label class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-light-surface-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-high cursor-pointer">
               <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_horiz</span><span>Đổi ảnh</span>
@@ -176,10 +184,20 @@
               <input type="checkbox" data-select-media="${escapeHtml(item.id)}" ${isSel ? 'checked' : ''} class="w-4 h-4 rounded border-light-outline text-light-primary focus:ring-light-primary cursor-pointer">
             </label>
             <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-black/65 text-white font-label text-[11px] backdrop-blur-sm">${escapeHtml(this.ctx.getAlbumLabel(item.category))}</span>
-            <span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/65 text-white font-mono text-[11px] tabular-nums backdrop-blur-sm">${escapeHtml(this.ctx.formatBytes(this.ctx.getDataUrlBytes(item.dataUrl)))}</span>
+            <span data-size-badge="${escapeHtml(item.id)}" class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/65 text-white font-mono text-[11px] tabular-nums backdrop-blur-sm">${escapeHtml(this.ctx.formatBytes(this.ctx.getDataUrlBytes(item.dataUrl, item), this.ctx.isCloudUrl(item.dataUrl)))}</span>
           </div>
           <div class="p-3.5 flex flex-col gap-2.5">
-            <input type="text" data-edit-name="${escapeHtml(item.id)}" value="${escapeHtml(item.name || '')}" placeholder="Tên / Chú thích ảnh..." class="w-full px-2.5 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none" />
+            <div class="flex items-center gap-1.5">
+              <input type="text" data-edit-name="${escapeHtml(item.id)}" data-orig-name="${escapeHtml(item.name || '')}" value="${escapeHtml(item.name || '')}" placeholder="Tên / Chú thích ảnh..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none" />
+              <div data-name-actions="${escapeHtml(item.id)}" class="hidden items-center gap-1 shrink-0">
+                <button type="button" data-save-name="${escapeHtml(item.id)}" title="Lưu tên ảnh" class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                </button>
+                <button type="button" data-cancel-name="${escapeHtml(item.id)}" title="Hủy đổi tên" class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-error transition-colors">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                </button>
+              </div>
+            </div>
             <select data-edit-cat="${escapeHtml(item.id)}" class="w-full px-2.5 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
               ${this.ctx.renderAlbumSelectOptions(item.category, false)}
             </select>
@@ -221,13 +239,47 @@
       });
 
       grid.querySelectorAll('[data-edit-name]').forEach((input) => {
-        input.addEventListener('change', async () => {
-          const target = store.find((x) => x.id === input.getAttribute('data-edit-name'));
-          if (target) {
-            target.name = input.value.trim();
-            await persist(siteData, 'Đã cập nhật tên ảnh!');
+        const id = input.getAttribute('data-edit-name');
+        const actionsEl = grid.querySelector(`[data-name-actions="${CSS.escape(id)}"]`);
+        const saveBtn = grid.querySelector(`[data-save-name="${CSS.escape(id)}"]`);
+        const cancelBtn = grid.querySelector(`[data-cancel-name="${CSS.escape(id)}"]`);
+
+        const toggleActions = () => {
+          const orig = input.getAttribute('data-orig-name') || '';
+          const dirty = input.value.trim() !== orig.trim();
+          actionsEl?.classList.toggle('hidden', !dirty);
+          actionsEl?.classList.toggle('flex', dirty);
+          input.classList.toggle('border-light-primary', dirty);
+        };
+
+        const commitSave = async () => {
+          const target = store.find((x) => x.id === id);
+          if (!target) return;
+          const nextName = input.value.trim();
+          target.name = nextName;
+          input.value = nextName;
+          input.setAttribute('data-orig-name', nextName);
+          toggleActions();
+          await persist(siteData, 'Đã cập nhật tên ảnh!');
+        };
+
+        const cancelEdit = () => {
+          input.value = input.getAttribute('data-orig-name') || '';
+          toggleActions();
+        };
+
+        input.addEventListener('input', toggleActions);
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            commitSave();
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            cancelEdit();
           }
         });
+        saveBtn?.addEventListener('click', commitSave);
+        cancelBtn?.addEventListener('click', cancelEdit);
       });
 
       grid.querySelectorAll('[data-edit-cat]').forEach((sel) => {

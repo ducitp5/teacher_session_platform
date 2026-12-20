@@ -1,0 +1,103 @@
+<!-- Admin Panel: Hero Cover, Slides & Homepage Intro Copy (components/admin/panels/hero.html) -->
+<section class="flex flex-col gap-6">
+  <div class="bg-light-surface-container-lowest rounded-lg p-5 sm:p-6 shadow-sm flex flex-col gap-5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex flex-col gap-0.5">
+        <h2 class="font-title text-title-lg text-light-on-surface">Nội dung Giới thiệu Đầu trang (Hero &amp; Khu căn hộ)</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant">Ảnh bìa / slide đầu trang, mô tả tổng quan tòa nhà (Hero) và đoạn mở đầu mục Căn hộ (VN / EN).</p>
+      </div>
+      <button id="btn-edit-info-intro" type="button" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-sm transition-colors">
+        <span class="material-symbols-outlined text-[17px]" aria-hidden="true">edit</span>
+        <span>Chỉnh sửa Giới thiệu</span>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Hero Cover Photo & Slide Card -->
+      <div class="lg:col-span-5 rounded-xl overflow-hidden bg-light-surface-container-low border border-light-outline-variant/60 shadow-xs flex flex-col">
+        <div class="relative h-72 sm:h-80 bg-light-surface-container flex items-center justify-center cursor-pointer">
+          <img id="view-info-hero-photo" src="./img/hero_hang_bun.jpg" alt="Ảnh bìa Hero NATIF" class="w-full h-full object-cover">
+          <span id="view-info-hero-count" class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/70 text-white font-mono text-[12px] backdrop-blur-sm">0 ảnh slide</span>
+        </div>
+        <div class="p-3.5 flex flex-col gap-3">
+          <div>
+            <span class="font-title text-title-md text-light-on-surface block">Mặt tiền Hàng Bún</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Ảnh bìa Hero</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-light-outline-variant/50">
+            <button id="btn-info-hero-slides" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-sm transition-colors">
+              <span>Chọn slide</span>
+            </button>
+            <label class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-light-surface-variant text-light-primary hover:bg-light-surface-container-high font-label text-label-sm cursor-pointer transition-colors">
+              <span>Tải mới</span>
+              <input id="input-info-hero-upload" type="file" accept="image/*" class="hidden">
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero & Apartments Intro Texts -->
+      <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50">
+          <span class="font-label text-[11px] text-light-on-surface-variant block mb-1">Mô tả đầu trang Hero (VN)</span>
+          <p id="view-hero-vi" class="font-body text-body-md text-light-on-surface-variant">—</p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50">
+          <span class="font-label text-[11px] text-light-on-surface-variant block mb-1">Hero Description (EN)</span>
+          <p id="view-hero-en" class="font-body text-body-md text-light-on-surface-variant">—</p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50">
+          <span class="font-label text-[11px] text-light-on-surface-variant block mb-1">Giới thiệu khu căn hộ (VN)</span>
+          <p id="view-aptsub-vi" class="font-body text-body-md text-light-on-surface-variant">—</p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50">
+          <span class="font-label text-[11px] text-light-on-surface-variant block mb-1">Apartments Intro (EN)</span>
+          <p id="view-aptsub-en" class="font-body text-body-md text-light-on-surface-variant">—</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modal: Edit Hero & Apartments Intro Copy -->
+<div id="info-intro-modal" role="dialog" aria-modal="true" aria-label="Chỉnh sửa nội dung giới thiệu" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs p-4 flex items-center justify-center">
+  <div class="w-full max-w-4xl rounded-xl bg-light-surface-container-lowest shadow-2xl border border-light-outline-variant/60 overflow-hidden flex flex-col max-h-[92vh]">
+    <div class="px-6 py-4 border-b border-light-outline-variant/50 flex items-center justify-between gap-3">
+      <h3 class="font-title text-title-lg text-light-primary">Chỉnh sửa Nội dung Giới thiệu Trang chủ</h3>
+      <button type="button" data-close-hero-modal aria-label="Đóng" class="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-light-surface-container-high text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <form id="info-intro-form" class="p-6 overflow-y-auto flex flex-col gap-4">
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface">Mô tả đầu trang Hero (Tiếng Việt)</span>
+        <textarea id="info-hero-vi" rows="4" class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"></textarea>
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface">Hero Description (English)</span>
+        <textarea id="info-hero-en" rows="4" class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"></textarea>
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface">Giới thiệu khu căn hộ (Tiếng Việt)</span>
+        <textarea id="info-aptsub-vi" rows="3" class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"></textarea>
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface">Apartments Intro (English)</span>
+        <textarea id="info-aptsub-en" rows="3" class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"></textarea>
+      </label>
+
+      <div class="pt-3 border-t border-light-outline-variant/50 flex items-center justify-end gap-2">
+        <button type="button" data-close-hero-modal class="px-4 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-high">Hủy</button>
+        <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-sm transition-colors">
+          <span class="material-symbols-outlined text-[17px]" aria-hidden="true">cloud_upload</span>
+          <span>Lưu lên Firebase</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Shared Gallery Slide & Cover Picker + Detail Zoom Modals (reused from #gallery) -->
+<a data-component href="./gallery/media-picker-modal.html" hidden></a>
+<a data-component href="./gallery/media-detail-modal.html" hidden></a>

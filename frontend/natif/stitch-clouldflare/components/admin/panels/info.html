@@ -1,57 +1,57 @@
-<!-- Admin Panel: Contact Info & Content Copy (components/admin/panels/info.html) -->
+<!-- Admin Panel: Contact Info, Address & Google Maps (components/admin/panels/info.html) -->
 <section class="flex flex-col gap-6">
-  <!-- 1. Owner Contact Info -->
+  <!-- Contact Info, Address & Full-Height Google Maps Card -->
   <div class="bg-light-surface-container-lowest rounded-lg p-5 sm:p-6 shadow-sm flex flex-col gap-5">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div class="flex flex-col gap-0.5">
-        <h2 class="font-title text-title-lg text-light-on-surface">Thông tin Liên hệ Chủ nhà</h2>
-        <p class="font-body text-body-md text-light-on-surface-variant">Cập nhật số điện thoại, Zalo, WhatsApp hiển thị trên Trang chủ và Trang chi tiết căn hộ.</p>
+        <h2 class="font-title text-title-lg text-light-on-surface">Thông tin Liên hệ, Địa chỉ &amp; Bản đồ</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant">Hiển thị ở phần Liên hệ cuối trang, Header, Footer và Bản đồ Google Maps.</p>
       </div>
-      <button id="btn-sync-phone-links" type="button" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-light-surface-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-high transition-colors">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">sync</span>
-        <span>Tự tạo link Zalo &amp; WhatsApp từ SĐT</span>
+      <button id="btn-edit-info-contact" type="button" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-sm transition-colors">
+        <span class="material-symbols-outlined text-[17px]" aria-hidden="true">edit</span>
+        <span>Chỉnh sửa Liên hệ &amp; Địa chỉ</span>
       </button>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <label class="flex flex-col gap-1.5">
-        <span class="font-label text-label-lg text-light-on-surface">Số điện thoại liên hệ</span>
-        <input id="info-phone" type="tel" placeholder="093 305 1007" class="w-full px-4 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:outline-none">
-      </label>
-
-      <label class="flex flex-col gap-1.5">
-        <span class="font-label text-label-lg text-light-on-surface">Link Zalo</span>
-        <input id="info-zalo" type="url" placeholder="https://zalo.me/0933051007" class="w-full px-4 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
-      </label>
-
-      <label class="flex flex-col gap-1.5">
-        <span class="font-label text-label-lg text-light-on-surface">Link WhatsApp</span>
-        <input id="info-wa" type="url" placeholder="https://wa.me/84933051007" class="w-full px-4 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
-      </label>
-    </div>
-
-    <!-- Google Maps Coordinates -->
-    <div class="pt-4 border-t border-light-outline-variant/40 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-      <div class="lg:col-span-7 flex flex-col gap-2">
-        <label class="flex flex-col gap-1.5">
-          <span class="font-label text-label-lg text-light-on-surface">Tọa độ Google Maps (Copy trực tiếp từ Google Maps)</span>
-          <input
-            id="info-map-coords"
-            type="text"
-            placeholder="VD: 21.041982, 105.844512 (hoặc dán link Google Maps)"
-            class="w-full px-4 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none"
-          >
-        </label>
-        <p class="font-body text-label-sm text-light-on-surface-variant">
-          Mẹo: Mở Google Maps → chuột phải vào vị trí tòa nhà → bấm dòng tọa độ đầu tiên để copy → dán vào ô trên. Tự động trích xuất tọa độ nếu bạn dán cả đường link.
-        </p>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50">
+          <span class="font-label text-[11px] text-light-on-surface-variant block">Hotline</span>
+          <span id="view-info-phone" class="font-mono text-title-md text-light-primary font-semibold">—</span>
+        </div>
+        <div class="p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50">
+          <span class="font-label text-[11px] text-light-on-surface-variant block">Tọa độ Google Maps</span>
+          <span id="view-info-coords" class="font-mono text-label-sm text-light-on-surface break-all">—</span>
+        </div>
+        <div class="p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50">
+          <span class="font-label text-[11px] text-light-on-surface-variant block">Link Zalo</span>
+          <span id="view-info-zalo" class="font-mono text-label-sm text-light-on-surface break-all">—</span>
+        </div>
+        <div class="p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50">
+          <span class="font-label text-[11px] text-light-on-surface-variant block">Link WhatsApp</span>
+          <span id="view-info-wa" class="font-mono text-label-sm text-light-on-surface break-all">—</span>
+        </div>
+        <div class="p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50">
+          <span class="font-label text-[11px] text-light-on-surface-variant block">Link Facebook</span>
+          <span id="view-info-fb" class="font-mono text-label-sm text-light-on-surface break-all">—</span>
+        </div>
+        <div class="p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50">
+          <span class="font-label text-[11px] text-light-on-surface-variant block">Link YouTube</span>
+          <span id="view-info-yt" class="font-mono text-label-sm text-light-on-surface break-all">—</span>
+        </div>
+        <div class="sm:col-span-2 p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 flex flex-col gap-1">
+          <span class="font-label text-[11px] text-light-on-surface-variant">Địa chỉ đầy đủ (VN / EN)</span>
+          <span id="view-info-addr-vi" class="font-title text-label-lg text-light-on-surface">—</span>
+          <span id="view-info-addr-en" class="font-body text-label-sm text-light-on-surface-variant">—</span>
+        </div>
       </div>
-      <div class="lg:col-span-5">
-        <div class="h-36 rounded-lg overflow-hidden border border-light-outline-variant/60 bg-light-surface-container">
+
+      <div class="lg:col-span-5 flex flex-col">
+        <div class="flex-1 min-h-[16rem] h-full rounded-lg overflow-hidden border border-light-outline-variant/60 bg-light-surface-container">
           <iframe
-            id="admin-map-preview-iframe"
+            id="view-admin-map-iframe"
             title="Xem trước bản đồ Google Maps"
-            src="https://maps.google.com/maps?q=3+Hang+Bun,+Ba+Dinh,+Hanoi&z=17&output=embed"
+            src="https://maps.google.com/maps?q=21.04190556050422,105.84521633022892&z=17&output=embed"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
             class="w-full h-full border-0"
@@ -60,115 +60,89 @@
       </div>
     </div>
   </div>
-
-  <!-- 2. Hero & Apartments Intro Copy -->
-  <div class="bg-light-surface-container-lowest rounded-lg p-5 sm:p-6 shadow-sm flex flex-col gap-5">
-    <div class="flex flex-col gap-0.5">
-      <h2 class="font-title text-title-lg text-light-on-surface">Nội dung Giới thiệu Trang chủ (Song ngữ VN / EN)</h2>
-      <p class="font-body text-body-md text-light-on-surface-variant">Chỉnh sửa mô tả tổng quan tòa nhà ở đầu trang (Hero) và đoạn giới thiệu khu căn hộ.</p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <label class="flex flex-col gap-1.5">
-        <span class="font-label text-label-lg text-light-on-surface">Mô tả đầu trang Hero (Tiếng Việt)</span>
-        <textarea id="info-hero-vi" rows="3" class="w-full px-4 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"></textarea>
-      </label>
-
-      <label class="flex flex-col gap-1.5">
-        <span class="font-label text-label-lg text-light-on-surface">Hero Description (English)</span>
-        <textarea id="info-hero-en" rows="3" class="w-full px-4 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"></textarea>
-      </label>
-
-      <label class="flex flex-col gap-1.5">
-        <span class="font-label text-label-lg text-light-on-surface">Giới thiệu khu căn hộ (Tiếng Việt)</span>
-        <textarea id="info-aptsub-vi" rows="2" class="w-full px-4 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"></textarea>
-      </label>
-
-      <label class="flex flex-col gap-1.5">
-        <span class="font-label text-label-lg text-light-on-surface">Apartments Intro (English)</span>
-        <textarea id="info-aptsub-en" rows="2" class="w-full px-4 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"></textarea>
-      </label>
-    </div>
-  </div>
-
-  <!-- 3. Apartment Descriptions (1BR 30m² & 2BR 50m²) -->
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-    <!-- 1BR 30m² -->
-    <div class="bg-light-surface-container-lowest rounded-lg p-5 sm:p-6 shadow-sm flex flex-col gap-4">
-      <div class="flex items-center justify-between gap-2 border-b border-light-outline-variant/40 pb-3">
-        <h3 class="font-title text-title-md text-light-primary">Mô tả Căn hộ 1 Phòng ngủ (30m²)</h3>
-        <span class="font-label text-label-sm text-light-on-surface-variant">8 căn</span>
-      </div>
-
-      <label class="flex flex-col gap-1">
-        <span class="font-label text-label-sm text-light-on-surface-variant">Dòng phụ / Đối tượng khách (VN)</span>
-        <input id="apt1-meta-vi" type="text" class="w-full px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
-      </label>
-      <label class="flex flex-col gap-1">
-        <span class="font-label text-label-sm text-light-on-surface-variant">Subtitle / Target Guests (EN)</span>
-        <input id="apt1-meta-en" type="text" class="w-full px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
-      </label>
-      <label class="flex flex-col gap-1">
-        <span class="font-label text-label-sm text-light-on-surface-variant">Mô tả ngắn Trang chủ (VN)</span>
-        <textarea id="apt1-desc-vi" rows="2" class="w-full px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"></textarea>
-      </label>
-      <label class="flex flex-col gap-1">
-        <span class="font-label text-label-sm text-light-on-surface-variant">Short Description (EN)</span>
-        <textarea id="apt1-desc-en" rows="2" class="w-full px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"></textarea>
-      </label>
-      <label class="flex flex-col gap-1">
-        <span class="font-label text-label-sm text-light-on-surface-variant">Mô tả chi tiết Trang chi tiết (VN)</span>
-        <textarea id="apt1-detail-vi" rows="3" class="w-full px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"></textarea>
-      </label>
-      <label class="flex flex-col gap-1">
-        <span class="font-label text-label-sm text-light-on-surface-variant">Full Detail Description (EN)</span>
-        <textarea id="apt1-detail-en" rows="3" class="w-full px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"></textarea>
-      </label>
-    </div>
-
-    <!-- 2BR 50m² -->
-    <div class="bg-light-surface-container-lowest rounded-lg p-5 sm:p-6 shadow-sm flex flex-col gap-4">
-      <div class="flex items-center justify-between gap-2 border-b border-light-outline-variant/40 pb-3">
-        <h3 class="font-title text-title-md text-light-primary">Mô tả Căn hộ 2 Phòng ngủ (50m²)</h3>
-        <span class="font-label text-label-sm text-light-on-surface-variant">4 căn</span>
-      </div>
-
-      <label class="flex flex-col gap-1">
-        <span class="font-label text-label-sm text-light-on-surface-variant">Dòng phụ / Đối tượng khách (VN)</span>
-        <input id="apt2-meta-vi" type="text" class="w-full px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
-      </label>
-      <label class="flex flex-col gap-1">
-        <span class="font-label text-label-sm text-light-on-surface-variant">Subtitle / Target Guests (EN)</span>
-        <input id="apt2-meta-en" type="text" class="w-full px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
-      </label>
-      <label class="flex flex-col gap-1">
-        <span class="font-label text-label-sm text-light-on-surface-variant">Mô tả ngắn Trang chủ (VN)</span>
-        <textarea id="apt2-desc-vi" rows="2" class="w-full px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"></textarea>
-      </label>
-      <label class="flex flex-col gap-1">
-        <span class="font-label text-label-sm text-light-on-surface-variant">Short Description (EN)</span>
-        <textarea id="apt2-desc-en" rows="2" class="w-full px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"></textarea>
-      </label>
-      <label class="flex flex-col gap-1">
-        <span class="font-label text-label-sm text-light-on-surface-variant">Mô tả chi tiết Trang chi tiết (VN)</span>
-        <textarea id="apt2-detail-vi" rows="3" class="w-full px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"></textarea>
-      </label>
-      <label class="flex flex-col gap-1">
-        <span class="font-label text-label-sm text-light-on-surface-variant">Full Detail Description (EN)</span>
-        <textarea id="apt2-detail-en" rows="3" class="w-full px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none"></textarea>
-      </label>
-    </div>
-  </div>
-
-  <!-- Save / Cancel Bar -->
-  <div class="flex flex-col-reverse sm:flex-row justify-end gap-3">
-    <button id="btn-cancel-info-panel" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high transition-colors">
-      <span class="material-symbols-outlined text-title-md" aria-hidden="true">undo</span>
-      <span data-i18n="btnCancel">Hủy thay đổi</span>
-    </button>
-    <button id="btn-save-info-panel" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
-      <span class="material-symbols-outlined text-title-md" aria-hidden="true">cloud_upload</span>
-      <span>Lưu &amp; Cập nhật lên Firebase</span>
-    </button>
-  </div>
 </section>
+
+<!-- Modal: Edit Contact, Address & Google Maps -->
+<div id="info-contact-modal" role="dialog" aria-modal="true" aria-label="Chỉnh sửa liên hệ và địa chỉ" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs p-4 flex items-center justify-center">
+  <div class="w-full max-w-4xl rounded-xl bg-light-surface-container-lowest shadow-2xl border border-light-outline-variant/60 overflow-hidden flex flex-col max-h-[92vh]">
+    <div class="px-6 py-4 border-b border-light-outline-variant/50 flex items-center justify-between gap-3">
+      <h3 class="font-title text-title-lg text-light-primary">Chỉnh sửa Liên hệ, Địa chỉ &amp; Tọa độ Maps</h3>
+      <button type="button" data-close-info-modal="info-contact-modal" aria-label="Đóng" class="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-light-surface-container-high text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <form id="info-contact-form" class="p-6 overflow-y-auto flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-title text-label-lg text-light-on-surface">Hotline, Zalo &amp; WhatsApp</span>
+        <button id="btn-sync-phone-links" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-light-surface-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-high">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">sync</span>
+          <span>Tự tạo link từ SĐT</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Số điện thoại</span>
+          <input id="info-phone" type="tel" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Link Zalo</span>
+          <input id="info-zalo" type="url" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Link WhatsApp</span>
+          <input id="info-wa" type="url" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Link Facebook</span>
+          <input id="info-fb" type="url" placeholder="https://www.facebook.com/..." class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Link YouTube</span>
+          <input id="info-yt" type="url" placeholder="https://www.youtube.com/..." class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+      </div>
+
+      <div class="pt-3 border-t border-light-outline-variant/40 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Địa chỉ đầy đủ (VN)</span>
+          <input id="info-address-vi" type="text" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Full Address (EN)</span>
+          <input id="info-address-en" type="text" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Địa chỉ ngắn — Header (VN)</span>
+          <input id="info-short-address-vi" type="text" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Short Address — Header (EN)</span>
+          <input id="info-short-address-en" type="text" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+      </div>
+
+      <div class="pt-3 border-t border-light-outline-variant/40 flex flex-col gap-2">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Tọa độ Google Maps (hoặc dán link Google Maps)</span>
+          <input id="info-map-coords" type="text" placeholder="21.04190556050422, 105.84521633022892" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none">
+        </label>
+        <div class="h-56 sm:h-64 rounded-lg overflow-hidden border border-light-outline-variant/60 bg-light-surface-container">
+          <iframe id="admin-map-preview-iframe" title="Xem trước bản đồ" src="about:blank" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="w-full h-full border-0"></iframe>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-light-outline-variant/50 flex items-center justify-end gap-2">
+        <button type="button" data-close-info-modal="info-contact-modal" class="px-4 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-high">Hủy</button>
+        <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-sm transition-colors">
+          <span class="material-symbols-outlined text-[17px]" aria-hidden="true">cloud_upload</span>
+          <span>Lưu lên Firebase</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

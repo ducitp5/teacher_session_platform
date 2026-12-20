@@ -33,6 +33,15 @@
     if (cafeHoursEl && siteData?.cafe?.hours) {
       cafeHoursEl.textContent = siteData.cafe.hours.replace(/\s+/g, '');
     }
+
+    const headerAddrEl = document.getElementById('admin-header-address');
+    if (headerAddrEl && siteData?.info) {
+      const shortVi = (siteData.info.shortAddressVi || '').split('•')[0].trim();
+      const fullVi = (siteData.info.addressVi || '').split(',')[0].trim();
+      if (shortVi || fullVi) headerAddrEl.textContent = shortVi || fullVi;
+    }
+
+    window.NatifTheme?.syncButtons?.();
   }
 
   function updateTabUI(activeTab) {
@@ -40,10 +49,12 @@
       'px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change';
     const inactiveCls =
       'px-4 py-2 rounded-md bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-variant transition-colors duration-state-change';
+    const isSuper = Boolean(window.NatifAdminAuth?.isSuperAdmin?.());
 
     document.querySelectorAll('#admin-tabs [data-tab]').forEach((btn) => {
+      const isSuperOnly = btn.hasAttribute('data-superadmin-only');
       const isCurrent = btn.getAttribute('data-tab') === activeTab;
-      btn.className = isCurrent ? activeCls : inactiveCls;
+      btn.className = `${isSuperOnly && !isSuper ? 'hidden ' : ''}${isCurrent ? activeCls : inactiveCls}`;
       btn.setAttribute('aria-selected', String(isCurrent));
     });
   }
@@ -61,10 +72,39 @@
     });
 
     document.querySelectorAll('#admin-tabs [data-tab]').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+        e.preventDefault();
         ctx.setActiveTab(btn.getAttribute('data-tab'));
         ctx.onRender();
       });
+    });
+
+    document.getElementById('btn-copy-tab-link')?.addEventListener('click', async () => {
+      const tab = ctx.getActiveTab?.() || 'rooms';
+      const url = new URL(window.location.href);
+      url.searchParams.delete('tab');
+      url.hash = `#${tab}`;
+      const shareUrl = url.toString();
+
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(shareUrl);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = shareUrl;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        const isEn = window.NatifI18n?.getLang() === 'en';
+        showToast(isEn ? `Copied link: ${shareUrl}` : `Đã sao chép link tab: #${tab}`, 'ok');
+      } catch (_) {
+        showToast(shareUrl, 'ok');
+      }
     });
 
     document.getElementById('btn-download-json')?.addEventListener('click', () => {

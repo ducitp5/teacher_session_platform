@@ -2,9 +2,10 @@
  * Admin Panel Orchestrator: NATIF Café & Menu (js/admin/panels/cafe.js)
  * Template: components/admin/panels/cafe.html
  *
- * Composes 2 OOP sub-controllers under `js/admin/panels/cafe/`:
- *  1. CafeInfoForm  (cafe-info-form.js)
- *  2. CafeMenuTable (cafe-menu-table.js)
+ * Composes 3 OOP sub-controllers under `js/admin/panels/cafe/`:
+ *  1. CafeInfoForm   (cafe-info-form.js)
+ *  2. CafeDrinkModal (cafe-drink-modal.js)
+ *  3. CafeMenuTable  (cafe-menu-table.js)
  */
 (function () {
   'use strict';
@@ -16,13 +17,21 @@
     siteData.cafe = siteData.cafe || { menu: [] };
     siteData.cafe.menu = Array.isArray(siteData.cafe.menu) ? siteData.cafe.menu : [];
 
-    const { CafeInfoForm, CafeMenuTable } = window.NatifCafeAdminModules;
+    const { CafeInfoForm, CafeDrinkModal, CafeMenuTable } = window.NatifCafeAdminModules;
 
-    const cafeInfoForm = new CafeInfoForm(siteData.cafe, onUpdate);
-    const cafeMenuTable = new CafeMenuTable(mainEl, siteData.cafe.menu);
+    let menuTable = null;
+
+    const cafeInfoForm = new CafeInfoForm(siteData, onUpdate, mainEl);
+    const drinkModal = new CafeDrinkModal(siteData, {
+      onSaved: () => menuTable?.redraw()
+    });
+    menuTable = new CafeMenuTable(mainEl, siteData, {
+      onOpenModal: (idx, defaultCat) => drinkModal.open(idx, defaultCat)
+    });
 
     cafeInfoForm.init();
-    cafeMenuTable.init();
+    drinkModal.init();
+    menuTable.init();
   }
 
   window.NatifAdminPanels = window.NatifAdminPanels || {};

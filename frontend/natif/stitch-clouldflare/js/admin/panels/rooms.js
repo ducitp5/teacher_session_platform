@@ -1,75 +1,58 @@
 /**
- * Admin Panel Controller: Rooms & Pricing (js/admin/panels/rooms.js)
+ * Admin Panel Orchestrator: Rooms, Pricing & Booking Management (js/admin/panels/rooms.js)
  * Template: components/admin/panels/rooms.html
+ *
+ * Composes 4 OOP sub-controllers under `js/admin/panels/rooms/`:
+ *  1. RoomRateEditor    (rate-editor.js)
+ *  2. RoomBookingModal  (room-booking-modal.js)
+ *  3. RoomCheckoutModal (checkout-modal.js)
+ *  4. RoomBoardManager  (room-board.js)
  */
 (function () {
   'use strict';
 
   async function panelRenderer(mainEl, siteData, onUpdate) {
-    const { escapeHtml, loadPanelTemplate } = window.NatifAdminUtils;
+    const { loadPanelTemplate } = window.NatifAdminUtils;
     await loadPanelTemplate(mainEl, './components/admin/panels/rooms.html');
 
-    const apts = siteData.apartments || {};
-    const bindRate = (id, key, field) => {
-      const el = document.getElementById(id);
-      if (!el || !apts[key]) return;
-      el.value = apts[key][field] || '';
-      el.addEventListener('input', () => {
-        apts[key][field] = el.value.trim();
-      });
-    };
+    siteData.apartments = siteData.apartments || {};
+    siteData.units = Array.isArray(siteData.units) ? siteData.units : [];
 
-    bindRate('rate-1br-night', '1br', 'priceNight');
-    bindRate('rate-1br-month', '1br', 'priceMonth');
-    bindRate('rate-2br-night', '2br', 'priceNight');
-    bindRate('rate-2br-month', '2br', 'priceMonth');
+    const { RoomRateEditor, RoomAptCopyEditor, RoomBookingModal, RoomCheckoutModal, RoomBoardManager } =
+      window.NatifRoomsAdminModules;
 
-    const tbody = document.getElementById('units-tbody');
-    if (!tbody) return;
+    let roomBoard = null;
+    let checkoutModal = null;
 
-    const units = Array.isArray(siteData.units) ? siteData.units : [];
-    tbody.innerHTML = units
-      .map((u, idx) => {
-        const specLabel = u.type === '2br' ? '2 Phòng ngủ • 50m²' : '1 Phòng ngủ • 30m²';
-        const statusTone = u.status === 'avail' ? 'text-light-primary font-semibold' : 'text-light-on-surface-variant';
-        return `
-        <tr>
-          <td class="px-6 py-3.5 font-mono text-mono-md text-light-primary tabular-nums">${escapeHtml(u.code)}</td>
-          <td class="px-6 py-3.5 font-body text-body-md text-light-on-surface-variant">Tầng ${escapeHtml(String(u.floor))}</td>
-          <td class="px-6 py-3.5 font-body text-body-md text-light-on-surface">${specLabel}</td>
-          <td class="px-6 py-3.5">
-            <input type="text" data-unit-note="${idx}" value="${escapeHtml(u.note)}" class="w-full min-w-[200px] px-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
-          </td>
-          <td class="px-6 py-3.5">
-            <select data-unit-status="${idx}" class="px-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm ${statusTone} focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
-              <option value="avail" ${u.status === 'avail' ? 'selected' : ''}>Còn trống</option>
-              <option value="occupied" ${u.status === 'occupied' ? 'selected' : ''}>Đã thuê</option>
-            </select>
-          </td>
-        </tr>`;
-      })
-      .join('');
-
-    tbody.querySelectorAll('[data-unit-note]').forEach((input) => {
-      input.addEventListener('input', () => {
-        const i = Number(input.getAttribute('data-unit-note'));
-        if (units[i]) units[i].note = input.value;
-      });
+    const rateEditor = new RoomRateEditor(siteData);
+    const aptCopyEditor = new RoomAptCopyEditor(siteData, mainEl);
+    const bookingModal = new RoomBookingModal(siteData, {
+      onChange: () => {
+        if (typeof onUpdate === 'function') onUpdate();
+        roomBoard?.render();
+      },
+      onCheckout: (idx) => checkoutModal?.open(idx)
     });
 
-    tbody.querySelectorAll('[data-unit-status]').forEach((sel) => {
-      sel.addEventListener('change', () => {
-        const i = Number(sel.getAttribute('data-unit-status'));
-        if (units[i]) {
-          units[i].status = sel.value;
-          sel.className =
-            sel.value === 'avail'
-              ? 'px-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary'
-              : 'px-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary';
-          if (typeof onUpdate === 'function') onUpdate();
-        }
-      });
+    checkoutModal = new RoomCheckoutModal(siteData, {
+      onCompleted: () => {
+        if (typeof onUpdate === 'function') onUpdate();
+        roomBoard?.render();
+      },
+      onQuickReset: (idx) => roomBoard?.checkoutUnit(idx)
     });
+
+    roomBoard = new RoomBoardManager(mainEl, siteData, {
+      onUpdate,
+      onEditUnit: (idx) => bookingModal.open(idx),
+      onOpenCheckout: (idx) => checkoutModal.open(idx)
+    });
+
+    rateEditor.init();
+    aptCopyEditor.init();
+    bookingModal.init();
+    checkoutModal.init();
+    roomBoard.init();
   }
 
   window.NatifAdminPanels = window.NatifAdminPanels || {};

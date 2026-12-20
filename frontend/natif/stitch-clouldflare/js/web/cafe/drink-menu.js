@@ -9,6 +9,31 @@
 (function () {
   'use strict';
 
+  const CAFE_CATEGORY_SLUGS = {
+    Signature: 'signature',
+    'Cà phê phin': 'phin-coffee',
+    'Cold Brew': 'cold-brew',
+    'Cà phê máy': 'espresso',
+    'Đồ nóng': 'hot-drinks',
+    'Trà hoa quả': 'fruit-tea',
+    Matcha: 'matcha',
+    'Nước ép': 'juice',
+    'Trà sữa': 'milk-tea',
+    Topping: 'topping'
+  };
+
+  function toCategorySlug(cat) {
+    if (!cat || cat === 'all') return 'all';
+    if (CAFE_CATEGORY_SLUGS[cat]) return CAFE_CATEGORY_SLUGS[cat];
+    return String(cat)
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/gi, 'd')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  }
+
   class CafeDrinkMenu {
     constructor(getFallbackPhotos) {
       this.getFallbackPhotos = getFallbackPhotos;
@@ -19,6 +44,33 @@
       this.bound = false;
     }
 
+    readCafeCatFromHash(categories = []) {
+      const raw = String(window.location.hash || '').replace(/^#/, '');
+      if (!raw.startsWith('cafe/')) return null;
+      let token = '';
+      try {
+        token = decodeURIComponent(raw.slice('cafe/'.length)).trim();
+      } catch (_) {
+        token = raw.slice('cafe/'.length).trim();
+      }
+      if (!token || token === 'all') return 'all';
+      const lower = token.toLowerCase();
+      const matched = categories.find((cat) => cat.toLowerCase() === lower || toCategorySlug(cat) === lower);
+      return matched || null;
+    }
+
+    syncCafeHash(cat) {
+      const slug = toCategorySlug(cat);
+      const nextHash = slug && slug !== 'all' ? `#cafe/${slug}` : '#cafe';
+      try {
+        const url = new URL(window.location.href);
+        url.hash = nextHash;
+        window.history.replaceState(null, '', url.toString());
+      } catch (_) {
+        window.location.hash = nextHash;
+      }
+    }
+
     render(data) {
       const cafe = data?.cafe || {};
       this.allMenuItems = Array.isArray(cafe.menu)
@@ -26,6 +78,13 @@
             (item) => item && item.status !== 'soldout' && item.status !== 'pending' && item.status !== 'deleted'
           )
         : [];
+
+      const categories = [];
+      this.allMenuItems.forEach((item) => {
+        if (item.category && !categories.includes(item.category)) categories.push(item.category);
+      });
+      const hashCat = this.readCafeCatFromHash(categories);
+      if (hashCat) this.activeMenuCat = hashCat;
 
       this.renderTabsAndList();
       this.bindOnce();
@@ -78,8 +137,8 @@
 
       const desc =
         lang === 'en'
-          ? item.descEn || item.descVi || 'Handcrafted daily at NATIF Café, No. 3 Hang Bun.'
-          : item.descVi || 'Pha chế tươi mỗi ngày tại NATIF Café, Số 3 Hàng Bún.';
+          ? item.descEn || item.descVi || 'Handcrafted daily at NATIF Café, No. 3 Ngo Hang Bun.'
+          : item.descVi || 'Pha chế tươi mỗi ngày tại NATIF Café, Số 3 Ngõ Hàng Bún.';
       setTxt('drink-preview-desc', desc);
       setTxt('drink-preview-counter', `${this.selectedIdx + 1} / ${this.filteredMenuItems.length}`);
 
@@ -121,8 +180,8 @@
           : '';
         const description =
           lang === 'en'
-            ? m.descEn || m.descVi || 'Handcrafted daily at NATIF Café, No. 3 Hang Bun.'
-            : m.descVi || 'Pha chế tươi mỗi ngày tại NATIF Café, Số 3 Hàng Bún.';
+            ? m.descEn || m.descVi || 'Handcrafted daily at NATIF Café, No. 3 Ngo Hang Bun.'
+            : m.descVi || 'Pha chế tươi mỗi ngày tại NATIF Café, Số 3 Ngõ Hàng Bún.';
         return {
           src: this.getDrinkPhoto(m, idx),
           caption: `${m.name}${m.nameEn ? ' — ' + m.nameEn : ''} • ${priceText}`,
@@ -188,6 +247,7 @@
           btn.addEventListener('click', () => {
             this.activeMenuCat = btn.getAttribute('data-menu-cat') || 'all';
             this.selectedIdx = 0;
+            this.syncCafeHash(this.activeMenuCat);
             this.renderTabsAndList();
           });
         });

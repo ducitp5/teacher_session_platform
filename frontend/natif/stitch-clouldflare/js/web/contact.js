@@ -5,7 +5,8 @@
 (function () {
   'use strict';
 
-  const DEFAULT_MAP_QUERY = '3 Hang Bun, Ba Dinh, Hanoi';
+  const DEFAULT_MAP_COORDS = '21.04190556050422, 105.84521633022892';
+  const DEFAULT_MAP_QUERY = '21.04190556050422,105.84521633022892';
 
   let bound = false;
   let latestData = null;
@@ -13,7 +14,7 @@
 
   function parseMapQuery(raw) {
     const str = String(raw || '').trim();
-    if (!str) return { query: DEFAULT_MAP_QUERY, coordsText: '' };
+    if (!str) return { query: DEFAULT_MAP_QUERY, coordsText: DEFAULT_MAP_COORDS };
 
     // Match pasted Google Maps coordinates or URLs containing @lat,lng / q=lat,lng / !3dlat!4dlng
     const bangMatch = str.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/);
@@ -106,8 +107,8 @@
           fb.classList.remove('hidden');
           fb.textContent =
             window.NatifI18n.getLang() === 'en'
-              ? 'Request received! Our host at 3 Hang Bun will contact you shortly.'
-              : 'Đã ghi nhận yêu cầu! Quản lý tại Số 3 Hàng Bún sẽ liên hệ bạn ngay.';
+              ? 'Request received! Our host at 3 Ngo Hang Bun will contact you shortly.'
+              : 'Đã ghi nhận yêu cầu! Quản lý tại Số 3 Ngõ Hàng Bún sẽ liên hệ bạn ngay.';
         }
         form.reset();
       });
@@ -124,6 +125,12 @@
     const waEl = document.getElementById('contact-wa-link');
     if (waEl && info.whatsappUrl) waEl.href = info.whatsappUrl;
 
+    const fbEl = document.getElementById('contact-fb-link');
+    if (fbEl) fbEl.href = info.facebookUrl || 'https://www.facebook.com';
+
+    const ytEl = document.getElementById('contact-yt-link');
+    if (ytEl) ytEl.href = info.youtubeUrl || 'https://www.youtube.com';
+
     const phoneEl = document.getElementById('contact-phone');
     if (phoneEl && info.phone) phoneEl.textContent = info.phone;
 
@@ -139,6 +146,17 @@
     if (visitZaloInline && info.zaloUrl) {
       visitZaloInline.href = info.zaloUrl;
       visitZaloInline.textContent = info.zaloUrl.replace(/^https?:\/\//i, '');
+    }
+
+    const lang = window.NatifI18n?.getLang() || 'vi';
+    const fullAddr =
+      lang === 'en'
+        ? info.addressEn || 'No. 3 Ngo Hang Bun, Old Quarter, Hanoi'
+        : info.addressVi || 'Số 3 Ngõ Hàng Bún, Phố Cổ, Hà Nội';
+
+    const modalTitleEl = document.getElementById('map-modal-title');
+    if (modalTitleEl) {
+      modalTitleEl.textContent = `${info.fullName || 'NATIF Café & Residences'} — ${fullAddr}`;
     }
 
     // Google Maps embed & directions from Admin-configured coordinates
@@ -160,12 +178,12 @@
 
     const coordsLabel = document.getElementById('visit-coords-label');
     if (coordsLabel) {
-      coordsLabel.textContent = coordsText ? `Tọa độ: ${coordsText}` : 'Số 3 Hàng Bún • Phố Cổ, Hà Nội';
+      coordsLabel.textContent = coordsText ? `${fullAddr} • ${coordsText}` : fullAddr;
     }
 
     const modalCoords = document.getElementById('map-modal-coords');
     if (modalCoords) {
-      modalCoords.textContent = coordsText ? `Tọa độ: ${coordsText}` : '3 Hang Bun, Ba Dinh, Hanoi';
+      modalCoords.textContent = coordsText ? `Tọa độ: ${coordsText}` : fullAddr;
     }
 
     bindEventsOnce();

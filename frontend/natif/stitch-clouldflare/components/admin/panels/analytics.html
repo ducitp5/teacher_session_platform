@@ -1,0 +1,160 @@
+<!-- Admin Panel: Super Admin Visitor Analytics & Request Logs (components/admin/panels/analytics.html) -->
+<section class="flex flex-col gap-6">
+  <!-- Header & Controls -->
+  <div class="bg-light-surface-container-lowest rounded-lg p-5 sm:p-6 shadow-sm flex flex-col gap-4">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex flex-col gap-1">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">monitoring</span>
+          <h2 class="font-title text-title-lg text-light-on-surface">Thống kê &amp; Nhật ký Request Visitor</h2>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-label text-[11px] font-semibold">
+            Super Admin
+          </span>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant">
+          Theo dõi lượt truy cập website, IP &amp; vị trí ước lượng, thiết bị, nguồn truy cập và lượt bấm Hotline / Zalo / WhatsApp. Dữ liệu lưu tách riêng tại nhánh Firebase <code class="font-mono text-label-sm">/analytics/YYYY-MM</code>.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <input
+          id="analytics-month"
+          type="month"
+          aria-label="Chọn tháng thống kê"
+          class="px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none"
+        />
+        <button
+          id="btn-analytics-refresh"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm hover:opacity-90 transition-opacity"
+        >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+          <span>Làm mới</span>
+        </button>
+        <button
+          id="btn-analytics-csv"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:border-light-primary hover:text-light-primary transition-colors"
+        >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+          <span>Xuất CSV</span>
+        </button>
+        <button
+          id="btn-analytics-clear"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-error font-label text-label-sm hover:border-light-error hover:bg-light-error-container/30 transition-colors"
+        >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_sweep</span>
+          <span>Xóa log tháng</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-1">
+      <div class="p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Tổng lượt xem trang</span>
+        <span id="an-kpi-views" class="font-title text-headline-sm text-light-primary">0</span>
+        <span id="an-kpi-total-events" class="font-body text-[12px] text-light-on-surface-variant">0 tổng sự kiện</span>
+      </div>
+      <div class="p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Phiên khách duy nhất</span>
+        <span id="an-kpi-sessions" class="font-title text-headline-sm text-light-on-surface">0</span>
+        <span id="an-kpi-ips" class="font-body text-[12px] text-light-on-surface-variant">0 địa chỉ IP</span>
+      </div>
+      <div class="p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Lượt bấm Liên hệ (CTA)</span>
+        <span id="an-kpi-cta" class="font-title text-headline-sm text-emerald-700">0</span>
+        <span id="an-kpi-cta-detail" class="font-body text-[12px] text-light-on-surface-variant">Hotline / Zalo / WhatsApp</span>
+      </div>
+      <div class="p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Thiết bị Mobile</span>
+        <span id="an-kpi-mobile" class="font-title text-headline-sm text-light-on-surface">0%</span>
+        <span id="an-kpi-device-split" class="font-body text-[12px] text-light-on-surface-variant">0 Mobile • 0 Desktop</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Breakdown Cards -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+    <div class="bg-light-surface-container-lowest rounded-lg p-5 shadow-sm flex flex-col gap-3">
+      <h3 class="font-title text-title-sm text-light-on-surface flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[19px] text-light-primary" aria-hidden="true">web</span>
+        <span>Trang &amp; Mục xem nhiều</span>
+      </h3>
+      <div id="an-top-pages" class="flex flex-col gap-2 text-body-md text-light-on-surface-variant"></div>
+    </div>
+
+    <div class="bg-light-surface-container-lowest rounded-lg p-5 shadow-sm flex flex-col gap-3">
+      <h3 class="font-title text-title-sm text-light-on-surface flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[19px] text-light-primary" aria-hidden="true">share</span>
+        <span>Nguồn truy cập (Referrer)</span>
+      </h3>
+      <div id="an-top-refs" class="flex flex-col gap-2 text-body-md text-light-on-surface-variant"></div>
+    </div>
+
+    <div class="bg-light-surface-container-lowest rounded-lg p-5 shadow-sm flex flex-col gap-3">
+      <h3 class="font-title text-title-sm text-light-on-surface flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[19px] text-light-primary" aria-hidden="true">ads_click</span>
+        <span>Tương tác Liên hệ &amp; Vị trí</span>
+      </h3>
+      <div id="an-top-actions" class="flex flex-col gap-2 text-body-md text-light-on-surface-variant"></div>
+    </div>
+  </div>
+
+  <!-- Filter & Request Log Table -->
+  <div class="bg-light-surface-container-lowest rounded-lg p-5 sm:p-6 shadow-sm flex flex-col gap-4">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2 flex-1">
+        <input
+          id="an-filter-q"
+          type="search"
+          placeholder="Tìm theo IP, thành phố, trang, trình duyệt, nguồn..."
+          class="w-full sm:w-72 px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none"
+        />
+        <select
+          id="an-filter-type"
+          aria-label="Lọc loại sự kiện"
+          class="px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none"
+        >
+          <option value="all">Tất cả sự kiện</option>
+          <option value="page_view">Xem trang (Page View)</option>
+          <option value="cta_click">Bấm tương tác (CTA Click)</option>
+        </select>
+        <select
+          id="an-filter-device"
+          aria-label="Lọc thiết bị"
+          class="px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface focus:border-light-primary focus:outline-none"
+        >
+          <option value="all">Tất cả thiết bị</option>
+          <option value="Mobile">Mobile</option>
+          <option value="Desktop">Desktop</option>
+          <option value="Tablet">Tablet</option>
+        </select>
+        <button
+          id="btn-an-reset-filter"
+          type="button"
+          class="px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface-variant hover:text-light-primary hover:border-light-primary transition-colors"
+        >
+          Xóa lọc
+        </button>
+      </div>
+      <span id="an-count-label" class="font-label text-label-sm text-light-on-surface-variant shrink-0">0 bản ghi</span>
+    </div>
+
+    <div class="overflow-x-auto border border-light-outline-variant/50 rounded-lg">
+      <table class="w-full text-left border-collapse min-w-[820px]">
+        <thead>
+          <tr class="bg-light-surface-container-low border-b border-light-outline-variant/60 font-label text-label-sm text-light-on-surface-variant">
+            <th class="px-3.5 py-2.5">Thời gian</th>
+            <th class="px-3.5 py-2.5">Sự kiện &amp; Trang</th>
+            <th class="px-3.5 py-2.5">IP &amp; Vị trí</th>
+            <th class="px-3.5 py-2.5">Thiết bị &amp; Trình duyệt</th>
+            <th class="px-3.5 py-2.5">Nguồn truy cập</th>
+          </tr>
+        </thead>
+        <tbody id="an-table-body" class="divide-y divide-light-outline-variant/40 text-body-md"></tbody>
+      </table>
+    </div>
+  </div>
+</section>

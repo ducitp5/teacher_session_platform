@@ -1,12 +1,12 @@
 # NATIF Café & Residences — AI Context, System Design & Handoff Guide
 
-> **Single Source of Truth for AI Assistants**: Read this document completely before modifying any code inside `/frontend/natif/`. It summarizes the business domain, system architecture, live cloud configuration, data schema, UX workflows, and strict constraints of the **NATIF Café & Residences (Số 3 Hàng Bún, Hà Nội)** web platform.
+> **Single Source of Truth for AI Assistants**: Read this document completely before modifying any code inside `/frontend/natif/`. It summarizes the business domain, system architecture, live cloud configuration, data schema, UX workflows, and strict constraints of the **NATIF Café & Residences (Số 3 Ngõ Hàng Bún, Hà Nội)** web platform.
 
 ---
 
 ## 1. Business Overview & Domain Rules
 
-- **Property**: **NATIF Café & Residences** — Số 3 Hàng Bún, Phố Cổ, Ba Đình, Hà Nội (`145m²` footprint).
+- **Property**: **NATIF Café & Residences** — Số 3 Ngõ Hàng Bún, Phố Cổ, Ba Đình, Hà Nội (`145m²` footprint; default coordinates: `21.04190556050422, 105.84521633022892`, editable in Admin → `#info`).
   - **Floor 1 + Mezzanine**: **NATIF Café** — specialty coffee, cold brew, fruit tea, matcha, juice, milk tea, and quiet workspace/guest reception (`07:00 – 22:30`, **15% discount** for apartment residents).
   - **Floors 3–6**: **12 fully furnished luxury serviced apartments** for nightly & monthly stays:
     - **8× 1-Bedroom (`30m²`)** — units `P.301, P.302, P.401, P.402, P.501, P.502, P.601, P.602` (`1.450.000đ/đêm`, `17.000.000đ/tháng`).
@@ -26,10 +26,10 @@
 | Layer | Technology | Live Configuration / Details |
 | :--- | :--- | :--- |
 | **Frontend** | Zero-build Vanilla **HTML5, CSS3, Tailwind CSS CDN, ES6+ JS** | Unminified, no bundler/Webpack/Vite. Hanoi Jade design tokens in `js/config/tailwind-config.js`. |
-| **Cloud Database** | **Firebase Realtime Database** (Spark Free — 1 GB storage, 10 GB/mo downloads) | Project `natif-firebase` (`asia-southeast1`): `https://natif-firebase-default-rtdb.asia-southeast1.firebasedatabase.app/site.json`. Currently **~87 KB** (all images hosted on Cloudinary CDN). Optional Cloudflare Workers KV also supported. |
-| **Image CDN** | **Cloudinary** (Free — 25 GB/mo, auto WebP/AVIF via `f_auto,q_auto`) | Pre-configured in `js/config/config.js`: `cloudName: 'dxr3fz1s'`, unsigned `uploadPreset: 'w47wuqhx'`, `folder: 'natif'`. **ImgBB** API also supported as an alternative in Admin. |
+| **Cloud Database** | **Firebase Realtime Database** (Spark Free — 1 GB storage, 10 GB/mo downloads) | Project `natif-firebase` (`asia-southeast1`):<br>- Public/CMS root: `.../site.json` (~87 KB, all images on Cloudinary CDN).<br>- Separated Revenue/Invoice history: `.../bookings/{YYYY-MM}/{HD-...}.json` (with `localStorage` mirror `natif_bookings_local_cache`) so public visitors never download booking history. |
+| **Image CDN** | **Cloudinary** (Free — 25 GB/mo, auto WebP/AVIF via `f_auto,q_auto`) | Pre-configured in `js/config/config.js`: `cloudName: 'dxr3fz1s'`, unsigned `uploadPreset: 'w47wuqhx'`, `folder: 'natif'`. Media Store probes real Cloudinary byte sizes via `HEAD` (`Content-Length`, cached in `localStorage: natif_cloudinary_size_cache`) for the `/ 50 MB Cloudinary` meter and `CDN • XXX KB` badges. |
 | **Client Cache** | **IndexedDB** (`natif_cache_idb` → `site_cache`) | Single key `site` mirroring Firebase `/site` 1-to-1 (`~87 KB`), with `objStore.clear()` before write, `db.close()`, `onversionchange`, `onblocked`, and timeout guards (`2s` open / `3s` read). Actual Cloudinary images are cached automatically by browser HTTP Disk Cache (`max-age=31536000, immutable`). |
-| **i18n** | Custom bilingual engine (`js/config/i18n.js`) | Full **Vietnamese (`vi`) / English (`en`)** switcher synced across `index.html`, `detail.html`, and `admin.html`. |
+| **Theme & i18n** | Custom Dark/Light engine (`js/config/theme.js`) + Bilingual engine (`js/config/i18n.js`) | High-contrast Hanoi Jade Dark Mode (`html.dark`, `localStorage: natif_color_mode`, cross-tab sync, toggle on both Client & Admin headers) + full **Vietnamese (`vi`) / English (`en`)** switcher. |
 
 ---
 
@@ -37,7 +37,9 @@
 
 ```text
 frontend/natif/
+├── AGENTS.md                             <-- Dedicated AI agent rules & constraints
 ├── PROJECT_CONTEXT_AI.md                 <-- This AI handoff & architecture document
+├── USER_GUIDE.md                         <-- Vietnamese User & Admin Operations Guide
 ├── stich-html/                           <-- Original Stitch raw HTML exports (reference only)
 └── stitch-clouldflare/                   <-- PRODUCTION STATIC WEB ROOT (upload this folder to Cloudflare)
     ├── index.html                        <-- Public Homepage shell (@extends ./components/web/layout.html)
@@ -48,7 +50,8 @@ frontend/natif/
     │   ├── site-cloudinary-backup.json   <-- Full Cloudinary CDN backup JSON (importable via Admin)
     │   └── site-local-img-backup.json    <-- Local ./img/<album>/ backup JSON (1-click failover if needed)
     ├── css/
-    │   └── style.css                     <-- Responsive root rem scale (13px desktop / 14.5px mobile), Material Symbols, toast, scrollbars
+    │   ├── style.css                     <-- Responsive root rem scale (13px desktop / 14.5px mobile), Material Symbols, toast, scrollbars
+    │   └── layouts.css                   <-- Visitor Layout Engine (`classic | cinematic | luminous | vivid` full-screen/aurora/glass themes)
     ├── img/
     │   ├── logo.png, hero_hang_bun.jpg, apt_1br_30m2.jpg, apt_2br_50m2.jpg, natif_cafe_mezzanine.jpg
     │   ├── apt1br/ (10), apt2br/ (10), coffeeSpace/ (21), coffeeMenu/ (5), caphe-t1-2-anh-that/ (26), general/ (1)
@@ -64,7 +67,7 @@ frontend/natif/
     │   │   ├── pricing.html              <-- Transparent nightly/monthly pricing & building overview table
     │   │   ├── contact.html              <-- Composes contact/channels.html + contact/visit.html (booking-form commented out)
     │   │   ├── contact/
-    │   │   │   ├── channels.html         <-- Direct Hotline, Zalo, WhatsApp & address card
+    │   │   │   ├── channels.html         <-- Direct Zalo, WhatsApp, Facebook & YouTube link cards (with inline brand SVG logos)
     │   │   │   ├── visit.html            <-- Hibiki-style "Ghé thăm NATIF / Visit Us" card
     │   │   │   └── booking-form.html     <-- Optional online booking form (currently commented out in contact.html)
     │   │   ├── footer.html               <-- Footer + Admin CMS link
@@ -72,24 +75,26 @@ frontend/natif/
     │   │   └── detail/
     │   │       └── content.html          <-- 1BR/2BR switcher, tall object-contain album slider, specs & direct contact card
     │   └── admin/
-    │       ├── header.html               <-- Clickable NATIF Admin logo (-> index.html), VN/EN toggle, Cancel/Revert, Save & Publish
-    │       ├── dashboard.html            <-- Composes dashboard/kpi-summary.html + dashboard/tab-navigation.html
-    │       ├── dashboard/
-    │       │   ├── kpi-summary.html      <-- 4 live KPI cards (2x2 mobile, 4-col desktop)
-    │       │   └── tab-navigation.html   <-- 6-tab nav bar + site.json Export/Import
-    │       └── panels/
-    │           ├── rooms.html            <-- Tab 1: Nightly/Monthly rates + 12-unit (P.301–P.603) status table
-    │           ├── info.html             <-- Tab 2: Hotline + 1-click Zalo/WhatsApp generator, Hero & Apartment VN/EN copy
-    │           ├── cafe.html             <-- Tab 3: Café hours/discount/desc + 42-item Menu CRUD (in-header sort/filter, active/pending/deleted)
-    │           ├── gallery.html          <-- Tab 4: Shell composing 5 child components under panels/gallery/
-    │           ├── gallery/
-    │           │   ├── background-customizer.html <-- Theme bg color/image & overlay customizer
-    │           │   ├── featured-slots.html        <-- 4 Featured Slots (Hero -> 1BR -> 2BR -> NATIF Café) with Slide/Cover CRUD
-    │           │   ├── media-store.html           <-- Media Store manager (Upload, Albums, Grid/List, Sort, Multi-Select, 50MB meter)
-    │           │   ├── media-picker-modal.html    <-- Unified Slide & Cover Picker Modal (★ Cover, Grid/List, Shift+Click, Select All)
-    │           │   └── media-detail-modal.html    <-- Media Detail & Zoom/Pan Modal (50–300%, drag-to-pan, keyboard nav)
-    │           ├── inquiries.html        <-- Tab 5: Booking inquiries list (Confirm / Delete)
-    │           └── database.html         <-- Tab 6: Firebase/KV config + Cloudinary/ImgBB config + 1-click Base64→Cloud migration
+    │   │   ├── header.html               <-- Clickable NATIF Admin logo, Dark/Light toggle, VN/EN toggle, Change Password, Logout (global Save/Cancel removed — Modal CRUD saves directly)
+    │   │   ├── dashboard.html            <-- Composes dashboard/kpi-summary.html + dashboard/tab-navigation.html
+    │   │   ├── dashboard/
+    │   │   │   ├── kpi-summary.html      <-- 4 live KPI cards (2x2 mobile, 4-col desktop)
+    │   │   │   └── tab-navigation.html   <-- Deep-linked `<a href="#<tab>">` nav bar + Copy link tab button (`#inquiries`, `#revenue`, `#database` currently commented out)
+    │   │   └── panels/
+    │   │       ├── rooms.html            <-- Tab `#rooms`: 1BR/2BR Rate Modal CRUD + Apt Copy & Cover/Slide Cards (reusing Gallery modals) + [hidden] 12-unit Room Board & Checkout/Bill modals
+    │   │       ├── info.html             <-- Tab `#info`: Ordered to match homepage — (1) Hero Intro + Hero Cover/Slide Card, (2) Contact, Bilingual Address & Full-Height Google Maps (all Modal CRUD)
+    │   │       ├── cafe.html             <-- Tab `#cafe`: Café Info + Cover/Slide Card (Modal CRUD) + Read-only Menu Table (in-header sort/filter + Create/Edit Drink Modal, 1 photo/drink)
+    │   │       ├── gallery.html          <-- Tab `#gallery`: Shell composing 5 child components under panels/gallery/ (`background-customizer.html` temporarily hidden)
+    │   │       ├── layout.html           <-- Tab `#layout`: Visitor Layout Switcher (`classic | cinematic | luminous | vivid`) with live `?previewLayout=` preview
+    │   │       ├── gallery/
+    │   │       │   ├── background-customizer.html <-- [Temporarily hidden] Theme bg color/image & overlay customizer
+    │   │       │   ├── featured-slots.html        <-- 4 Featured Slots (Hero -> 1BR -> 2BR -> NATIF Café) with Slide/Cover CRUD
+    │   │       │   ├── media-store.html           <-- Cloudinary CDN Media Store (Real MB/50MB meter, inline Rename Save/Cancel, Albums, Grid/List, Sort, Shift+Click)
+    │   │       │   ├── media-picker-modal.html    <-- Shared Slide & Cover Picker Modal (reused in #gallery, #info, #rooms, #cafe)
+    │   │       │   └── media-detail-modal.html    <-- Shared Media Detail & Zoom/Pan Modal (reused in #gallery, #info, #rooms, #cafe)
+    │   │       ├── inquiries.html        <-- [Tab hidden] Phone/Zalo/WhatsApp Booking CRUD + 2-way sync with #rooms
+    │   │       ├── revenue.html          <-- [Tab hidden] Revenue KPIs, NoSQL date/customer/< > amount filters, Bill Reprint, Cancel+Audit Note modal (no delete), CSV export
+    │   │       └── database.html         <-- [Tab hidden] Firebase/KV config + Cloudinary/ImgBB config + Base64→Cloud migration
     └── js/
         ├── main.js                       <-- Homepage orchestrator (boots via NatifClientApp.boot)
         ├── detail.js                     <-- Detail page orchestrator
@@ -97,9 +102,10 @@ frontend/natif/
         ├── models/
         │   └── apartment.js              <-- OOP models: Apartment, OneBedroomApartment, TwoBedroomApartment, ApartmentFactory
         ├── config/
-        │   ├── core.js                   <-- Shared loader injecting config.js, components.js, i18n/{vi,en}.js, i18n.js & storage.js (module)
+        │   ├── core.js                   <-- Shared loader injecting config.js, theme.js, components.js, i18n/{vi,en}.js, i18n.js & storage.js (module)
         │   ├── tailwind-config.js        <-- Hanoi Jade colors & rem-based typography/spacing/radius tokens
         │   ├── config.js                 <-- Firebase (`natif-firebase`) & Cloudinary (`dxr3fz1s` / `w47wuqhx`) credentials
+        │   ├── theme.js                  <-- Shared Light/Dark Mode controller (`localStorage: natif_color_mode`, cross-tab sync, zero MutationObserver)
         │   ├── components.js             <-- Recursive layout inheritance (`data-extends`, `data-yield`, `data-component`)
         │   ├── i18n.js                   <-- Bilingual VI/EN engine (`window.NatifI18n`), reads `window.NatifI18nDicts`
         │   ├── i18n/
@@ -121,23 +127,45 @@ frontend/natif/
         │   │   └── drink-menu.js         <-- `class CafeDrinkMenu` (Row 2: 2-col split menu, -15% calc, Up/Down keys, Lightbox sidebar)
         │   └── header.js, hero.js, apartments.js, gallery.js, pricing.js, contact.js, footer.js, detail.js
         └── admin/
+            ├── auth.js                   <-- Admin SHA-256 auth (6-month / 180-day cross-tab `localStorage` session + cross-tab logout sync)
             ├── utils.js                  <-- `loadPanelTemplate` (resolves nested `[data-component]`), `compressImageFile`, `uploadImageToCloud`, `persist`, `showToast`
-            ├── header.js                 <-- KPIs, Tab switcher, Cancel/Publish & JSON Export/Import
+            ├── booking-service.js        <-- Shared OOP `BookingSyncService` (4-state room colors, date format, 2-way `units` <-> `inquiries` sync, clear-on-avail)
+            ├── bookings-store.js         <-- Shared OOP `BookingsStore` (Firebase `/bookings/{YYYY-MM}/{HD-...}.json` + `localStorage` mirror)
+            ├── header.js                 <-- KPIs, Hash-routed Tab switcher, Copy-tab-link, Header address sync
             └── panels/
-                ├── rooms.js, info.js, inquiries.js, database.js
-                ├── cafe.js               <-- Thin orchestrator composing `CafeInfoForm` & `CafeMenuTable` (`window.NatifCafeAdminModules`)
+                ├── info.js               <-- Modal CRUD for Hero Intro + Hero Cover/Slides (reusing Gallery modals) + Contact/Address/Google Maps
+                ├── database.js
+                ├── rooms.js              <-- Thin orchestrator composing 5 OOP modules in `window.NatifRoomsAdminModules`
+                ├── rooms/
+                │   ├── rate-editor.js           <-- `class RoomRateEditor` (1BR/2BR Rate Modal CRUD)
+                │   ├── apt-copy-modal.js        <-- `class RoomAptCopyEditor` (1BR/2BR Copy Modal + shared Gallery Cover/Slide Picker)
+                │   ├── room-booking-modal.js    <-- `class RoomBookingModal` (Room guest/dates/status edit, auto-clear on `avail`)
+                │   ├── checkout-modal.js        <-- `class RoomCheckoutModal` (Check-out calculation, Print Bill, Save to `/bookings`)
+                │   └── room-board.js            <-- `class RoomBoardManager` (Color-coded List/Grid views, in-header sort/filter)
+                ├── inquiries.js          <-- Thin orchestrator composing 2 OOP modules in `window.NatifInquiriesAdminModules`
+                ├── inquiries/
+                │   ├── inquiry-booking-modal.js <-- `class InquiryBookingModal` (Phone/Zalo/WhatsApp booking + room assignment sync)
+                │   └── inquiry-table.js         <-- `class InquiryTableManager` (Status pills, search, 1-click check-in)
+                ├── revenue.js            <-- Thin orchestrator composing 3 OOP modules in `window.NatifRevenueAdminModules`
+                ├── revenue/
+                │   ├── bill-printer.js          <-- `class BillPrinter` (Print-ready A5/PDF receipt with cancelled watermark & audit note)
+                │   ├── revenue-analytics.js     <-- `class RevenueAnalytics` (Live KPIs excluding cancelled invoices)
+                │   └── revenue-panel.js         <-- `class RevenuePanelManager` (Date/customer/< > amount filters, Cancel+Note modal, CSV export)
+                ├── cafe.js               <-- Thin orchestrator composing 3 OOP modules in `window.NatifCafeAdminModules`
                 ├── cafe/
-                │   ├── cafe-info-form.js        <-- `class CafeInfoForm` (hours, discount, VI/EN descriptions)
-                │   └── cafe-menu-table.js       <-- `class CafeMenuTable` (42-item CRUD, in-header sort/filter, 3-state status, 1-photo/drink)
-                ├── gallery.js            <-- Thin mediator/orchestrator instantiating the 5 OOP classes in `window.NatifGalleryModules`
+                │   ├── cafe-info-form.js        <-- `class CafeInfoForm` (Café Info Modal + shared Gallery Cover/Slide Picker)
+                │   ├── cafe-drink-modal.js      <-- `class CafeDrinkModal` (Create/Edit drink modal + 1-photo Cloudinary upload)
+                │   └── cafe-menu-table.js       <-- `class CafeMenuTable` (Read-only table with in-header sort/filter & modal triggers)
+                ├── gallery.js            <-- Orchestrator + Cloudinary `HEAD` real-size prober wiring 5 OOP classes in `window.NatifGalleryModules`
+                ├── layout.js             <-- Thin orchestrator composing `layout-presets.js`, `layout-preview.js`, `layout-grid.js` & child presets (`layout/presets/{classic,cinematic,luminous,vivid}.js`)
                 └── gallery/
                     ├── background-customizer.js <-- `class BackgroundCustomizer`
                     ├── featured-slots.js        <-- `class FeaturedSlotsManager`
-                    ├── media-store.js           <-- `class MediaStoreManager` (Grid/List render, sort, single-item CRUD)
+                    ├── media-store.js           <-- `class MediaStoreManager` (Grid/List, sort, inline Rename Save/Cancel, CDN size badges)
                     ├── media-store-albums.js    <-- `class MediaStoreAlbums` (album filter tabs, create/delete custom albums, batch upload)
                     ├── media-store-bulk.js      <-- `class MediaStoreBulkActions` (Shift+Click, instant selection UI, bulk move/cover/delete)
-                    ├── media-picker-modal.js    <-- `class MediaPickerModal`
-                    └── media-detail-modal.js    <-- `class MediaDetailModal`
+                    ├── media-picker-modal.js    <-- `class MediaPickerModal` (reused across #gallery, #info, #rooms, #cafe)
+                    └── media-detail-modal.js    <-- `class MediaDetailModal` (reused across #gallery, #info, #rooms, #cafe)
 ```
 
 ---
@@ -161,12 +189,14 @@ frontend/natif/
     "phone": "093 305 1007",
     "zaloUrl": "https://zalo.me/0933051007",
     "whatsappUrl": "https://wa.me/84933051007",
+    "facebookUrl": "https://www.facebook.com/...",
+    "youtubeUrl": "https://www.youtube.com/...",
     "heroPhoto": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/...",
     "heroPhotoIds": ["media-...", "space-18"],
     "heroDescVi": "...", "heroDescEn": "...",
     "aptSubVi": "...", "aptSubEn": "..."
   },
-  "theme": { "bgMode": "color|image", "bgColor": "#F8FAF8", "bgLabel": "...", "bgImage": "" },
+  "theme": { "layout": "classic|cinematic|luminous|vivid", "bgMode": "color|image", "bgColor": "#F8FAF8", "bgLabel": "...", "bgImage": "" },
   "apartments": { "1br": { "nightly", "monthly", "photo", "slidePhotoIds": ["..."], "descVi", "descEn" }, "2br": { ... } },
   "units": [ { "code": "P.301", "floor": 3, "type": "1br|2br", "status": "available|occupied|maintenance", "note": "" } ],
   "cafe": {

@@ -53,7 +53,7 @@
           const roomType = btn.getAttribute('data-select-room');
           const select = document.getElementById('booking-room-select');
           if (select && roomType) select.value = roomType;
-          document.getElementById('lien-he')?.scrollIntoView({ behavior: 'smooth' });
+          document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
         });
       });
 
