@@ -20,9 +20,11 @@ Before making edits:
 - **Zero-build static site**: Keep `stitch-clouldflare/` pure unminified HTML5, Tailwind CDN, and ES6+ JS. Never rename `stitch-clouldflare/`. Never add `wrangler.jsonc`, `wrangler.toml`, or `_worker.js` inside it.
 - **Cloudflare clean URLs & English URL fragments**:
   - Normalize homepage nav links from `./index.html#<id>` to `#<id>` on `index.html` (keep `./index.html#<id>` on `detail.html`) so Cloudflare's `/index.html` → `/` redirect never triggers a reload.
-  - Use English URL fragments (`#apartments`, `#cafe/<slug>`, `#gallery/<albumId>`, `#pricing`, `#contact`, `detail.html#1br`/`#2br`, `admin.html#rooms`/`#cafe`/`#gallery`/`#info`) with async `requestAnimationFrame` scroll in `client-core.js`.
+  - Use English URL fragments (`#apartments`, `#cafe/<slug>`, `#gallery/<albumId>`, `#pricing`, `#contact`, `detail.html#1br`/`#2br`, `admin.html#rooms`/`#cafe`/`#gallery`/`#layout`/`#info`) with async `requestAnimationFrame` scroll in `client-core.js`.
 - **Admin OOP Modal CRUD & Shared Components**:
-  - Active Admin tabs (`#rooms`, `#cafe`, `#info`) use read-only summary cards/tables + Modal CRUD saving directly to Firebase (no global Header Save/Cancel buttons).
+  - Active Admin tabs (`#rooms`, `#cafe`, `#info`, `#layout`) use read-only summary cards/tables + Modal CRUD or instant preset cards saving directly to Firebase (no global Header Save/Cancel buttons).
+  - **Visitor Layout Switcher (`#layout`)**: Modular OOP panel (`js/admin/panels/layout.js` → `layout/{layout-presets,layout-preview,layout-grid}.js` + child presets `layout/presets/{classic,cinematic,luminous,vivid}.js`) persisting `/theme/layout` to Firebase, applied via `<html data-natif-layout="...">` (`css/layouts.css`) with `?previewLayout=<id>` live preview.
+  - **Contact Channels**: `components/web/contact/channels.html` displays Zalo, WhatsApp, Facebook, and YouTube (with inline brand SVG logos; building address card removed) synced from `info.zaloUrl`, `info.whatsappUrl`, `info.facebookUrl`, `info.youtubeUrl` in Admin `#info`.
   - Reuse shared Gallery `MediaPickerModal` & `MediaDetailModal` across `#gallery`, `#info`, `#rooms`, and `#cafe`.
   - Keep `BookingSyncService` (`js/admin/booking-service.js`) and `BookingsStore` (`js/admin/bookings-store.js`, Firebase `/bookings/{YYYY-MM}`) as single sources of truth for room/inquiry/revenue flows; never allow deleting invoices (cancel + audit note only).
 - **Theme, Auth & Mobile**:

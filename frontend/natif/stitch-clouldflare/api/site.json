@@ -1148,7 +1148,8 @@
     "bgColor": "#F8FAF8",
     "bgImage": "",
     "bgLabel": "Giấy dó (Mặc định)",
-    "bgMode": "color"
+    "bgMode": "color",
+    "layout": "classic"
   },
   "units": [
     {

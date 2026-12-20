@@ -9,7 +9,7 @@
 (function () {
   'use strict';
 
-  const VALID_TABS = new Set(['hero', 'rooms', 'cafe', 'inquiries', 'revenue', 'info', 'gallery', 'guide', 'analytics', 'database']);
+  const VALID_TABS = new Set(['hero', 'rooms', 'cafe', 'inquiries', 'revenue', 'info', 'gallery', 'layout', 'guide', 'analytics', 'database']);
   const SUPERADMIN_TABS = new Set(['analytics', 'inquiries', 'revenue', 'database']);
 
   function isTabAllowed(tab) {

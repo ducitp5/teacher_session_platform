@@ -1,0 +1,32 @@
+<!-- Admin Panel: Client Visitor Layout Switcher (components/admin/panels/layout.html) -->
+<section class="flex flex-col gap-6">
+  <div class="bg-light-surface-container-lowest rounded-lg p-5 sm:p-6 shadow-sm flex flex-col gap-5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <h2 data-i18n="layoutTitle" class="font-title text-title-lg text-light-on-surface">Giao diện hiển thị Trang chủ (Visitor Layout)</h2>
+          <span id="active-layout-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-label text-label-sm">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+            <span id="active-layout-name">Cổ điển (Classic)</span>
+          </span>
+        </div>
+        <p data-i18n="layoutSub" class="font-body text-body-md text-light-on-surface-variant">
+          Chọn phong cách bố cục cho khách truy cập (hỗ trợ toàn màn hình, hiệu ứng ánh sáng pha lê và chuyển động mượt mà). Bạn có thể bấm <strong>Xem trước</strong> trước khi áp dụng lên Firebase.
+        </p>
+      </div>
+
+      <a
+        href="./index.html"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:border-light-primary hover:text-light-primary font-label text-label-sm transition-colors whitespace-nowrap"
+      >
+        <span class="material-symbols-outlined text-[17px]" aria-hidden="true">open_in_new</span>
+        <span data-i18n="viewSite">Xem trang chủ</span>
+      </a>
+    </div>
+
+    <!-- 4 Curated Layout Cards -->
+    <div id="layout-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+  </div>
+</section>

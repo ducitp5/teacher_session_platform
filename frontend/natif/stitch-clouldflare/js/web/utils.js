@@ -112,8 +112,88 @@
     return list;
   }
 
+  const VALID_LAYOUTS = new Set(['classic', 'cinematic', 'luminous', 'vivid']);
+  let revealObserver = null;
+
+  function resolveActiveLayout(data) {
+    try {
+      const preview = String(new URLSearchParams(window.location.search).get('previewLayout') || '')
+        .trim()
+        .toLowerCase();
+      if (VALID_LAYOUTS.has(preview)) return { layout: preview, isPreview: true };
+    } catch (_) {}
+    const saved = String(data?.theme?.layout || 'classic')
+      .trim()
+      .toLowerCase();
+    return { layout: VALID_LAYOUTS.has(saved) ? saved : 'classic', isPreview: false };
+  }
+
+  function setupLayoutReveal(layout) {
+    const sections = document.querySelectorAll('main > section:not(#hero-section)');
+    if (revealObserver) {
+      revealObserver.disconnect();
+      revealObserver = null;
+    }
+
+    if (layout === 'classic' || typeof IntersectionObserver === 'undefined') {
+      sections.forEach((sec) => {
+        sec.classList.remove('natif-reveal-ready', 'natif-revealed');
+      });
+      return;
+    }
+
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('natif-revealed');
+            revealObserver?.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    sections.forEach((sec) => {
+      if (!sec.classList.contains('natif-revealed')) {
+        sec.classList.add('natif-reveal-ready');
+        revealObserver.observe(sec);
+      }
+    });
+  }
+
+  function renderLayoutPreviewBanner(layout, isPreview) {
+    const existing = document.getElementById('natif-layout-preview-banner');
+    if (!isPreview) {
+      existing?.remove();
+      return;
+    }
+    if (existing) return;
+    const labels = {
+      classic: 'Cổ điển (Classic)',
+      cinematic: 'Điện ảnh Toàn màn hình (Cinematic)',
+      luminous: 'Pha lê Ánh sáng (Luminous Aurora)',
+      vivid: 'Boutique Resort Sống động (Vivid)'
+    };
+    const bar = document.createElement('div');
+    bar.id = 'natif-layout-preview-banner';
+    bar.className =
+      'fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-4 py-2.5 rounded-full bg-black/85 text-white text-label-sm font-label shadow-2xl border border-white/20 backdrop-blur-md';
+    bar.innerHTML = `
+      <span class="material-symbols-outlined text-[18px] text-amber-300" aria-hidden="true">visibility</span>
+      <span>Đang xem trước Layout: <strong>${escapeHtml(labels[layout] || layout)}</strong></span>
+      <button type="button" onclick="window.close()" class="ml-1 px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white text-[12px] transition-colors">Đóng</button>
+    `;
+    document.body.appendChild(bar);
+  }
+
   function applySiteTheme(data) {
     const theme = data?.theme || {};
+    const { layout, isPreview } = resolveActiveLayout(data);
+    document.documentElement.setAttribute('data-natif-layout', layout);
+    setupLayoutReveal(layout);
+    renderLayoutPreviewBanner(layout, isPreview);
+
     const shell = document.getElementById('page-shell');
     if (theme.bgMode === 'image' && theme.bgImage) {
       document.body.classList.add('natif-has-bg-image');

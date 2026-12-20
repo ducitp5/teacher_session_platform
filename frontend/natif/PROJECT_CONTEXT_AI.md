@@ -50,7 +50,8 @@ frontend/natif/
     │   ├── site-cloudinary-backup.json   <-- Full Cloudinary CDN backup JSON (importable via Admin)
     │   └── site-local-img-backup.json    <-- Local ./img/<album>/ backup JSON (1-click failover if needed)
     ├── css/
-    │   └── style.css                     <-- Responsive root rem scale (13px desktop / 14.5px mobile), Material Symbols, toast, scrollbars
+    │   ├── style.css                     <-- Responsive root rem scale (13px desktop / 14.5px mobile), Material Symbols, toast, scrollbars
+    │   └── layouts.css                   <-- Visitor Layout Engine (`classic | cinematic | luminous | vivid` full-screen/aurora/glass themes)
     ├── img/
     │   ├── logo.png, hero_hang_bun.jpg, apt_1br_30m2.jpg, apt_2br_50m2.jpg, natif_cafe_mezzanine.jpg
     │   ├── apt1br/ (10), apt2br/ (10), coffeeSpace/ (21), coffeeMenu/ (5), caphe-t1-2-anh-that/ (26), general/ (1)
@@ -66,7 +67,7 @@ frontend/natif/
     │   │   ├── pricing.html              <-- Transparent nightly/monthly pricing & building overview table
     │   │   ├── contact.html              <-- Composes contact/channels.html + contact/visit.html (booking-form commented out)
     │   │   ├── contact/
-    │   │   │   ├── channels.html         <-- Direct Hotline, Zalo, WhatsApp & address card
+    │   │   │   ├── channels.html         <-- Direct Zalo, WhatsApp, Facebook & YouTube link cards (with inline brand SVG logos)
     │   │   │   ├── visit.html            <-- Hibiki-style "Ghé thăm NATIF / Visit Us" card
     │   │   │   └── booking-form.html     <-- Optional online booking form (currently commented out in contact.html)
     │   │   ├── footer.html               <-- Footer + Admin CMS link
@@ -84,6 +85,7 @@ frontend/natif/
     │   │       ├── info.html             <-- Tab `#info`: Ordered to match homepage — (1) Hero Intro + Hero Cover/Slide Card, (2) Contact, Bilingual Address & Full-Height Google Maps (all Modal CRUD)
     │   │       ├── cafe.html             <-- Tab `#cafe`: Café Info + Cover/Slide Card (Modal CRUD) + Read-only Menu Table (in-header sort/filter + Create/Edit Drink Modal, 1 photo/drink)
     │   │       ├── gallery.html          <-- Tab `#gallery`: Shell composing 5 child components under panels/gallery/ (`background-customizer.html` temporarily hidden)
+    │   │       ├── layout.html           <-- Tab `#layout`: Visitor Layout Switcher (`classic | cinematic | luminous | vivid`) with live `?previewLayout=` preview
     │   │       ├── gallery/
     │   │       │   ├── background-customizer.html <-- [Temporarily hidden] Theme bg color/image & overlay customizer
     │   │       │   ├── featured-slots.html        <-- 4 Featured Slots (Hero -> 1BR -> 2BR -> NATIF Café) with Slide/Cover CRUD
@@ -155,6 +157,7 @@ frontend/natif/
                 │   ├── cafe-drink-modal.js      <-- `class CafeDrinkModal` (Create/Edit drink modal + 1-photo Cloudinary upload)
                 │   └── cafe-menu-table.js       <-- `class CafeMenuTable` (Read-only table with in-header sort/filter & modal triggers)
                 ├── gallery.js            <-- Orchestrator + Cloudinary `HEAD` real-size prober wiring 5 OOP classes in `window.NatifGalleryModules`
+                ├── layout.js             <-- Thin orchestrator composing `layout-presets.js`, `layout-preview.js`, `layout-grid.js` & child presets (`layout/presets/{classic,cinematic,luminous,vivid}.js`)
                 └── gallery/
                     ├── background-customizer.js <-- `class BackgroundCustomizer`
                     ├── featured-slots.js        <-- `class FeaturedSlotsManager`
@@ -186,12 +189,14 @@ frontend/natif/
     "phone": "093 305 1007",
     "zaloUrl": "https://zalo.me/0933051007",
     "whatsappUrl": "https://wa.me/84933051007",
+    "facebookUrl": "https://www.facebook.com/...",
+    "youtubeUrl": "https://www.youtube.com/...",
     "heroPhoto": "https://res.cloudinary.com/dxr3fz1s/image/upload/f_auto,q_auto/...",
     "heroPhotoIds": ["media-...", "space-18"],
     "heroDescVi": "...", "heroDescEn": "...",
     "aptSubVi": "...", "aptSubEn": "..."
   },
-  "theme": { "bgMode": "color|image", "bgColor": "#F8FAF8", "bgLabel": "...", "bgImage": "" },
+  "theme": { "layout": "classic|cinematic|luminous|vivid", "bgMode": "color|image", "bgColor": "#F8FAF8", "bgLabel": "...", "bgImage": "" },
   "apartments": { "1br": { "nightly", "monthly", "photo", "slidePhotoIds": ["..."], "descVi", "descEn" }, "2br": { ... } },
   "units": [ { "code": "P.301", "floor": 3, "type": "1br|2br", "status": "available|occupied|maintenance", "note": "" } ],
   "cafe": {
