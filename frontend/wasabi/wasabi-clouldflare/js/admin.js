@@ -42,7 +42,16 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
               <label class="text-xs font-bold">Địa chỉ (VN)<input name="addressVi" value="${escapeHtml(v.addressVi)}" class="mt-1 w-full rounded-lg border-slate-300 dark:bg-wasabi-dark-surface text-sm" /></label>
               <label class="text-xs font-bold">Giờ mở cửa<input name="hours" value="${escapeHtml(v.hours)}" class="mt-1 w-full rounded-lg border-slate-300 dark:bg-wasabi-dark-surface text-sm" /></label>
-              <label class="text-xs font-bold">Ảnh (URL / ./img/...)<input name="photo" value="${escapeHtml(v.photo)}" class="mt-1 w-full rounded-lg border-slate-300 dark:bg-wasabi-dark-surface text-sm" /></label>
+              <div class="text-xs font-bold">
+                <span>Ảnh (Cloudinary CDN / ./img/...)</span>
+                <div class="mt-1 flex items-center gap-2">
+                  <input name="photo" value="${escapeHtml(v.photo)}" class="flex-1 min-w-0 rounded-lg border-slate-300 dark:bg-wasabi-dark-surface text-sm" />
+                  <label class="shrink-0 px-3 py-2 rounded-lg bg-wasabi-cream dark:bg-wasabi-dark-surface text-wasabi-primary cursor-pointer hover:bg-wasabi-primary hover:text-white transition-colors">
+                    Upload
+                    <input type="file" accept="image/*" data-upload-venue="${idx}" class="hidden" />
+                  </label>
+                </div>
+              </div>
             </div>
             <label class="block text-xs font-bold">Mô tả ngắn (VN)<textarea name="shortDescVi" rows="2" class="mt-1 w-full rounded-lg border-slate-300 dark:bg-wasabi-dark-surface text-sm">${escapeHtml(v.shortDescVi)}</textarea></label>
             <label class="block text-xs font-bold">Câu chuyện chi tiết (VN)<textarea name="storyVi" rows="3" class="mt-1 w-full rounded-lg border-slate-300 dark:bg-wasabi-dark-surface text-sm">${escapeHtml(v.storyVi)}</textarea></label>
@@ -69,6 +78,27 @@
           storyVi: fd.get('storyVi')
         });
         await persist(siteData);
+      });
+    });
+
+    root.querySelectorAll('input[data-upload-venue]').forEach((input) => {
+      input.addEventListener('change', async () => {
+        const file = input.files?.[0];
+        if (!file) return;
+        const idx = Number(input.getAttribute('data-upload-venue'));
+        const form = input.closest('form');
+        const photoInput = form?.querySelector('input[name="photo"]');
+        try {
+          window.WasabiAdminUtils.showToast('Đang tải ảnh lên Cloudinary...');
+          const url = await window.WasabiAdminUtils.uploadImageToCloud(file, file.name);
+          if (photoInput) photoInput.value = url;
+          siteData.venues[idx].photo = url;
+          await persist(siteData);
+        } catch (err) {
+          window.WasabiAdminUtils.showToast(err?.message || 'Lỗi tải ảnh lên Cloudinary', true);
+        } finally {
+          input.value = '';
+        }
       });
     });
   }
@@ -147,7 +177,16 @@
           <label class="text-xs font-bold">Hotline<input name="phone" value="${escapeHtml(info.phone)}" class="mt-1 w-full rounded-lg border-slate-300 dark:bg-wasabi-dark-surface text-sm" /></label>
           <label class="text-xs font-bold">Zalo URL<input name="zaloUrl" value="${escapeHtml(info.zaloUrl)}" class="mt-1 w-full rounded-lg border-slate-300 dark:bg-wasabi-dark-surface text-sm" /></label>
           <label class="text-xs font-bold">Khu vực (VN)<input name="areaAddressVi" value="${escapeHtml(info.areaAddressVi)}" class="mt-1 w-full rounded-lg border-slate-300 dark:bg-wasabi-dark-surface text-sm" /></label>
-          <label class="text-xs font-bold">Ảnh Hero<input name="heroPhoto" value="${escapeHtml(info.heroPhoto)}" class="mt-1 w-full rounded-lg border-slate-300 dark:bg-wasabi-dark-surface text-sm" /></label>
+          <div class="text-xs font-bold">
+            <span>Ảnh Hero (Cloudinary CDN / ./img/...)</span>
+            <div class="mt-1 flex items-center gap-2">
+              <input name="heroPhoto" value="${escapeHtml(info.heroPhoto)}" class="flex-1 min-w-0 rounded-lg border-slate-300 dark:bg-wasabi-dark-surface text-sm" />
+              <label class="shrink-0 px-3 py-2 rounded-lg bg-wasabi-cream dark:bg-wasabi-dark-surface text-wasabi-primary cursor-pointer hover:bg-wasabi-primary hover:text-white transition-colors">
+                Upload
+                <input id="upload-hero-input" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+          </div>
         </div>
         <label class="block text-xs font-bold">Tiêu đề Hero (VN, xuống dòng bằng Enter)<textarea name="heroHeadlineVi" rows="3" class="mt-1 w-full rounded-lg border-slate-300 dark:bg-wasabi-dark-surface text-sm">${escapeHtml(info.heroHeadlineVi)}</textarea></label>
         <label class="block text-xs font-bold">Thanh thông báo trên cùng (VN)<input name="noticeVi" value="${escapeHtml(info.noticeVi)}" class="mt-1 w-full rounded-lg border-slate-300 dark:bg-wasabi-dark-surface text-sm" /></label>
@@ -167,6 +206,26 @@
       });
       await persist(siteData);
     };
+
+    const heroUpload = document.getElementById('upload-hero-input');
+    if (heroUpload) {
+      heroUpload.onchange = async () => {
+        const file = heroUpload.files?.[0];
+        if (!file) return;
+        const photoInput = document.querySelector('#info-form input[name="heroPhoto"]');
+        try {
+          window.WasabiAdminUtils.showToast('Đang tải ảnh Hero lên Cloudinary...');
+          const url = await window.WasabiAdminUtils.uploadImageToCloud(file, file.name);
+          if (photoInput) photoInput.value = url;
+          siteData.info.heroPhoto = url;
+          await persist(siteData);
+        } catch (err) {
+          window.WasabiAdminUtils.showToast(err?.message || 'Lỗi tải ảnh lên Cloudinary', true);
+        } finally {
+          heroUpload.value = '';
+        }
+      };
+    }
   }
 
   function renderDatabasePanel(root) {
@@ -175,9 +234,17 @@
     root.innerHTML = `
       <div class="space-y-6">
         <form id="db-form" class="rounded-2xl bg-white dark:bg-wasabi-dark-card p-6 shadow-soft border border-black/5 dark:border-white/10 space-y-4">
-          <h2 class="text-xl font-extrabold text-wasabi-navy dark:text-white">Cấu hình Firebase / Cloudflare KV</h2>
-          <label class="block text-xs font-bold">Firebase Realtime Database URL<input name="firebaseDatabaseUrl" value="${escapeHtml(cfg.firebaseDatabaseUrl)}" placeholder="https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app" class="mt-1 w-full rounded-lg border-slate-300 dark:bg-wasabi-dark-surface text-sm" /></label>
-          <label class="block text-xs font-bold">Cloudflare KV Worker API URL<input name="cloudflareWorkerApiUrl" value="${escapeHtml(cfg.cloudflareWorkerApiUrl)}" class="mt-1 w-full rounded-lg border-slate-300 dark:bg-wasabi-dark-surface text-sm" /></label>
+          <h2 class="text-xl font-extrabold text-wasabi-navy dark:text-white">Cấu hình Firebase &amp; Cloudinary CDN</h2>
+          <label class="block text-xs font-bold">Firebase Realtime Database URL<input name="firebaseDatabaseUrl" value="${escapeHtml(cfg.firebaseDatabaseUrl)}" placeholder="https://wasabi-firebase-default-rtdb.asia-southeast1.firebasedatabase.app" class="mt-1 w-full rounded-lg border-slate-300 dark:bg-wasabi-dark-surface text-sm" /></label>
+          <label class="block text-xs font-bold">Cloudflare KV Worker API URL (tùy chọn)<input name="cloudflareWorkerApiUrl" value="${escapeHtml(cfg.cloudflareWorkerApiUrl)}" class="mt-1 w-full rounded-lg border-slate-300 dark:bg-wasabi-dark-surface text-sm" /></label>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-black/10 dark:border-white/10">
+            <label class="block text-xs font-bold">Cloudinary Cloud Name<input name="cloudinaryCloudName" value="${escapeHtml(cfg.cloudinaryCloudName)}" placeholder="ystd9hg4" class="mt-1 w-full rounded-lg border-slate-300 dark:bg-wasabi-dark-surface text-sm" /></label>
+            <label class="block text-xs font-bold">Unsigned Upload Preset<input name="cloudinaryUploadPreset" value="${escapeHtml(cfg.cloudinaryUploadPreset)}" placeholder="wasabi_unsigned" class="mt-1 w-full rounded-lg border-slate-300 dark:bg-wasabi-dark-surface text-sm" /></label>
+            <label class="block text-xs font-bold">Cloudinary Folder<input name="cloudinaryFolder" value="${escapeHtml(cfg.cloudinaryFolder)}" placeholder="wasabi" class="mt-1 w-full rounded-lg border-slate-300 dark:bg-wasabi-dark-surface text-sm" /></label>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-wasabi-dark-muted">
+            Lưu ý bảo mật: Upload từ trình duyệt chỉ dùng <strong>Unsigned Upload Preset</strong> (tạo tại Cloudinary → Settings → Upload → Upload presets → Signing Mode: Unsigned), không nhập API Secret vào frontend.
+          </p>
           <button type="submit" class="px-5 py-2 rounded-xl bg-wasabi-primary text-white text-xs font-bold">Lưu cấu hình Cloud</button>
         </form>
 
@@ -196,7 +263,11 @@
       const fd = new FormData(e.target);
       window.SiteStorage.saveCloudConfigOverride({
         firebaseDatabaseUrl: fd.get('firebaseDatabaseUrl'),
-        cloudflareWorkerApiUrl: fd.get('cloudflareWorkerApiUrl')
+        cloudflareWorkerApiUrl: fd.get('cloudflareWorkerApiUrl'),
+        imageHostProvider: 'cloudinary',
+        cloudinaryCloudName: fd.get('cloudinaryCloudName'),
+        cloudinaryUploadPreset: fd.get('cloudinaryUploadPreset'),
+        cloudinaryFolder: fd.get('cloudinaryFolder')
       });
       showToast('Đã lưu cấu hình Cloud DB');
     };

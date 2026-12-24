@@ -23,4 +23,5 @@
   });
 
   document.write('<script type="module" src="./js/config/storage.js"><\/script>');
+  document.write('<script type="module" src="./js/config/firebase-analytics.js"><\/script>');
 })();
