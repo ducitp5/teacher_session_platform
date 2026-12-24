@@ -1,0 +1,39 @@
+<section id="news" class="py-16 sm:py-24 bg-white dark:bg-wasabi-dark-bg wasabi-reveal">
+  <div class="max-w-[1320px] mx-auto px-4 sm:px-8">
+    <!-- Asymmetric 2-Column Split (Agrie ~28% left / ~72% right) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-center">
+      <!-- Left Column: Emblem + Heading + Overlapping Pill Button -->
+      <div class="lg:col-span-4 flex flex-col items-center lg:items-start text-center lg:text-left lg:pr-6 relative z-10">
+        <span class="w-10 h-10 rounded-xl bg-wasabi-primary/10 text-wasabi-primary dark:text-emerald-300 flex items-center justify-center mb-3">
+          <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 4C11.5 9 8 13.5 8 18.5C8 23.2 11.6 27 16 27C20.4 27 24 23.2 24 18.5C24 13.5 20.5 9 16 4Z" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M16 11V24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <h2 data-i18n="news_title" class="text-2xl sm:text-3xl font-extrabold text-wasabi-navy dark:text-white tracking-tight">
+          Thông báo
+        </h2>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-wasabi-primary/70 dark:text-emerald-300/70 mt-1 mb-6">
+          NEWS &amp; EVENTS
+        </p>
+
+        <!-- Overlapping Pill Button (subtly overlaps the left edge of the cream card on desktop) -->
+        <button
+          id="news-toggle-all-btn"
+          type="button"
+          class="wasabi-pill-btn lg:translate-x-10"
+        >
+          <span data-i18n="news_more">Xem tất cả</span>
+          <span class="pill-arrow material-symbols-outlined text-lg">arrow_forward</span>
+        </button>
+      </div>
+
+      <!-- Right Column: Warm Cream Rounded Card with Dotted Row Dividers -->
+      <div class="lg:col-span-8">
+        <div class="rounded-[24px] bg-wasabi-cream dark:bg-wasabi-dark-surface px-6 sm:px-10 lg:pl-16 py-7 sm:py-9 shadow-soft border border-black/[0.04] dark:border-white/5">
+          <ul id="news-list" class="divide-y-0"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

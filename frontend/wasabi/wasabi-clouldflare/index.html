@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WASABI Hospitality — Sushi · Echo Wine Bar · Hibiki Karaoke Hà Nội</title>
+    <meta
+      name="description"
+      content="Hệ thống 3 điểm đến chuẩn Nhật tại Ba Đình, Hà Nội: Nhà hàng Sushi Nhật Bản, Echo Wine Bar và Hibiki Karaoke Girl Bar."
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="./js/config/tailwind-config.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Open+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body class="font-sans antialiased">
+    <!-- @extends('./components/web/layout.html') -->
+    <div data-extends="./components/web/layout.html">
+      <a data-component href="./components/web/hero.html" hidden></a>
+      <a data-component href="./components/web/news.html" hidden></a>
+      <a data-component href="./components/web/venues.html" hidden></a>
+      <a data-component href="./components/web/experiences.html" hidden></a>
+    </div>
+
+    <!-- Shared Client Core -->
+    <script src="./js/web/client-core.js"></script>
+
+    <!-- Homepage Section Controllers -->
+    <script src="./js/web/hero.js"></script>
+    <script src="./js/web/news.js"></script>
+    <script src="./js/web/venues.js"></script>
+    <script src="./js/web/experiences.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>

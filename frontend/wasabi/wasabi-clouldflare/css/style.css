@@ -1,0 +1,389 @@
+/* WASABI Hospitality Group — Agrie-Inspired Japanese Editorial Stylesheet (css/style.css) */
+:root {
+  --wasabi-navy: #030740;
+  --wasabi-ink: #16212c;
+  --wasabi-primary: #2f6b4f;
+  --wasabi-primary-bright: #3b8d72;
+  --wasabi-accent: #c67d30;
+  --wasabi-cream: #fbf9f3;
+  --wasabi-gray: #f3f3f3;
+  --wasabi-white: #ffffff;
+  --wasabi-border: rgba(22, 33, 44, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Noto Sans JP', 'Open Sans', system-ui, -apple-system, sans-serif;
+  color: var(--wasabi-ink);
+  background-color: var(--wasabi-white);
+  padding-top: 128px;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-top: 108px;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* Section scroll offset clearing fixed 2-tier header */
+section[id],
+footer[id] {
+  scroll-margin-top: 124px;
+}
+
+/* ==========================================================================
+   2-Tier Fixed Shrinking Header (modeled after agriehomeclinic.com/vi/)
+   ========================================================================== */
+.wasabi-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: #ffffff;
+  transition: box-shadow 0.25s ease;
+}
+
+.wasabi-subheader {
+  height: 48px;
+  background-color: var(--wasabi-gray);
+  border-bottom: 1px solid rgba(22, 33, 44, 0.05);
+}
+
+.wasabi-mainheader {
+  height: 80px;
+  background-color: #ffffff;
+  transition: height 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wasabi-header.is-shrunk .wasabi-mainheader {
+  height: 52px;
+  box-shadow: 0 3px 14px rgba(22, 33, 44, 0.08);
+}
+
+.wasabi-header.is-shrunk .wasabi-logo-wordmark {
+  opacity: 0;
+  max-width: 0;
+  overflow: hidden;
+  margin-left: 0;
+}
+
+.wasabi-header.is-shrunk .wasabi-logo-mark {
+  width: 34px;
+  height: 34px;
+}
+
+.wasabi-header-cta {
+  height: 80px;
+  background-color: var(--wasabi-primary);
+  color: #ffffff;
+  transition: height 0.25s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.wasabi-header-cta:hover {
+  background-color: var(--wasabi-cream);
+  color: var(--wasabi-primary);
+}
+
+.wasabi-header.is-shrunk .wasabi-header-cta {
+  height: 52px;
+  font-size: 0.95rem;
+}
+
+/* Language Switcher Pills */
+.wasabi-lang-btn {
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #52606d;
+  transition: all 0.15s ease;
+}
+
+.wasabi-lang-btn:hover {
+  color: var(--wasabi-primary);
+}
+
+.wasabi-lang-btn.is-active {
+  background-color: var(--wasabi-primary);
+  color: #ffffff;
+}
+
+/* Unified single-tag nav responsive behavior */
+@media (max-width: 900px) {
+  .wasabi-subheader {
+    height: 40px;
+  }
+  .wasabi-mainheader {
+    height: auto;
+    padding-top: 8px;
+    padding-bottom: 6px;
+  }
+  .wasabi-header.is-shrunk .wasabi-mainheader {
+    height: auto;
+  }
+  .wasabi-header-cta {
+    height: 36px;
+    border-radius: 9999px;
+    padding-left: 16px;
+    padding-right: 16px;
+    font-size: 0.85rem;
+  }
+  .wasabi-header.is-shrunk .wasabi-header-cta {
+    height: 36px;
+  }
+}
+
+/* ==========================================================================
+   Hero Watercolor Pastel Wash & Overlapping Circular Contact Badge
+   ========================================================================== */
+.wasabi-hero-canvas {
+  background:
+    radial-gradient(circle at 12% 24%, rgba(167, 215, 191, 0.42) 0%, transparent 45%),
+    radial-gradient(circle at 86% 18%, rgba(246, 224, 198, 0.55) 0%, transparent 46%),
+    radial-gradient(circle at 75% 86%, rgba(196, 224, 238, 0.45) 0%, transparent 48%),
+    radial-gradient(circle at 22% 84%, rgba(242, 214, 222, 0.35) 0%, transparent 44%),
+    linear-gradient(180deg, #f8fbf9 0%, #fbf9f3 100%);
+}
+
+.wasabi-hero-frame {
+  border-radius: 40px;
+  box-shadow: 0 24px 60px -20px rgba(22, 33, 44, 0.22);
+}
+
+@media (max-width: 768px) {
+  .wasabi-hero-frame {
+    border-radius: 24px;
+  }
+}
+
+.wasabi-vertical-mark {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: 0.24em;
+}
+
+.wasabi-contact-gadget {
+  width: 248px;
+  height: 248px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 18px 46px -10px rgba(22, 33, 44, 0.18);
+  border: 1px solid rgba(47, 107, 79, 0.08);
+}
+
+@media (max-width: 768px) {
+  .wasabi-contact-gadget {
+    width: 100%;
+    height: auto;
+    border-radius: 24px;
+  }
+}
+
+/* ==========================================================================
+   Signature Agrie-Style Pill Button (`Xem thêm →`)
+   ========================================================================== */
+.wasabi-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 220px;
+  height: 48px;
+  padding: 0 28px;
+  border-radius: 9999px;
+  border: 1px solid #ffffff;
+  background-color: var(--wasabi-gray);
+  color: var(--wasabi-primary);
+  font-weight: 700;
+  font-size: 0.98rem;
+  box-shadow: 2px 2px 12px 0px rgba(22, 33, 44, 0.14);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wasabi-pill-btn .pill-arrow {
+  transition: transform 0.2s ease;
+}
+
+.wasabi-pill-btn:hover {
+  background-color: var(--wasabi-primary);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(47, 107, 79, 0.28);
+}
+
+.wasabi-pill-btn:hover .pill-arrow {
+  transform: translateX(5px);
+}
+
+/* Dotted News Row Dividers */
+.wasabi-news-row {
+  border-bottom: 1px dashed rgba(22, 33, 44, 0.16);
+}
+.wasabi-news-row:last-child {
+  border-bottom: none;
+}
+
+/* Soft Organic Decorative Blobs (Experiences section) */
+.wasabi-blob-mint {
+  background: radial-gradient(circle, rgba(167, 215, 191, 0.34) 0%, rgba(167, 215, 191, 0) 70%);
+}
+.wasabi-blob-gold {
+  background: radial-gradient(circle, rgba(246, 224, 178, 0.42) 0%, rgba(246, 224, 178, 0) 70%);
+}
+.wasabi-blob-rose {
+  background: radial-gradient(circle, rgba(242, 206, 218, 0.36) 0%, rgba(242, 206, 218, 0) 70%);
+}
+
+/* Experience Circular Cards */
+.wasabi-exp-circle {
+  width: 224px;
+  height: 224px;
+  border-radius: 9999px;
+  background-color: var(--wasabi-cream);
+  border: 1px solid rgba(47, 107, 79, 0.08);
+  box-shadow: 0 12px 30px -12px rgba(22, 33, 44, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.wasabi-exp-circle:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px -10px rgba(47, 107, 79, 0.2);
+  background-color: #ffffff;
+}
+
+/* Scroll Reveal Animation */
+.wasabi-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.wasabi-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Floating Back-to-Top (#pagetop) */
+#pagetop {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 900;
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  background-color: var(--wasabi-primary);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(47, 107, 79, 0.34);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+}
+
+#pagetop.is-shown {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+#pagetop:hover {
+  background-color: var(--wasabi-navy);
+}
+
+/* Toast Notification (Admin CMS) */
+.wasabi-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1200;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 12px 32px rgba(22, 33, 44, 0.2);
+}
+.wasabi-toast.ok {
+  background-color: var(--wasabi-primary);
+  color: #ffffff;
+}
+.wasabi-toast.err {
+  background-color: #ba1a1a;
+  color: #ffffff;
+}
+.wasabi-toast.hidden {
+  display: none;
+}
+
+/* ==========================================================================
+   Dark Mode Overrides (html.dark)
+   ========================================================================== */
+html.dark body {
+  background-color: #0f1512;
+  color: #edf2ef;
+}
+
+html.dark .wasabi-header,
+html.dark .wasabi-mainheader {
+  background-color: #131c18;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+html.dark .wasabi-subheader {
+  background-color: #0c120f;
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+html.dark .wasabi-hero-canvas {
+  background:
+    radial-gradient(circle at 12% 24%, rgba(47, 107, 79, 0.34) 0%, transparent 45%),
+    radial-gradient(circle at 86% 18%, rgba(198, 125, 48, 0.2) 0%, transparent 46%),
+    linear-gradient(180deg, #101915 0%, #15201b 100%);
+}
+
+html.dark .wasabi-contact-gadget {
+  background-color: #19241f;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+html.dark .wasabi-pill-btn {
+  background-color: #1e2a25;
+  color: #8fd3b3;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+html.dark .wasabi-pill-btn:hover {
+  background-color: #2f6b4f;
+  color: #ffffff;
+}
+
+html.dark .wasabi-exp-circle {
+  background-color: #19241f;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+html.dark .wasabi-exp-circle:hover {
+  background-color: #213029;
+}
+
+html.dark .wasabi-news-row {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}

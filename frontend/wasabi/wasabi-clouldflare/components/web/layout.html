@@ -1,0 +1,56 @@
+<div class="min-h-screen flex flex-col">
+  <a data-component href="./header.html" hidden></a>
+
+  <main data-yield="content" class="flex-1"></main>
+
+  <a data-component href="./footer.html" hidden></a>
+
+  <!-- Floating Back-to-Top Button (Agrie-style #pagetop) -->
+  <button
+    id="pagetop"
+    type="button"
+    aria-label="Back to top"
+    class="flex items-center justify-center"
+    onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+  >
+    <span class="material-symbols-outlined text-2xl">keyboard_arrow_up</span>
+  </button>
+
+  <!-- News Detail Modal -->
+  <div
+    id="news-modal"
+    class="fixed inset-0 z-[1100] hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="w-full max-w-xl rounded-3xl bg-white dark:bg-wasabi-dark-card p-6 sm:p-8 shadow-2xl border border-black/5 dark:border-white/10">
+      <div class="flex items-center justify-between gap-4 mb-4">
+        <span id="news-modal-date" class="text-xs font-mono font-semibold text-wasabi-primary dark:text-emerald-300 bg-wasabi-cream dark:bg-wasabi-dark-surface px-3 py-1 rounded-full"></span>
+        <button
+          id="news-modal-close"
+          type="button"
+          class="w-9 h-9 rounded-full bg-wasabi-gray dark:bg-wasabi-dark-surface flex items-center justify-center text-wasabi-ink dark:text-wasabi-dark-text hover:bg-wasabi-primary hover:text-white transition-colors"
+          aria-label="Close"
+        >
+          <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+      </div>
+      <h3 id="news-modal-title" class="text-xl sm:text-2xl font-bold text-wasabi-navy dark:text-white leading-snug mb-4"></h3>
+      <p id="news-modal-body" class="text-sm sm:text-base text-slate-600 dark:text-wasabi-dark-muted leading-relaxed mb-6"></p>
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-black/10 dark:border-white/10">
+        <a id="news-modal-venue-link" href="./venue.html#sushi" class="hidden inline-flex items-center gap-1.5 text-sm font-bold text-wasabi-primary dark:text-emerald-300 hover:underline">
+          <span class="material-symbols-outlined text-base">storefront</span>
+          <span id="news-modal-venue-label"></span>
+        </a>
+        <button
+          id="news-modal-ok"
+          type="button"
+          data-i18n="modal_close"
+          class="ml-auto px-5 py-2 rounded-full bg-wasabi-primary text-white text-sm font-bold hover:opacity-90 transition-opacity"
+        >
+          Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

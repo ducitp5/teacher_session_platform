@@ -1,0 +1,328 @@
+{
+  "updatedAt": "2026-12-25T00:00:00.000Z",
+  "info": {
+    "brandName": "WASABI",
+    "brandSub": "HOSPITALITY HANOI",
+    "noticeVi": "Hệ thống 3 điểm đến chuẩn Nhật tại Ba Đình, Hà Nội — Sushi · Echo Wine Bar · Hibiki Karaoke.",
+    "noticeEn": "3 Japanese-style destinations in Ba Dinh, Hanoi — Sushi · Echo Wine Bar · Hibiki Karaoke.",
+    "noticeJa": "ハノイ・バーディン区の日本式3店舗 — 寿司・Echoワインバー・Hibikiカラオケ。",
+    "areaAddressVi": "Khu phố Nhật, Ba Đình, Hà Nội",
+    "areaAddressEn": "Japanese Quarter, Ba Dinh, Hanoi",
+    "areaAddressJa": "ハノイ市バーディン区・日本人街エリア",
+    "mapUrl": "https://maps.google.com/?q=Phan+Ke+Binh,+Ba+Dinh,+Hanoi",
+    "phone": "0867-076-680",
+    "zaloUrl": "https://zalo.me/0867076680",
+    "heroPhoto": "./img/hero-wasabi.jpg",
+    "heroHeadlineVi": "Trải nghiệm đêm\nchuẩn Nhật Bản\ngiữa lòng Hà Nội",
+    "heroHeadlineEn": "Refined Japanese\ndining & nightlife\nin the heart of Hanoi",
+    "heroHeadlineJa": "ハノイの中心で味わう\n上質な日本の美食と\n特別な夜",
+    "taglineVi": "Ẩm thực Nhật tinh tế, rượu vang tuyển chọn và không gian karaoke riêng tư.",
+    "taglineEn": "Artisanal sushi, curated fine wines, and intimate Japanese karaoke hospitality.",
+    "taglineJa": "本格的な寿司、厳選ワイン、そして心地よいカラオケラウンジをひとつのグループで。",
+    "hoursSummaryVi": "Sushi: 11:00–14:00 & 17:30–22:30 / Echo Wine Bar: 18:00–01:00 / Hibiki Karaoke: 19:30–02:00",
+    "hoursSummaryEn": "Sushi: 11:00–14:00 & 17:30–22:30 / Echo Wine Bar: 18:00–01:00 / Hibiki Karaoke: 19:30–02:00",
+    "hoursSummaryJa": "寿司: 11:00–14:00・17:30–22:30 / Echo: 18:00–01:00 / Hibiki: 19:30–02:00",
+    "legalNoteVi": "WASABI Hospitality Group — Nhận đặt bàn liên kết giữa 3 cơ sở (ăn tối Sushi → thưởng vang Echo → giải trí Hibiki).",
+    "legalNoteEn": "WASABI Hospitality Group — Seamless multi-venue reservations across Sushi, Echo Wine Bar & Hibiki Karaoke.",
+    "legalNoteJa": "WASABI ホスピタリティグループ — 寿司でのお食事からEchoのワイン、Hibikiでの二次会まで一括ご予約可能です。"
+  },
+  "venues": [
+    {
+      "id": "sushi",
+      "nameVi": "Nhà hàng Sushi Nhật",
+      "nameEn": "Japanese Sushi Restaurant",
+      "nameJa": "本格日本料理・寿司",
+      "categoryVi": "Ẩm thực Sushi & Omakase",
+      "categoryEn": "Sushi & Omakase Dining",
+      "categoryJa": "寿司・刺身・おまかせ",
+      "photo": "./img/venue-sushi.jpg",
+      "addressVi": "Khu phố Nhật Đào Tấn – Ba Đình, Hà Nội",
+      "addressEn": "Dao Tan Japanese Quarter, Ba Dinh, Hanoi",
+      "addressJa": "ハノイ市バーディン区ダオタン日本人街",
+      "hours": "11:00 – 14:00 · 17:30 – 22:30",
+      "phone": "0867-076-680",
+      "shortDescVi": "Sashimi tươi nhập trực tiếp, nigiri chuẩn vị và wasabi mài tươi trong không gian gỗ ấm cúng.",
+      "shortDescEn": "Air-flown seasonal sashimi, handcrafted Edomae nigiri, and freshly grated wasabi in a warm hinoki setting.",
+      "shortDescJa": "直送の新鮮な刺身と職人が握る本格寿司、生わさびの香りを楽しめる落ち着いた和空間。",
+      "storyVi": "Điểm khởi đầu hoàn hảo cho buổi tối tại khu phố Nhật Ba Đình. Từ những lát cá ngừ Otoro béo mềm, nhum biển tươi ngọt đến mai cua nướng thơm lừng, mỗi món ăn đều được đầu bếp chăm chút theo đúng tinh thần Omotenashi — tôn vinh vị nguyên bản của nguyên liệu theo mùa.",
+      "storyEn": "The ideal opening chapter to an evening in Ba Dinh's Japanese Quarter. From melt-in-the-mouth Otoro and sweet Hokkaido uni to charcoal-grilled delicacies, every dish is crafted in the spirit of Omotenashi to honor pure seasonal flavors.",
+      "storyJa": "バーディン区日本人街の夜を彩る一軒目として最適。脂ののった大トロや甘い雲丹、香ばしい焼き物まで、旬の素材の旨味を引き出す職人の技とおもてなしをご堪能いただけます。",
+      "facebookLinks": [
+        {
+          "label": "Facebook — Sushi Restaurant",
+          "url": "https://www.facebook.com/profile.php?id=100063579602690"
+        }
+      ],
+      "highlights": [
+        {
+          "titleVi": "Set Omakase Tuyển Chọn",
+          "titleEn": "Chef's Seasonal Omakase",
+          "titleJa": "季節のおまかせコース",
+          "price": "Theo mùa / Seasonal",
+          "descVi": "Hành trình 9–12 món nigiri & sashimi chọn lọc từ cá tươi nhập khẩu trong ngày.",
+          "descEn": "9 to 12 courses of seasonal nigiri and sashimi curated daily by our head chef.",
+          "descJa": "その日仕入れた厳選鮮魚で構成する9〜12品の特選おまかせ。"
+        },
+        {
+          "titleVi": "Sashimi Tổng Hợp Cao Cấp",
+          "titleEn": "Deluxe Sashimi Moriawase",
+          "titleJa": "特選お刺身盛り合わせ",
+          "price": "Signature",
+          "descVi": "Otoro, cá hồi Na Uy, sò điệp Nhật và nhum biển ăn kèm wasabi tươi mài tay.",
+          "descEn": "Otoro, Norwegian salmon, Hokkaido scallop, and sea urchin with freshly grated wasabi.",
+          "descJa": "大トロ、サーモン、帆立、雲丹をすりたての本わさびとともに。"
+        },
+        {
+          "titleVi": "Sake Tuyển Chọn & Mai Cua Nướng",
+          "titleEn": "Curated Sake & Grilled Crab",
+          "titleJa": "厳選日本酒と蟹甲羅焼き",
+          "price": "Pairing",
+          "descVi": "Kết hợp hoàn hảo cùng các dòng Junmai Daiginjo ướp lạnh cho bữa tối trọn vẹn.",
+          "descEn": "Paired with chilled Junmai Daiginjo sake for an authentic izakaya-fine-dining balance.",
+          "descJa": "冷えた純米大吟醸と相性抜群の濃厚な蟹甲羅焼き。"
+        }
+      ]
+    },
+    {
+      "id": "echo",
+      "nameVi": "Echo Wine Bar",
+      "nameEn": "Echo Wine Bar",
+      "nameJa": "Echo ワインバー",
+      "categoryVi": "Rượu Vang & Bistro Đêm",
+      "categoryEn": "Fine Wine Bar & Bistro",
+      "categoryJa": "ワインバー＆ビストロ",
+      "photo": "./img/venue-echo.jpg",
+      "addressVi": "79 Phố Kim Mã Thượng, Cống Vị, Ba Đình, Hà Nội",
+      "addressEn": "79 Kim Ma Thuong, Cong Vi, Ba Dinh, Hanoi",
+      "addressJa": "ハノイ市バーディン区キンマートゥオン通り79番地",
+      "hours": "18:00 – 01:00",
+      "phone": "0867-076-680",
+      "shortDescVi": "Không gian thưởng vang tinh tế với bộ sưu tập rượu vang tuyển chọn, phô mai và tapas nhẹ nhàng.",
+      "shortDescEn": "An intimate wine sanctuary featuring curated Old & New World vintages, artisanal cheeses, and late-night tapas.",
+      "shortDescJa": "厳選された世界各国のワインとチーズ、軽食をゆったりと味わえる隠れ家ワインバー。",
+      "storyVi": "Echo Wine Bar là nơi những cuộc trò chuyện lắng đọng bên ly vang sóng sánh. Không gian ấm áp, ánh sáng dịu nhẹ cùng danh mục rượu vang được tuyển chọn kỹ lưỡng từ Pháp, Ý, Nhật Bản và Tân Thế Giới — lý tưởng cho những buổi hẹn hò, tiếp khách hay thư giãn sau bữa tối Sushi.",
+      "storyEn": "Echo Wine Bar is designed for unhurried conversation over a perfectly poured glass. With warm ambient lighting and a thoughtful cellar spanning France, Italy, Japan, and New World estates, Echo is ideal for dates, client hosting, or an elegant digestif after sushi.",
+      "storyJa": "心地よい照明と静かな音楽が流れるEchoワインバー。フランス、イタリア、日本などの厳選ワインを取り揃え、デートや接待、お食事後の落ち着いた一杯に最適です。",
+      "facebookLinks": [
+        {
+          "label": "Facebook — Echo Wine Bar",
+          "url": "https://www.facebook.com/wine.echos"
+        }
+      ],
+      "highlights": [
+        {
+          "titleVi": "Rượu Vang Theo Ly & Theo Chai",
+          "titleEn": "Curated Wines by the Glass & Bottle",
+          "titleJa": "グラス＆ボトル厳選ワイン",
+          "price": "Sommelier Pick",
+          "descVi": "Đa dạng từ Champagne, Bourgogne, Bordeaux đến các dòng vang tự nhiên dễ thưởng thức.",
+          "descEn": "From Champagne, Burgundy, and Bordeaux to approachable natural and Japanese wines.",
+          "descJa": "シャンパーニュからブルゴーニュ、ボルドーまで幅広いラインナップ。"
+        },
+        {
+          "titleVi": "Khay Phô Mai & Cold Cuts",
+          "titleEn": "Artisanal Cheese & Charcuterie Board",
+          "titleJa": "チーズ＆生ハム盛り合わせ",
+          "price": "Signature",
+          "descVi": "Phô mai ủ lâu năm, thịt nguội Iberico, hạt óc chó và mứt trái cây nhà làm.",
+          "descEn": "Aged European cheeses, Iberico charcuterie, toasted walnuts, and house-made preserves.",
+          "descJa": "熟成チーズ、イベリコ生ハム、ナッツ、自家製ジャムの贅沢な一皿。"
+        },
+        {
+          "titleVi": "Signature Wine Cocktails",
+          "titleEn": "Signature Wine & Botanical Cocktails",
+          "titleJa": "シグネチャーカクテル",
+          "price": "Evening Craft",
+          "descVi": "Pha chế cân bằng hương thảo mộc và trái cây tươi theo khẩu vị riêng của từng thực khách.",
+          "descEn": "Balanced botanical and fruit-forward cocktails tailored to your personal palate.",
+          "descJa": "お客様のお好みに合わせて仕上げるボタニカル＆フルーツカクテル。"
+        }
+      ]
+    },
+    {
+      "id": "hibiki",
+      "nameVi": "Hibiki Karaoke Girl Bar",
+      "nameEn": "Hibiki Karaoke Girl Bar",
+      "nameJa": "Hibiki カラオケガールズバー",
+      "categoryVi": "Karaoke & Lounge Chuẩn Nhật",
+      "categoryEn": "Japanese Karaoke & Hostess Lounge",
+      "categoryJa": "カラオケ・ラウンジバー",
+      "photo": "./img/venue-hibiki.jpg",
+      "addressVi": "Ngõ 36 Phố Phan Kế Bính, Cống Vị, Ba Đình, Hà Nội",
+      "addressEn": "Alley 36 Phan Ke Binh, Cong Vi, Ba Dinh, Hanoi",
+      "addressJa": "ハノイ市バーディン区ファンケービン通り36番路地",
+      "hours": "19:30 – 02:00",
+      "phone": "0867-076-680",
+      "shortDescVi": "Phong cách Girls Bar & Karaoke chuẩn Nhật tại Phan Kế Bính — tiếp đón nồng hậu, âm thanh sống động.",
+      "shortDescEn": "Authentic Japanese Girls Bar & Karaoke lounge on Phan Ke Binh — warm hospitality, Japanese whisky, and lively karaoke.",
+      "shortDescJa": "ファンケービン通りの本格日本式ガールズバー＆カラオケ。温かいおもてなしと極上のウイスキーで楽しい夜を。",
+      "storyVi": "Hibiki mang trọn vẹn không khí thân thiện, tinh tế của các Karaoke Lounge & Girls Bar Tokyo đến ngay trung tâm Ba Đình. Với dàn âm thanh karaoke hiện đại (hỗ trợ bài hát Nhật – Việt – Anh), bộ sưu tập whisky Nhật cao cấp và đội ngũ nhân viên giao tiếp tiếng Nhật thân thiện, Hibiki là điểm hẹn lý tưởng cho buổi tiệc tối trọn vẹn.",
+      "storyEn": "Hibiki brings the warm, welcoming spirit of Tokyo's karaoke lounges and girls bars to Ba Dinh. Featuring high-fidelity Japanese/English/Vietnamese karaoke systems, premium Japanese whisky bottles, and attentive bilingual hospitality, Hibiki is the ultimate late-night finale.",
+      "storyJa": "東京のラウンジのような親しみやすさと上質さを兼ね備えたHibiki。日本語対応スタッフの温かい接客、最新カラオケ機材、厳選ジャパニーズウイスキーで心弾むひとときをお過ごしください。",
+      "facebookLinks": [
+        {
+          "label": "Facebook — Hibiki (hanoi.hibiki)",
+          "url": "https://www.facebook.com/hanoi.hibiki"
+        },
+        {
+          "label": "Facebook — Hibiki Hanoi (Hibiki.Hanoi)",
+          "url": "https://www.facebook.com/Hibiki.Hanoi"
+        }
+      ],
+      "highlights": [
+        {
+          "titleVi": "Karaoke Chuẩn Nhật (Nhật · Việt · Anh)",
+          "titleEn": "Japanese Karaoke Lounge",
+          "titleJa": "本格カラオケ完備",
+          "price": "Nightly",
+          "descVi": "Kho bài hát cập nhật liên tục cùng hệ thống âm thanh trong trẻo, không gian riêng tư thoải mái.",
+          "descEn": "Up-to-date Japanese, English, and Vietnamese song library with crisp lounge acoustics.",
+          "descJa": "最新の日本語・英語・ベトナム語楽曲とクリアな音響設備を完備。"
+        },
+        {
+          "titleVi": "Whisky Nhật & Bottle Keep",
+          "titleEn": "Japanese Whisky & Bottle Keep",
+          "titleJa": "ジャパニーズウイスキー＆ボトルキープ",
+          "price": "VIP Service",
+          "descVi": "Hibiki, Yamazaki, Hakushu và dịch vụ giữ chai tiện lợi cho khách hàng thân thiết.",
+          "descEn": "Hibiki, Yamazaki, and Hakushu selections with dedicated bottle-keep service for regulars.",
+          "descJa": "響・山崎・白州などの銘酒と、常連様に嬉しいボトルキープサービス。"
+        },
+        {
+          "titleVi": "Đón Tiếp Thân Thiện & Giao Tiếp Tiếng Nhật",
+          "titleEn": "Warm Japanese-Style Hospitality",
+          "titleJa": "日本語対応の温かいおもてなし",
+          "price": "Omotenashi",
+          "descVi": "Phù hợp cho khách đi một mình thư giãn, tiếp đối tác hoặc nhóm bạn tụ họp cuối ngày.",
+          "descEn": "Welcoming for solo guests, business entertaining, and celebratory group nights.",
+          "descJa": "お一人様でのリラックスからご接待、グループでの二次会まで幅広く対応。"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "id": "news-1",
+      "date": "25.12.2026",
+      "venueId": "all",
+      "titleVi": "Ưu đãi trọn gói đêm Nhật Bản: Dùng bữa Sushi — Thưởng vang tại Echo — Giải trí tại Hibiki",
+      "titleEn": "Complete Japanese Evening Pass: Dinner at Sushi — Wine at Echo — Karaoke at Hibiki",
+      "titleJa": "ハノイ日本満喫プラン：寿司ディナー → Echoワイン → Hibikiカラオケ連動特典",
+      "bodyVi": "Quý khách đặt bàn liên kết qua hotline WASABI Hospitality sẽ được ưu tiên sắp xếp chỗ đẹp tại cả 3 cơ sở cùng lời chào đón đặc biệt khi di chuyển giữa Sushi, Echo Wine Bar và Hibiki Karaoke.",
+      "bodyEn": "Guests booking a multi-venue evening through the WASABI concierge receive priority seating across all 3 destinations plus a complimentary welcome pour when moving between Sushi, Echo Wine Bar, and Hibiki.",
+      "bodyJa": "WASABIグループ予約窓口より3店舗を連動ご予約いただくと、お席の優先確保とウェルカムドリンクの特典をご用意しております。"
+    },
+    {
+      "id": "news-2",
+      "date": "18.12.2026",
+      "venueId": "sushi",
+      "titleVi": "Thực đơn Omakase mùa đông với cá ngừ Otoro & nhum biển tươi mới về trong ngày",
+      "titleEn": "Winter Omakase menu featuring fresh air-flown Otoro & Hokkaido Uni",
+      "titleJa": "冬限定おまかせコース開始：直送大トロと北海道産生雲丹",
+      "bodyVi": "Bếp trưởng đã chuẩn bị set Omakase mùa đông tuyển chọn những phần cá béo ngậy nhất cùng wasabi tươi mài tay. Vui lòng đặt trước để giữ chỗ tại quầy bar.",
+      "bodyEn": "Our head chef has curated a seasonal Winter Omakase showcasing peak-season sashimi and hand-grated wasabi. Advance counter reservations are recommended.",
+      "bodyJa": "旬の脂がのった鮮魚と生わさびで味わう冬のおまかせコースをご用意いたしました。カウンター席は事前のご予約をおすすめいたします。"
+    },
+    {
+      "id": "news-3",
+      "date": "10.12.2026",
+      "venueId": "echo",
+      "titleVi": "Echo Wine Bar ra mắt bộ sưu tập vang Pháp & Ý tuyển chọn theo ly mỗi tối",
+      "titleEn": "Echo Wine Bar unveils new French & Italian by-the-glass pours nightly",
+      "titleJa": "Echoワインバー：フランス・イタリア産厳選グラスワインの新メニュー登場",
+      "bodyVi": "Khám phá hơn 12 dòng vang đỏ và vang trắng hảo hạng được phục vụ theo ly kèm khay phô mai ủ và cold cuts tại 79 Kim Mã Thượng.",
+      "bodyEn": "Discover over 12 curated red and white pours served by the glass alongside artisanal cheese and charcuterie boards at 79 Kim Ma Thuong.",
+      "bodyJa": "キンマートゥオン79番地にて、熟成チーズと楽しむ12種類以上の厳選グラスワインを毎晩ご提供しております。"
+    },
+    {
+      "id": "news-4",
+      "date": "02.12.2026",
+      "venueId": "hibiki",
+      "titleVi": "Hibiki Karaoke Girl Bar — Lịch sự kiện cuối tuần & dịch vụ Bottle Keep ưu đãi",
+      "titleEn": "Hibiki Karaoke Girl Bar — Weekend lounge nights & Bottle Keep privileges",
+      "titleJa": "Hibikiカラオケガールズバー：週末イベント＆ボトルキープ特典のご案内",
+      "bodyVi": "Ghé Ngõ 36 Phan Kế Bính để tận hưởng không gian karaoke chuẩn Nhật, dàn âm thanh mới nâng cấp và nhiều ưu đãi đặc biệt cho khách giữ chai.",
+      "bodyEn": "Visit Alley 36 Phan Ke Binh for authentic Japanese karaoke, upgraded acoustics, and special privileges for our bottle-keep members.",
+      "bodyJa": "ファンケービン36番路地にて、最新音響設備とボトルキープ会員様向けの特別特典をご用意してお待ちしております。"
+    },
+    {
+      "id": "news-5",
+      "date": "20.11.2026",
+      "venueId": "all",
+      "titleVi": "Mở cổng đặt bàn tiệc cuối năm & tiếp khách doanh nghiệp (nhóm 4 – 30 khách)",
+      "titleEn": "Year-end party & corporate hosting reservations now open (groups of 4–30)",
+      "titleJa": "忘年会・新年会・企業接待のご予約受付開始（4名〜30名様）",
+      "bodyVi": "Hỗ trợ thiết kế thực đơn riêng, ghép phòng riêng tư và hóa đơn doanh nghiệp theo yêu cầu tại cả 3 cơ sở thuộc hệ thống WASABI.",
+      "bodyEn": "Custom set menus, private seating arrangements, and corporate invoicing are available upon request across all three WASABI venues.",
+      "bodyJa": "ご予算に応じた特別コースや貸切・個室手配、領収書発行など柔軟に対応いたします。"
+    }
+  ],
+  "experiences": [
+    {
+      "id": "exp-1",
+      "icon": "set_meal",
+      "venueId": "sushi",
+      "titleVi": "Omakase & Sushi Tươi",
+      "titleEn": "Omakase & Fresh Sushi",
+      "titleJa": "おまかせ・握り寿司",
+      "noteVi": "Nhà hàng Sushi",
+      "noteEn": "Sushi Restaurant",
+      "noteJa": "寿司レストラン"
+    },
+    {
+      "id": "exp-2",
+      "icon": "ramen_dining",
+      "venueId": "sushi",
+      "titleVi": "Sashimi & Sake Nhật",
+      "titleEn": "Sashimi & Craft Sake",
+      "titleJa": "厳選刺身・日本酒",
+      "noteVi": "Nhập khẩu theo mùa",
+      "noteEn": "Seasonal air-flown",
+      "noteJa": "季節直送"
+    },
+    {
+      "id": "exp-3",
+      "icon": "wine_bar",
+      "venueId": "echo",
+      "titleVi": "Vang Tuyển Chọn",
+      "titleEn": "Curated Fine Wines",
+      "titleJa": "厳選ワインテイスティング",
+      "noteVi": "Echo Wine Bar",
+      "noteEn": "Echo Wine Bar",
+      "noteJa": "Echo ワインバー"
+    },
+    {
+      "id": "exp-4",
+      "icon": "local_bar",
+      "venueId": "echo",
+      "titleVi": "Cocktail & Tapas Đêm",
+      "titleEn": "Cocktails & Cheese",
+      "titleJa": "カクテル＆チーズ",
+      "noteVi": "79 Kim Mã Thượng",
+      "noteEn": "79 Kim Ma Thuong",
+      "noteJa": "キンマートゥオン79"
+    },
+    {
+      "id": "exp-5",
+      "icon": "mic_external_on",
+      "venueId": "hibiki",
+      "titleVi": "Karaoke Girl Bar",
+      "titleEn": "Karaoke Girl Bar",
+      "titleJa": "カラオケガールズバー",
+      "noteVi": "Hibiki · Phan Kế Bính",
+      "noteEn": "Hibiki · Phan Ke Binh",
+      "noteJa": "Hibiki・ファンケービン"
+    },
+    {
+      "id": "exp-6",
+      "icon": "nightlife",
+      "venueId": "hibiki",
+      "titleVi": "Whisky & Tiếp Khách VIP",
+      "titleEn": "Whisky & VIP Hosting",
+      "titleJa": "ウイスキー＆VIP接待",
+      "noteVi": "Liên kết cả 3 cơ sở",
+      "noteEn": "All 3 venues",
+      "noteJa": "3店舗連動対応"
+    }
+  ]
+}

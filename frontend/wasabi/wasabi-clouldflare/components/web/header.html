@@ -1,0 +1,141 @@
+<header id="site-header" class="wasabi-header">
+  <!-- Tier 1: Top Utility Subheader (Agrie #F3F3F3 48px bar) -->
+  <div class="wasabi-subheader w-full">
+    <div class="max-w-[1920px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3 text-xs sm:text-[13px]">
+      <p id="header-notice" class="hidden lg:block text-wasabi-navy dark:text-wasabi-dark-muted truncate"></p>
+
+      <div class="flex items-center gap-3 sm:gap-4 ml-auto">
+        <a
+          id="header-address-link"
+          href="https://maps.google.com/?q=Phan+Ke+Binh,+Ba+Dinh,+Hanoi"
+          target="_blank"
+          rel="noopener"
+          class="hidden md:inline-flex items-center gap-1 text-wasabi-navy dark:text-wasabi-dark-text hover:text-wasabi-primary transition-colors"
+        >
+          <span class="material-symbols-outlined text-[16px] text-wasabi-primary">location_on</span>
+          <span id="header-address-text">Ba Đình, Hà Nội</span>
+        </a>
+
+        <a
+          id="header-phone-link"
+          href="tel:0867076680"
+          class="inline-flex items-center gap-1 font-bold text-wasabi-navy dark:text-wasabi-dark-text hover:text-wasabi-primary transition-colors"
+        >
+          <span class="material-symbols-outlined text-[16px] text-wasabi-primary">call</span>
+          <span id="header-phone-text">0867-076-680</span>
+        </a>
+
+        <!-- Circular Social Icons -->
+        <div class="hidden sm:flex items-center gap-1.5">
+          <a
+            href="https://www.facebook.com/hanoi.hibiki"
+            target="_blank"
+            rel="noopener"
+            title="Facebook Hibiki"
+            class="w-7 h-7 rounded-full bg-slate-300/80 dark:bg-wasabi-dark-card text-wasabi-navy dark:text-white hover:bg-wasabi-primary hover:text-white flex items-center justify-center transition-colors"
+          >
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.07C22 6.48 17.52 2 11.93 2 6.35 2 1.87 6.48 1.87 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.77v-2.9h2.54V9.85c0-2.51 1.49-3.9 3.78-3.9 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.78-.75 8.44-4.91 8.44-9.93Z"/></svg>
+          </a>
+          <a
+            id="header-zalo-link"
+            href="https://zalo.me/0867076680"
+            target="_blank"
+            rel="noopener"
+            title="Zalo"
+            class="w-7 h-7 rounded-full bg-slate-300/80 dark:bg-wasabi-dark-card text-wasabi-navy dark:text-white hover:bg-wasabi-primary hover:text-white flex items-center justify-center text-[10px] font-extrabold transition-colors"
+          >
+            Z
+          </a>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button
+          type="button"
+          data-theme-toggle
+          onclick="window.toggleWasabiTheme()"
+          class="w-7 h-7 rounded-full bg-white/80 dark:bg-wasabi-dark-card border border-black/10 dark:border-white/10 flex items-center justify-center text-wasabi-navy dark:text-amber-300 hover:border-wasabi-primary transition-colors"
+          aria-label="Toggle theme"
+        >
+          <span data-theme-icon class="material-symbols-outlined text-[16px]">dark_mode</span>
+        </button>
+
+        <!-- Trilingual Language Switcher (VN / EN / JP) -->
+        <div class="inline-flex items-center gap-0.5 bg-white dark:bg-wasabi-dark-card rounded-full p-0.5 border border-black/10 dark:border-white/10">
+          <button type="button" data-lang-btn="vi" onclick="window.setLanguage('vi')" class="wasabi-lang-btn">VN</button>
+          <button type="button" data-lang-btn="en" onclick="window.setLanguage('en')" class="wasabi-lang-btn">EN</button>
+          <button type="button" data-lang-btn="ja" onclick="window.setLanguage('ja')" class="wasabi-lang-btn">JP</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tier 2: Main Navigation Bar (Agrie 80px -> 52px on scroll, flush right CTA) -->
+  <div class="wasabi-mainheader w-full border-b border-black/5 dark:border-white/5">
+    <div class="max-w-[1920px] mx-auto h-full pl-4 sm:pl-6 pr-4 sm:pr-0 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2">
+      <!-- Brand Logo Lockup -->
+      <a href="./index.html" class="flex items-center gap-3 shrink-0 group py-1">
+        <span class="wasabi-logo-mark w-11 h-11 rounded-2xl bg-gradient-to-br from-wasabi-primary to-wasabi-primary-light text-white flex items-center justify-center shadow-sm transition-all duration-200">
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 4C11.5 9 8 13.5 8 18.5C8 23.2 11.6 27 16 27C20.4 27 24 23.2 24 18.5C24 13.5 20.5 9 16 4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M16 11V24M16 16L12 13.5M16 19.5L20 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="wasabi-logo-wordmark flex flex-col leading-none transition-all duration-200">
+          <span id="header-brand-name" class="text-lg sm:text-xl font-extrabold tracking-[0.14em] text-wasabi-navy dark:text-white">WASABI</span>
+          <span id="header-brand-sub" class="text-[10px] font-bold tracking-[0.2em] text-wasabi-primary dark:text-emerald-300 mt-1">HOSPITALITY HANOI</span>
+        </span>
+      </a>
+
+      <!-- Unified Single-Tag Navigation (visible on both desktop and mobile, no duplicated DOM) -->
+      <div class="flex items-center justify-between lg:justify-end w-full lg:w-auto gap-3 lg:gap-8 overflow-x-auto">
+        <nav id="primary-nav" aria-label="Main navigation" class="flex items-center gap-5 sm:gap-7 whitespace-nowrap py-1">
+          <a data-nav-link href="./index.html#hero" data-i18n="nav_home" class="text-sm sm:text-[15px] font-bold text-wasabi-navy dark:text-wasabi-dark-text hover:text-wasabi-primary transition-colors">Trang chủ</a>
+          <a data-nav-link href="./index.html#news" data-i18n="nav_news" class="text-sm sm:text-[15px] font-bold text-wasabi-navy dark:text-wasabi-dark-text hover:text-wasabi-primary transition-colors">Thông báo</a>
+          <button
+            id="nav-venues-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="nav-venues-dropdown"
+            class="inline-flex items-center gap-1 text-sm sm:text-[15px] font-bold text-wasabi-navy dark:text-wasabi-dark-text hover:text-wasabi-primary transition-colors cursor-pointer"
+          >
+            <span data-i18n="nav_venues">Cửa hàng</span>
+            <span id="nav-venues-chevron" class="material-symbols-outlined text-[18px] transition-transform duration-200">expand_more</span>
+          </button>
+          <a data-nav-link href="./index.html#experiences" data-i18n="nav_experiences" class="text-sm sm:text-[15px] font-bold text-wasabi-navy dark:text-wasabi-dark-text hover:text-wasabi-primary transition-colors">Trải nghiệm</a>
+          <a data-nav-link href="./index.html#contact" data-i18n="nav_contact" class="text-sm sm:text-[15px] font-bold text-wasabi-navy dark:text-wasabi-dark-text hover:text-wasabi-primary transition-colors">Liên hệ</a>
+        </nav>
+
+        <!-- Far-Right Full-Height Edge-to-Edge CTA Block (Agrie signature) -->
+        <a
+          data-nav-link
+          href="./index.html#contact"
+          class="wasabi-header-cta shrink-0 inline-flex items-center justify-center gap-2 px-6 lg:px-8 font-bold text-base lg:text-lg"
+        >
+          <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+          <span data-i18n="nav_reserve">Đặt bàn</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 Venues Dropdown Popover (positioned outside overflow-x-auto so it never clips) -->
+  <div
+    id="nav-venues-dropdown"
+    role="menu"
+    class="fixed hidden z-[1050] w-[300px] sm:w-[320px] rounded-2xl bg-white dark:bg-wasabi-dark-card shadow-2xl border border-black/10 dark:border-white/10 p-2"
+  >
+    <div id="nav-venues-dropdown-list" class="space-y-1"></div>
+    <div class="mt-2 pt-2 border-t border-black/10 dark:border-white/10">
+      <a
+        id="nav-venues-all-link"
+        data-nav-link
+        href="./index.html#venues"
+        class="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-extrabold text-wasabi-primary dark:text-emerald-300 hover:bg-wasabi-cream dark:hover:bg-wasabi-dark-surface transition-colors"
+      >
+        <span data-i18n="nav_venues_all">Xem tất cả cửa hàng</span>
+        <span class="material-symbols-outlined text-base">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+</header>

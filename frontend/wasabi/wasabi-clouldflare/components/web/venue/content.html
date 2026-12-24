@@ -1,0 +1,101 @@
+<section class="wasabi-hero-canvas py-10 sm:py-16">
+  <div class="max-w-[1240px] mx-auto px-4 sm:px-8">
+    <!-- Back link & 3-Venue Switcher Pills -->
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+      <a
+        href="./index.html#venues"
+        class="inline-flex items-center gap-2 text-sm font-bold text-wasabi-primary dark:text-emerald-300 hover:underline"
+      >
+        <span class="material-symbols-outlined text-lg">arrow_back</span>
+        <span data-i18n="detail_back">Quay lại trang chủ</span>
+      </a>
+
+      <div id="venue-switcher" class="flex flex-wrap items-center gap-2"></div>
+    </div>
+
+    <!-- Main Editorial Venue Card -->
+    <div class="rounded-[32px] bg-white dark:bg-wasabi-dark-card p-6 sm:p-10 lg:p-12 shadow-soft border border-black/[0.04] dark:border-white/10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <!-- Left: Portrait Image -->
+        <div class="lg:col-span-5">
+          <div class="rounded-[24px] overflow-hidden aspect-[3/4] bg-wasabi-ink shadow-soft">
+            <img
+              id="venue-photo"
+              src="./img/venue-sushi.jpg"
+              alt="Venue"
+              class="w-full h-full object-cover object-center"
+            />
+          </div>
+        </div>
+
+        <!-- Right: Story, Info & Facebook Links -->
+        <div class="lg:col-span-7 flex flex-col">
+          <span
+            id="venue-category"
+            class="inline-block w-fit px-3.5 py-1 rounded-full bg-wasabi-cream dark:bg-wasabi-dark-surface text-xs font-extrabold uppercase tracking-[0.16em] text-wasabi-primary dark:text-emerald-300 mb-3"
+          ></span>
+          <h1 id="venue-name" class="text-3xl sm:text-4xl font-extrabold text-wasabi-navy dark:text-white tracking-tight"></h1>
+          <p id="venue-short-desc" class="text-base sm:text-lg font-medium text-wasabi-primary dark:text-emerald-300 mt-3 leading-relaxed"></p>
+
+          <div class="mt-7 pt-7 border-t border-black/10 dark:border-white/10">
+            <h2 data-i18n="detail_story_title" class="text-sm font-extrabold uppercase tracking-[0.16em] text-wasabi-navy/70 dark:text-wasabi-dark-muted mb-3">
+              Không gian &amp; Phong cách
+            </h2>
+            <p id="venue-story" class="text-sm sm:text-base text-slate-600 dark:text-wasabi-dark-muted leading-relaxed"></p>
+          </div>
+
+          <!-- Info Box -->
+          <div class="mt-8 rounded-[22px] bg-wasabi-cream dark:bg-wasabi-dark-surface p-6 space-y-3.5">
+            <h3 data-i18n="detail_info_title" class="text-sm font-extrabold text-wasabi-navy dark:text-white mb-2">
+              Địa chỉ, Giờ mở cửa &amp; Kết nối
+            </h3>
+            <div class="flex items-start gap-3 text-sm">
+              <span class="material-symbols-outlined text-wasabi-primary shrink-0">location_on</span>
+              <div>
+                <span data-i18n="detail_address" class="text-xs font-bold uppercase text-slate-500 block">Địa chỉ</span>
+                <span id="venue-address" class="font-semibold text-wasabi-navy dark:text-white"></span>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 text-sm">
+              <span class="material-symbols-outlined text-wasabi-primary shrink-0">schedule</span>
+              <div>
+                <span data-i18n="detail_hours" class="text-xs font-bold uppercase text-slate-500 block">Giờ mở cửa</span>
+                <span id="venue-hours" class="font-semibold text-wasabi-navy dark:text-white"></span>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 text-sm">
+              <span class="material-symbols-outlined text-wasabi-primary shrink-0">call</span>
+              <div>
+                <span data-i18n="detail_phone" class="text-xs font-bold uppercase text-slate-500 block">Hotline đặt bàn</span>
+                <a id="venue-phone-link" href="tel:0867076680" class="font-extrabold text-wasabi-primary dark:text-emerald-300 hover:underline">
+                  <span id="venue-phone"></span>
+                </a>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-black/10 dark:border-white/10">
+              <span data-i18n="detail_facebook" class="text-xs font-bold uppercase text-slate-500 block mb-2.5">
+                Trang Facebook chính thức
+              </span>
+              <div id="venue-fb-links" class="flex flex-wrap gap-2.5"></div>
+            </div>
+          </div>
+
+          <div class="mt-7">
+            <a id="venue-reserve-btn" href="tel:0867076680" class="wasabi-pill-btn">
+              <span data-i18n="detail_reserve_btn">Gọi đặt bàn ngay</span>
+              <span class="pill-arrow material-symbols-outlined text-lg">call</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Highlights Grid -->
+    <div class="mt-14">
+      <h2 data-i18n="detail_highlights_title" class="text-2xl font-extrabold text-wasabi-navy dark:text-white text-center mb-8">
+        Điểm nhấn &amp; Thực đơn tiêu biểu
+      </h2>
+      <div id="venue-highlights" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </div>
+  </div>
+</section>
