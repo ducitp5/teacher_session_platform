@@ -23,11 +23,11 @@
 
 | Layer | Technology | Live Configuration / Details |
 | :--- | :--- | :--- |
-| **Frontend** | Zero-build Vanilla **HTML5, CSS3, Tailwind CSS CDN, ES6+ JS** | Unminified, zero bundler. Centralized via `js/config/head.js` (single `<head>` include) and `js/web/client-core.js` (`data-page="home\|venue"`). |
-| **Component Engine** | Blade-style HTML Loader (`js/config/components.js`) | Supports `data-extends`, `data-yield="content"`, and nested `data-component` includes. |
+| **Frontend** | Zero-build Vanilla **HTML5, CSS3, Tailwind CSS CDN, ES6+ JS** | Unminified, zero bundler. Centralized via `js/core/head.js` (single `<head>` include) and `js/web/client-core.js` (`data-page="home\|venue"`). |
+| **Component Engine** | Blade-style HTML Loader (`js/core/components.js`) | Supports `data-extends`, `data-yield="content"`, and nested `data-component` includes. |
 | **Cloud Database & Analytics** | **Firebase** (`wasabi-firebase`) | Realtime DB: `https://wasabi-firebase-default-rtdb.asia-southeast1.firebasedatabase.app/site.json` (overridable in Admin → `#database`).<br>Analytics: Firebase JS SDK v13.5.1 (`js/config/firebase-analytics.js`, `measurementId: G-3D78XWX34P`).<br>Fallback chain: Firebase → Cloudflare KV → IndexedDB (`wasabi_cache_idb`) → `./api/site.json`. |
 | **Image CDN** | **Cloudinary** (`ystd9hg4`) | Unsigned upload preset: `wasabi_unsigned`, folder: `wasabi` (`js/config/config.js`). Uploaded via `window.WasabiAdminUtils.uploadImageToCloud()` with client-side WebP/JPEG compression and `f_auto,q_auto` CDN URLs. **Never** store API Secret in frontend JS. |
-| **Theme & i18n** | `js/config/theme.js` + `js/config/i18n.js` | Light/Dark mode (`wasabi_color_mode`) + Trilingual **Vietnamese (`vi`) / English (`en`) / Japanese (`ja`)** switcher. |
+| **Theme & i18n** | `js/core/theme.js` + `js/core/i18n.js` | Light/Dark mode (`wasabi_color_mode`) + Trilingual **Vietnamese (`vi`) / English (`en`) / Japanese (`ja`)** switcher. |
 | **Admin CMS** | `admin.html` + `js/admin.js` | SHA-256 auth (`wasabi_admin_session`, default password `admin123`, 180-day session). Manages `#venues`, `#news`, `#info`, and `#database` (Firebase/KV/Cloudinary + JSON Export/Import). |
 
 ---
@@ -37,7 +37,7 @@
 To avoid duplicating `<head>` tags and `<script>` lists across visitor pages:
 - **In `<head>`** (all pages: `index.html`, `venue.html`, `admin.html`):
   ```html
-  <script src="./js/config/head.js"></script>
+  <script src="./js/core/head.js"></script>
   ```
 - **In `<body>`** (visitor pages):
   ```html
@@ -82,18 +82,19 @@ frontend/wasabi/
         ├── main.js                       <-- Homepage orchestrator (`WasabiClientApp.boot`)
         ├── venue.js                      <-- Venue detail page orchestrator
         ├── admin.js                      <-- Admin CMS orchestrator (Venues + Cloudinary upload, News, Info, Cloud DB & JSON)
-        ├── config/
-        │   ├── head.js                   <-- Single shared <head> loader (preconnects, Tailwind CDN, fonts, icons, style.css)
-        │   ├── core.js                   <-- Shared bootstrap loader (config, theme, components, i18n, storage, firebase-analytics)
+        ├── config/                       <-- System config, DB, MCP & API keys ONLY
         │   ├── config.js                 <-- Firebase (`wasabi-firebase`) & Cloudinary (`ystd9hg4` / `wasabi_unsigned`) config
         │   ├── firebase-analytics.js     <-- ES Module initializing Firebase SDK v13.5.1 App & Analytics
         │   ├── tailwind-config.js        <-- Wasabi Editorial Tailwind tokens
+        │   ├── storage.js                <-- Unified `window.SiteStorage` ES module facade
+        │   └── storage/{cache,settings,providers,file-io}.js
+        ├── core/                         <-- Shared app runtime, loaders & UI engines
+        │   ├── head.js                   <-- Single shared <head> loader (preconnects, Tailwind CDN, fonts, icons, style.css)
+        │   ├── core.js                   <-- Shared bootstrap loader (config, theme, components, i18n, storage, firebase-analytics)
         │   ├── theme.js                  <-- Light/Dark controller (`wasabi_color_mode`)
         │   ├── components.js             <-- Recursive HTML layout & component loader
         │   ├── i18n.js                   <-- Trilingual VI / EN / JA engine (`window.WasabiI18n`)
-        │   ├── i18n/{vi,en,ja}.js        <-- Language dictionaries
-        │   ├── storage.js                <-- Unified `window.SiteStorage` ES module facade
-        │   └── storage/{cache,settings,providers,file-io}.js
+        │   └── i18n/{vi,en,ja}.js        <-- Language dictionaries
         ├── web/
         │   ├── client-core.js            <-- Single visitor entrypoint (`data-page`), hash scrolling & scroll shrink/pagetop observer
         │   ├── utils.js                  <-- `escapeHtml`, `pickLang`, `telHref`, reveal observer, news modal helper

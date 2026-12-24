@@ -8,7 +8,7 @@
   'use strict';
 
   const SHARED_CLIENT_SCRIPTS = [
-    './js/config/core.js',
+    './js/core/core.js',
     './js/web/utils.js',
     './js/web/header.js',
     './js/web/footer.js'

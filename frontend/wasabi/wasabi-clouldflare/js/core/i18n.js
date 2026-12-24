@@ -1,5 +1,5 @@
 /**
- * Trilingual VI / EN / JA Engine (js/config/i18n.js)
+ * Trilingual VI / EN / JA Engine (js/core/i18n.js)
  *
  * Reads `window.WasabiI18nDicts` ({ vi, en, ja }) and persists selection in `localStorage` (`wasabi_lang`).
  */

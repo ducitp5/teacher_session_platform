@@ -1,5 +1,5 @@
 /**
- * Core Bootstrap Loader (js/config/core.js)
+ * Core Bootstrap Loader (js/core/core.js)
  *
  * Single shared script included across index.html, venue.html, and admin.html
  * that loads config.js, theme.js, components.js, i18n/{vi,en,ja}.js, i18n.js,
@@ -10,12 +10,12 @@
 
   const CORE_SCRIPTS = [
     './js/config/config.js',
-    './js/config/theme.js',
-    './js/config/components.js',
-    './js/config/i18n/vi.js',
-    './js/config/i18n/en.js',
-    './js/config/i18n/ja.js',
-    './js/config/i18n.js'
+    './js/core/theme.js',
+    './js/core/components.js',
+    './js/core/i18n/vi.js',
+    './js/core/i18n/en.js',
+    './js/core/i18n/ja.js',
+    './js/core/i18n.js'
   ];
 
   CORE_SCRIPTS.forEach((src) => {

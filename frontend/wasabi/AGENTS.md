@@ -18,10 +18,13 @@ You are the dedicated AI agent for **WASABI Hospitality Group** inside `/fronten
 ## 2. Architecture & Coding Rules
 - **Zero-build pure static stack**: Unminified Vanilla HTML5, CSS3, Tailwind CSS CDN (`js/config/tailwind-config.js`), and ES6+ JavaScript. Do not introduce bundlers, build steps, or minified bundles into `wasabi-clouldflare/`.
 - **Cloudflare Static Uploader constraint**: **NEVER** place `wrangler.jsonc`, `wrangler.toml`, or `_worker.js` inside `wasabi-clouldflare/`.
+- **Strict `js/config/` vs `js/core/` Separation**:
+  - **`js/config/`** holds **ONLY** system configuration, database, MCP, and API keys (`config.js`, `firebase-analytics.js`, `tailwind-config.js`, `storage.js`, `storage/*`).
+  - **`js/core/`** holds shared runtime loaders and UI engines (`head.js`, `core.js`, `components.js`, `theme.js`, `i18n.js`, `i18n/{vi,en,ja}.js`).
 - **Single-Line Shared Loaders (DRY Visitor Architecture)**:
-  - `<head>` of every HTML page (`index.html`, `venue.html`, `admin.html`, and any future page) **must** use `<script src="./js/config/head.js"></script>` instead of duplicating preconnects, Tailwind CDN, fonts, Material Symbols, or `css/style.css`.
+  - `<head>` of every HTML page (`index.html`, `venue.html`, `admin.html`, and any future page) **must** use `<script src="./js/core/head.js"></script>` instead of duplicating preconnects, Tailwind CDN, fonts, Material Symbols, or `css/style.css`.
   - Visitor pages (`index.html`, `venue.html`, etc.) **must** use `<script src="./js/web/client-core.js" data-page="<page>"></script>` as their single script tag in `<body>`. Add new visitor pages to `PAGE_SCRIPTS` in `js/web/client-core.js`.
-- **Blade-style Component Architecture**: Use `js/config/components.js` (`data-extends`, `data-yield="content"`, `data-component`) to compose pages cleanly from `components/web/`.
+- **Blade-style Component Architecture**: Use `js/core/components.js` (`data-extends`, `data-yield="content"`, `data-component`) to compose pages cleanly from `components/web/`.
 - **Single-tag responsive DOM & Non-clipping Dropdown**:
   - Never duplicate `<nav>` for mobile vs desktop; reuse a single `#primary-nav`.
   - Keep the **"Cửa hàng"** (`nav_venues`) dropdown popover (`#nav-venues-dropdown`) outside any `overflow-x-auto` container with `position: fixed` dynamic positioning in `js/web/header.js` so it never clips on desktop or mobile.
@@ -32,8 +35,8 @@ You are the dedicated AI agent for **WASABI Hospitality Group** inside `/fronten
 - **Cloud Data & Media discipline**:
   - Firebase Realtime Database (`wasabi-firebase`, `https://wasabi-firebase-default-rtdb.asia-southeast1.firebasedatabase.app/site.json`) + IndexedDB (`wasabi_cache_idb`) + `./api/site.json` fallback + Firebase Analytics SDK v13.5.1 (`js/config/firebase-analytics.js`).
   - Route all admin image uploads through `window.WasabiAdminUtils.uploadImageToCloud()` (Cloudinary `ystd9hg4`, unsigned preset `wasabi_unsigned`, folder `wasabi`, `f_auto,q_auto`). **Never** put Cloudinary API Secret in frontend code.
-- **Dark / Light Mode (`js/config/theme.js`)**: Never attach a `MutationObserver` on `document.body` to mutate DOM text. Sync toggle icons explicitly via `window.WasabiTheme.syncButtons()`.
-- **Trilingual i18n**: Keep Vietnamese (`vi`), English (`en`), and Japanese (`ja`) dictionaries in `js/config/i18n/` synchronized for every new UI label.
+- **Dark / Light Mode (`js/core/theme.js`)**: Never attach a `MutationObserver` on `document.body` to mutate DOM text. Sync toggle icons explicitly via `window.WasabiTheme.syncButtons()`.
+- **Trilingual i18n**: Keep Vietnamese (`vi`), English (`en`), and Japanese (`ja`) dictionaries in `js/core/i18n/` synchronized for every new UI label.
 
 ## 3. Cloudflare Static Assets & Navigation Rules
 1. **Clean URL `/index.html` Redirects**: Normalize homepage nav links from `./index.html#<section>` to `#<section>` on `index.html` (keep `./index.html#<section>` on `venue.html`).

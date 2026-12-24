@@ -1,5 +1,5 @@
 /**
- * HTML Component & Layout Loader (js/config/components.js)
+ * HTML Component & Layout Loader (js/core/components.js)
  *
  * Blade-style layout inheritance & modular includes:
  *  - `<div data-extends="./components/web/layout.html">...page content...</div>`

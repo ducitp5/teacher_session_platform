@@ -1,5 +1,5 @@
 /**
- * Shared Document Head Loader (js/config/head.js)
+ * Shared Document Head Loader (js/core/head.js)
  *
  * Include once in `<head>` across index.html, venue.html, admin.html, and any future page
  * so preconnects, Tailwind CDN, design tokens, Google Fonts, Material Symbols, and style.css

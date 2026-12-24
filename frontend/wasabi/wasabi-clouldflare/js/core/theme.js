@@ -1,5 +1,5 @@
 /**
- * Shared Light / Dark Mode Controller (js/config/theme.js)
+ * Shared Light / Dark Mode Controller (js/core/theme.js)
  *
  * Persists user preference in `localStorage` (`wasabi_color_mode`) and syncs across tabs.
  * Never attaches a MutationObserver to document.body.
