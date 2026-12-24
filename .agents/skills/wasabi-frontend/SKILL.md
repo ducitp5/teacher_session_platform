@@ -14,24 +14,26 @@ Operate **strictly inside `frontend/wasabi/`** (production static root: `fronten
 
 ## Required Context
 Before making edits:
-1. Read `frontend/wasabi/AGENTS.md` for active rules, Agrie-inspired visual layout guidelines, and Cloudflare/mobile constraints.
-2. Read `frontend/wasabi/PROJECT_CONTEXT_AI.md` for full architecture, `/site.json` schema, 3-venue data model, storage pipeline, and Admin CMS workflows.
+1. Read `frontend/wasabi/AGENTS.md` for active rules, Agrie-inspired visual layout guidelines, centralized head/script loaders, and Cloudflare/mobile constraints.
+2. Read `frontend/wasabi/PROJECT_CONTEXT_AI.md` for full architecture, Firebase (`wasabi-firebase`), Cloudinary (`ystd9hg4`), `/site.json` schema, and Admin CMS workflows.
 
 ## Core Rules & Lessons Learned
 - **Zero-build static site**: Keep `wasabi-clouldflare/` pure unminified HTML5, CSS3, Tailwind CDN, and ES6+ JS. Never rename `wasabi-clouldflare/`. Never add `wrangler.jsonc`, `wrangler.toml`, or `_worker.js` inside it.
-- **Agrie-inspired Japanese editorial layout**: Preserve the 2-tier shrinking fixed header (utility subheader + main nav with edge-to-edge right CTA block), watercolor pastel-wash hero with inset rounded photo & overlapping circular contact badge, asymmetric 2-column News/Announcements split, warm-cream 3-venue portrait showcase with overlapping pill buttons, 3×2 circular Experiences grid with pastel blobs, 4-column `#F3F3F3` footer with white rounded social banner card, and smart `#pagetop` button.
+- **Centralized Single-Line Loaders**:
+  - Always include `<script src="./js/config/head.js"></script>` once in `<head>` (injects preconnects, Tailwind CDN, `tailwind-config.js`, Google Fonts, Material Symbols, `css/style.css`). Never duplicate those tags in individual HTML pages.
+  - Always include `<script src="./js/web/client-core.js" data-page="<page>"></script>` once at the end of `<body>` on visitor pages (`data-page="home"` or `data-page="venue"`). Register any new visitor page's scripts in `PAGE_SCRIPTS` inside `js/web/client-core.js`.
+- **Agrie-inspired Japanese editorial layout**: Preserve the 2-tier shrinking fixed header (utility subheader + main nav with **"Cửa hàng"** dropdown `#nav-venues-trigger` / `#nav-venues-dropdown` positioned outside `overflow-x-auto` + edge-to-edge right CTA block), watercolor pastel-wash hero with inset rounded photo & overlapping circular contact badge, asymmetric 2-column News/Announcements split, warm-cream 3-venue portrait showcase with overlapping pill buttons, 3×2 circular Experiences grid with pastel blobs, 4-column `#F3F3F3` footer with white rounded social banner card, and smart `#pagetop` button.
 - **3 Venues Unified**:
   - **Sushi Restaurant** (`sushi`): `https://www.facebook.com/profile.php?id=100063579602690`
   - **Echo Wine Bar** (`echo`): `https://www.facebook.com/wine.echos`
   - **Hibiki Karaoke Girl Bar** (`hibiki`): `https://www.facebook.com/hanoi.hibiki` & `https://www.facebook.com/Hibiki.Hanoi`
-- **Cloudflare clean URLs & English URL fragments**:
-  - Normalize homepage nav links from `./index.html#<id>` to `#<id>` on `index.html` (keep `./index.html#<id>` on `venue.html`) so Cloudflare's `/index.html` → `/` redirect never triggers a reload.
-  - Use English URL fragments (`#news`, `#venues`, `#experiences`, `#contact`, `venue.html#sushi`/`#echo`/`#hibiki`, `admin.html#venues`/`#news`/`#experiences`/`#info`/`#database`) with async `requestAnimationFrame` scroll in `client-core.js`.
-- **Single-tag responsive nav & Theme/i18n**:
-  - Keep the unified single-tag `#primary-nav` visible on mobile (no duplicated mobile/desktop nav DOM) and ensure `scroll-margin-top` clears the sticky fixed header.
-  - Light/Dark Mode (`js/config/theme.js`) uses `localStorage` (`wasabi_color_mode`) with zero `MutationObserver` on `document.body`.
-  - Keep trilingual dictionaries (`js/config/i18n/vi.js`, `en.js`, `ja.js`) synchronized for every new UI label.
+- **Cloud Services (Firebase + Cloudinary)**:
+  - Firebase project `wasabi-firebase` (`js/config/config.js` + `js/config/firebase-analytics.js` SDK v13.5.1 + Realtime DB `/site.json`).
+  - Cloudinary CDN (`cloudName: 'ystd9hg4'`, unsigned preset `'wasabi_unsigned'`, folder `'wasabi'`) via `window.WasabiAdminUtils.uploadImageToCloud()` (`f_auto,q_auto`). **Never** put Cloudinary API Secret in frontend JS.
+- **Cloudflare clean URLs, Theme & i18n**:
+  - Normalize homepage nav links from `./index.html#<id>` to `#<id>` on `index.html` (keep `./index.html#<id>` on `venue.html`).
+  - Keep `#primary-nav` single-tag responsive, `js/config/theme.js` (`wasabi_color_mode`) free of `MutationObserver`, and trilingual dictionaries (`vi`, `en`, `ja`) synchronized.
 
 ## Verification
 - Plain JS: `node --check <file>`
-- ES Modules (`js/config/storage.js`, `js/config/storage/*.js`): `node --input-type=module --check < <file>`
+- ES Modules (`js/config/storage.js`, `js/config/storage/*.js`, `js/config/firebase-analytics.js`): `node --input-type=module --check < <file>`

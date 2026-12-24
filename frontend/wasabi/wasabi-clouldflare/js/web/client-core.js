@@ -14,7 +14,24 @@
     './js/web/footer.js'
   ];
 
-  SHARED_CLIENT_SCRIPTS.forEach((src) => {
+  const PAGE_SCRIPTS = {
+    home: [
+      './js/web/hero.js',
+      './js/web/news.js',
+      './js/web/venues.js',
+      './js/web/experiences.js',
+      './js/main.js'
+    ],
+    venue: [
+      './js/web/venue-detail.js',
+      './js/venue.js'
+    ]
+  };
+
+  const pageName = document.currentScript?.dataset?.page || '';
+  const allScripts = SHARED_CLIENT_SCRIPTS.concat(PAGE_SCRIPTS[pageName] || []);
+
+  allScripts.forEach((src) => {
     document.write(`<script src="${src}"><\/script>`);
   });
 
