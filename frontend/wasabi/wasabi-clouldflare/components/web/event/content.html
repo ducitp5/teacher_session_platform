@@ -1,0 +1,206 @@
+<section class="wasabi-hero-canvas pt-6 sm:pt-10 pb-14 sm:pb-20">
+  <!-- Sticky Back link + Store Filter Tabs (freezes below header on scroll) -->
+  <div id="event-switcher-bar" data-sticky-tabs class="wasabi-sticky-tabs wasabi-web-sticky-tabs py-3 mb-6">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-8 flex flex-wrap items-center justify-between gap-3">
+      <a
+        href="./index.html#news"
+        class="inline-flex items-center gap-2 text-sm font-bold text-wasabi-primary dark:text-emerald-300 hover:underline"
+      >
+        <span class="material-symbols-outlined text-lg">arrow_back</span>
+        <span data-i18n="detail_back">Quay lại trang chủ</span>
+      </a>
+
+      <div id="event-venue-filters" class="flex flex-wrap items-center gap-2"></div>
+    </div>
+  </div>
+
+  <div class="max-w-[1360px] mx-auto px-4 sm:px-8">
+    <!-- Page Header + Search -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-wasabi-primary/10 text-wasabi-primary dark:text-emerald-300 text-[11px] font-extrabold uppercase tracking-[0.16em] mb-2.5">
+          <span class="material-symbols-outlined text-[15px]">campaign</span>
+          <span>EVENTS &amp; HIGHLIGHTS</span>
+        </span>
+        <h1 data-i18n="event_page_title" class="text-3xl sm:text-4xl font-extrabold text-wasabi-navy dark:text-white tracking-tight">
+          Sự kiện &amp; Thông báo
+        </h1>
+        <p data-i18n="event_page_subtitle" class="text-sm sm:text-base text-slate-600 dark:text-wasabi-dark-muted mt-1.5">
+          Chọn một sự kiện bên trái để xem nội dung chi tiết, bộ ảnh slides và sao chép đường link chia sẻ trực tiếp.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3 w-full md:w-auto">
+        <div class="relative flex-1 md:w-72">
+          <span class="material-symbols-outlined text-lg text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+          <input
+            id="event-search-input"
+            type="search"
+            placeholder="Tìm theo tiêu đề, ngày..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white dark:bg-wasabi-dark-card border border-black/10 dark:border-white/15 text-sm text-wasabi-ink dark:text-white focus:border-wasabi-primary focus:ring-wasabi-primary shadow-sm"
+          />
+        </div>
+        <span id="event-count-badge" class="shrink-0 px-3.5 py-2 rounded-full bg-white dark:bg-wasabi-dark-card border border-black/10 dark:border-white/10 text-xs font-extrabold text-wasabi-primary dark:text-emerald-300">
+          0 sự kiện
+        </span>
+      </div>
+    </div>
+
+    <!-- 2-Column Split: Event List (Left) + Live Event Detail with Share Link (Right) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+      <!-- Left: Scrollable Event Timeline List -->
+      <div class="lg:col-span-5 rounded-[28px] bg-white dark:bg-wasabi-dark-card p-5 sm:p-6 shadow-soft border border-black/[0.05] dark:border-white/10">
+        <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-black/10 dark:border-white/10">
+          <h2 data-i18n="event_list_heading" class="text-sm font-extrabold uppercase tracking-[0.14em] text-wasabi-primary dark:text-emerald-300">
+            Danh sách sự kiện
+          </h2>
+          <span id="event-list-meta" class="text-xs text-slate-500 dark:text-wasabi-dark-muted font-semibold"></span>
+        </div>
+
+        <div class="wasabi-scrollbar max-h-[68vh] lg:max-h-[760px] overflow-y-auto pr-1.5">
+          <ul id="event-page-list" class="relative border-l-2 border-wasabi-primary/25 dark:border-emerald-400/25 pl-5 space-y-3.5 my-1"></ul>
+        </div>
+      </div>
+
+      <!-- Right: Full Event Detail Card with Direct Share Link & Multi-Photo Slider -->
+      <article
+        id="event-detail-panel"
+        class="lg:col-span-7 lg:sticky lg:top-44 rounded-[28px] bg-white dark:bg-wasabi-dark-card p-6 sm:p-8 shadow-soft border border-black/[0.05] dark:border-white/10"
+      >
+        <div id="event-detail-empty" class="hidden py-16 text-center text-sm text-slate-500 dark:text-wasabi-dark-muted">
+          Không có sự kiện phù hợp với bộ lọc hiện tại.
+        </div>
+
+        <div id="event-detail-content" class="space-y-5">
+          <!-- Meta Badges & Direct Link Share Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="ev-det-type" class="px-3 py-1 rounded-full bg-wasabi-primary text-white text-[11px] font-extrabold uppercase tracking-wider"></span>
+              <span id="ev-det-date" class="px-3 py-1 rounded-full bg-wasabi-cream dark:bg-wasabi-dark-surface text-wasabi-primary dark:text-emerald-300 text-xs font-mono font-bold border border-wasabi-primary/15"></span>
+              <span id="ev-det-venue-badge" class="px-3 py-1 rounded-full bg-wasabi-cream dark:bg-wasabi-dark-surface text-slate-700 dark:text-wasabi-dark-text text-xs font-bold"></span>
+            </div>
+
+            <button
+              id="ev-det-copy-link"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-wasabi-cream dark:bg-wasabi-dark-surface border border-wasabi-primary/25 text-xs font-extrabold text-wasabi-primary dark:text-emerald-300 hover:bg-wasabi-primary hover:text-white transition-colors"
+            >
+              <span class="material-symbols-outlined text-[16px]">link</span>
+              <span id="ev-det-copy-label" data-i18n="modal_copy_link">Sao chép link</span>
+            </button>
+          </div>
+
+          <!-- Direct URL Display Box -->
+          <div class="rounded-xl bg-wasabi-cream/80 dark:bg-wasabi-dark-surface px-3.5 py-2.5 border border-black/[0.06] dark:border-white/10 flex items-center gap-2 text-xs">
+            <span class="material-symbols-outlined text-[16px] text-wasabi-primary shrink-0">share</span>
+            <span class="font-bold text-slate-500 dark:text-wasabi-dark-muted shrink-0" data-i18n="event_direct_link">Link trực tiếp:</span>
+            <a id="ev-det-permalink" href="#" class="font-mono text-wasabi-primary dark:text-emerald-300 hover:underline truncate flex-1"></a>
+          </div>
+
+          <!-- Multi-Photo Slider -->
+          <div id="ev-det-slider" class="hidden space-y-2.5">
+            <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-wasabi-ink group">
+              <img
+                id="ev-det-photo"
+                src=""
+                alt=""
+                class="w-full h-full object-cover cursor-zoom-in transition-transform duration-500 group-hover:scale-[1.01]"
+              />
+              <button
+                id="ev-det-prev"
+                type="button"
+                aria-label="Previous photo"
+                class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/55 text-white hover:bg-wasabi-primary flex items-center justify-center backdrop-blur-sm transition-colors"
+              >
+                <span class="material-symbols-outlined">chevron_left</span>
+              </button>
+              <button
+                id="ev-det-next"
+                type="button"
+                aria-label="Next photo"
+                class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/55 text-white hover:bg-wasabi-primary flex items-center justify-center backdrop-blur-sm transition-colors"
+              >
+                <span class="material-symbols-outlined">chevron_right</span>
+              </button>
+              <span
+                id="ev-det-counter"
+                class="hidden absolute top-3 left-3 px-3 py-1 rounded-full bg-black/60 text-white text-xs font-mono font-bold backdrop-blur-sm"
+              ></span>
+              <button
+                id="ev-det-zoom"
+                type="button"
+                class="absolute bottom-3 right-3 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-black/60 hover:bg-wasabi-primary text-white text-xs font-bold backdrop-blur-sm transition-colors"
+              >
+                <span class="material-symbols-outlined text-base">fullscreen</span>
+                <span>Phóng to</span>
+              </button>
+            </div>
+
+            <div
+              id="ev-det-caption-wrap"
+              class="hidden px-4 py-2.5 rounded-xl bg-wasabi-cream dark:bg-wasabi-dark-surface border border-black/5 dark:border-white/10"
+            >
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-wasabi-primary dark:text-emerald-300 block mb-0.5" data-i18n="modal_label_caption">Chú thích ảnh</span>
+              <p id="ev-det-caption" class="text-xs sm:text-sm text-wasabi-ink dark:text-wasabi-dark-text italic"></p>
+            </div>
+
+            <div id="ev-det-thumbs" class="hidden flex items-center gap-2 overflow-x-auto pb-1 wasabi-scrollbar"></div>
+          </div>
+
+          <!-- Title -->
+          <div>
+            <span id="ev-det-title-label" class="text-[11px] font-extrabold uppercase tracking-wider text-wasabi-primary dark:text-emerald-300 block mb-1" data-i18n="modal_label_title_event">Tiêu đề sự kiện</span>
+            <h2 id="ev-det-title" class="text-2xl sm:text-3xl font-extrabold text-wasabi-navy dark:text-white leading-snug"></h2>
+          </div>
+
+          <!-- Description Box -->
+          <div id="ev-det-body-wrap" class="rounded-2xl bg-wasabi-cream/75 dark:bg-wasabi-dark-surface p-5 border border-black/[0.05] dark:border-white/10">
+            <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-wasabi-primary dark:text-emerald-300 mb-2" data-i18n="modal_label_desc">Mô tả chi tiết</h3>
+            <p id="ev-det-body" class="text-sm sm:text-base text-slate-700 dark:text-wasabi-dark-text leading-relaxed whitespace-pre-line"></p>
+          </div>
+
+          <!-- Store Link + Reserve CTA + Prev/Next Event Navigation -->
+          <div class="pt-4 border-t border-black/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a
+                id="ev-det-venue-link"
+                href="./venue.html#anko"
+                class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-wasabi-cream dark:bg-wasabi-dark-surface text-wasabi-primary dark:text-emerald-300 border border-wasabi-primary/20 text-xs sm:text-sm font-bold hover:bg-wasabi-primary hover:text-white transition-colors"
+              >
+                <span class="material-symbols-outlined text-base">storefront</span>
+                <span id="ev-det-venue-link-label"></span>
+              </a>
+              <a
+                id="ev-det-call-btn"
+                href="tel:0867076680"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-wasabi-primary text-white text-xs sm:text-sm font-bold hover:opacity-90 transition-opacity"
+              >
+                <span class="material-symbols-outlined text-base">call</span>
+                <span data-i18n="detail_reserve_btn">Gọi đặt bàn ngay</span>
+              </a>
+            </div>
+
+            <div class="flex items-center gap-2 ml-auto">
+              <button
+                id="ev-det-prev-item"
+                type="button"
+                class="px-3 py-1.5 rounded-full bg-wasabi-gray dark:bg-wasabi-dark-surface text-xs font-bold text-wasabi-navy dark:text-white hover:bg-wasabi-primary hover:text-white disabled:opacity-35 transition-colors inline-flex items-center gap-1"
+              >
+                <span class="material-symbols-outlined text-base">chevron_left</span>
+                <span>Trước</span>
+              </button>
+              <button
+                id="ev-det-next-item"
+                type="button"
+                class="px-3 py-1.5 rounded-full bg-wasabi-gray dark:bg-wasabi-dark-surface text-xs font-bold text-wasabi-navy dark:text-white hover:bg-wasabi-primary hover:text-white disabled:opacity-35 transition-colors inline-flex items-center gap-1"
+              >
+                <span>Sau</span>
+                <span class="material-symbols-outlined text-base">chevron_right</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

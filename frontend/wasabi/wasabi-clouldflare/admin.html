@@ -1,82 +1,107 @@
 <!doctype html>
 <html lang="vi">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>WASABI CMS — Quản trị 3 điểm đến</title>
-    <script src="./js/core/head.js"></script>
-  </head>
-  <body class="bg-wasabi-cream dark:bg-wasabi-dark-bg text-wasabi-ink dark:text-wasabi-dark-text font-sans antialiased !pt-0">
-    <!-- Login Gate -->
-    <div id="admin-login-screen" class="min-h-screen flex items-center justify-center p-4">
-      <div class="w-full max-w-md rounded-3xl bg-white dark:bg-wasabi-dark-card p-8 shadow-soft border border-black/5 dark:border-white/10">
-        <div class="flex items-center gap-3 mb-6">
-          <span class="w-11 h-11 rounded-2xl bg-wasabi-primary text-white flex items-center justify-center">
-            <span class="material-symbols-outlined">admin_panel_settings</span>
-          </span>
-          <div>
-            <h1 class="text-xl font-extrabold text-wasabi-navy dark:text-white">WASABI CMS</h1>
-            <p class="text-xs text-slate-500 dark:text-wasabi-dark-muted">Sushi · Echo Wine Bar · Hibiki Karaoke</p>
-          </div>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WASABI CMS — Quản trị 3 điểm đến</title>
+  <script src="./js/core/head.js"></script>
+</head>
+
+<body
+  class="bg-wasabi-cream dark:bg-wasabi-dark-bg text-wasabi-ink dark:text-wasabi-dark-text font-sans antialiased !pt-0">
+  <!-- Login Gate -->
+  <div id="admin-login-screen" class="min-h-screen flex items-center justify-center p-4">
+    <div
+      class="w-full max-w-md rounded-3xl bg-white dark:bg-wasabi-dark-card p-8 shadow-soft border border-black/5 dark:border-white/10">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="w-11 h-11 rounded-2xl bg-wasabi-primary text-white flex items-center justify-center">
+          <span class="material-symbols-outlined">admin_panel_settings</span>
+        </span>
+        <div>
+          <h1 class="text-xl font-extrabold text-wasabi-navy dark:text-white">WASABI CMS</h1>
+          <p class="text-xs text-slate-500 dark:text-wasabi-dark-muted">Nhà hàng Anko · Echo Wine Bar · Hibiki Karaoke
+          </p>
         </div>
-        <form id="admin-login-form" class="space-y-4">
-          <div>
-            <label for="admin-password" class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Mật khẩu quản trị</label>
-            <input
-              id="admin-password"
-              type="password"
-              required
-              placeholder="Mặc định: admin123"
-              class="w-full rounded-xl border-slate-300 dark:border-white/15 dark:bg-wasabi-dark-surface text-sm"
-            />
-          </div>
-          <p id="admin-login-err" class="hidden text-xs font-bold text-red-600"></p>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-wasabi-primary text-white font-bold text-sm hover:opacity-90">
-            Đăng nhập CMS
-          </button>
-          <a href="./index.html" class="block text-center text-xs font-semibold text-slate-500 hover:text-wasabi-primary pt-1">
-            ← Quay lại trang chủ
-          </a>
-        </form>
       </div>
-    </div>
-
-    <!-- Admin Dashboard -->
-    <div id="admin-app" class="hidden min-h-screen flex flex-col">
-      <header class="sticky top-0 z-40 bg-white dark:bg-wasabi-dark-card border-b border-black/10 dark:border-white/10 px-4 sm:px-8 py-3">
-        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <a href="./index.html" class="inline-flex items-center gap-2 font-extrabold text-wasabi-navy dark:text-white">
-              <span class="w-9 h-9 rounded-xl bg-wasabi-primary text-white flex items-center justify-center text-sm">W</span>
-              <span>WASABI CMS</span>
-            </a>
-            <nav id="admin-tabs" class="flex items-center gap-1 ml-2 overflow-x-auto">
-              <a href="#venues" data-tab="venues" class="admin-tab px-3 py-1.5 rounded-lg text-xs font-bold">3 Điểm đến</a>
-              <a href="#news" data-tab="news" class="admin-tab px-3 py-1.5 rounded-lg text-xs font-bold">Thông báo</a>
-              <a href="#info" data-tab="info" class="admin-tab px-3 py-1.5 rounded-lg text-xs font-bold">Thông tin chung</a>
-              <a href="#database" data-tab="database" class="admin-tab px-3 py-1.5 rounded-lg text-xs font-bold">Cloud DB &amp; JSON</a>
-            </nav>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" data-theme-toggle onclick="window.toggleWasabiTheme()" class="w-8 h-8 rounded-lg border border-black/10 dark:border-white/10 flex items-center justify-center">
-              <span data-theme-icon class="material-symbols-outlined text-base">dark_mode</span>
-            </button>
-            <a href="./index.html" target="_blank" class="px-3 py-1.5 rounded-lg bg-wasabi-cream dark:bg-wasabi-dark-surface text-xs font-bold text-wasabi-primary">Xem Web ↗</a>
-            <button id="admin-logout-btn" type="button" class="px-3 py-1.5 rounded-lg bg-red-50 dark:bg-red-950/40 text-xs font-bold text-red-600">Đăng xuất</button>
-          </div>
+      <form id="admin-login-form" class="space-y-4">
+        <div>
+          <label for="admin-password" class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Mật khẩu quản
+            trị</label>
+          <input id="admin-password" type="password" required placeholder="Nhập mật khẩu quản trị"
+            class="w-full rounded-xl border-slate-300 dark:border-white/15 dark:bg-wasabi-dark-surface text-sm" />
         </div>
-      </header>
-
-      <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-8">
-        <div id="admin-panel-root"></div>
-      </main>
+        <p id="admin-login-err" class="hidden text-xs font-bold text-red-600"></p>
+        <button type="submit"
+          class="w-full py-2.5 rounded-xl bg-wasabi-primary text-white font-bold text-sm hover:opacity-90">
+          Đăng nhập CMS
+        </button>
+        <a href="./index.html"
+          class="block text-center text-xs font-semibold text-slate-500 hover:text-wasabi-primary pt-1">
+          ← Quay lại trang chủ
+        </a>
+      </form>
     </div>
+  </div>
 
-    <div id="wasabi-toast" class="wasabi-toast hidden"></div>
+  <!-- Admin Dashboard -->
+  <div id="admin-app" class="hidden min-h-screen flex flex-col">
+    <header id="admin-header"
+      class="sticky top-0 z-40 bg-white dark:bg-wasabi-dark-card border-b border-black/10 dark:border-white/10 px-4 sm:px-8 py-3">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <a href="./index.html" class="inline-flex items-center gap-2 font-extrabold text-wasabi-navy dark:text-white">
+            <span
+              class="w-9 h-9 rounded-xl bg-wasabi-primary text-white flex items-center justify-center text-sm">W</span>
+            <span>WASABI CMS</span>
+          </a>
+          <nav id="admin-tabs" class="flex items-center gap-1 ml-2 overflow-x-auto">
+            <a href="#info" data-tab="info" class="admin-tab px-3 py-1.5 rounded-lg text-xs font-bold">Thông tin
+              chung</a>
+            <a href="#venues" data-tab="venues" class="admin-tab px-3 py-1.5 rounded-lg text-xs font-bold">Cửa hàng
+              &amp; Menu</a>
+            <a href="#news" data-tab="news" class="admin-tab px-3 py-1.5 rounded-lg text-xs font-bold">Sự kiện</a>
+            <a href="#gallery" data-tab="gallery" class="admin-tab px-3 py-1.5 rounded-lg text-xs font-bold">Kho ảnh</a>
+            <!-- <a href="#database" data-tab="database" class="admin-tab px-3 py-1.5 rounded-lg text-xs font-bold">Cloud DB &amp; JSON</a> -->
+            <a href="#guide" data-tab="guide" class="admin-tab px-3 py-1.5 rounded-lg text-xs font-bold">Hướng dẫn</a>
+          </nav>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" data-theme-toggle onclick="window.toggleWasabiTheme()"
+            class="w-8 h-8 rounded-lg border border-black/10 dark:border-white/10 flex items-center justify-center">
+            <span data-theme-icon class="material-symbols-outlined text-base">dark_mode</span>
+          </button>
+          <a href="./index.html" target="_blank"
+            class="px-3 py-1.5 rounded-lg bg-wasabi-cream dark:bg-wasabi-dark-surface text-xs font-bold text-wasabi-primary">Xem
+            Web ↗</a>
+          <button id="admin-change-pw-btn" type="button"
+            class="px-3 py-1.5 rounded-lg bg-wasabi-gray dark:bg-wasabi-dark-surface border border-black/10 dark:border-white/10 text-xs font-bold text-wasabi-navy dark:text-wasabi-dark-text hover:border-wasabi-primary inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px]">key</span>
+            <span>Đổi mật khẩu</span>
+          </button>
+          <button id="admin-logout-btn" type="button"
+            class="px-3 py-1.5 rounded-lg bg-red-50 dark:bg-red-950/40 text-xs font-bold text-red-600">Đăng
+            xuất</button>
+        </div>
+      </div>
+    </header>
 
-    <script src="./js/core/core.js"></script>
-    <script src="./js/admin/auth.js"></script>
-    <script src="./js/admin/utils.js"></script>
-    <script src="./js/admin.js"></script>
-  </body>
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-8">
+      <div id="admin-panel-root"></div>
+    </main>
+  </div>
+
+  <div id="admin-crud-modal"
+    class="fixed inset-0 z-[1100] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4"></div>
+  <div id="admin-media-picker-modal"
+    class="fixed inset-0 z-[1150] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4"></div>
+  <div id="wasabi-toast" class="wasabi-toast hidden"></div>
+
+  <script src="./js/core/core.js"></script>
+  <script src="./js/admin/auth.js"></script>
+  <script src="./js/admin/utils.js"></script>
+  <script src="./js/admin/media-picker.js"></script>
+  <script src="./js/admin.js"></script>
+</body>
+
 </html>

@@ -21,9 +21,38 @@
     set('footer-tagline', pickLang(info, 'tagline'));
     set('footer-address', pickLang(info, 'areaAddress'));
     set('footer-phone', info.phone || '');
-    set('footer-hours', pickLang(info, 'hoursSummary'));
     set('footer-legal', pickLang(info, 'legalNote'));
     set('footer-year', String(new Date().getFullYear()));
+
+    const hoursEl = document.getElementById('footer-hours');
+    if (hoursEl) {
+      const rawHours = String(pickLang(info, 'hoursSummary') || '').trim();
+      let lines = rawHours
+        ? rawHours
+            .split(/\r?\n|\s*\/\s*/)
+            .map((s) => s.trim())
+            .filter(Boolean)
+        : [];
+      if (!lines.length && venues.length) {
+        lines = venues
+          .map((v) => {
+            const name = pickLang(v, 'name');
+            return v.hours ? `${name}: ${v.hours}` : '';
+          })
+          .filter(Boolean);
+      }
+      hoursEl.innerHTML = lines
+        .map((line) => {
+          const idx = line.indexOf(':');
+          if (idx > 0 && idx < line.length - 1) {
+            const label = escapeHtml(line.slice(0, idx).trim());
+            const time = escapeHtml(line.slice(idx + 1).trim());
+            return `<div class="leading-snug"><span class="font-bold text-wasabi-navy dark:text-white">${label}:</span> <span>${time}</span></div>`;
+          }
+          return `<div class="leading-snug">${escapeHtml(line)}</div>`;
+        })
+        .join('');
+    }
 
     const phoneLink = document.getElementById('footer-phone-link');
     if (phoneLink) phoneLink.href = telHref(info.phone);

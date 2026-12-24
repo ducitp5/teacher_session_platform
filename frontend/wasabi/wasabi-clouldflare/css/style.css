@@ -9,6 +9,12 @@
   --wasabi-gray: #f3f3f3;
   --wasabi-white: #ffffff;
   --wasabi-border: rgba(22, 33, 44, 0.1);
+  --wasabi-header-h: 128px;
+  --wasabi-admin-header-h: 61px;
+}
+
+body.is-header-shrunk {
+  --wasabi-header-h: 100px;
 }
 
 html {
@@ -167,6 +173,10 @@ footer[id] {
   box-shadow: 0 24px 60px -20px rgba(22, 33, 44, 0.22);
 }
 
+#hero-headline {
+  line-height: 1.5 !important;
+}
+
 @media (max-width: 768px) {
   .wasabi-hero-frame {
     border-radius: 24px;
@@ -236,6 +246,23 @@ footer[id] {
 }
 .wasabi-news-row:last-child {
   border-bottom: none;
+}
+
+/* Subtle custom scrollbar for scrollable timeline container */
+.wasabi-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(47, 107, 79, 0.45) transparent;
+}
+.wasabi-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.wasabi-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(47, 107, 79, 0.45);
+  border-radius: 9999px;
+}
+.wasabi-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 /* Soft Organic Decorative Blobs (Experiences section) */
@@ -382,6 +409,68 @@ html.dark .wasabi-exp-circle {
 
 html.dark .wasabi-exp-circle:hover {
   background-color: #213029;
+}
+
+/* Sticky Store Tabs Bar (freezes smoothly below fixed header on scroll) */
+.wasabi-sticky-tabs {
+  position: sticky;
+  border-bottom: 1px solid transparent;
+  transition: top 0.25s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wasabi-web-sticky-tabs {
+  top: var(--wasabi-header-h, 100px);
+  z-index: 40;
+}
+
+.wasabi-web-sticky-tabs.is-stuck {
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: rgba(22, 33, 44, 0.1);
+  box-shadow: 0 6px 20px -8px rgba(22, 33, 44, 0.14);
+}
+
+.wasabi-web-sticky-tabs-card {
+  top: var(--wasabi-header-h, 100px);
+  z-index: 25;
+}
+
+.wasabi-web-sticky-tabs-card.is-stuck {
+  background-color: rgba(251, 249, 243, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 16px -8px rgba(22, 33, 44, 0.12);
+}
+
+.wasabi-admin-sticky-tabs {
+  top: var(--wasabi-admin-header-h, 61px);
+  z-index: 30;
+}
+
+.wasabi-admin-sticky-tabs.is-stuck {
+  background-color: rgba(251, 249, 243, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: rgba(22, 33, 44, 0.1);
+  box-shadow: 0 6px 18px -8px rgba(22, 33, 44, 0.12);
+}
+
+html.dark .wasabi-web-sticky-tabs.is-stuck {
+  background-color: rgba(19, 28, 24, 0.94);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .wasabi-web-sticky-tabs-card.is-stuck {
+  background-color: rgba(25, 36, 31, 0.96);
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .wasabi-admin-sticky-tabs.is-stuck {
+  background-color: rgba(15, 21, 18, 0.95);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.48);
 }
 
 html.dark .wasabi-news-row {

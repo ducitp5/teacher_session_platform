@@ -1,0 +1,206 @@
+<div class="space-y-6">
+  <!-- Header Banner -->
+  <div class="rounded-2xl bg-gradient-to-r from-wasabi-primary to-wasabi-primary-light text-white p-6 sm:p-8 shadow-soft">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider mb-3">
+          <span class="material-symbols-outlined text-sm">menu_book</span>
+          Tài liệu vận hành WASABI CMS
+        </span>
+        <h2 class="text-2xl font-extrabold tracking-tight">Hướng dẫn sử dụng trang quản trị</h2>
+        <p class="text-sm text-white/90 mt-1.5 max-w-2xl">
+          Quản lý tập trung nội dung 3 ngôn ngữ (VN / EN / JP), hình ảnh CDN, dịch vụ, thực đơn và sự kiện cho cả 3 điểm đến:
+          <strong>Nhà hàng Anko</strong>, <strong>Echo Wine Bar</strong> và <strong>Hibiki Karaoke Girl Bar</strong> — đồng bộ tức thì lên Firebase &amp; Cloudinary.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <a href="#info" class="px-3.5 py-2 rounded-xl bg-white text-wasabi-primary text-xs font-extrabold hover:bg-wasabi-cream transition-colors">Thông tin chung</a>
+        <a href="#venues" class="px-3.5 py-2 rounded-xl bg-white/15 text-white text-xs font-bold hover:bg-white/25 transition-colors">Cửa hàng &amp; Menu</a>
+        <a href="#gallery" class="px-3.5 py-2 rounded-xl bg-white/15 text-white text-xs font-bold hover:bg-white/25 transition-colors">Kho ảnh (50 MB)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5-Tab Workflow Grid (Matches Exact Admin Navigation Order) -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <!-- 1. Thông tin chung & Hero -->
+    <article class="rounded-2xl bg-white dark:bg-wasabi-dark-card p-6 shadow-soft border border-black/5 dark:border-white/10">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="w-10 h-10 rounded-xl bg-wasabi-primary/10 text-wasabi-primary dark:text-emerald-300 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined">tune</span>
+        </span>
+        <div>
+          <h3 class="text-base font-extrabold text-wasabi-navy dark:text-white">
+            1. Thông tin chung &amp; Hero (<a href="#info" class="text-wasabi-primary hover:underline">#info</a>)
+          </h3>
+          <p class="text-xs text-slate-500 dark:text-wasabi-dark-muted">Tab mở mặc định · Nội dung 3 ngôn ngữ &amp; Slides ảnh Hero</p>
+        </div>
+      </div>
+      <ul class="text-sm text-slate-600 dark:text-wasabi-dark-muted space-y-2 list-disc pl-5 leading-relaxed">
+        <li>Bấm <strong>Chỉnh sửa nội dung</strong> để mở modal cập nhật đồng thời <strong>3 ngôn ngữ (VN · EN · JP)</strong>: Hotline chung, Zalo URL, Khu vực, Thanh thông báo trên cùng, Tiêu đề Hero (nhấn Enter để xuống dòng), Khẩu hiệu Footer và Ghi chú pháp lý.</li>
+        <li><strong>Giờ mở cửa ở Footer</strong>: ngăn cách các cửa hàng bằng dấu <code>/</code> hoặc xuống dòng (VD: <code>Anko: ... / Echo Wine Bar: ... / Hibiki Karaoke: ...</code>) — website sẽ tự tách mỗi cửa hàng xuống một dòng riêng.</li>
+        <li><strong>Ảnh Hero (Slides)</strong>: hỗ trợ thêm <strong>nhiều ảnh</strong> (chọn nhiều ảnh từ Kho, Upload lên Cloudinary hoặc dán URL), viết chú thích riêng cho từng ảnh và sắp xếp thứ tự. Khách bấm vào ảnh Hero có thể phóng to toàn màn hình kèm đầy đủ thông tin.</li>
+      </ul>
+    </article>
+
+    <!-- 2. Cửa hàng & Menu -->
+    <article class="rounded-2xl bg-white dark:bg-wasabi-dark-card p-6 shadow-soft border border-black/5 dark:border-white/10">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="w-10 h-10 rounded-xl bg-wasabi-primary/10 text-wasabi-primary dark:text-emerald-300 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined">storefront</span>
+        </span>
+        <div>
+          <h3 class="text-base font-extrabold text-wasabi-navy dark:text-white">
+            2. Cửa hàng &amp; Menu (<a href="#venues" class="text-wasabi-primary hover:underline">#venues</a>)
+          </h3>
+          <p class="text-xs text-slate-500 dark:text-wasabi-dark-muted">Nhà hàng Anko · Echo Wine Bar · Hibiki Karaoke</p>
+        </div>
+      </div>
+      <ul class="text-sm text-slate-600 dark:text-wasabi-dark-muted space-y-2 list-disc pl-5 leading-relaxed">
+        <li>Thanh chọn 3 cửa hàng tự động <strong>cố định (freeze)</strong> ngay dưới menu khi cuộn dài. Toàn bộ Thêm / Sửa / Xóa đều thao tác qua <strong>Modal</strong> có hộp thoại xác nhận.</li>
+        <li><strong>Thông tin cơ bản</strong>: chỉnh sửa 3 ngôn ngữ, <strong>SĐT riêng từng cửa hàng</strong>, giờ mở cửa, <strong>định vị Google Maps</strong> (link chỉ đường + bản đồ nhúng), <strong>kết nối LINE</strong> và các trang Facebook.</li>
+        <li><strong>Ảnh riêng cửa hàng</strong>: thêm nhiều ảnh cùng lúc, gán <strong>bình luận / chú thích riêng</strong> cho từng ảnh.</li>
+        <li><strong>Dịch vụ &amp; Trải nghiệm</strong>: thêm giá, chọn icon, thêm nhiều ảnh slides + chú thích. Hiển thị thành 3 cột đóng khung có thanh cuộn &amp; nút <em>Hiển thị thêm</em> ở trang chủ, và hiển thị ngay trên Thực đơn tại trang cửa hàng.</li>
+        <li><strong>Thực đơn (Menu)</strong>: có thể <strong>tạo danh mục mới</strong> (tự xuất hiện trong dropdown), nhập giá, mô tả &amp; ảnh món. Phía khách hỗ trợ nút chuyển <strong>Grid / List</strong> và phóng to ảnh toàn màn hình kèm thông tin món.</li>
+      </ul>
+    </article>
+
+    <!-- 3. Sự kiện -->
+    <article class="rounded-2xl bg-white dark:bg-wasabi-dark-card p-6 shadow-soft border border-black/5 dark:border-white/10">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="w-10 h-10 rounded-xl bg-wasabi-primary/10 text-wasabi-primary dark:text-emerald-300 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined">campaign</span>
+        </span>
+        <div>
+          <h3 class="text-base font-extrabold text-wasabi-navy dark:text-white">
+            3. Sự kiện &amp; Thông báo (<a href="#news" class="text-wasabi-primary hover:underline">#news</a>)
+          </h3>
+          <p class="text-xs text-slate-500 dark:text-wasabi-dark-muted">Timeline sự kiện tổng &amp; sự kiện riêng từng cửa hàng</p>
+        </div>
+      </div>
+      <ul class="text-sm text-slate-600 dark:text-wasabi-dark-muted space-y-2 list-disc pl-5 leading-relaxed">
+        <li>Thanh lọc cửa hàng &amp; ô tìm kiếm tự động <strong>freeze</strong> khi cuộn. Bấm vào bất kỳ sự kiện nào để xem trước chi tiết &amp; slides ảnh.</li>
+        <li>Mỗi sự kiện hỗ trợ <strong>nhiều ảnh (slides)</strong> và <strong>chú thích riêng từng ảnh</strong>, có thể chọn nhiều ảnh cùng lúc từ Kho ảnh hoặc Upload trực tiếp.</li>
+        <li><strong>Phạm vi hiển thị</strong>: sự kiện gán <em>Tất cả cửa hàng</em> chỉ hiển thị ở tab <em>Tất cả</em> trên trang chủ; sự kiện gán riêng cho <em>Anko / Echo / Hibiki</em> sẽ xuất hiện đồng thời trên trang chủ và mục <em>Sự kiện riêng</em> của quán đó.</li>
+        <li>Bấm <strong>Xem tất cả</strong> ở trang chủ sẽ chuyển sang link <code>index.html#news/all</code> để xem toàn bộ lịch sử sự kiện.</li>
+      </ul>
+    </article>
+
+    <!-- 4. Kho ảnh & Album -->
+    <article class="rounded-2xl bg-white dark:bg-wasabi-dark-card p-6 shadow-soft border border-black/5 dark:border-white/10">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="w-10 h-10 rounded-xl bg-wasabi-primary/10 text-wasabi-primary dark:text-emerald-300 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined">photo_library</span>
+        </span>
+        <div>
+          <h3 class="text-base font-extrabold text-wasabi-navy dark:text-white">
+            4. Kho ảnh &amp; Album (<a href="#gallery" class="text-wasabi-primary hover:underline">#gallery</a>)
+          </h3>
+          <p class="text-xs text-slate-500 dark:text-wasabi-dark-muted">Select Multiple · CDN &amp; Size · Giới hạn tổng 50 MB</p>
+        </div>
+      </div>
+      <ul class="text-sm text-slate-600 dark:text-wasabi-dark-muted space-y-2 list-disc pl-5 leading-relaxed">
+        <li><strong>Select Multiple (Chọn nhiều ảnh)</strong>: bấm vào ảnh/ô tích để chọn nhiều, giữ <code>Shift + Click</code> để chọn nhanh cả dải hoặc bấm <strong>Chọn tất cả</strong>. Dùng thanh công cụ cố định phía trên để <strong>Chuyển album hàng loạt</strong>, <strong>Copy CDN URLs</strong> hoặc <strong>Xóa hàng loạt</strong>.</li>
+        <li><strong>Hiển thị CDN &amp; dung lượng</strong>: mỗi thẻ ảnh hiển thị nhà cung cấp CDN (<code>Cloudinary</code> / <code>ImgBB</code> / <code>Local</code>), dung lượng (<code>KB</code> / <code>MB</code>) và nút <strong>Copy CDN</strong> 1 chạm.</li>
+        <li><strong>Giới hạn tổng 50 MB</strong>: thanh dung lượng theo dõi tổng size toàn kho theo thời gian thực (tự đổi màu xanh → vàng ≥ 75% → đỏ ≥ 90%) và tự động chặn upload khi vượt ngưỡng 50 MB.</li>
+        <li><strong>Album mặc định</strong>: tải ảnh không chọn album sẽ tự lưu vào <strong>Default (Mặc định)</strong>; xóa album tùy chỉnh sẽ chuyển ảnh về Default chứ không xóa mất ảnh.</li>
+      </ul>
+    </article>
+
+    <!-- 5. Cloud DB & Backup (temporarily hidden) -->
+    <article class="hidden rounded-2xl bg-white dark:bg-wasabi-dark-card p-6 shadow-soft border border-black/5 dark:border-white/10 md:col-span-2">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="w-10 h-10 rounded-xl bg-wasabi-primary/10 text-wasabi-primary dark:text-emerald-300 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined">cloud_sync</span>
+        </span>
+        <div>
+          <h3 class="text-base font-extrabold text-wasabi-navy dark:text-white">
+            5. Cloud DB &amp; Sao lưu JSON (<a href="#database" class="text-wasabi-primary hover:underline">#database</a>)
+          </h3>
+          <p class="text-xs text-slate-500 dark:text-wasabi-dark-muted">Firebase Realtime DB · Cloudinary CDN · Sao lưu &amp; Khôi phục</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-600 dark:text-wasabi-dark-muted">
+        <div class="rounded-xl bg-wasabi-cream/70 dark:bg-wasabi-dark-surface p-4">
+          <h4 class="font-extrabold text-wasabi-navy dark:text-white mb-1">Firebase Realtime DB</h4>
+          <p class="text-xs leading-relaxed">
+            Đã kết nối dự án <code>wasabi-firebase</code> (khu vực Singapore). Mọi thao tác lưu trong CMS đều đẩy thẳng lên <code>/site.json</code> để trang khách tự cập nhật tức thì.
+          </p>
+        </div>
+        <div class="rounded-xl bg-wasabi-cream/70 dark:bg-wasabi-dark-surface p-4">
+          <h4 class="font-extrabold text-wasabi-navy dark:text-white mb-1">Cloudinary CDN</h4>
+          <p class="text-xs leading-relaxed">
+            Cấu hình Cloud Name <code>ystd9hg4</code>, preset <code>wasabi_unsigned</code>, thư mục <code>wasabi</code>, tự động tối ưu <code>f_auto,q_auto</code>. Tuyệt đối không nhập API Secret vào frontend.
+          </p>
+        </div>
+        <div class="rounded-xl bg-wasabi-cream/70 dark:bg-wasabi-dark-surface p-4">
+          <h4 class="font-extrabold text-wasabi-navy dark:text-white mb-1">Sao lưu &amp; Khôi phục</h4>
+          <p class="text-xs leading-relaxed">
+            Định kỳ bấm <strong>Tải xuống site.json</strong> để lưu bản dự phòng về máy. Khi cần khôi phục hoặc chuyển dữ liệu, bấm <strong>Nhập file site.json</strong> để đồng bộ lại toàn bộ.
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Direct Share Links (#hash) Quick Reference -->
+  <div class="rounded-2xl bg-white dark:bg-wasabi-dark-card p-6 shadow-soft border border-black/5 dark:border-white/10 space-y-4">
+    <h3 class="text-base font-extrabold text-wasabi-navy dark:text-white flex items-center gap-2">
+      <span class="material-symbols-outlined text-wasabi-primary">link</span>
+      Danh sách đường dẫn <code>#hash</code> chia sẻ nhanh cho khách
+    </h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+      <div class="rounded-xl bg-wasabi-cream/70 dark:bg-wasabi-dark-surface p-3.5 border border-black/5 dark:border-white/10">
+        <span class="font-extrabold text-wasabi-primary dark:text-emerald-300 block mb-1">Trang từng cửa hàng</span>
+        <ul class="space-y-1 font-mono text-slate-700 dark:text-wasabi-dark-text">
+          <li>venue.html#anko</li>
+          <li>venue.html#echo</li>
+          <li>venue.html#hibiki</li>
+        </ul>
+      </div>
+      <div class="rounded-xl bg-wasabi-cream/70 dark:bg-wasabi-dark-surface p-3.5 border border-black/5 dark:border-white/10">
+        <span class="font-extrabold text-wasabi-primary dark:text-emerald-300 block mb-1">Các mục &amp; Trang Sự kiện riêng</span>
+        <ul class="space-y-1 font-mono text-slate-700 dark:text-wasabi-dark-text">
+          <li>index.html#venues</li>
+          <li>index.html#experiences</li>
+          <li>event.html</li>
+          <li>event.html#&lt;id-su-kien&gt;</li>
+        </ul>
+      </div>
+      <div class="rounded-xl bg-wasabi-cream/70 dark:bg-wasabi-dark-surface p-3.5 border border-black/5 dark:border-white/10">
+        <span class="font-extrabold text-wasabi-primary dark:text-emerald-300 block mb-1">Chia sẻ chi tiết món / sự kiện</span>
+        <p class="text-slate-600 dark:text-wasabi-dark-muted leading-relaxed">
+          Mở bất kỳ <strong>Dịch vụ</strong>, <strong>Món ăn</strong> hoặc <strong>Sự kiện</strong> nào phía trang khách rồi bấm nút <strong>Sao chép link</strong> trên góc modal để gửi thẳng cho khách hàng.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cloudflare Deployment & Troubleshooting -->
+  <div class="rounded-2xl bg-white dark:bg-wasabi-dark-card p-6 shadow-soft border border-black/5 dark:border-white/10 space-y-4">
+    <h3 class="text-base font-extrabold text-wasabi-navy dark:text-white flex items-center gap-2">
+      <span class="material-symbols-outlined text-wasabi-primary">rocket_launch</span>
+      Triển khai Cloudflare &amp; Mẹo xử lý nhanh
+    </h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-600 dark:text-wasabi-dark-muted">
+      <div class="rounded-xl bg-wasabi-cream dark:bg-wasabi-dark-surface p-4">
+        <h4 class="font-extrabold text-wasabi-navy dark:text-white mb-1.5">Đẩy lên Cloudflare</h4>
+        <p class="text-xs leading-relaxed">
+          Tải trực tiếp toàn bộ thư mục <code>wasabi-clouldflare/</code> lên Cloudflare Pages hoặc Workers Static Assets (không cần chạy build). Tuyệt đối không đặt <code>wrangler.toml</code> hay <code>_worker.js</code> vào thư mục này.
+        </p>
+      </div>
+      <div class="rounded-xl bg-wasabi-cream dark:bg-wasabi-dark-surface p-4">
+        <h4 class="font-extrabold text-wasabi-navy dark:text-white mb-1.5">Làm mới dữ liệu ngay</h4>
+        <p class="text-xs leading-relaxed">
+          Trang khách dùng bộ nhớ đệm IndexedDB để tải gần như tức thì. Sau khi cập nhật trong CMS, chỉ cần bấm <strong>F5 / Ctrl+F5</strong> hoặc mở <code>?refresh=1</code> để tải bản mới nhất từ Firebase.
+        </p>
+      </div>
+      <div class="rounded-xl bg-wasabi-cream dark:bg-wasabi-dark-surface p-4">
+        <h4 class="font-extrabold text-wasabi-navy dark:text-white mb-1.5">Đăng nhập &amp; Đổi mật khẩu</h4>
+        <p class="text-xs leading-relaxed">
+          Mật khẩu quản trị mặc định là <code>admin</code>. Bạn có thể bấm nút <strong>Đổi mật khẩu</strong> ở góc trên bên phải thanh menu CMS (mã hóa SHA-256 và tự đồng bộ lên Firebase cho mọi thiết bị).
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

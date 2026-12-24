@@ -56,10 +56,24 @@
     }
 
     trigger.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      if (menu.classList.contains('hidden')) openMenu();
-      else closeMenu();
+      const isTouchOnly = !window.matchMedia('(hover: hover)').matches;
+      if (isTouchOnly && menu.classList.contains('hidden')) {
+        e.preventDefault();
+        e.stopPropagation();
+        openMenu();
+        return;
+      }
+      closeMenu();
+      if (isHomePage()) {
+        const target = document.getElementById('venues');
+        if (target) {
+          e.preventDefault();
+          if (window.location.hash !== '#venues') {
+            history.pushState(null, '', '#venues');
+          }
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
     });
 
     trigger.addEventListener('mouseenter', () => {

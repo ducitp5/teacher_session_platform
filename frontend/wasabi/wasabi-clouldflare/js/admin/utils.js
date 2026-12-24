@@ -5,6 +5,8 @@
   'use strict';
 
   let toastTimer = null;
+  const MAX_MEDIA_TOTAL_BYTES = 50 * 1024 * 1024; // 50 MB total gallery quota
+  const probedSizeCache = new Map();
 
   function escapeHtml(str) {
     return String(str ?? '')
@@ -22,6 +24,79 @@
     el.className = `wasabi-toast ${isError ? 'err' : 'ok'}`;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.add('hidden'), 3500);
+  }
+
+  function formatBytes(bytes, zeroText = '0 B') {
+    const n = Number(bytes) || 0;
+    if (n <= 0) return zeroText;
+    if (n < 1024) return `${n} B`;
+    if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+    return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+  }
+
+  function estimateDataUrlBytes(dataUrl) {
+    if (typeof dataUrl !== 'string' || !dataUrl.includes(',')) return 0;
+    const base64 = dataUrl.split(',', 2)[1] || '';
+    const padding = base64.endsWith('==') ? 2 : base64.endsWith('=') ? 1 : 0;
+    return Math.max(0, Math.floor((base64.length * 3) / 4) - padding);
+  }
+
+  function detectCdnInfo(url) {
+    const raw = String(url || '').trim();
+    if (!raw) return { label: 'Unknown', short: 'N/A', host: '' };
+    if (/^https?:\/\//i.test(raw)) {
+      try {
+        const u = new URL(raw);
+        const host = u.hostname.toLowerCase();
+        if (host.includes('cloudinary.com')) {
+          return { label: 'Cloudinary CDN', short: 'Cloudinary', host };
+        }
+        if (host.includes('ibb.co')) {
+          return { label: 'ImgBB CDN', short: 'ImgBB', host };
+        }
+        if (host.includes('firebasestorage.googleapis.com')) {
+          return { label: 'Firebase Storage', short: 'Firebase', host };
+        }
+        return { label: host, short: host.replace(/^www\./, ''), host };
+      } catch (_) {
+        return { label: 'External URL', short: 'External', host: '' };
+      }
+    }
+    return { label: 'Local Static', short: 'Local', host: 'local' };
+  }
+
+  async function probeImageSize(url) {
+    const clean = String(url || '').trim();
+    if (!clean) return 0;
+    if (probedSizeCache.has(clean)) return probedSizeCache.get(clean);
+    if (clean.startsWith('data:image/')) {
+      const est = estimateDataUrlBytes(clean);
+      probedSizeCache.set(clean, est);
+      return est;
+    }
+    try {
+      const headRes = await fetch(clean, { method: 'HEAD' });
+      if (headRes.ok) {
+        const len = Number(headRes.headers.get('content-length') || 0);
+        if (len > 0) {
+          probedSizeCache.set(clean, len);
+          return len;
+        }
+      }
+    } catch (_) {}
+    try {
+      const getRes = await fetch(clean);
+      if (getRes.ok) {
+        const blob = await getRes.blob();
+        const size = Number(blob.size) || 0;
+        if (size > 0) {
+          probedSizeCache.set(clean, size);
+          return size;
+        }
+      }
+    } catch (_) {}
+    probedSizeCache.set(clean, 0);
+    return 0;
   }
 
   function readFileAsDataUrl(file) {
@@ -82,16 +157,26 @@
 
   /**
    * Uploads an image File or Data URL to Cloudinary (unsigned upload preset)
-   * and returns an optimized `f_auto,q_auto` CDN URL.
+   * and returns `{ url, bytes, width, height, format, cdn }`.
    */
-  async function uploadImageToCloud(fileOrDataUrl, fileName = 'wasabi-photo') {
+  async function uploadImageToCloudWithMeta(fileOrDataUrl, fileName = 'wasabi-photo') {
     const dataUrl =
       typeof fileOrDataUrl === 'string'
         ? fileOrDataUrl
         : await compressImageFile(fileOrDataUrl);
 
-    if (!isDataUrl(dataUrl)) return dataUrl;
+    if (!isDataUrl(dataUrl)) {
+      return {
+        url: dataUrl,
+        bytes: 0,
+        width: 0,
+        height: 0,
+        format: '',
+        cdn: detectCdnInfo(dataUrl).label
+      };
+    }
 
+    const estimatedBytes = estimateDataUrlBytes(dataUrl);
     const cfg = window.SiteStorage?.getCloudConfig?.() || {};
     const provider = cfg.imageHostProvider || 'cloudinary';
 
@@ -110,7 +195,17 @@
             `Cloudinary upload failed (${res.status}). Kiểm tra Unsigned Upload Preset trong Cloud DB.`
         );
       }
-      return json.secure_url.replace('/upload/', '/upload/f_auto,q_auto/');
+      const cdnUrl = json.secure_url.replace('/upload/', '/upload/f_auto,q_auto/');
+      const bytes = Number(json.bytes) || estimatedBytes;
+      probedSizeCache.set(cdnUrl, bytes);
+      return {
+        url: cdnUrl,
+        bytes,
+        width: Number(json.width) || 0,
+        height: Number(json.height) || 0,
+        format: String(json.format || ''),
+        cdn: 'Cloudinary CDN'
+      };
     }
 
     if (provider === 'imgbb' && cfg.imgbbApiKey) {
@@ -126,10 +221,27 @@
       if (!res.ok || !json?.data?.url) {
         throw new Error(json?.error?.message || `ImgBB upload failed (${res.status})`);
       }
-      return json.data.url;
+      const bytes = Number(json.data.size) || estimatedBytes;
+      probedSizeCache.set(json.data.url, bytes);
+      return {
+        url: json.data.url,
+        bytes,
+        width: Number(json.data.width) || 0,
+        height: Number(json.data.height) || 0,
+        format: '',
+        cdn: 'ImgBB CDN'
+      };
     }
 
     throw new Error('Chưa cấu hình Cloudinary Upload Preset trong tab Cloud DB & JSON.');
+  }
+
+  /**
+   * Backward-compatible wrapper returning only the CDN URL string.
+   */
+  async function uploadImageToCloud(fileOrDataUrl, fileName = 'wasabi-photo') {
+    const meta = await uploadImageToCloudWithMeta(fileOrDataUrl, fileName);
+    return meta.url;
   }
 
   function hasExternalImageHost() {
@@ -155,10 +267,16 @@
   }
 
   window.WasabiAdminUtils = {
+    MAX_MEDIA_TOTAL_BYTES,
     escapeHtml,
     showToast,
+    formatBytes,
+    estimateDataUrlBytes,
+    detectCdnInfo,
+    probeImageSize,
     readFileAsDataUrl,
     compressImageFile,
+    uploadImageToCloudWithMeta,
     uploadImageToCloud,
     hasExternalImageHost,
     persist

@@ -16,29 +16,92 @@
     <span class="material-symbols-outlined text-2xl">keyboard_arrow_up</span>
   </button>
 
-  <!-- News Detail Modal -->
+  <!-- Structured Detail Modal (Events / News / Services / Menu / Gallery) -->
   <div
     id="news-modal"
-    class="fixed inset-0 z-[1100] hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4"
+    class="fixed inset-0 z-[1100] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4"
     role="dialog"
     aria-modal="true"
   >
-    <div class="w-full max-w-xl rounded-3xl bg-white dark:bg-wasabi-dark-card p-6 sm:p-8 shadow-2xl border border-black/5 dark:border-white/10">
+    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-wasabi-dark-card p-6 sm:p-8 shadow-2xl border border-black/5 dark:border-white/10">
       <div class="flex items-center justify-between gap-4 mb-4">
-        <span id="news-modal-date" class="text-xs font-mono font-semibold text-wasabi-primary dark:text-emerald-300 bg-wasabi-cream dark:bg-wasabi-dark-surface px-3 py-1 rounded-full"></span>
-        <button
-          id="news-modal-close"
-          type="button"
-          class="w-9 h-9 rounded-full bg-wasabi-gray dark:bg-wasabi-dark-surface flex items-center justify-center text-wasabi-ink dark:text-wasabi-dark-text hover:bg-wasabi-primary hover:text-white transition-colors"
-          aria-label="Close"
-        >
-          <span class="material-symbols-outlined text-lg">close</span>
-        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="news-modal-type" class="hidden text-xs font-extrabold uppercase tracking-wider text-white bg-wasabi-primary px-3 py-1 rounded-full"></span>
+          <span id="news-modal-date" class="hidden text-xs font-mono font-semibold text-wasabi-primary dark:text-emerald-300 bg-wasabi-cream dark:bg-wasabi-dark-surface px-3 py-1 rounded-full border border-wasabi-primary/15"></span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="news-modal-copy-link"
+            type="button"
+            class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-wasabi-cream dark:bg-wasabi-dark-surface border border-wasabi-primary/20 text-xs font-bold text-wasabi-primary dark:text-emerald-300 hover:bg-wasabi-primary hover:text-white transition-colors"
+            title="Copy direct link"
+          >
+            <span class="material-symbols-outlined text-[15px]">link</span>
+            <span id="news-modal-copy-label">Copy link</span>
+          </button>
+          <button
+            id="news-modal-close"
+            type="button"
+            class="w-9 h-9 rounded-full bg-wasabi-gray dark:bg-wasabi-dark-surface flex items-center justify-center text-wasabi-ink dark:text-wasabi-dark-text hover:bg-wasabi-primary hover:text-white transition-colors"
+            aria-label="Close"
+          >
+            <span class="material-symbols-outlined text-lg">close</span>
+          </button>
+        </div>
       </div>
-      <h3 id="news-modal-title" class="text-xl sm:text-2xl font-bold text-wasabi-navy dark:text-white leading-snug mb-4"></h3>
-      <p id="news-modal-body" class="text-sm sm:text-base text-slate-600 dark:text-wasabi-dark-muted leading-relaxed mb-6"></p>
+
+      <!-- Multi-Photo Slider -->
+      <div id="news-modal-slider" class="hidden mb-5">
+        <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-wasabi-ink">
+          <img id="news-modal-photo" src="" alt="" class="w-full h-full object-cover transition-opacity duration-200" />
+          <button
+            id="news-slide-prev"
+            type="button"
+            aria-label="Previous photo"
+            class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 text-white hover:bg-wasabi-primary flex items-center justify-center backdrop-blur-sm transition-colors"
+          >
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+          <button
+            id="news-slide-next"
+            type="button"
+            aria-label="Next photo"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 text-white hover:bg-wasabi-primary flex items-center justify-center backdrop-blur-sm transition-colors"
+          >
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+          <span
+            id="news-slide-counter"
+            class="hidden absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/60 text-white text-xs font-mono font-bold backdrop-blur-sm"
+          ></span>
+        </div>
+        <div
+          id="news-slide-caption-wrap"
+          class="hidden mt-2.5 px-3.5 py-2.5 rounded-xl bg-wasabi-cream dark:bg-wasabi-dark-surface border border-black/5 dark:border-white/10"
+        >
+          <span id="news-slide-caption-label" class="text-[10px] font-extrabold uppercase tracking-wider text-wasabi-primary dark:text-emerald-300 block mb-0.5">Chú thích ảnh</span>
+          <p id="news-slide-caption" class="text-xs sm:text-sm text-wasabi-ink dark:text-wasabi-dark-text italic"></p>
+        </div>
+        <div id="news-slide-thumbs" class="hidden flex items-center gap-2 mt-2.5 overflow-x-auto pb-1"></div>
+      </div>
+
+      <!-- Structured Heading & Title -->
+      <div class="mb-4">
+        <span id="news-modal-title-label" class="text-[11px] font-extrabold uppercase tracking-wider text-wasabi-primary dark:text-emerald-300 block mb-1">Tiêu đề</span>
+        <h3 id="news-modal-title" class="text-xl sm:text-2xl font-extrabold text-wasabi-navy dark:text-white leading-snug"></h3>
+      </div>
+
+      <!-- Structured Key Info Grid (Price / Category / Date / Note / Venue) -->
+      <div id="news-modal-meta-grid" class="hidden grid-cols-1 sm:grid-cols-2 gap-3 mb-4"></div>
+
+      <!-- Structured Description Section -->
+      <div id="news-modal-body-wrap" class="hidden rounded-2xl bg-wasabi-cream/70 dark:bg-wasabi-dark-surface p-4 sm:p-5 border border-black/5 dark:border-white/10 mb-6">
+        <h4 id="news-modal-body-label" class="text-[11px] font-extrabold uppercase tracking-wider text-wasabi-primary dark:text-emerald-300 mb-2">Mô tả chi tiết</h4>
+        <p id="news-modal-body" class="text-sm sm:text-base text-slate-700 dark:text-wasabi-dark-text leading-relaxed whitespace-pre-line"></p>
+      </div>
+
       <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-black/10 dark:border-white/10">
-        <a id="news-modal-venue-link" href="./venue.html#sushi" class="hidden inline-flex items-center gap-1.5 text-sm font-bold text-wasabi-primary dark:text-emerald-300 hover:underline">
+        <a id="news-modal-venue-link" href="./venue.html#anko" class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-wasabi-cream dark:bg-wasabi-dark-surface text-sm font-bold text-wasabi-primary dark:text-emerald-300 hover:bg-wasabi-primary hover:text-white transition-colors">
           <span class="material-symbols-outlined text-base">storefront</span>
           <span id="news-modal-venue-label"></span>
         </a>
@@ -51,6 +114,107 @@
           Đóng
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Photo Lightbox with Companion Info Panel -->
+  <div
+    id="wasabi-fullscreen-lightbox"
+    class="fixed inset-0 z-[1300] hidden flex-col bg-black/95 backdrop-blur-md p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="w-full max-w-[1440px] mx-auto flex items-center justify-between gap-3 mb-3 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span id="fs-lb-counter" class="px-3 py-1 rounded-full bg-white/10 text-white text-xs font-mono font-bold shrink-0"></span>
+        <span id="fs-lb-heading" class="hidden text-sm font-bold text-white/90 truncate"></span>
+      </div>
+      <button
+        id="fs-lb-close"
+        type="button"
+        aria-label="Close fullscreen"
+        class="w-10 h-10 rounded-full bg-white/15 text-white hover:bg-wasabi-primary flex items-center justify-center transition-colors shrink-0"
+      >
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+    </div>
+
+    <div class="w-full max-w-[1440px] mx-auto flex-1 min-h-0 flex flex-col lg:flex-row gap-4 sm:gap-6 items-stretch">
+      <!-- Left/Center: Zoomed Photo Stage + Thumbnails -->
+      <div class="flex-1 min-w-0 min-h-0 flex flex-col items-center justify-center">
+        <div class="relative w-full flex-1 min-h-0 flex items-center justify-center">
+          <button
+            id="fs-lb-prev"
+            type="button"
+            aria-label="Previous"
+            class="hidden absolute left-1 sm:left-3 z-10 w-11 h-11 rounded-full bg-white/15 text-white hover:bg-wasabi-primary flex items-center justify-center backdrop-blur-sm transition-colors"
+          >
+            <span class="material-symbols-outlined text-2xl">chevron_left</span>
+          </button>
+          <img
+            id="fs-lb-img"
+            src=""
+            alt=""
+            class="max-w-full max-h-[65vh] lg:max-h-[78vh] object-contain rounded-2xl shadow-2xl select-none"
+          />
+          <button
+            id="fs-lb-next"
+            type="button"
+            aria-label="Next"
+            class="hidden absolute right-1 sm:right-3 z-10 w-11 h-11 rounded-full bg-white/15 text-white hover:bg-wasabi-primary flex items-center justify-center backdrop-blur-sm transition-colors"
+          >
+            <span class="material-symbols-outlined text-2xl">chevron_right</span>
+          </button>
+        </div>
+
+        <p id="fs-lb-caption" class="hidden mt-3 px-4 py-1.5 rounded-full bg-white/10 text-white/95 text-xs sm:text-sm text-center max-w-3xl"></p>
+        <div id="fs-lb-thumbs" class="hidden flex items-center justify-center gap-2 mt-3 max-w-full overflow-x-auto pb-1 wasabi-scrollbar"></div>
+      </div>
+
+      <!-- Right: Companion Info Sidebar (auto-shown when slide has title/price/desc/caption) -->
+      <aside
+        id="fs-lb-info"
+        class="hidden lg:w-[360px] shrink-0 rounded-2xl bg-white/[0.07] border border-white/15 p-5 sm:p-6 text-white flex-col justify-between gap-4 overflow-y-auto max-h-[30vh] lg:max-h-full wasabi-scrollbar"
+      >
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="fs-lb-category" class="hidden px-3 py-1 rounded-full bg-wasabi-primary text-white text-[11px] font-extrabold uppercase tracking-wider"></span>
+            <span id="fs-lb-venue" class="hidden px-3 py-1 rounded-full bg-white/10 text-emerald-300 text-[11px] font-bold"></span>
+          </div>
+
+          <div>
+            <h3 id="fs-lb-title" class="text-lg sm:text-xl font-extrabold text-white leading-snug"></h3>
+            <p id="fs-lb-subtitle" class="hidden text-xs text-white/65 mt-1"></p>
+          </div>
+
+          <div id="fs-lb-price-box" class="hidden rounded-xl bg-wasabi-primary/20 border border-emerald-400/30 px-4 py-3">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 block">Mức giá</span>
+            <span id="fs-lb-price" class="text-lg font-mono font-extrabold text-white block mt-0.5"></span>
+          </div>
+
+          <div id="fs-lb-desc-box" class="hidden space-y-1.5 pt-1 border-t border-white/10">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-white/60 block">Thông tin chi tiết</span>
+            <p id="fs-lb-desc" class="text-sm text-white/90 leading-relaxed whitespace-pre-line"></p>
+          </div>
+
+          <div id="fs-lb-note-box" class="hidden rounded-xl bg-white/5 border border-white/10 px-3.5 py-2.5">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300 block mb-0.5">Chú thích ảnh</span>
+            <p id="fs-lb-note" class="text-xs text-white/85 italic"></p>
+          </div>
+        </div>
+
+        <div id="fs-lb-nav-bar" class="hidden items-center justify-between gap-2 pt-3 border-t border-white/10">
+          <button id="fs-lb-side-prev" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-wasabi-primary text-xs font-bold inline-flex items-center gap-1 transition-colors">
+            <span class="material-symbols-outlined text-base">chevron_left</span>
+            <span>Trước</span>
+          </button>
+          <span id="fs-lb-side-counter" class="text-xs font-mono text-white/70"></span>
+          <button id="fs-lb-side-next" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-wasabi-primary text-xs font-bold inline-flex items-center gap-1 transition-colors">
+            <span>Sau</span>
+            <span class="material-symbols-outlined text-base">chevron_right</span>
+          </button>
+        </div>
+      </aside>
     </div>
   </div>
 </div>

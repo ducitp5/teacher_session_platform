@@ -1,8 +1,9 @@
-<section id="hero" class="wasabi-hero-canvas relative pt-6 pb-20 sm:pt-10 sm:pb-28">
-  <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14">
+<section id="hero" class="wasabi-hero-canvas relative pt-4 pb-12 sm:pt-7 sm:pb-20">
+  <div class="max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
     <div class="relative flex items-center gap-4 lg:gap-8">
       <!-- Vertical Left Margin Brand Accent (Agrie signature) -->
-      <div class="hidden xl:flex flex-col items-center gap-3 select-none shrink-0 text-wasabi-primary/70 dark:text-emerald-300/70">
+      <div
+        class="hidden xl:flex flex-col items-center gap-3 select-none shrink-0 text-wasabi-primary/70 dark:text-emerald-300/70">
         <span class="w-px h-14 bg-wasabi-primary/30"></span>
         <span class="wasabi-vertical-mark text-xs font-extrabold uppercase">WASABI HOSPITALITY HANOI</span>
         <span class="w-px h-14 bg-wasabi-primary/30"></span>
@@ -10,73 +11,80 @@
 
       <!-- Centered Rounded-Rectangle Hero Photo Frame -->
       <div class="relative flex-1">
-        <div class="wasabi-hero-frame relative overflow-hidden aspect-[16/10] sm:aspect-[16/8.2] bg-wasabi-ink">
-          <img
-            id="hero-photo"
-            src="./img/hero-wasabi.jpg"
-            alt="WASABI Hospitality Group — Sushi, Echo Wine Bar & Hibiki Karaoke"
-            class="w-full h-full object-cover object-center"
-          />
+        <div id="hero-frame" class="wasabi-hero-frame relative overflow-hidden aspect-[16/10] sm:aspect-[16/8.2] bg-wasabi-ink group">
+          <img id="hero-photo" src="./img/hero-wasabi.jpg"
+            alt="WASABI Hospitality Group — Nhà hàng Anko, Echo Wine Bar & Hibiki Karaoke"
+            class="w-full h-full object-cover object-center cursor-zoom-in transition-transform duration-500 group-hover:scale-[1.015]" />
           <!-- Soft dark gradient on left for crisp white 3-line headline legibility -->
-          <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent pointer-events-none"></div>
+
+          <!-- Fullscreen Hint Button (top-right) -->
+          <button id="hero-zoom-btn" type="button" aria-label="Xem ảnh toàn màn hình" title="Xem ảnh toàn màn hình"
+            class="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 w-10 h-10 rounded-full bg-black/45 text-white hover:bg-wasabi-primary flex items-center justify-center backdrop-blur-sm opacity-80 hover:opacity-100 transition-all">
+            <span class="material-symbols-outlined text-xl">open_in_full</span>
+          </button>
 
           <!-- Bold 3-Line White Headline Overlay -->
-          <div class="absolute inset-0 flex flex-col justify-center px-6 sm:px-12 lg:px-16 max-w-2xl">
-            <h1
-              id="hero-headline"
-              class="text-2xl sm:text-4xl lg:text-[3.1rem] font-extrabold text-white leading-[1.2] tracking-tight drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)] whitespace-pre-line"
-            >
+          <div
+            class="absolute inset-0 flex flex-col justify-center px-6 sm:px-12 lg:px-16 max-w-2xl pointer-events-none">
+            <h1 id="hero-headline"
+              class="text-2xl sm:text-4xl lg:text-[3.05rem] font-extrabold text-white leading-[1.48] tracking-normal drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)] whitespace-pre-line">
               Trải nghiệm đêm
               chuẩn Nhật Bản
               giữa lòng Hà Nội
             </h1>
+            <p id="hero-slide-caption"
+              class="hidden mt-4 px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-sm text-xs sm:text-sm font-medium text-white/95 w-fit">
+            </p>
+          </div>
+
+          <!-- Multi-Photo Hero Slider Controls (bottom-left so bottom-right badge stays unobstructed) -->
+          <div id="hero-slide-controls"
+            class="hidden absolute bottom-4 left-5 sm:bottom-6 sm:left-10 z-10 flex items-center gap-2.5">
+            <button id="hero-slide-prev" type="button" aria-label="Previous slide"
+              class="w-9 h-9 rounded-full bg-black/45 text-white hover:bg-wasabi-primary flex items-center justify-center backdrop-blur-sm transition-colors">
+              <span class="material-symbols-outlined text-lg">chevron_left</span>
+            </button>
+            <div id="hero-slide-dots"
+              class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/40 backdrop-blur-sm"></div>
+            <button id="hero-slide-next" type="button" aria-label="Next slide"
+              class="w-9 h-9 rounded-full bg-black/45 text-white hover:bg-wasabi-primary flex items-center justify-center backdrop-blur-sm transition-colors">
+              <span class="material-symbols-outlined text-lg">chevron_right</span>
+            </button>
           </div>
         </div>
 
         <!-- Overlapping White Circular Contact Badge (.contact-gadget — Agrie signature) -->
         <div
-          class="wasabi-contact-gadget mt-6 md:mt-0 md:absolute md:-bottom-16 md:right-8 lg:right-12 p-6 flex flex-col items-center justify-center text-center z-20"
-        >
-          <span class="w-9 h-9 rounded-xl bg-wasabi-primary/10 text-wasabi-primary dark:text-emerald-300 flex items-center justify-center mb-2">
+          class="wasabi-contact-gadget mt-6 md:mt-0 md:absolute md:-bottom-16 md:right-8 lg:right-12 p-6 flex flex-col items-center justify-center text-center z-20">
+          <span
+            class="w-9 h-9 rounded-xl bg-wasabi-primary/10 text-wasabi-primary dark:text-emerald-300 flex items-center justify-center mb-2">
             <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <path d="M16 4C11.5 9 8 13.5 8 18.5C8 23.2 11.6 27 16 27C20.4 27 24 23.2 24 18.5C24 13.5 20.5 9 16 4Z" stroke="currentColor" stroke-width="2.2"/>
-              <path d="M16 11V24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M16 4C11.5 9 8 13.5 8 18.5C8 23.2 11.6 27 16 27C20.4 27 24 23.2 24 18.5C24 13.5 20.5 9 16 4Z"
+                stroke="currentColor" stroke-width="2.2" />
+              <path d="M16 11V24" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
             </svg>
           </span>
-          <h2 data-i18n="hero_badge_title" class="text-base font-extrabold text-wasabi-navy dark:text-white">Đặt bàn &amp; VIP</h2>
-          <p data-i18n="hero_badge_sub" class="text-[11px] text-slate-500 dark:text-wasabi-dark-muted mt-0.5 mb-2.5">Vui lòng liên hệ với chúng tôi</p>
-          <a
-            id="hero-phone-link"
-            href="tel:0867076680"
-            class="inline-flex items-center gap-1.5 text-lg font-extrabold text-wasabi-primary dark:text-emerald-300 hover:underline"
-          >
+          <h2 data-i18n="hero_badge_title" class="text-base font-extrabold text-wasabi-navy dark:text-white">Đặt bàn
+            &amp; VIP</h2>
+          <p data-i18n="hero_badge_sub" class="text-[11px] text-slate-500 dark:text-wasabi-dark-muted mt-0.5 mb-2.5">Vui
+            lòng liên hệ với chúng tôi</p>
+          <a id="hero-phone-link" href="tel:0867076680"
+            class="inline-flex items-center gap-1.5 text-lg font-extrabold text-wasabi-primary dark:text-emerald-300 hover:underline">
             <span class="material-symbols-outlined text-lg">call</span>
             <span id="hero-phone-text">0867-076-680</span>
           </a>
 
           <!-- Quick Facebook Links for the 3 Venues -->
           <div class="flex items-center justify-center gap-2 mt-3">
-            <a
-              href="https://www.facebook.com/profile.php?id=100063579602690"
-              target="_blank"
-              rel="noopener"
-              title="Sushi Facebook"
-              class="px-2.5 py-1 rounded-full bg-wasabi-gray dark:bg-wasabi-dark-surface text-[11px] font-bold text-wasabi-navy dark:text-wasabi-dark-text hover:bg-wasabi-primary hover:text-white transition-colors"
-            >Sushi</a>
-            <a
-              href="https://www.facebook.com/wine.echos"
-              target="_blank"
-              rel="noopener"
-              title="Echo Wine Bar Facebook"
-              class="px-2.5 py-1 rounded-full bg-wasabi-gray dark:bg-wasabi-dark-surface text-[11px] font-bold text-wasabi-navy dark:text-wasabi-dark-text hover:bg-wasabi-primary hover:text-white transition-colors"
-            >Echo</a>
-            <a
-              href="https://www.facebook.com/hanoi.hibiki"
-              target="_blank"
-              rel="noopener"
+            <a href="https://www.facebook.com/profile.php?id=100063579602690" target="_blank" rel="noopener"
+              title="Nhà hàng Anko Facebook"
+              class="px-2.5 py-1 rounded-full bg-wasabi-gray dark:bg-wasabi-dark-surface text-[11px] font-bold text-wasabi-navy dark:text-wasabi-dark-text hover:bg-wasabi-primary hover:text-white transition-colors">Anko</a>
+            <a href="https://www.facebook.com/wine.echos" target="_blank" rel="noopener" title="Echo Wine Bar Facebook"
+              class="px-2.5 py-1 rounded-full bg-wasabi-gray dark:bg-wasabi-dark-surface text-[11px] font-bold text-wasabi-navy dark:text-wasabi-dark-text hover:bg-wasabi-primary hover:text-white transition-colors">Echo</a>
+            <a href="https://www.facebook.com/hanoi.hibiki" target="_blank" rel="noopener"
               title="Hibiki Karaoke Facebook"
-              class="px-2.5 py-1 rounded-full bg-wasabi-gray dark:bg-wasabi-dark-surface text-[11px] font-bold text-wasabi-navy dark:text-wasabi-dark-text hover:bg-wasabi-primary hover:text-white transition-colors"
-            >Hibiki</a>
+              class="px-2.5 py-1 rounded-full bg-wasabi-gray dark:bg-wasabi-dark-surface text-[11px] font-bold text-wasabi-navy dark:text-wasabi-dark-text hover:bg-wasabi-primary hover:text-white transition-colors">Hibiki</a>
           </div>
         </div>
       </div>

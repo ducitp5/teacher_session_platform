@@ -14,7 +14,7 @@
       const v = localStorage.getItem(THEME_KEY);
       if (v === 'dark' || v === 'light') return v;
     } catch (_) {}
-    return 'light';
+    return 'dark';
   }
 
   function syncButtons() {

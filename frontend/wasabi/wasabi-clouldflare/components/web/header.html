@@ -90,10 +90,10 @@
       <div class="flex items-center justify-between lg:justify-end w-full lg:w-auto gap-3 lg:gap-8 overflow-x-auto">
         <nav id="primary-nav" aria-label="Main navigation" class="flex items-center gap-5 sm:gap-7 whitespace-nowrap py-1">
           <a data-nav-link href="./index.html#hero" data-i18n="nav_home" class="text-sm sm:text-[15px] font-bold text-wasabi-navy dark:text-wasabi-dark-text hover:text-wasabi-primary transition-colors">Trang chủ</a>
-          <a data-nav-link href="./index.html#news" data-i18n="nav_news" class="text-sm sm:text-[15px] font-bold text-wasabi-navy dark:text-wasabi-dark-text hover:text-wasabi-primary transition-colors">Thông báo</a>
-          <button
+          <a
             id="nav-venues-trigger"
-            type="button"
+            data-nav-link
+            href="./index.html#venues"
             aria-expanded="false"
             aria-haspopup="true"
             aria-controls="nav-venues-dropdown"
@@ -101,8 +101,9 @@
           >
             <span data-i18n="nav_venues">Cửa hàng</span>
             <span id="nav-venues-chevron" class="material-symbols-outlined text-[18px] transition-transform duration-200">expand_more</span>
-          </button>
-          <a data-nav-link href="./index.html#experiences" data-i18n="nav_experiences" class="text-sm sm:text-[15px] font-bold text-wasabi-navy dark:text-wasabi-dark-text hover:text-wasabi-primary transition-colors">Trải nghiệm</a>
+          </a>
+          <a data-nav-link href="./index.html#experiences" data-i18n="nav_experiences" class="text-sm sm:text-[15px] font-bold text-wasabi-navy dark:text-wasabi-dark-text hover:text-wasabi-primary transition-colors">Dịch vụ</a>
+          <a data-nav-link href="./index.html#news" data-i18n="nav_news" class="text-sm sm:text-[15px] font-bold text-wasabi-navy dark:text-wasabi-dark-text hover:text-wasabi-primary transition-colors">Sự kiện</a>
           <a data-nav-link href="./index.html#contact" data-i18n="nav_contact" class="text-sm sm:text-[15px] font-bold text-wasabi-navy dark:text-wasabi-dark-text hover:text-wasabi-primary transition-colors">Liên hệ</a>
         </nav>
 

@@ -42,6 +42,47 @@
           )
           .join('');
 
+        const lineHtml = venue.lineUrl
+          ? `
+              <a
+                href="${escapeHtml(venue.lineUrl)}"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#06C755] text-white text-xs font-bold hover:opacity-90 transition-opacity"
+              >
+                <span>LINE</span>
+              </a>
+            `
+          : '';
+
+        const mapQuery = String(venue.mapCoords || '').trim() || pickLang(venue, 'address');
+        const mapHref = String(venue.mapUrl || '').trim() || (mapQuery ? `https://maps.google.com/?q=${encodeURIComponent(mapQuery)}` : '');
+        const mapHtml = mapHref
+          ? `
+              <a
+                href="${escapeHtml(mapHref)}"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white dark:bg-wasabi-dark-card border border-black/10 dark:border-white/10 text-xs font-bold text-wasabi-primary dark:text-emerald-300 hover:bg-wasabi-primary hover:text-white transition-colors"
+              >
+                <span class="material-symbols-outlined text-[14px]">location_on</span>
+                <span>Maps</span>
+              </a>
+            `
+          : '';
+
+        const phoneHtml = venue.phone
+          ? `
+              <a
+                href="${escapeHtml(window.WasabiWebUtils.telHref(venue.phone))}"
+                class="inline-flex items-center gap-1 text-xs font-extrabold text-wasabi-primary dark:text-emerald-300 hover:underline mt-2"
+              >
+                <span class="material-symbols-outlined text-[15px]">call</span>
+                <span>${escapeHtml(venue.phone)}</span>
+              </a>
+            `
+          : '';
+
         return `
           <article class="flex flex-col items-center text-center group">
             <!-- Framed Vertical Portrait with Overlapping Pill Button (Agrie Doctor Card style) -->
@@ -67,18 +108,19 @@
               </a>
             </div>
 
-            <!-- Venue Name, Category & Direct Facebook Badges Underneath -->
+            <!-- Venue Name, Category, Phone & Social/Map Badges Underneath -->
             <span class="text-xs font-bold uppercase tracking-[0.14em] text-wasabi-primary dark:text-emerald-300 mt-2">
               ${category}
             </span>
             <h3 class="text-xl font-extrabold text-wasabi-navy dark:text-white mt-1">
               <a href="${detailHref}" class="hover:text-wasabi-primary transition-colors">${name}</a>
             </h3>
+            ${phoneHtml}
             <p class="text-sm text-slate-600 dark:text-wasabi-dark-muted leading-relaxed mt-2 max-w-[310px]">
               ${shortDesc}
             </p>
             <div class="flex flex-wrap items-center justify-center gap-2 mt-4">
-              ${fbHtml}
+              ${fbHtml}${lineHtml}${mapHtml}
             </div>
           </article>
         `;

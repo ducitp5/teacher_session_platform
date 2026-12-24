@@ -8,6 +8,16 @@
 (function () {
   'use strict';
 
+  // Apply Dark Mode immediately before paint (default: dark unless user explicitly chose light)
+  try {
+    const savedTheme = localStorage.getItem('wasabi_color_mode');
+    if (savedTheme !== 'light') {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (_) {
+    document.documentElement.classList.add('dark');
+  }
+
   const HEAD_TAGS = [
     '<link rel="preconnect" href="https://wasabi-firebase-default-rtdb.asia-southeast1.firebasedatabase.app" crossorigin />',
     '<link rel="preconnect" href="https://res.cloudinary.com" crossorigin />',

@@ -1,7 +1,7 @@
-<section class="wasabi-hero-canvas py-10 sm:py-16">
-  <div class="max-w-[1240px] mx-auto px-4 sm:px-8">
-    <!-- Back link & 3-Venue Switcher Pills -->
-    <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+<section class="wasabi-hero-canvas pt-6 sm:pt-10 pb-10 sm:pb-16">
+  <!-- Sticky Back link & 3-Venue Switcher Pills (freezes below header on scroll) -->
+  <div id="venue-switcher-bar" data-sticky-tabs class="wasabi-sticky-tabs wasabi-web-sticky-tabs py-3 mb-6">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-8 flex flex-wrap items-center justify-between gap-3">
       <a
         href="./index.html#venues"
         class="inline-flex items-center gap-2 text-sm font-bold text-wasabi-primary dark:text-emerald-300 hover:underline"
@@ -12,6 +12,9 @@
 
       <div id="venue-switcher" class="flex flex-wrap items-center gap-2"></div>
     </div>
+  </div>
+
+  <div class="max-w-[1240px] mx-auto px-4 sm:px-8">
 
     <!-- Main Editorial Venue Card -->
     <div class="rounded-[32px] bg-white dark:bg-wasabi-dark-card p-6 sm:p-10 lg:p-12 shadow-soft border border-black/[0.04] dark:border-white/10">
@@ -51,9 +54,19 @@
             </h3>
             <div class="flex items-start gap-3 text-sm">
               <span class="material-symbols-outlined text-wasabi-primary shrink-0">location_on</span>
-              <div>
+              <div class="flex-1 min-w-0">
                 <span data-i18n="detail_address" class="text-xs font-bold uppercase text-slate-500 block">Địa chỉ</span>
-                <span id="venue-address" class="font-semibold text-wasabi-navy dark:text-white"></span>
+                <span id="venue-address" class="font-semibold text-wasabi-navy dark:text-white block"></span>
+                <a
+                  id="venue-map-link"
+                  href="https://maps.google.com/"
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex items-center gap-1 mt-1 text-xs font-extrabold text-wasabi-primary dark:text-emerald-300 hover:underline"
+                >
+                  <span class="material-symbols-outlined text-[15px]">directions</span>
+                  <span data-i18n="detail_directions">Chỉ đường Google Maps</span>
+                </a>
               </div>
             </div>
             <div class="flex items-start gap-3 text-sm">
@@ -73,10 +86,22 @@
               </div>
             </div>
             <div class="pt-3 border-t border-black/10 dark:border-white/10">
-              <span data-i18n="detail_facebook" class="text-xs font-bold uppercase text-slate-500 block mb-2.5">
-                Trang Facebook chính thức
+              <span data-i18n="detail_connect" class="text-xs font-bold uppercase text-slate-500 block mb-2.5">
+                Kết nối trực tiếp (Facebook · LINE)
               </span>
               <div id="venue-fb-links" class="flex flex-wrap gap-2.5"></div>
+            </div>
+
+            <!-- Embedded Google Map -->
+            <div id="venue-map-wrap" class="pt-3 border-t border-black/10 dark:border-white/10">
+              <iframe
+                id="venue-map-iframe"
+                title="Google Maps"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                class="w-full h-52 rounded-2xl border border-black/10 dark:border-white/10"
+                src=""
+              ></iframe>
             </div>
           </div>
 
@@ -90,12 +115,70 @@
       </div>
     </div>
 
-    <!-- Highlights Grid -->
-    <div class="mt-14">
-      <h2 data-i18n="detail_highlights_title" class="text-2xl font-extrabold text-wasabi-navy dark:text-white text-center mb-8">
-        Điểm nhấn &amp; Thực đơn tiêu biểu
+    <!-- Per-Venue Services Section (above Menu) -->
+    <div id="venue-services-section" class="mt-14 hidden">
+      <h2 data-i18n="detail_services_title" class="text-2xl sm:text-3xl font-extrabold text-wasabi-navy dark:text-white text-center mb-8">
+        Dịch vụ &amp; Trải nghiệm
       </h2>
+      <div id="venue-services-grid" class="flex flex-wrap justify-center gap-6 sm:gap-8"></div>
+    </div>
+
+    <!-- Per-Venue Menu Section -->
+    <div class="mt-14">
+      <div class="flex flex-col items-center text-center mb-8">
+        <h2 data-i18n="detail_highlights_title" class="text-2xl sm:text-3xl font-extrabold text-wasabi-navy dark:text-white">
+          Thực đơn &amp; Món tiêu biểu
+        </h2>
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-4">
+          <div id="venue-menu-categories" class="flex flex-wrap justify-center gap-2"></div>
+          <!-- Grid / List View Switcher -->
+          <div class="inline-flex items-center gap-0.5 p-1 rounded-full bg-white dark:bg-wasabi-dark-card border border-black/10 dark:border-white/10 shadow-sm">
+            <button
+              id="menu-view-grid"
+              type="button"
+              aria-label="Grid view"
+              title="Dạng lưới (Grid)"
+              class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold transition-colors"
+            >
+              <span class="material-symbols-outlined text-[16px]">grid_view</span>
+              <span>Grid</span>
+            </button>
+            <button
+              id="menu-view-list"
+              type="button"
+              aria-label="List view"
+              title="Dạng danh sách (List)"
+              class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold transition-colors"
+            >
+              <span class="material-symbols-outlined text-[16px]">view_list</span>
+              <span>List</span>
+            </button>
+          </div>
+        </div>
+      </div>
       <div id="venue-highlights" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </div>
+
+    <!-- Per-Venue Photo Gallery -->
+    <div id="venue-gallery-section" class="mt-16 hidden">
+      <h2 data-i18n="detail_gallery_title" class="text-2xl sm:text-3xl font-extrabold text-wasabi-navy dark:text-white text-center mb-8">
+        Thư viện ảnh cửa hàng
+      </h2>
+      <div id="venue-gallery-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+    </div>
+
+    <!-- Per-Venue Announcements & Events Timeline -->
+    <div id="venue-events-section" class="mt-16 hidden">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <h2 data-i18n="detail_events_title" class="text-2xl sm:text-3xl font-extrabold text-wasabi-navy dark:text-white">
+          Sự kiện riêng
+        </h2>
+        <a href="./index.html#news" class="inline-flex items-center gap-1.5 text-sm font-bold text-wasabi-primary dark:text-emerald-300 hover:underline">
+          <span data-i18n="news_more">Xem tất cả</span>
+          <span class="material-symbols-outlined text-base">arrow_forward</span>
+        </a>
+      </div>
+      <ul id="venue-events-list" class="relative border-l-2 border-wasabi-primary/25 dark:border-emerald-400/25 pl-6 space-y-5"></ul>
     </div>
   </div>
 </section>
